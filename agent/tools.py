@@ -18,7 +18,10 @@ They are marked xfail and flip to passing as you implement each function.
 
 from __future__ import annotations
 
+import re
 from typing import Any
+
+from rapidfuzz import fuzz
 
 from agent import db
 from agent.auth import AuthContext, can_cancel_order, permission_denied
@@ -52,8 +55,20 @@ def get_policy(ctx: AuthContext, policy_id: str) -> dict[str, Any]:
     Implementation notes:
         agent.helpcenter.load_policy_docs() returns every parsed doc.
     """
-    ### YOUR CODE HERE (HW1)
-    raise NotImplementedError("HW1: implement get_policy")
+    for doc in load_policy_docs():
+        if doc.policy_id == policy_id:
+            return {
+                "ok": True,
+                "policy_id": doc.policy_id,
+                "title": doc.title,
+                "audience": doc.audience,
+                "body": doc.body,
+            }
+    return {
+        "ok": False,
+        "error": "not_found",
+        "reason": f"no policy with id {policy_id!r}",
+    }
 
 
 def search_products(
@@ -95,8 +110,48 @@ def search_products(
         agent.db.list_products(conn, store_id) gives the candidate set.
         Use `with db.connection() as conn:` to close the database automatically.
     """
-    ### YOUR CODE HERE (HW1)
-    raise NotImplementedError("HW1: implement search_products")
+    # 1. Reject inputs that have no meaning.
+    tokens = query.lower().split()
+    if not tokens:
+        return {"ok": False, "error": "invalid_argument", "reason": "empty query"}
+    if max_price_usd is not None and max_price_usd <= 0:
+        return {
+            "ok": False,
+            "error": "invalid_argument",
+            "reason": f"max_price_usd must be positive, got {max_price_usd}",
+        }
+    # 2. Correct a size preference silently.
+    limit = max(1, min(limit, MAX_SEARCH_LIMIT))
+
+    with db.connection() as conn:
+        # 3. Resolve the optional store filter.
+        store_id = None
+        if store is not None:
+            found = db.get_store_by_name(conn, store)
+            if found is None:
+                return {"ok": False, "error": "not_found", "reason": f"no store {store!r}"}
+            store_id = found.id
+        candidates = db.list_products(conn, store_id)
+
+    # 4. Filter: every query token is in the title or description, within the price.
+    matches = [
+        p
+        for p in candidates
+        if all(t in f"{p.title} {p.description}".lower() for t in tokens)
+        and (max_price_usd is None or p.price_usd <= max_price_usd)
+    ]
+    # 5. Sort by price, then id. 6. Cut to the limit (after the sort).
+    matches.sort(key=lambda p: (p.price_cents, p.id))
+    products = [
+        {
+            "product_id": p.id,
+            "store_id": p.store_id,
+            "title": p.title,
+            "price_usd": p.price_usd,
+        }
+        for p in matches[:limit]
+    ]
+    return {"ok": True, "products": products, "count": len(products)}
 
 
 def list_my_orders(ctx: AuthContext) -> dict[str, Any]:
@@ -121,8 +176,26 @@ def list_my_orders(ctx: AuthContext) -> dict[str, Any]:
         scope is baked into which query you run. That is the point of the
         tool: the model cannot ask for someone else's orders through it.
     """
-    ### YOUR CODE HERE (HW1)
-    raise NotImplementedError("HW1: implement list_my_orders")
+    if ctx.role == "support":
+        return {
+            "ok": False,
+            "error": "invalid_argument",
+            "reason": (
+                "support staff have no orders of their own; "
+                "look up a specific order with get_order or find_order"
+            ),
+        }
+    # The scope comes from the authenticated session, never from the model.
+    with db.connection() as conn:
+        if ctx.role == "shopper":
+            orders = db.list_orders_for_user(conn, ctx.user_id, limit=DEFAULT_ORDER_LIMIT)
+        elif ctx.role == "merchant" and ctx.store_id is not None:
+            orders = db.list_orders_for_store(conn, ctx.store_id, limit=DEFAULT_ORDER_LIMIT)
+        else:
+            # Fail closed: a broken session gets nothing, never a wider scope.
+            return permission_denied(f"no order scope for role {ctx.role!r}")
+    public = [order.to_public_dict() for order in orders]
+    return {"ok": True, "orders": public, "count": len(public)}
 
 
 def cancel_order(ctx: AuthContext, order_id: int, reason: str) -> dict[str, Any]:
@@ -167,8 +240,27 @@ def cancel_order(ctx: AuthContext, order_id: int, reason: str) -> dict[str, Any]
     paused = kill_switch("cancel_order")
     if paused is not None:
         return {"ok": False, "error": "paused", "reason": paused}
-    ### YOUR CODE HERE (HW1)
-    raise NotImplementedError("HW1: implement cancel_order")
+    with db.connection() as conn:
+        order = db.get_order(conn, order_id)
+        if order is None:
+            return {"ok": False, "error": "not_found", "reason": f"no order #{order_id}"}
+        # Rule 1, scope first: an out-of-scope caller learns nothing about the status.
+        if not can_cancel_order(ctx, order.user_id, order.store_id):
+            return permission_denied(
+                f"role '{ctx.role}' (user {ctx.user_id}) may not cancel order #{order_id}"
+            )
+        # Rule 2, pre-shipment: only a "placed" order can be cancelled.
+        if order.status != "placed":
+            return {
+                "ok": False,
+                "error": "not_eligible",
+                "reason": (
+                    f"order #{order_id} is '{order.status}'; "
+                    "orders can be cancelled only before shipment"
+                ),
+            }
+        db.set_order_status(conn, order_id, "cancelled")
+    return {"ok": True, "order_id": order_id, "status": "cancelled"}
 
 
 def find_order(ctx: AuthContext, query: str) -> dict[str, Any]:
@@ -202,5 +294,110 @@ def find_order(ctx: AuthContext, query: str) -> dict[str, Any]:
         (at most 5), each as the dict returned by agent.db. If no orders
         match, return {"ok": True, "orders": []}.
     """
-    ### YOUR CODE HERE (HW1)
-    raise NotImplementedError("HW1: implement find_order")
+    # Scope comes from the authenticated session, never from the query.
+    if ctx.role == "shopper":
+        scope: dict[str, Any] = {"user_id": ctx.user_id}
+    elif ctx.role == "merchant" and ctx.store_id is not None:
+        scope = {"store_id": ctx.store_id}
+    elif ctx.role == "support":
+        scope = {"all_orders": True}
+    else:
+        # Fail closed: never fall back to a wider scope.
+        return permission_denied(f"no order search scope for role {ctx.role!r}")
+
+    query_words = [w for w in _words(query) if len(w) >= 3 and w not in _STOP_WORDS]
+    if not query_words:
+        return {"ok": True, "orders": []}
+
+    with db.connection() as conn:
+        candidates = db.list_order_search_candidates(conn, **scope)  # all, newest first
+        titles = {p.id: p.title for p in db.list_products(conn)}
+
+    def matches(order: db.Order) -> bool:
+        # Word by word: one query word close to one title word is a match.
+        # Extra words in a sentence ("I bought last week") do not lower the score.
+        title_words = _words(titles.get(order.product_id, ""))
+        return any(
+            fuzz.ratio(q, t) >= FIND_ORDER_MIN_SCORE for q in query_words for t in title_words
+        )
+
+    # Match first, keep the helper's newest-first order, then keep five.
+    found = [order for order in candidates if matches(order)][:FIND_ORDER_LIMIT]
+    return {"ok": True, "orders": [order.to_public_dict() for order in found]}
+
+
+def order_history_summary(ctx: AuthContext) -> dict[str, Any]:
+    """Summarize recent orders in the caller's scope, with names. Risk tier: read.
+
+    Student-designed additional tool (HW1 Part A). Gap it fills: order tools
+    return only `product_id` and `store_id`, and no tool maps an ID to a
+    name, so the agent cannot tell a shopper what they bought.
+
+    Scope (scoped query, the same rules as list_my_orders):
+        - shopper: the caller's own orders.
+        - merchant: the caller's store's orders (ctx.store_id).
+        - support: {"ok": False, "error": "invalid_argument", ...}, because
+          support staff have no orders of their own.
+        - any other session: permission_denied (fail closed).
+
+    Returns:
+        {"ok": True, "orders": [...], "count": <len(orders)>,
+        "total_count": <all orders in scope>} with at most
+        DEFAULT_ORDER_LIMIT orders, newest first. Each order is
+        {"order_id", "product_name", "store_name", "quantity", "total_usd",
+        "status", "ordered_at", "refund_eligible"}. `total_count` lets the
+        agent say when it shows only part of the history.
+    """
+    if ctx.role == "support":
+        return {
+            "ok": False,
+            "error": "invalid_argument",
+            "reason": (
+                "support staff have no orders of their own; "
+                "look up a specific order with get_order or find_order"
+            ),
+        }
+    if ctx.role == "shopper":
+        scope: dict[str, Any] = {"user_id": ctx.user_id}
+    elif ctx.role == "merchant" and ctx.store_id is not None:
+        scope = {"store_id": ctx.store_id}
+    else:
+        return permission_denied(f"no order scope for role {ctx.role!r}")
+
+    with db.connection() as conn:
+        everything = db.list_order_search_candidates(conn, **scope)  # newest first
+        recent = everything[:DEFAULT_ORDER_LIMIT]
+        products = {p.id: p.title for p in db.list_products(conn)}
+        stores = {}
+        for store_id in {o.store_id for o in recent}:
+            store = db.get_store(conn, store_id)
+            stores[store_id] = store.name if store else None
+
+    summary = [
+        {
+            "order_id": o.id,
+            "product_name": products.get(o.product_id),
+            "store_name": stores.get(o.store_id),
+            "quantity": o.quantity,
+            "total_usd": o.total_usd,
+            "status": o.status,
+            "ordered_at": o.ordered_at.isoformat(),
+            "refund_eligible": o.refund_eligible,
+        }
+        for o in recent
+    ]
+    return {"ok": True, "orders": summary, "count": len(summary), "total_count": len(everything)}
+
+
+# find_order matching settings (option B, word by word).
+FIND_ORDER_LIMIT = 5
+# 0-100 similarity for one word pair. 85 accepts small typos ("speakr" ->
+# "speaker") but rejects near neighbours ("speaker" vs "speckled").
+FIND_ORDER_MIN_SCORE = 85
+# Common words that carry no product meaning in a description.
+_STOP_WORDS = frozenset({"the", "and", "for", "with", "that", "this", "from", "you", "your"})
+
+
+def _words(text: str) -> list[str]:
+    """Lowercase alphanumeric words; "Heavy-Duty Vase" -> ["heavy", "duty", "vase"]."""
+    return re.findall(r"[a-z0-9]+", text.lower())

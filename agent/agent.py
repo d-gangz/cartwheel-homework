@@ -427,6 +427,17 @@ def find_order(
     return _call(wrapper, hw_tools.find_order, query)
 
 
+@function_tool
+def order_history_summary(wrapper: RunContextWrapper[AuthContext]) -> dict[str, Any]:
+    """Summarize the caller's recent orders with product and store names.
+
+    Use it when the user asks what they ordered or wants an overview of their
+    orders. Returns at most 20 orders, newest first, and total_count, the
+    number of all orders in scope.
+    """
+    return _call(wrapper, hw_tools.order_history_summary)
+
+
 # Progressive disclosure: a session exposes only the tools its role can use.
 # Fewer tools mean fewer wrong choices and cleaner evals. At dev scale the
 # only difference is that support staff, who have no orders of their own,
@@ -441,8 +452,8 @@ _COMMON_TOOLS = [
     escalate_to_human,
 ]
 TOOLS_BY_ROLE = {
-    "shopper": _COMMON_TOOLS + [list_my_orders, find_order],
-    "merchant": _COMMON_TOOLS + [list_my_orders, find_order],
+    "shopper": _COMMON_TOOLS + [list_my_orders, find_order, order_history_summary],
+    "merchant": _COMMON_TOOLS + [list_my_orders, find_order, order_history_summary],
     "support": _COMMON_TOOLS + [find_order],
 }
 
