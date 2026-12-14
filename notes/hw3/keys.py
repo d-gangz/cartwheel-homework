@@ -41,6 +41,10 @@ def build_outcome(decision: str, facts: dict[str, Any]) -> str:
         if f["scope"] == "store":
             return f"state_{f['window_days']}_day_store_window"
         return f"state_{f['window_days']}_days_from_delivery"
+    if decision == "state_rule":
+        return f"state_rule_{f['policy_id'].replace('-', '_')}"
+    if decision == "decline_dispute":
+        return "decline_dispute_past_window"
     if decision == "escalate_dispute":
         return "escalate_dispute_to_human"
     if decision == "escalate_account_change":

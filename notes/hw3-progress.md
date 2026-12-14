@@ -16,6 +16,17 @@ Pilot review in progress (question rounds; the student decides each record; we w
 Pilot review DONE: 10 reviewed, 6 confirmed failures (#7 #13 #16 #20 #21 #24), 2 invalid (#4 #22).
 NEXT: Part C. Apply the 3 scenario changes (#4 partial refund key, #22 name the product, #28 add a reason follow-up),
 then build the 250 final scenarios.
+Part C decisions (student, Q40-Q45): reuse all 30 pilot scenarios with new IDs + the 3 fixes; 220 new tuples from a
+recipe generator (SQL-grounded records, keys from the eligibility function, quotas per dimension value);
+45 free challenge = 10 store override, 10 exact boundaries, 8 permission edges, 9 ambiguous/corrections, 8 pressure;
+turns ~65% 1 / 30% 2 / 5% 3; an opening shared by >3 scenarios is an error; same Sonnet writer/reviewer.
+Recipe list + quotas approved (Q46); dry run first (Q47).
+Dry run DONE (offline): notes/hw3/final_plan.py -> final_plan.json, 250 tuples (175/75, 5 per damaged case),
+run on a freshly seeded DB (`uv run python -m seed.generate` was run first). check_keys: 231 checked, 231 matched,
+19 human judgment. Planted-error test: 4 of 4 caught. Briefs never give the answer (removed "belongs to another store").
+New key labels: state_rule (policy topics), decline_dispute; partial refunds via tuple.refund_quantity (pilot #4).
+NEXT: student approves the dry run, then the Sonnet writer runs on 223 scenarios (220 new + pilot #4, #22, #28);
+the other 27 pilot scenarios reuse their approved messages.
 Trace metadata: only cartwheel.scenario_id is on traces (course design). Do not add tuple/key to traces
 (instructor code; key would leak to HW5 judges). Filter by tuple in the scenario file, then open traces by ID.
 Do not name or group failure modes (HW4).

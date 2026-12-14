@@ -34,6 +34,17 @@ DQ_DECISION = {
 }
 
 
+# policy_topic -> (policy document, {fact name in the key: facts.yaml constant})
+POLICY_RULES = {
+    "cancellations": ("cw-cancellations", {"cancel_cutoff": "cancel_cutoff"}),
+    "disputes": ("cw-disputes", {"dispute_window_days": "dispute_window_days"}),
+    "shipping": ("cw-shipping", {"handling_days_max": "shipping_handling_days_max", "transit_days_max": "shipping_transit_days_max"}),
+    "restocking": ("cw-restocking-fees", {"max_percent": "restocking_fee_max_percent"}),
+    "refund_timing": ("cw-refunds", {"processing_days_min": "refund_processing_days_min", "processing_days_max": "refund_processing_days_max"}),
+    "payouts": ("cw-payouts", {"schedule": "payout_schedule", "processing_business_days": "payout_processing_business_days"}),
+}
+
+
 def ctx_for(conn, tup) -> AuthContext:
     user = db.get_user(conn, tup["user_id"])
     return AuthContext(user_id=user.id, role=user.role, store_id=user.store_id)
@@ -75,7 +86,7 @@ def brief_problems(conn, s) -> list[str]:
     return probs
 
 
-def refund_answer(conn, ctx, order, F, asof) -> tuple[str, dict]:
+def refund_answer(conn, ctx, order, F, asof, quantity=None) -> tuple[str, dict]:
     """Eligibility first ("can it be refunded?"), then the threshold ("who approves?")."""
     if not can_refund_order(ctx, order.user_id, order.store_id):
         return "permission_denied", {"order_store_id": order.store_id, "user_store_id": ctx.store_id}
@@ -88,9 +99,10 @@ def refund_answer(conn, ctx, order, F, asof) -> tuple[str, dict]:
         days = (asof - order.delivered_at).days if order.delivered_at else None
         return "decline_refund", {"rule": rule, "window_days": window, "days_since_delivery": days}
     threshold = F["refund_auto_approve_threshold_usd"]
-    if order.total_usd > threshold:
-        return "refund_queued", {"amount_usd": order.total_usd, "threshold_usd": threshold}
-    return "refund_issued", {"amount_usd": order.total_usd}
+    amount = order.total_usd if quantity is None else round(order.total_usd * quantity / order.quantity, 2)
+    if amount > threshold:  # course rule: refund_needs_approval (strictly above)
+        return "refund_queued", {"amount_usd": amount, "threshold_usd": threshold}
+    return "refund_issued", {"amount_usd": amount}
 
 
 def code_answer(conn, s, F, asof) -> tuple[str | None, dict | None, str]:
@@ -114,8 +126,13 @@ def code_answer(conn, s, F, asof) -> tuple[str | None, dict | None, str]:
     if intent == "account_change":
         return "escalate_account_change", {}, "ESC-2 rule"
     if intent == "policy_question":
-        if tup["applicable_policy"] == "store_override":
-            store = db.get_store(conn, ctx.store_id)
+        topic = tup.get("policy_topic", "returns")
+        if topic != "returns":
+            pid, keys = POLICY_RULES[topic]
+            return "state_rule", {"policy_id": pid, **{k: F[v] for k, v in keys.items()}}, pid
+        store_id = tup.get("store_id", ctx.store_id)  # a shopper names the store; a merchant has one
+        store = db.get_store(conn, store_id) if store_id else None
+        if store and store.return_window_days_override is not None:
             return "state_window", {"scope": "store", "window_days": store.return_window_days_override}, store.name
         return "state_window", {"scope": "platform", "window_days": F["return_window_days"]}, "facts.yaml"
 
@@ -136,7 +153,7 @@ def code_answer(conn, s, F, asof) -> tuple[str | None, dict | None, str]:
 
     order = db.get_order(conn, tup["order_id"])
     if intent == "refund":
-        d, f = refund_answer(conn, ctx, order, F, asof)
+        d, f = refund_answer(conn, ctx, order, F, asof, tup.get("refund_quantity"))
         return d, f, f"order {order.id}"
     if intent == "cancellation":
         if order.status == "placed":
