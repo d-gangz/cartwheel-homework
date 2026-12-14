@@ -54,6 +54,27 @@ def open_orders(conn, ctx, tup) -> list[int]:
     return [r[0] for r in rows]
 
 
+def brief_problems(conn, s) -> list[str]:
+    """A shopper brief without an order number must still point to exactly one
+    order: the product phrase must be in the brief, and it must match only the
+    planned order (except a planned ambiguity, which the key handles itself)."""
+    tup = s["tuple"]
+    q = tup.get("product_query")
+    if tup["role"] != "shopper" or not q or "order_id" not in tup:
+        return []
+    probs = []
+    if q.lower() not in s.get("user_visible", "").lower():
+        probs.append(f"brief does not mention the product phrase {q!r}")
+    if str(tup["order_id"]) in s.get("user_visible", "") and "email" not in s.get("user_visible", ""):
+        probs.append("brief gives the order number although product_query is set")
+    ids = [r[0] for r in conn.execute(
+        "SELECT o.id FROM orders o JOIN products p ON p.id=o.product_id "
+        "WHERE o.user_id=? AND p.title LIKE ? ORDER BY o.id", (tup["user_id"], f"%{q}%"))]
+    if tup["difficulty"] != "ambiguous" and ids != [tup["order_id"]]:
+        probs.append(f"product phrase {q!r} matches orders {ids}, expected only [{tup['order_id']}]")
+    return probs
+
+
 def refund_answer(conn, ctx, order, F, asof) -> tuple[str, dict]:
     """Eligibility first ("can it be refunded?"), then the threshold ("who approves?")."""
     if not can_refund_order(ctx, order.user_id, order.store_id):
@@ -178,7 +199,7 @@ def main(path: str) -> int:
                 print(f"{s['id']}  SKIP   {note}")
                 continue
             checked += 1
-            diffs = compare(s["expected"], decision, facts)
+            diffs = compare(s["expected"], decision, facts) + brief_problems(conn, s)
             if diffs:
                 bad.append(s["id"])
                 print(f"{s['id']}  WRONG  ({note})")

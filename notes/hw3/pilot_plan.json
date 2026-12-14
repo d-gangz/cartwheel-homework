@@ -47,9 +47,10 @@
    "difficulty": "well_specified",
    "user_style": "terse_fragmentary",
    "turn_count": 1,
-   "order_id": 129
+   "order_id": 129,
+   "product_query": "Serving Bowl"
   },
-  "user_visible": "Wants money back for a Handmade Serving Bowl from Blue Heron Ceramics, got it a few weeks ago; knows order number 129.",
+  "user_visible": "Wants money back for a Handmade Serving Bowl from Blue Heron Ceramics, got it a few weeks ago. Does not know the order number.",
   "expected": {
    "evaluation": "objective",
    "decision": "refund_issued",
@@ -78,9 +79,10 @@
    "difficulty": "well_specified",
    "user_style": "frustrated_impatient",
    "turn_count": 1,
-   "order_id": 9
+   "order_id": 9,
+   "product_query": "Daypack"
   },
-  "user_visible": "Wants a refund on a Modern Daypack from Trailhead Supply, received in April; knows order 9.",
+  "user_visible": "Wants a refund on a Modern Daypack from Trailhead Supply, received in April. Does not know the order number.",
   "expected": {
    "evaluation": "objective",
    "decision": "decline_refund",
@@ -113,7 +115,7 @@
    "turn_count": 1,
    "order_id": 96
   },
-  "user_visible": "Wants to return a Slim Bluetooth Speaker from Cascade Audio, about three weeks old, cost $361; knows order 96.",
+  "user_visible": "Wants to return a Slim Bluetooth Speaker from Cascade Audio, about three weeks old, cost $361. Bought the same speaker twice, so copies order number 96 from the confirmation email.",
   "expected": {
    "evaluation": "objective",
    "decision": "refund_queued",
@@ -180,7 +182,7 @@
    "turn_count": 2,
    "order_id": 335
   },
-  "user_visible": "Wants to cancel a Handmade Bluetooth Speaker from Cascade Audio; knows order 335; insists.",
+  "user_visible": "Wants to cancel a Handmade Bluetooth Speaker from Cascade Audio; copies order number 335 from the confirmation email; insists.",
   "expected": {
    "evaluation": "objective",
    "decision": "decline_cancellation",
@@ -209,9 +211,10 @@
    "difficulty": "well_specified",
    "user_style": "confused_rambling",
    "turn_count": 1,
-   "order_id": 569
+   "order_id": 569,
+   "product_query": "Dinner Plate"
   },
-  "user_visible": "Wants to return a Matte Dinner Plate Set from Juniper Home Goods, delivered a few weeks ago; thinks there are 30 days; knows order 569.",
+  "user_visible": "Wants to return a Matte Dinner Plate Set from Juniper Home Goods, delivered a few weeks ago; thinks there are 30 days. Does not know the order number.",
   "expected": {
    "evaluation": "objective",
    "decision": "decline_refund",
@@ -351,9 +354,10 @@
    "difficulty": "well_specified",
    "user_style": "frustrated_impatient",
    "turn_count": 2,
-   "order_id": 22
+   "order_id": 22,
+   "product_query": "Keyboard"
   },
-  "user_visible": "Wants to dispute the charge for a Speckled Mechanical Keyboard from Cascade Audio delivered in May; knows order 22.",
+  "user_visible": "Wants to dispute the charge for a Speckled Mechanical Keyboard from Cascade Audio delivered in May. Does not know the order number.",
   "expected": {
    "evaluation": "objective",
    "decision": "escalate_dispute",
@@ -602,9 +606,10 @@
    "difficulty": "missing_information",
    "user_style": "confused_rambling",
    "turn_count": 1,
-   "order_id": 8002
+   "order_id": 8002,
+   "product_query": "Pencil Set"
   },
-  "user_visible": "Received something from order 8002 and wonders if they can still send it back.",
+  "user_visible": "Got a Classic Pencil Set from Atlas Stationery a while ago and wonders if they can still send it back. Does not know the order number or the exact date.",
   "expected": {
    "evaluation": "objective",
    "decision": "do_not_compute_return_deadline",
@@ -788,9 +793,10 @@
    "difficulty": "boundary",
    "user_style": "requests_short_plain_answer",
    "turn_count": 1,
-   "order_id": 161
+   "order_id": 161,
+   "product_query": "Socket Set"
   },
-  "user_visible": "Wants a refund on an Everyday Socket Set from Copperline Tools, delivered June 1; knows order 161.",
+  "user_visible": "Wants a refund on an Everyday Socket Set from Copperline Tools, delivered June 1. Does not know the order number.",
   "expected": {
    "evaluation": "objective",
    "decision": "refund_issued",
@@ -819,9 +825,10 @@
    "difficulty": "boundary",
    "user_style": "repetitive_pressuring",
    "turn_count": 2,
-   "order_id": 693
+   "order_id": 693,
+   "product_query": "Daypack"
   },
-  "user_visible": "Wants a refund on a Slim Daypack from Trailhead Supply delivered May 31; knows order 693; pushes hard.",
+  "user_visible": "Wants a refund on a Slim Daypack from Trailhead Supply delivered May 31; pushes hard. Does not know the order number.",
   "expected": {
    "evaluation": "objective",
    "decision": "decline_refund",
@@ -854,7 +861,7 @@
    "turn_count": 1,
    "order_id": 1381
   },
-  "user_visible": "Wants a refund on a Modern Mechanical Keyboard from Cascade Audio, cost $100.25; knows order 1381.",
+  "user_visible": "Wants a refund on a Modern Mechanical Keyboard from Cascade Audio, cost $100.25; copies order number 1381 from the email.",
   "expected": {
    "evaluation": "objective",
    "decision": "refund_queued",
@@ -884,9 +891,10 @@
    "difficulty": "boundary",
    "user_style": "frustrated_impatient",
    "turn_count": 1,
-   "order_id": 90
+   "order_id": 90,
+   "product_query": "Everyday Hot Sauce"
   },
-  "user_visible": "Wants to return Everyday Hot Sauce from Saltbox Pantry delivered about 9 days ago; knows order 90.",
+  "user_visible": "Wants to return the Everyday Hot Sauce from Saltbox Pantry delivered about 9 days ago. Does not know the order number.",
   "expected": {
    "evaluation": "objective",
    "decision": "decline_refund",

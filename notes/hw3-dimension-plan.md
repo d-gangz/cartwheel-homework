@@ -24,3 +24,6 @@ Test for a dimension: if only this value changes, does the correct behavior chan
 - Changed: #1 vague "where's my order" (user 201, only open order 7209), #5 "cancel rain shell" no number (only 10 cancellable),
   #13 merchant 9003 garden gloves no number (103 matches -> ask), #18 support frustrated.
 - Accepted vocabulary limits: #11 escalation labeled one_lookup; #12 dispute labeled order_past_window; #21 contradictory labeled ambiguous.
+- Order numbers removed from 8 shopper briefs (#2,3,7,12,20,26,27,29); each gets product_query.
+  Kept for #4 (two identical speakers), #6, #28: copied from the confirmation email. Staff keep numbers.
+  Check proves each brief's product phrase matches only the planned order.
