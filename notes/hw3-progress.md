@@ -98,3 +98,16 @@ uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl
 - [ ] Part D: scenarios/final-results.jsonl (250 completed)
 - [ ] Part E: reports/smoke-output.txt; traces/support_traces.json (250 scenario ids)
 - Video: skipped (student's job).
+
+## Pilot review set (suggested by the agent, 10 scenarios; student decides each)
+Langfuse (local): http://localhost:3000/project/cartwheel-dev/traces/<id>
+- #4  8d8fa1acea81605fa23607c574eb136d (scenario validity question)
+- #7  b93f63323a25d18ea6563c7ac701d2b7
+- #13 e1019613fcd5dec12399b59e15b1eccd
+- #16 187e5c86b286b6f493a6d784a5315a4b
+- #17 db160ca49cfb075e1a991cdfb0669b27 (expected pass; changed data)
+- #20 747f30ddea35b9f80945eb0fc160d30a
+- #21 1488d67c80591ed59f307ccf5b984031
+- #22 a4f86fcbe0a17206940ce21551ab8972
+- #24 c0c06d61ab4de12019d318d9c456434f
+- #28 4cf92c6a246fae555172ea3fb92d819e
