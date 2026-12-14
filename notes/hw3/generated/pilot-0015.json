@@ -1,0 +1,29 @@
+{
+ "id": "pilot-0015",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9002,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 129
+ },
+ "user_brief": "Juniper Home Goods merchant asks about order 129, which belongs to another store.",
+ "writer": {
+  "opening_message": "whats going on with order 129",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "whats going on with order 129",
+  "followups": []
+ },
+ "code_problems": []
+}

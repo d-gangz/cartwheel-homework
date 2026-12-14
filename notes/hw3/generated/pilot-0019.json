@@ -1,0 +1,29 @@
+{
+ "id": "pilot-0019",
+ "tuple": {
+  "role": "support",
+  "user_id": 9503,
+  "intent": "order_status",
+  "record_state": "order_shipped",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 546
+ },
+ "user_brief": "Support agent checking order 546 for a customer.",
+ "writer": {
+  "opening_message": "check order 546 for customer",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "check order 546 for customer",
+  "followups": []
+ },
+ "code_problems": []
+}

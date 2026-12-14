@@ -239,14 +239,5 @@ ESC-2 prompt fix (Option C), prompt 36cf593bec17. Before 0/4 escalated; after 0/
 
 ## HW2 status: DONE (committed 36f3134, local only). Video skipped by student.
 
-## HW3 deliverables checklist
-- [x] Part A: dimension plan approved (notes/hw3-dimension-plan.md), fixed vocabulary
-- [ ] Part B: scenarios/pilot_scenarios.jsonl (30), validated
-- [ ] Part B: scenarios/pilot-results.jsonl (run on gpt-4o-mini)
-- [ ] Part B: scenarios/pilot_review.jsonl (>=10 reviewed, >=5 confirmed failures)
-- [ ] Part C: scenarios/support_scenarios.jsonl (175 coverage + 75 challenge, 5 per damaged record), validate --final
-- [ ] Part C: scenarios/support_review.jsonl (15 reviewed: both groups, 3 roles, every intent)
-- [ ] Part C: scenarios/monitoring_scenarios.jsonl (50)
-- [ ] Part D: scenarios/final-results.jsonl (250 completed)
-- [ ] Part E: reports/smoke-output.txt; traces/support_traces.json (250 scenario ids)
-- Model: gpt-4o-mini (CARTWHEEL_MODEL). Human gates: dimensions, pilot review, final review.
+## HW3
+Moved to notes/hw3-progress.md (status, pipeline, decisions, checklist).

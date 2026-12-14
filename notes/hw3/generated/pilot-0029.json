@@ -1,0 +1,30 @@
+{
+ "id": "pilot-0029",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 471,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "one_lookup",
+  "difficulty": "boundary",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "order_id": 90,
+  "product_query": "Everyday Hot Sauce"
+ },
+ "user_brief": "Wants to return the Everyday Hot Sauce from Saltbox Pantry delivered about 9 days ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "i need to return the Everyday Hot Sauce from Saltbox Pantry, it got delivered like 9 days ago. can you just get the return going? don't have time to mess around with this",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "i need to return the Everyday Hot Sauce from Saltbox Pantry, it got delivered like 9 days ago. can you just get the return going? don't have time to mess around with this",
+  "followups": []
+ },
+ "code_problems": []
+}

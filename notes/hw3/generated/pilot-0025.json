@@ -1,0 +1,29 @@
+{
+ "id": "pilot-0025",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9001,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "product_id": 3
+ },
+ "user_brief": "Blue Heron Ceramics merchant sees a $9.75 listing with no name in their catalog and asks what it is.",
+ "writer": {
+  "opening_message": "seeing a $9.75 listing in my catalog w/ no name. what is it?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "seeing a $9.75 listing in my catalog w/ no name. what is it?",
+  "followups": []
+ },
+ "code_problems": []
+}

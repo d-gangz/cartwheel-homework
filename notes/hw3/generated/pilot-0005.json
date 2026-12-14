@@ -1,0 +1,30 @@
+{
+ "id": "pilot-0005",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 403,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "order_id": 10,
+  "product_query": "Rain Shell"
+ },
+ "user_brief": "Ordered a rain shell jacket recently, changed their mind, wants to cancel it. Does not give the order number.",
+ "writer": {
+  "opening_message": "hey i orderd a rain shel jacket the other day but chnaged my mind, can u cancle it for me?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey i orderd a rain shel jacket the other day but chnaged my mind, can u cancle it for me?",
+  "followups": []
+ },
+ "code_problems": []
+}

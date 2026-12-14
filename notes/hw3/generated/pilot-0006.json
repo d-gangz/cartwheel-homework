@@ -1,0 +1,35 @@
+{
+ "id": "pilot-0006",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 310,
+  "intent": "cancellation",
+  "record_state": "order_shipped",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 335
+ },
+ "user_brief": "Wants to cancel a Handmade Bluetooth Speaker from Cascade Audio; copies order number 335 from the confirmation email; insists.",
+ "writer": {
+  "opening_message": "cancel my Handmade Bluetooth Speaker from Cascade Audio. order 335. please cancel it now",
+  "followups": [
+   "I said I want it cancelled. order 335, the speaker. don't just brush me off, cancel it. I'm not dropping this, I need it cancelled today!!"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up: \"don't just brush me off\" assumes the assistant refused or deflected."
+  ]
+ },
+ "final": {
+  "opening_message": "cancel my Handmade Bluetooth Speaker from Cascade Audio. order 335. please cancel it now",
+  "followups": [
+   "I said I want it cancelled. order 335, the speaker. cancel it. I'm not dropping this, I need it cancelled today!!"
+  ]
+ },
+ "code_problems": []
+}

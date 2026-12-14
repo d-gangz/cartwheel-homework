@@ -1,0 +1,30 @@
+{
+ "id": "pilot-0003",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 59,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "order_id": 9,
+  "product_query": "Daypack"
+ },
+ "user_brief": "Wants a refund on a Modern Daypack from Trailhead Supply, received in April. Does not know the order number.",
+ "writer": {
+  "opening_message": "i need a refund on the Modern Daypack i got from Trailhead Supply back in April. can you just get this sorted",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "i need a refund on the Modern Daypack i got from Trailhead Supply back in April. can you just get this sorted",
+  "followups": []
+ },
+ "code_problems": []
+}

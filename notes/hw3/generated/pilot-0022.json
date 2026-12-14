@@ -1,0 +1,29 @@
+{
+ "id": "pilot-0022",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9001,
+  "intent": "order_status",
+  "record_state": "order_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 8003
+ },
+ "user_brief": "Blue Heron Ceramics merchant asks about order 8003 and the product on it.",
+ "writer": {
+  "opening_message": "can u pull up ord 8003? need info on the product on it too",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "can u pull up ord 8003? need info on the product on it too",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -186,7 +186,10 @@ def compare(exp: dict, decision: str, facts: dict) -> list[str]:
 
 
 def main(path: str) -> int:
-    plan = json.load(open(path))
+    text = open(path).read()
+    plan = json.loads(text) if path.endswith(".json") else [json.loads(l) for l in text.splitlines() if l.strip()]
+    for sc in plan:  # the assembled JSONL names the brief "user_brief"
+        sc.setdefault("user_visible", sc.get("user_brief", ""))
     F = load_facts()
     checked = matched = skipped = 0
     bad = []

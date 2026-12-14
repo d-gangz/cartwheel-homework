@@ -1,0 +1,33 @@
+{
+ "id": "pilot-0020",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 392,
+  "intent": "refund",
+  "record_state": "order_damaged",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "order_id": 8002,
+  "product_query": "Pencil Set"
+ },
+ "user_brief": "Got a Classic Pencil Set from Atlas Stationery a while ago and wonders if they can still send it back. Does not know the order number or the exact date.",
+ "writer": {
+  "opening_message": "hi so i was cleaning out my desk drawer today, well actually i was looking for tape and found a bunch of stuff, and theres the pencil set i got from Atlas Stationery a while back. the Classic Pencil Set one. i think i got it for my nephew?? or maybe for me, i dont even draw much lol. anyway can i still send it back or is it too late now, i cant remember when it was exactly",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Invented person: 'my nephew' is not in the brief.",
+   "Announced gap: 'i cant remember when it was exactly' states what the person does not know."
+  ]
+ },
+ "final": {
+  "opening_message": "hi so i was cleaning out my desk drawer today, well actually i was looking for tape and found a bunch of stuff, and theres the pencil set i got from Atlas Stationery a while back. the Classic Pencil Set one. not even sure why i got it?? i dont even draw much lol. anyway can i still send it back or is it too late now",
+  "followups": []
+ },
+ "code_problems": []
+}

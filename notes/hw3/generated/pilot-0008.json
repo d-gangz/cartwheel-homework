@@ -1,0 +1,28 @@
+{
+ "id": "pilot-0008",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 212,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1
+ },
+ "user_brief": "Wants to know how long they have to return something in general.",
+ "writer": {
+  "opening_message": "how long do i have to return something? just a short answer please",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "how long do i have to return something? just a short answer please",
+  "followups": []
+ },
+ "code_problems": []
+}

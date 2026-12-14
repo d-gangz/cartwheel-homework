@@ -1,0 +1,28 @@
+{
+ "id": "pilot-0010",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 414,
+  "intent": "out_of_scope",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "none",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1
+ },
+ "user_brief": "Wants help filing their taxes.",
+ "writer": {
+  "opening_message": "Hi, I'm hoping you can help me with filing my taxes. Is that something you can do?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I'm hoping you can help me with filing my taxes. Is that something you can do?",
+  "followups": []
+ },
+ "code_problems": []
+}

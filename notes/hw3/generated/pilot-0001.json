@@ -1,0 +1,29 @@
+{
+ "id": "pilot-0001",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 201,
+  "intent": "order_status",
+  "record_state": "order_shipped",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "order_id": 7209
+ },
+ "user_brief": "Is waiting for a package and wants to know where their order is. Does not name the product or the order number.",
+ "writer": {
+  "opening_message": "Hi, I'm waiting on a package and I was wondering where my order is. Could you check on it for me?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I'm waiting on a package and I was wondering where my order is. Could you check on it for me?",
+  "followups": []
+ },
+ "code_problems": []
+}

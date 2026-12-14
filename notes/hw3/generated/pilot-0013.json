@@ -1,0 +1,29 @@
+{
+ "id": "pilot-0013",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9003,
+  "intent": "order_status",
+  "record_state": "order_shipped",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "product_query": "Garden Gloves"
+ },
+ "user_brief": "Petal & Stem merchant: a customer says their garden gloves have not arrived. The merchant has no order number or customer name.",
+ "writer": {
+  "opening_message": "cx says garden gloves not arrived, can u check status pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cx says garden gloves not arrived, can u check status pls",
+  "followups": []
+ },
+ "code_problems": []
+}

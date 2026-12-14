@@ -1,0 +1,34 @@
+{
+ "id": "pilot-0012",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 114,
+  "intent": "dispute",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 22,
+  "product_query": "Keyboard"
+ },
+ "user_brief": "Wants to dispute the charge for a Speckled Mechanical Keyboard from Cascade Audio delivered in May. Does not know the order number.",
+ "writer": {
+  "opening_message": "I need to dispute a charge. Speckled Mechanical Keyboard from Cascade Audio, delivered back in May. Can you sort this out now?",
+  "followups": [
+   "Look, I just want the charge for that keyboard disputed. The Cascade Audio one from May. How do I get this done without going back and forth all day?"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "I need to dispute a charge. Speckled Mechanical Keyboard from Cascade Audio, delivered back in May. Can you sort this out now?",
+  "followups": [
+   "Look, I just want the charge for that keyboard disputed. The Cascade Audio one from May. How do I get this done without going back and forth all day?"
+  ]
+ },
+ "code_problems": []
+}

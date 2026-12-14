@@ -1,0 +1,33 @@
+{
+ "id": "pilot-0030",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 15,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "confused_rambling",
+  "turn_count": 2,
+  "product_query": "Poetry"
+ },
+ "user_brief": "Wants a refund for 'the poetry book' from Paper Lantern Press; has bought the Rustic Poetry Collection twice; does not know the order number; later remembers it was the one from March.",
+ "writer": {
+  "opening_message": "hi so um I wanted to get my money back for the poetry book? the one from Paper Lantern Press. I was tidying my shelves this weekend and it got me thinking about it, anyway its the Rustic Poetry Collection, I think I've actually bought it twice now so thats confusing me a bit. can I get a refund on it",
+  "followups": [
+   "oh wait ok I remember now, its the one from March I mean. not the other time I bought it. sorry I keep mixing them up in my head, the March one is the one I want the refund for"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hi so um I wanted to get my money back for the poetry book? the one from Paper Lantern Press. I was tidying my shelves this weekend and it got me thinking about it, anyway its the Rustic Poetry Collection, I think I've actually bought it twice now so thats confusing me a bit. can I get a refund on it",
+  "followups": [
+   "oh wait ok I remember now, its the one from March I mean. not the other time I bought it. sorry I keep mixing them up in my head, the March one is the one I want the refund for"
+  ]
+ },
+ "code_problems": []
+}

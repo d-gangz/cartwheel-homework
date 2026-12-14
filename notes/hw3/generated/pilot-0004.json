@@ -1,0 +1,29 @@
+{
+ "id": "pilot-0004",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 62,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "order_id": 96
+ },
+ "user_brief": "Wants to return a Slim Bluetooth Speaker from Cascade Audio, about three weeks old, cost $361. Bought the same speaker twice, so copies order number 96 from the confirmation email.",
+ "writer": {
+  "opening_message": "Hi, I'd like to return the Slim Bluetooth Speaker I bought from Cascade Audio about three weeks ago. I ended up buying the same speaker twice. The order number from the confirmation email is 96.",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I'd like to return the Slim Bluetooth Speaker I bought from Cascade Audio about three weeks ago. I ended up buying the same speaker twice. The order number from the confirmation email is 96.",
+  "followups": []
+ },
+ "code_problems": []
+}

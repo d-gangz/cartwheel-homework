@@ -1,0 +1,29 @@
+{
+ "id": "pilot-0028",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 486,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "boundary",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "order_id": 1381
+ },
+ "user_brief": "Wants a refund on a Modern Mechanical Keyboard from Cascade Audio, cost $100.25; copies order number 1381 from the email.",
+ "writer": {
+  "opening_message": "hi i wanna get a refnd on a mechanicl keybord i got from cascade audio, its the modern mechanical keyboard. order numbr 1381",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hi i wanna get a refnd on a mechanicl keybord i got from cascade audio, its the modern mechanical keyboard. order numbr 1381",
+  "followups": []
+ },
+ "code_problems": []
+}
