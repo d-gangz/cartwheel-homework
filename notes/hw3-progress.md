@@ -111,3 +111,16 @@ Langfuse (local): http://localhost:3000/project/cartwheel-dev/traces/<id>
 - #22 a4f86fcbe0a17206940ce21551ab8972
 - #24 c0c06d61ab4de12019d318d9c456434f
 - #28 4cf92c6a246fae555172ea3fb92d819e
+
+## CI note (2026-12-14)
+The copied course workflow (.github/workflows/evals.yml) fails at checkout on our repo: `lfs: true`, but the
+3 LFS files (homework/module-2..3/hw*-reference.patch) were never uploaded to d-gangz/cartwheel-homework
+(git-lfs is not installed here, so only pointer files were pushed). Not caused by our code; tests never ran.
+Do not upload those reference patches to a public repo. Fix options: set `lfs: false`, or disable the workflow.
+
+## Pilot review details for the student
+- #4 trace: one tool call, get_order(96) -> quantity 2, total $361, delivered 2026-06-08, refund_eligible true.
+  Agent offered a one-speaker refund ($180.50) and asked the amount; no refund call.
+- #7 trace: one tool call, search_help_center("return policy") -> cw-cancellations, cw-returns,
+  store-cascade-audio-policy. No order lookup; Juniper's policy never fetched. Order 569 delivered
+  2026-06-06 = day 25; Juniper window 14 (store-juniper-home-goods-policy); platform 30.
