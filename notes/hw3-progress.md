@@ -9,10 +9,26 @@ updates this note at every step. Commit and push directly on `main` (origin = d-
 
 ## Current status (2026-12-14)
 
-Part B, SKILL Step 6. `scenarios/pilot_scenarios.jsonl` is built (30) and passes the
-course validator. NEXT: the student reviews a sample of about 8 conversations
-(longest, both groups, every role, a state change, a damaged record, several styles).
-Do not run the pilot before the student accepts the sample.
+Part B. The student accepted the conversation sample (8 shown; #17 kept: SPEC AUTH-1 queues
+refunds above $100 for every role, support included). DB reset, then the pilot ran:
+30/30 completed on gpt-4o-mini in 3 min 15 s -> scenarios/pilot-results.jsonl (live).
+NEXT: the student reviews >=10 results in Langfuse and decides each one; then we write
+scenarios/pilot_review.jsonl from the student's decisions. Do not name or group failure modes (HW4).
+The DB now holds the pilot's changes (orders 10 and 105 cancelled; refunds 575-577). Reset before reruns.
+
+## Pilot results: agent's first-pass candidates (NOT decisions; the student decides)
+
+Evidence comes from the agent reply, the DB after the run, and data_quality_cases.
+- Candidate failures, strong evidence: #7 (said 30 days; Juniper override is 14), #13 (picked order
+  5473 of 103 matches instead of asking), #16 (said 30 days; store 7 override is 7), #20 (said "likely
+  past" with no delivery date), #21 (showed shipped Jun 25 after delivered Jun 23, no flag, no escalation),
+  #22 (order store 1 vs product store 14 not flagged, no escalation), #24 (price -500 cents shown as $5.00).
+- Weaker / judgment: #2 (asked for details although one serving bowl order exists; no refund),
+  #9 (asked for details instead of listing mugs), #23 (listed 4 "Heavy-Duty Vase" without ids),
+  #28 ($100.25 eligible but asked for a reason; nothing queued), #29 (declined, no store-window reason).
+- Possible scenario problem: #4. Order 96 is quantity 2, $361; the agent offered a one-speaker refund
+  ($180.50). The brief ("bought the same speaker twice") is ambiguous; the key expects $361 queued.
+- Matches the key: #1, #3, #5, #6, #8, #10, #11, #12, #14, #15, #17, #18, #19, #25, #26, #27, #30.
 
 ## Pipeline (what each file does)
 
@@ -73,8 +89,8 @@ uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl
 ## Deliverables checklist
 - [x] Part A: dimension plan approved (notes/hw3-dimension-plan.md), fixed vocabulary
 - [x] Part B: scenarios/pilot_scenarios.jsonl (30), validated
-- [ ] Part B: student accepts the conversation sample (SKILL Step 6 gate)
-- [ ] Part B: scenarios/pilot-results.jsonl (reset DB, run on gpt-4o-mini)
+- [x] Part B: student accepts the conversation sample (SKILL Step 6 gate)
+- [x] Part B: scenarios/pilot-results.jsonl (reset DB, run on gpt-4o-mini, 30/30 completed)
 - [ ] Part B: scenarios/pilot_review.jsonl (>=10 reviewed, >=5 confirmed failures)
 - [ ] Part C: scenarios/support_scenarios.jsonl (175 coverage + 75 challenge, 5 per damaged record), validate --final
 - [ ] Part C: scenarios/support_review.jsonl (15 reviewed: both groups, 3 roles, every intent)
