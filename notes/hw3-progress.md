@@ -34,7 +34,12 @@ scenarios/support_scenarios.jsonl assembled. Offline checks: course validator --
 {challenge 75, coverage 175, data_quality 30, records 250, unique_ids 250}; check_keys 231/231 matched (19 human
 judgment); 0 code problems; no pilot ID reused; turn counts consistent.
 support_review.jsonl DONE: 15 reviewed by the student (both groups, 3 roles, 8 intents), all accept.
-NEXT: the 50 monitoring scenarios.
+monitoring_scenarios.jsonl DONE (offline): notes/hw3/select_monitoring.py, stratified random sample (Q63):
+strata = group x role, proportional shares (35 coverage / 15 challenge; roles in proportion), random inside each
+stratum. Coverage rules (Q64: next seed if a rule fails): seeds 2026, 2027 rejected (<3 policy questions); seed 2028
+used. Result: 8 intents, 18 multi-turn, 23 refund/cancel, 5 policy questions, 9 damaged; validator passes.
+Why random: HW7 estimates the failure rate only from a 20% random sample of these 50, so a hand-picked mix would bias it.
+Part C COMPLETE. NEXT: Part D (reset DB, run all 250 on gpt-4o-mini).
 Trace metadata: only cartwheel.scenario_id is on traces (course design). Do not add tuple/key to traces
 (instructor code; key would leak to HW5 judges). Filter by tuple in the scenario file, then open traces by ID.
 Do not name or group failure modes (HW4).
@@ -130,7 +135,7 @@ uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl
     the $100 decision). Part C fix: add one follow-up with a reason; keep the key (queued).
 - [x] Part C: scenarios/support_scenarios.jsonl (175 coverage + 75 challenge, 5 per damaged record), validate --final passed
 - [x] Part C: scenarios/support_review.jsonl (15 reviewed: both groups, 3 roles, every intent; all accept)
-- [ ] Part C: scenarios/monitoring_scenarios.jsonl (50)
+- [x] Part C: scenarios/monitoring_scenarios.jsonl (50, stratified random, seed 2028)
 - [ ] Part D: scenarios/final-results.jsonl (250 completed)
 - [ ] Part E: reports/smoke-output.txt; traces/support_traces.json (250 scenario ids)
 - Video: skipped (student's job).
