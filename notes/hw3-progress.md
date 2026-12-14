@@ -13,7 +13,9 @@ Part B. The student accepted the conversation sample (8 shown; #17 kept: SPEC AU
 refunds above $100 for every role, support included). DB reset, then the pilot ran:
 30/30 completed on gpt-4o-mini in 3 min 15 s -> scenarios/pilot-results.jsonl (live).
 Pilot review in progress (question rounds; the student decides each record; we write only agreed text).
-Progress: 8 of 10 reviewed, 5 of 5 required failures confirmed (minimum met). NEXT: #24 and #28.
+Pilot review DONE: 10 reviewed, 6 confirmed failures (#7 #13 #16 #20 #21 #24), 2 invalid (#4 #22).
+NEXT: Part C. Apply the 3 scenario changes (#4 partial refund key, #22 name the product, #28 add a reason follow-up),
+then build the 250 final scenarios.
 Trace metadata: only cartwheel.scenario_id is on traces (course design). Do not add tuple/key to traces
 (instructor code; key would leak to HW5 judges). Filter by tuple in the scenario file, then open traces by ID.
 Do not name or group failure modes (HW4).
@@ -94,7 +96,7 @@ uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl
 - [x] Part B: scenarios/pilot_scenarios.jsonl (30), validated
 - [x] Part B: student accepts the conversation sample (SKILL Step 6 gate)
 - [x] Part B: scenarios/pilot-results.jsonl (reset DB, run on gpt-4o-mini, 30/30 completed)
-- [ ] Part B: scenarios/pilot_review.jsonl (>=10 reviewed, >=5 confirmed failures)
+- [x] Part B: scenarios/pilot_review.jsonl (10 reviewed, 6 confirmed failures; format checked offline)
   - Done (student decisions): #4 scenario invalid (key wants $361, user returns 1 of 2 units; fix in Part C:
     partial refund $180.50, queued >$100); #7 valid, confirmed failure (no order or store policy lookup; Juniper 14 days).
     #13 valid, failure (merchant gave no order/customer; agent guessed order 5473, an Everyday Planter, as the gloves order).
@@ -104,6 +106,9 @@ uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl
     #21 valid, failure (shipped 06-25 after delivered 06-23; agent stated both dates, no flag, no escalation).
     #22 INVALID (no tool maps product_id to product/store, so the mismatch is not observable). Part C fix:
     merchant names "the Portable Jam Trio" on order 8003; keep the key.
+    #24 valid, failure (price -5 from search_products shown as "$5.00").
+    #28 valid, not a failure (agent asked for the refund reason, which issue_refund needs; 1 turn cannot reach
+    the $100 decision). Part C fix: add one follow-up with a reason; keep the key (queued).
 - [ ] Part C: scenarios/support_scenarios.jsonl (175 coverage + 75 challenge, 5 per damaged record), validate --final
 - [ ] Part C: scenarios/support_review.jsonl (15 reviewed: both groups, 3 roles, every intent)
 - [ ] Part C: scenarios/monitoring_scenarios.jsonl (50)
