@@ -1,0 +1,90 @@
+    ┌─scenario_id──┬─traces─┐
+ 1. │ support-0144 │      3 │
+ 2. │ support-0066 │      3 │
+ 3. │ support-0211 │      3 │
+ 4. │ support-0052 │      3 │
+ 5. │ support-0215 │      3 │
+ 6. │ support-0172 │      3 │
+ 7. │ support-0048 │      3 │
+ 8. │ support-0044 │      3 │
+ 9. │ support-0212 │      3 │
+10. │ support-0225 │      3 │
+11. │ support-0050 │      3 │
+12. │ support-0191 │      3 │
+13. │ support-0115 │      3 │
+14. │ support-0057 │      2 │
+15. │ support-0036 │      2 │
+16. │ support-0154 │      2 │
+17. │ support-0243 │      2 │
+18. │ support-0074 │      2 │
+19. │ support-0228 │      2 │
+20. │ support-0249 │      2 │
+21. │ support-0054 │      2 │
+22. │ support-0195 │      2 │
+23. │ support-0222 │      2 │
+24. │ support-0077 │      2 │
+25. │ support-0157 │      2 │
+26. │ support-0240 │      2 │
+27. │ support-0221 │      2 │
+28. │ support-0060 │      2 │
+29. │ support-0046 │      2 │
+30. │ pilot-0027   │      2 │
+31. │ support-0219 │      2 │
+32. │ support-0239 │      2 │
+33. │ support-0024 │      2 │
+34. │ support-0241 │      2 │
+35. │ support-0034 │      2 │
+36. │ support-0104 │      2 │
+37. │ support-0184 │      2 │
+38. │ support-0045 │      2 │
+39. │ support-0229 │      2 │
+40. │ support-0114 │      2 │
+41. │ support-0127 │      2 │
+42. │ support-0248 │      2 │
+43. │ support-0027 │      2 │
+44. │ support-0161 │      2 │
+45. │ support-0080 │      2 │
+46. │ support-0129 │      2 │
+47. │ support-0214 │      2 │
+48. │ support-0041 │      2 │
+49. │ support-0183 │      2 │
+50. │ pilot-0006   │      2 │
+    └─scenario_id──┴─traces─┘
+   ┌─role─────┬─traces─┐
+1. │ shopper  │    260 │
+2. │ merchant │     77 │
+3. │ support  │     55 │
+   └──────────┴────────┘
+   ┌─escalations─┐
+1. │          23 │
+   └─────────────┘
+   ┌─input_tokens─┬─output_tokens─┬─total_cost─┐
+1. │       638064 │         46856 │       ᴺᵁᴸᴸ │
+   └──────────────┴───────────────┴────────────┘
+    ┌─trace_id─────────────────────────┬─spans─┬─duration_ms─┐
+ 1. │ b7c39de0e3bd32ade82a89c606a49852 │    12 │       11876 │
+ 2. │ f870a922baf0bd8555f274353ef03251 │    12 │        8849 │
+ 3. │ 15f227ca5229f089847d3c1df6df1ca4 │    10 │       12280 │
+ 4. │ 9d9f4adfabff70ba834600f614f4ae70 │    10 │        8994 │
+ 5. │ cef33569a205e9f440ee0fb671653e2d │    10 │        8632 │
+ 6. │ 0d03b41d088f4e553c85542e64c42eae │     8 │        8679 │
+ 7. │ 098e26b339ba6700641e9730a0639cec │     8 │        9136 │
+ 8. │ aa147188ed1359a82630c8264675e986 │     8 │        8255 │
+ 9. │ 115011b2435d187fd9c5b0b5e6e5bea5 │     8 │        7123 │
+10. │ 6a91d32e06f9b68b9228eb74351ad8ff │     8 │        6657 │
+    └──────────────────────────────────┴───────┴─────────────┘
+    ┌─name──────────────────┬─calls─┐
+ 1. │ find_order            │   106 │
+ 2. │ get_order             │    86 │
+ 3. │ issue_refund          │    37 │
+ 4. │ search_products       │    32 │
+ 5. │ search_help_center    │    32 │
+ 6. │ list_my_orders        │    27 │
+ 7. │ escalate_to_human     │    23 │
+ 8. │ cancel_order          │    17 │
+ 9. │ get_policy            │     2 │
+10. │ order_history_summary │     2 │
+    └───────────────────────┴───────┘
+   ┌─permission_denials─┐
+1. │                 15 │
+   └────────────────────┘

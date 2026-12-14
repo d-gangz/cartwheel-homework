@@ -45,7 +45,17 @@ Part D DONE (live, gpt-4o-mini): DB reset (seeded: 573 refunds, 35 placed), then
 250/250 completed (coverage 175/175, challenge 75/75), one model, all turn counts match, no empty replies.
 Run window (UTC) 2026-12-14T12:53:59Z to 2026-12-14T13:22:12Z  <- HW7 "before" period.
 The DB now holds the final run's changes: reset before any rerun.
-NEXT: Part E (smoke report from ClickHouse, export traces, open 3 traces).
+Part E DONE (offline, local data only):
+- reports/smoke-output.txt from reports/smoke.sql (course command). Note: the queries count the full trace store, so
+  they also include the 34 pilot traces and 8 earlier test traces. Final run alone: 350 traces for 250 IDs
+  (163x1 + 74x2 + 13x3 turns). Store totals: 0 errors, 23 escalations, 15 permission denials,
+  tokens 638,064 in / 46,856 out; total_cost is NULL (Langfuse has no price for the model).
+- traces/support_traces.json: export succeeded on the first try, 350 traces, 250 of 250 IDs, no key patterns.
+- 3 traces checked (conversation, model gpt-4o-mini-2024-07-18, tool activity, cartwheel_scenario_id):
+  support-0225 (challenge, 3 turns; find_order), support-0178 (challenge, damaged 8003; get_order),
+  support-0132 (coverage merchant, 2 turns; get_order + cancel_order).
+STUDENT TODO: open these 3 traces yourself in Langfuse; record the video (5 min max).
+Video item 2 asks for "one final scenario that you revised after review", but all 15 reviews were accept.
 Trace metadata: only cartwheel.scenario_id is on traces (course design). Do not add tuple/key to traces
 (instructor code; key would leak to HW5 judges). Filter by tuple in the scenario file, then open traces by ID.
 Do not name or group failure modes (HW4).
@@ -143,7 +153,7 @@ uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl
 - [x] Part C: scenarios/support_review.jsonl (15 reviewed: both groups, 3 roles, every intent; all accept)
 - [x] Part C: scenarios/monitoring_scenarios.jsonl (50, stratified random, seed 2028)
 - [x] Part D: scenarios/final-results.jsonl (250 completed, gpt-4o-mini, 12:53:59Z-13:22:12Z)
-- [ ] Part E: reports/smoke-output.txt; traces/support_traces.json (250 scenario ids)
+- [x] Part E: reports/smoke-output.txt; traces/support_traces.json (250 scenario ids)
 - Video: skipped (student's job).
 
 ## Pilot review set (suggested by the agent, 10 scenarios; student decides each)
