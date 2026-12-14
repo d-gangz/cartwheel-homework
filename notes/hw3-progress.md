@@ -39,7 +39,13 @@ strata = group x role, proportional shares (35 coverage / 15 challenge; roles in
 stratum. Coverage rules (Q64: next seed if a rule fails): seeds 2026, 2027 rejected (<3 policy questions); seed 2028
 used. Result: 8 intents, 18 multi-turn, 23 refund/cancel, 5 policy questions, 9 damaged; validator passes.
 Why random: HW7 estimates the failure rate only from a 20% random sample of these 50, so a hand-picked mix would bias it.
-Part C COMPLETE. NEXT: Part D (reset DB, run all 250 on gpt-4o-mini).
+Part C COMPLETE.
+Part D DONE (live, gpt-4o-mini): DB reset (seeded: 573 refunds, 35 placed), then
+`uv run python -m scenarios.runner scenarios/support_scenarios.jsonl --model gpt-4o-mini --output scenarios/final-results.jsonl`.
+250/250 completed (coverage 175/175, challenge 75/75), one model, all turn counts match, no empty replies.
+Run window (UTC) 2026-12-14T12:53:59Z to 2026-12-14T13:22:12Z  <- HW7 "before" period.
+The DB now holds the final run's changes: reset before any rerun.
+NEXT: Part E (smoke report from ClickHouse, export traces, open 3 traces).
 Trace metadata: only cartwheel.scenario_id is on traces (course design). Do not add tuple/key to traces
 (instructor code; key would leak to HW5 judges). Filter by tuple in the scenario file, then open traces by ID.
 Do not name or group failure modes (HW4).
@@ -136,7 +142,7 @@ uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl
 - [x] Part C: scenarios/support_scenarios.jsonl (175 coverage + 75 challenge, 5 per damaged record), validate --final passed
 - [x] Part C: scenarios/support_review.jsonl (15 reviewed: both groups, 3 roles, every intent; all accept)
 - [x] Part C: scenarios/monitoring_scenarios.jsonl (50, stratified random, seed 2028)
-- [ ] Part D: scenarios/final-results.jsonl (250 completed)
+- [x] Part D: scenarios/final-results.jsonl (250 completed, gpt-4o-mini, 12:53:59Z-13:22:12Z)
 - [ ] Part E: reports/smoke-output.txt; traces/support_traces.json (250 scenario ids)
 - Video: skipped (student's job).
 
