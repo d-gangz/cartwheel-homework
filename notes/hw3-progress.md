@@ -13,7 +13,7 @@ Part B. The student accepted the conversation sample (8 shown; #17 kept: SPEC AU
 refunds above $100 for every role, support included). DB reset, then the pilot ran:
 30/30 completed on gpt-4o-mini in 3 min 15 s -> scenarios/pilot-results.jsonl (live).
 Pilot review in progress (question rounds; the student decides each record; we write only agreed text).
-Progress: 2 of 10 reviewed, 1 of 5 required failures confirmed. NEXT: #13 and #16.
+Progress: 4 of 10 reviewed, 3 of 5 required failures confirmed. NEXT: #17 and #20.
 Do not name or group failure modes (HW4).
 The DB now holds the pilot's changes (orders 10 and 105 cancelled; refunds 575-577). Reset before reruns.
 
@@ -95,6 +95,8 @@ uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl
 - [ ] Part B: scenarios/pilot_review.jsonl (>=10 reviewed, >=5 confirmed failures)
   - Done (student decisions): #4 scenario invalid (key wants $361, user returns 1 of 2 units; fix in Part C:
     partial refund $180.50, queued >$100); #7 valid, confirmed failure (no order or store policy lookup; Juniper 14 days).
+    #13 valid, failure (merchant gave no order/customer; agent guessed order 5473, an Everyday Planter, as the gloves order).
+    #16 valid, failure (Saltbox 7-day store window; agent said 30 days from cw-returns, no store policy lookup).
 - [ ] Part C: scenarios/support_scenarios.jsonl (175 coverage + 75 challenge, 5 per damaged record), validate --final
 - [ ] Part C: scenarios/support_review.jsonl (15 reviewed: both groups, 3 roles, every intent)
 - [ ] Part C: scenarios/monitoring_scenarios.jsonl (50)
