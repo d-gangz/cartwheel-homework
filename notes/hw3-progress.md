@@ -116,7 +116,10 @@ Langfuse (local): http://localhost:3000/project/cartwheel-dev/traces/<id>
 The copied course workflow (.github/workflows/evals.yml) fails at checkout on our repo: `lfs: true`, but the
 3 LFS files (homework/module-2..3/hw*-reference.patch) were never uploaded to d-gangz/cartwheel-homework
 (git-lfs is not installed here, so only pointer files were pushed). Not caused by our code; tests never ran.
-Do not upload those reference patches to a public repo. Fix options: set `lfs: false`, or disable the workflow.
+Do not upload those reference patches to a public repo.
+FIXED (c6ad675): `lfs: false` in both jobs. Run 49229369150: offline checks success; Harbor job skipped (runs on PRs only).
+Later: HW6 completes this workflow (PR runs). HW4+ handouts `git apply` the reference patches, which
+need git-lfs installed here and the objects fetched from `upstream` (local only, never pushed).
 
 ## Pilot review details for the student
 - #4 trace: one tool call, get_order(96) -> quantity 2, total $361, delivered 2026-06-08, refund_eligible true.
