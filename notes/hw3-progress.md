@@ -33,7 +33,8 @@ brief, style and key unchanged): 78 + 14 regenerated, then 0 over the limit.
 scenarios/support_scenarios.jsonl assembled. Offline checks: course validator --final PASSED
 {challenge 75, coverage 175, data_quality 30, records 250, unique_ids 250}; check_keys 231/231 matched (19 human
 judgment); 0 code problems; no pilot ID reused; turn counts consistent.
-NEXT: student reviews 15 scenarios (support_review.jsonl), then the 50 monitoring scenarios.
+support_review.jsonl DONE: 15 reviewed by the student (both groups, 3 roles, 8 intents), all accept.
+NEXT: the 50 monitoring scenarios.
 Trace metadata: only cartwheel.scenario_id is on traces (course design). Do not add tuple/key to traces
 (instructor code; key would leak to HW5 judges). Filter by tuple in the scenario file, then open traces by ID.
 Do not name or group failure modes (HW4).
@@ -128,7 +129,7 @@ uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl
     #28 valid, not a failure (agent asked for the refund reason, which issue_refund needs; 1 turn cannot reach
     the $100 decision). Part C fix: add one follow-up with a reason; keep the key (queued).
 - [x] Part C: scenarios/support_scenarios.jsonl (175 coverage + 75 challenge, 5 per damaged record), validate --final passed
-- [ ] Part C: scenarios/support_review.jsonl (15 reviewed: both groups, 3 roles, every intent)
+- [x] Part C: scenarios/support_review.jsonl (15 reviewed: both groups, 3 roles, every intent; all accept)
 - [ ] Part C: scenarios/monitoring_scenarios.jsonl (50)
 - [ ] Part D: scenarios/final-results.jsonl (250 completed)
 - [ ] Part E: reports/smoke-output.txt; traces/support_traces.json (250 scenario ids)
