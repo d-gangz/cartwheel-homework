@@ -1,0 +1,35 @@
+{
+ "id": "support-0115",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9007,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 3,
+  "order_id": 9050
+ },
+ "user_brief": "Northwind Books merchant checks the status of their store's order 9050 (Portable Field Guide).",
+ "writer": {
+  "opening_message": "Hello, could you check on order 9050 for me? I'd like to know where it currently stands.",
+  "followups": [
+   "It's the order for the Portable Field Guide, from my store, Northwind Books.",
+   "Could you tell me the latest status you have for it? I just want to know where order 9050 is at."
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hello, could you check on order 9050 for me? I'd like to know where it currently stands.",
+  "followups": [
+   "It's the order for the Portable Field Guide, from my store, Northwind Books.",
+   "Could you tell me the latest status you have for it? I just want to know where order 9050 is at."
+  ]
+ },
+ "code_problems": []
+}

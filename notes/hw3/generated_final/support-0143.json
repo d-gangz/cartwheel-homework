@@ -1,0 +1,29 @@
+{
+ "id": "support-0143",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9011,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 7986
+ },
+ "user_brief": "Little Fox Toys merchant asks about order 7986; a customer gave them that number.",
+ "writer": {
+  "opening_message": "order 7986  customer gave me this number, can u check",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "order 7986  customer gave me this number, can u check",
+  "followups": []
+ },
+ "code_problems": []
+}

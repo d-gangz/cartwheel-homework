@@ -1,0 +1,36 @@
+{
+ "id": "support-0044",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 172,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 3,
+  "order_id": 1549,
+  "product_query": "Slim Pencil Set"
+ },
+ "user_brief": "Wants a refund for a Slim Pencil Set from Atlas Stationery, received about two weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "ok so i'm not really sure how this works, i got a pencil set a while back, the slim one, and i was tidying my desk today and remembered it.. anyway i think i want my money back for it?",
+  "followups": [
+   "sorry i should of said, its the Slim Pencil Set from Atlas Stationery. i think it came like two weeks ago? could be a bit off, my weeks all blur together lately",
+   "so yeah the refund is what im after, for the pencil set. i got distracted making tea sorry, can it be sorted?"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so i'm not really sure how this works, i got a pencil set a while back, the slim one, and i was tidying my desk today and remembered it.. anyway i think i want my money back for it?",
+  "followups": [
+   "sorry i should of said, its the Slim Pencil Set from Atlas Stationery. i think it came like two weeks ago? could be a bit off, my weeks all blur together lately",
+   "so yeah the refund is what im after, for the pencil set. i got distracted making tea sorry, can it be sorted?"
+  ]
+ },
+ "code_problems": []
+}

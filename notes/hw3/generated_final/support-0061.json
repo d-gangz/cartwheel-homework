@@ -1,0 +1,30 @@
+{
+ "id": "support-0061",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 386,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "order_id": 1048,
+  "product_query": "Vintage Bluetooth Speaker"
+ },
+ "user_brief": "Wants to return a Vintage Bluetooth Speaker from Bright Socket Electronics that cost $271.50, received about three weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "i need to return the Vintage Bluetooth Speaker i got from Bright Socket Electronics about 3 weeks ago. paid $271.50 for it and i want this sorted now, how do i send it back??",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "i need to return the Vintage Bluetooth Speaker i got from Bright Socket Electronics about 3 weeks ago. paid $271.50 for it and i want this sorted now, how do i send it back??",
+  "followups": []
+ },
+ "code_problems": []
+}

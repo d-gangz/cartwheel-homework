@@ -1,0 +1,29 @@
+{
+ "id": "support-0023",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 419,
+  "intent": "order_status",
+  "record_state": "order_shipped",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 7047
+ },
+ "user_brief": "Wants to know where their order is. Does not name the product or give the order number.",
+ "writer": {
+  "opening_message": "status on my ord? need eta pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "status on my ord? need eta pls",
+  "followups": []
+ },
+ "code_problems": []
+}

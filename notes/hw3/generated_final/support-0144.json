@@ -1,0 +1,37 @@
+{
+ "id": "support-0144",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9010,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 3,
+  "order_id": 3880
+ },
+ "user_brief": "Meridian Cycles merchant asks about order 3880; a customer gave them that number.",
+ "writer": {
+  "opening_message": "hey can u check order 3880 for me? a custmer gave me that numbr",
+  "followups": [
+   "its order 3880, just need to see whats goin on with it so i can get bak to the custmer",
+   "any thing on 3880?? custmer is the one who gave me the numer so i wanna make sure i tell them somthing right"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up 2 opens with \"any thing on 3880??\", which assumes the assistant has not yet given any information."
+  ]
+ },
+ "final": {
+  "opening_message": "hey can u check order 3880 for me? a custmer gave me that numbr",
+  "followups": [
+   "its order 3880, just need to see whats goin on with it so i can get bak to the custmer",
+   "jus to be sure on 3880, custmer is the one who gave me the numer so i wanna make sure i tell them somthing right"
+  ]
+ },
+ "code_problems": []
+}

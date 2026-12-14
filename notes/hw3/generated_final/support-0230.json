@@ -1,0 +1,29 @@
+{
+ "id": "support-0230",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9004,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 10000
+ },
+ "user_brief": "Copperline Tools merchant wants to refund order 10000; a customer emailed them that number.",
+ "writer": {
+  "opening_message": "refund order 10000 customer emailed",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "refund order 10000 customer emailed",
+  "followups": []
+ },
+ "code_problems": []
+}

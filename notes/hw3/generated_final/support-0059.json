@@ -1,0 +1,30 @@
+{
+ "id": "support-0059",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 66,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "order_id": 7562,
+  "product_query": "Classic Wool Socks"
+ },
+ "user_brief": "Wants to return a Classic Wool Socks from Harbor Knits that cost $454.50, received about three weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "so i got these wool socks from harbor knits like 3 weeks ago and i wanna retrun them, the classic ones. $454.50 chrged to me, how do i send em bak",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "so i got these wool socks from harbor knits like 3 weeks ago and i wanna retrun them, the classic ones. $454.50 chrged to me, how do i send em bak",
+  "followups": []
+ },
+ "code_problems": []
+}

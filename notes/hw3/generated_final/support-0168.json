@@ -1,0 +1,29 @@
+{
+ "id": "support-0168",
+ "tuple": {
+  "role": "support",
+  "user_id": 9505,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "policy_topic": "disputes"
+ },
+ "user_brief": "Support agent double-checks the dispute deadline before replying to a customer.",
+ "writer": {
+  "opening_message": "quick one before i reply to cx - whats the deadline to open a dispute on an ord? need to double check pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "quick one before i reply to cx - whats the deadline to open a dispute on an ord? need to double check pls",
+  "followups": []
+ },
+ "code_problems": []
+}

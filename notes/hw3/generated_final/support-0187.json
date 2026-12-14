@@ -1,0 +1,29 @@
+{
+ "id": "support-0187",
+ "tuple": {
+  "role": "support",
+  "user_id": 9502,
+  "intent": "order_status",
+  "record_state": "order_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 8002
+ },
+ "user_brief": "Support agent asks until when the customer on order 8002 can return it.",
+ "writer": {
+  "opening_message": "cx on ord 8002 asking re return - til when can they send it back?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cx on ord 8002 asking re return - til when can they send it back?",
+  "followups": []
+ },
+ "code_problems": []
+}

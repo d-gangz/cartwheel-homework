@@ -1,0 +1,30 @@
+{
+ "id": "support-0067",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 30,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "order_id": 1935,
+  "product_query": "Classic Poetry Collection"
+ },
+ "user_brief": "Ordered a Classic Poetry Collection from Paper Lantern Press recently and wants to cancel it. Does not know the order number.",
+ "writer": {
+  "opening_message": "hi i need to cancle an order i made recntly, its the classic poetry colection from paper lantern press. can u help me cancel it pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hi i need to cancle an order i made recntly, its the classic poetry colection from paper lantern press. can u help me cancel it pls",
+  "followups": []
+ },
+ "code_problems": []
+}

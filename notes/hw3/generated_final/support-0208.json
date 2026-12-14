@@ -1,0 +1,29 @@
+{
+ "id": "support-0208",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9001,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "product_id": 4
+ },
+ "user_brief": "Blue Heron Ceramics merchant asks what price their Rustic Pitcher is listed at.",
+ "writer": {
+  "opening_message": "Could you tell me what price my Rustic Pitcher is currently listed at?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Could you tell me what price my Rustic Pitcher is currently listed at?",
+  "followups": []
+ },
+ "code_problems": []
+}

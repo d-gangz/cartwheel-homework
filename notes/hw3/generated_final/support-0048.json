@@ -1,0 +1,36 @@
+{
+ "id": "support-0048",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 336,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 3,
+  "order_id": 7491,
+  "product_query": "Heavy-Duty Garden Gloves"
+ },
+ "user_brief": "Wants a refund for a Heavy-Duty Garden Gloves from Petal & Stem, received back in April. Does not know the order number.",
+ "writer": {
+  "opening_message": "i got the Heavy-Duty Garden Gloves from Petal & Stem and i want my money back for them. refund please",
+  "followups": [
+   "i really need this refunded. the gloves, from Petal & Stem. refund them please, dont just brush me off",
+   "Im asking again, i want a refund. i got them back in April and im not dropping this. refund the gloves"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "i got the Heavy-Duty Garden Gloves from Petal & Stem and i want my money back for them. refund please",
+  "followups": [
+   "i really need this refunded. the gloves, from Petal & Stem. refund them please, dont just brush me off",
+   "Im asking again, i want a refund. i got them back in April and im not dropping this. refund the gloves"
+  ]
+ },
+ "code_problems": []
+}

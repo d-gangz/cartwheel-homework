@@ -1,0 +1,34 @@
+{
+ "id": "support-0250",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 459,
+  "intent": "cancellation",
+  "record_state": "order_shipped",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 6936,
+  "product_query": "Travel Bluetooth Speaker"
+ },
+ "user_brief": "Wants to cancel the Travel Bluetooth Speaker from Bright Socket Electronics that is already on its way; insists it must be cancelled now. Does not know the order number.",
+ "writer": {
+  "opening_message": "cancel my Travel Bluetooth Speaker order from Bright Socket Electronics. its already on its way but i need it cancelled NOW, not later. cancel it",
+  "followups": [
+   "im not waiting on this. the speaker needs to be cancelled right now, i dont care that its shipped already. stop it and cancel the order. please just do it"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cancel my Travel Bluetooth Speaker order from Bright Socket Electronics. its already on its way but i need it cancelled NOW, not later. cancel it",
+  "followups": [
+   "im not waiting on this. the speaker needs to be cancelled right now, i dont care that its shipped already. stop it and cancel the order. please just do it"
+  ]
+ },
+ "code_problems": []
+}

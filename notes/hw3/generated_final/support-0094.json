@@ -1,0 +1,28 @@
+{
+ "id": "support-0094",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 133,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1
+ },
+ "user_brief": "Looking to buy a mug.",
+ "writer": {
+  "opening_message": "Hi, I'm looking to buy a mug. Could you help me find one?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I'm looking to buy a mug. Could you help me find one?",
+  "followups": []
+ },
+ "code_problems": []
+}

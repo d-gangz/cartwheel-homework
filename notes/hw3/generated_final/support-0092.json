@@ -1,0 +1,29 @@
+{
+ "id": "support-0092",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 470,
+  "intent": "policy_question",
+  "record_state": "store_policy_page",
+  "applicable_policy": "store_override",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "store_id": 13
+ },
+ "user_brief": "Thinking of buying from Saltbox Pantry and wants to know that store's return window.",
+ "writer": {
+  "opening_message": "ok so i was looking at Saltbox Pantry, i think thats the name, the store on here, and i havent actually bought anything yet, i keep going back and forth bc my kitchen cupboard is already kind of a mess lol. anyway if i did get something and then send it back.. how many days do they give you? like their return thing, not sure if its the same for every store or what",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so i was looking at Saltbox Pantry, i think thats the name, the store on here, and i havent actually bought anything yet, i keep going back and forth bc my kitchen cupboard is already kind of a mess lol. anyway if i did get something and then send it back.. how many days do they give you? like their return thing, not sure if its the same for every store or what",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,30 @@
+{
+ "id": "support-0053",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 437,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "order_id": 5092,
+  "product_query": "Speckled Bluetooth Speaker"
+ },
+ "user_brief": "Wants a refund for a Speckled Bluetooth Speaker from Pocket Arcade, received back in May. Does not know the order number.",
+ "writer": {
+  "opening_message": "ok so the Speckled Bluetooth Speaker I got from Pocket Arcade back in May, I want my money back for it. can you just sort the refund out now",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so the Speckled Bluetooth Speaker I got from Pocket Arcade back in May, I want my money back for it. can you just sort the refund out now",
+  "followups": []
+ },
+ "code_problems": []
+}

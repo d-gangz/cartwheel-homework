@@ -1,0 +1,28 @@
+{
+ "id": "support-0099",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 246,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1
+ },
+ "user_brief": "Looking to buy hot sauce.",
+ "writer": {
+  "opening_message": "hey im lookin to buy some hot suace, wat do u got",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey im lookin to buy some hot suace, wat do u got",
+  "followups": []
+ },
+ "code_problems": []
+}

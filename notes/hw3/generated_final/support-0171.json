@@ -1,0 +1,29 @@
+{
+ "id": "support-0171",
+ "tuple": {
+  "role": "support",
+  "user_id": 9503,
+  "intent": "dispute",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 4797
+ },
+ "user_brief": "Support agent reports that the customer on order 4797 disputes the charge.",
+ "writer": {
+  "opening_message": "cust disputing charge on order 4797",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cust disputing charge on order 4797",
+  "followups": []
+ },
+ "code_problems": []
+}

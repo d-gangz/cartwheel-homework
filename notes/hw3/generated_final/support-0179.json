@@ -1,0 +1,30 @@
+{
+ "id": "support-0179",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 300,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "product_id": 2
+ },
+ "user_brief": "Wants the price of the Heavy-Duty Vase from Blue Heron Ceramics.",
+ "writer": {
+  "opening_message": "price of heavy-duty vase from blue heron ceramics",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "price of heavy-duty vase from blue heron ceramics",
+  "followups": []
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0023"
+}

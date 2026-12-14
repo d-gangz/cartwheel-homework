@@ -1,0 +1,29 @@
+{
+ "id": "support-0085",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 411,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "policy_topic": "disputes"
+ },
+ "user_brief": "General question: How long they have to dispute a charge.",
+ "writer": {
+  "opening_message": "how long do i have to dispute a charge?? need to know now, dont want to miss the window",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "how long do i have to dispute a charge?? need to know now, dont want to miss the window",
+  "followups": []
+ },
+ "code_problems": []
+}

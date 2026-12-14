@@ -1,0 +1,34 @@
+{
+ "id": "support-0029",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 368,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 8308,
+  "product_query": "Walnut Poetry Collection"
+ },
+ "user_brief": "Wants to know the status of their Walnut Poetry Collection from Northwind Books. Does not know the order number.",
+ "writer": {
+  "opening_message": "where is my Walnut Poetry Collection?? ordered it from Northwind Books and i need to know whats going on with it",
+  "followups": [
+   "look i just want the status of that order, the Walnut Poetry Collection from Northwind. has it shipped or not? kind of in a hurry here"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "where is my Walnut Poetry Collection?? ordered it from Northwind Books and i need to know whats going on with it",
+  "followups": [
+   "look i just want the status of that order, the Walnut Poetry Collection from Northwind. has it shipped or not? kind of in a hurry here"
+  ]
+ },
+ "code_problems": []
+}

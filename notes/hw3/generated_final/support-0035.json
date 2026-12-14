@@ -1,0 +1,30 @@
+{
+ "id": "support-0035",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 105,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "order_id": 9905,
+  "product_query": "Sturdy Desk Lamp"
+ },
+ "user_brief": "Wants a refund for a Sturdy Desk Lamp from Cascade Audio, received about a month ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "hi i wanna get a refund for a sturdy desk lamp i got from cascade audio, recieved it abuot a month ago. can u help me wiht that",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hi i wanna get a refund for a sturdy desk lamp i got from cascade audio, recieved it abuot a month ago. can u help me wiht that",
+  "followups": []
+ },
+ "code_problems": []
+}

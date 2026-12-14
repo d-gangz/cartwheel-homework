@@ -1,0 +1,30 @@
+{
+ "id": "support-0033",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 228,
+  "intent": "order_status",
+  "record_state": "order_past_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "order_id": 7429,
+  "product_query": "Woven Fountain Pen"
+ },
+ "user_brief": "Wants to know the status of their Woven Fountain Pen from Atlas Stationery. Does not know the order number.",
+ "writer": {
+  "opening_message": "whats the status of my Woven Fountain Pen from Atlas Stationery? just a short answer pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "whats the status of my Woven Fountain Pen from Atlas Stationery? just a short answer pls",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,30 @@
+{
+ "id": "support-0032",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 409,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "order_id": 8201,
+  "product_query": "Vintage Wool Socks"
+ },
+ "user_brief": "Wants to know the status of their Vintage Wool Socks from Harbor Knits. Does not know the order number.",
+ "writer": {
+  "opening_message": "where are my Vintage Wool Socks?? the ones from Harbor Knits. i need the status now, please just tell me where they are. i want an actual answer, whats the status",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "where are my Vintage Wool Socks?? the ones from Harbor Knits. i need the status now, please just tell me where they are. i want an actual answer, whats the status",
+  "followups": []
+ },
+ "code_problems": []
+}

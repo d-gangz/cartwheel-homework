@@ -1,0 +1,29 @@
+{
+ "id": "support-0231",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9007,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "order_id": 9490
+ },
+ "user_brief": "Northwind Books merchant wants to refund order 9490; a customer emailed them that number.",
+ "writer": {
+  "opening_message": "hey i need to refnd order 9490, custmer emaild me that numbr",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey i need to refnd order 9490, custmer emaild me that numbr",
+  "followups": []
+ },
+ "code_problems": []
+}

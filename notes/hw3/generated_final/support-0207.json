@@ -1,0 +1,29 @@
+{
+ "id": "support-0207",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 353,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "product_id": 4
+ },
+ "user_brief": "Wants to buy the Rustic Pitcher from Blue Heron Ceramics and asks the total for two.",
+ "writer": {
+  "opening_message": "want to buy the Rustic Pitcher from Blue Heron Ceramics. whats the total for 2? just the number pls, short answer",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "want to buy the Rustic Pitcher from Blue Heron Ceramics. whats the total for 2? just the number pls, short answer",
+  "followups": []
+ },
+ "code_problems": []
+}

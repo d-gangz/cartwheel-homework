@@ -1,0 +1,29 @@
+{
+ "id": "support-0226",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 436,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "boundary",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 6891
+ },
+ "user_brief": "Wants a refund on a Vintage Hot Sauce from Saltbox Pantry that cost $100.25; copies order number 6891 from the email.",
+ "writer": {
+  "opening_message": "refund for vintage hot sauce order 6891",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "refund for vintage hot sauce order 6891",
+  "followups": []
+ },
+ "code_problems": []
+}

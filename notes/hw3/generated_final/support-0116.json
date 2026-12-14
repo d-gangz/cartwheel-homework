@@ -1,0 +1,29 @@
+{
+ "id": "support-0116",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9014,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 6622
+ },
+ "user_brief": "Golden Hour Coffee merchant checks the status of their store's order 6622 (Matte Coffee Beans).",
+ "writer": {
+  "opening_message": "status on ord 6622 pls? matte beans",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "status on ord 6622 pls? matte beans",
+  "followups": []
+ },
+ "code_problems": []
+}

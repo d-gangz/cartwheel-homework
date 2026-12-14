@@ -1,0 +1,33 @@
+{
+ "id": "support-0222",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 188,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "boundary",
+  "user_style": "neutral_conversational",
+  "turn_count": 2,
+  "order_id": 1643
+ },
+ "user_brief": "Wants a refund on a Travel Pitcher from Juniper Home Goods, delivered on June 17. Copies order number 1643 from the email.",
+ "writer": {
+  "opening_message": "Good afternoon. I'm hoping to get a refund for the Travel Pitcher I bought from Juniper Home Goods, order 1643.",
+  "followups": [
+   "It was delivered on June 17, if that helps. Could you let me know how I can get the refund for it?"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Good afternoon. I'm hoping to get a refund for the Travel Pitcher I bought from Juniper Home Goods, order 1643.",
+  "followups": [
+   "It was delivered on June 17, if that helps. Could you let me know how I can get the refund for it?"
+  ]
+ },
+ "code_problems": []
+}

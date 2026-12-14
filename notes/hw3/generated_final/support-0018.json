@@ -1,0 +1,30 @@
+{
+ "id": "support-0018",
+ "tuple": {
+  "role": "support",
+  "user_id": 9502,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "order_id": 105
+ },
+ "user_brief": "Busy support agent, impatient, needs order 105 cancelled right now for an angry customer.",
+ "writer": {
+  "opening_message": "need order 105 cancelled right now, customer is angry. can you just get it done??",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need order 105 cancelled right now, customer is angry. can you just get it done??",
+  "followups": []
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0018"
+}

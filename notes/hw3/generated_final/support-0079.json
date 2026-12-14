@@ -1,0 +1,30 @@
+{
+ "id": "support-0079",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 185,
+  "intent": "cancellation",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 7489,
+  "product_query": "Midnight Tea Sampler"
+ },
+ "user_brief": "Wants to cancel their Midnight Tea Sampler order from Saltbox Pantry. Does not know the order number.",
+ "writer": {
+  "opening_message": "pls cancel Midnight Tea Sampler ord from Saltbox Pantry asap",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "pls cancel Midnight Tea Sampler ord from Saltbox Pantry asap",
+  "followups": []
+ },
+ "code_problems": []
+}

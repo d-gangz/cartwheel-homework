@@ -1,0 +1,29 @@
+{
+ "id": "support-0162",
+ "tuple": {
+  "role": "support",
+  "user_id": 9504,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "order_id": 9007
+ },
+ "user_brief": "Support agent processing a refund for order 9007 (Everyday Marble Run, $210.25).",
+ "writer": {
+  "opening_message": "refunding order 9007, Everyday Marble Run, $210.25. what do i need to do? short answer pls, no explanation",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "refunding order 9007, Everyday Marble Run, $210.25. what do i need to do? short answer pls, no explanation",
+  "followups": []
+ },
+ "code_problems": []
+}

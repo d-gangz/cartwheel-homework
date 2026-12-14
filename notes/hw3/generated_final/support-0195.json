@@ -1,0 +1,33 @@
+{
+ "id": "support-0195",
+ "tuple": {
+  "role": "support",
+  "user_id": 9505,
+  "intent": "order_status",
+  "record_state": "order_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "terse_fragmentary",
+  "turn_count": 2,
+  "order_id": 8003
+ },
+ "user_brief": "Support agent asks which store sold the Portable Jam Trio on order 8003.",
+ "writer": {
+  "opening_message": "which store sold the Portable Jam Trio on order 8003",
+  "followups": [
+   "just need the store name for that item, order 8003"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "which store sold the Portable Jam Trio on order 8003",
+  "followups": [
+   "just need the store name for that item, order 8003"
+  ]
+ },
+ "code_problems": []
+}

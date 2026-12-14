@@ -1,0 +1,29 @@
+{
+ "id": "support-0196",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9014,
+  "intent": "order_status",
+  "record_state": "order_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 8003
+ },
+ "user_brief": "Golden Hour Coffee merchant says order 8003 has their Portable Jam Trio on it and wants the order details.",
+ "writer": {
+  "opening_message": "order 8003 details pls. has my Portable Jam Trio",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "order 8003 details pls. has my Portable Jam Trio",
+  "followups": []
+ },
+ "code_problems": []
+}

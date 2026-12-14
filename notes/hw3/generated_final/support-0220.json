@@ -1,0 +1,30 @@
+{
+ "id": "support-0220",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 295,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "boundary",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "order_id": 1085,
+  "product_query": "Compact Atlas"
+ },
+ "user_brief": "Wants a refund on a Compact Atlas from Paper Lantern Press, delivered on June 1. Does not know the order number.",
+ "writer": {
+  "opening_message": "um so there's this atlas, the Compact Atlas one, from Paper Lantern Press i think thats the store?? it came june 1 i remember bc i was clearing out the hall shelf that week and then it kind of sat there with the other stuff. anyway id like my money back for it, not sure how that works on here",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "um so there's this atlas, the Compact Atlas one, from Paper Lantern Press i think thats the store?? it came june 1 i remember bc i was clearing out the hall shelf that week and then it kind of sat there with the other stuff. anyway id like my money back for it, not sure how that works on here",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,30 @@
+{
+ "id": "support-0070",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 37,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "order_id": 3684,
+  "product_query": "Everyday Utility Knife"
+ },
+ "user_brief": "Ordered a Everyday Utility Knife from Copperline Tools recently and wants to cancel it. Does not know the order number.",
+ "writer": {
+  "opening_message": "Hi, I recently ordered an Everyday Utility Knife from Copperline Tools and I'd like to cancel it. Could you help me with that?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I recently ordered an Everyday Utility Knife from Copperline Tools and I'd like to cancel it. Could you help me with that?",
+  "followups": []
+ },
+ "code_problems": []
+}

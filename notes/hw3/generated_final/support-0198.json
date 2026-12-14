@@ -1,0 +1,33 @@
+{
+ "id": "support-0198",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9001,
+  "intent": "refund",
+  "record_state": "order_damaged",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "missing_information",
+  "user_style": "typo_heavy",
+  "turn_count": 2,
+  "order_id": 8003
+ },
+ "user_brief": "Blue Heron Ceramics merchant wants to refund order 8003, the Portable Jam Trio.",
+ "writer": {
+  "opening_message": "hey i need to refnd order 8003, the portble jam trio",
+  "followups": [
+   "can u pls get that refund sortd for 8003? thx"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey i need to refnd order 8003, the portble jam trio",
+  "followups": [
+   "can u pls get that refund sortd for 8003? thx"
+  ]
+ },
+ "code_problems": []
+}

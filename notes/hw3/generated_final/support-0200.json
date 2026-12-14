@@ -1,0 +1,29 @@
+{
+ "id": "support-0200",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9001,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "product_id": 2
+ },
+ "user_brief": "Blue Heron Ceramics merchant asks the price of their Heavy-Duty Vase listing.",
+ "writer": {
+  "opening_message": "um so wait, sorry, i was just unpacking some stuff and got sidetracked.. the heavy duty vase, the one on my shop (Blue Heron Ceramics), what price do i have it listed at? i thought i knew but now im second guessing myself, or maybe im thinking of a different one idk. can you check the Heavy-Duty Vase listing for me",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "um so wait, sorry, i was just unpacking some stuff and got sidetracked.. the heavy duty vase, the one on my shop (Blue Heron Ceramics), what price do i have it listed at? i thought i knew but now im second guessing myself, or maybe im thinking of a different one idk. can you check the Heavy-Duty Vase listing for me",
+  "followups": []
+ },
+ "code_problems": []
+}

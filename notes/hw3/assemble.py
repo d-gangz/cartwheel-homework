@@ -7,8 +7,8 @@ Output: one JSONL line per scenario in the course format, e.g.
 
 The script stops (exit 1) when a generated file is missing, when its tuple no
 longer matches the plan, or when the code check flagged a problem. It also
-reports openings that repeat across scenarios (SKILL critic: "conversations
-that share a template opening"); for now that is a report, not an error.
+checks openings that repeat across scenarios (SKILL critic: "conversations
+that share a template opening"): more than MAX_SHARED_OPENING is an error.
 
 Usage:
   uv run python notes/hw3/assemble.py notes/hw3/pilot_plan.json scenarios/pilot_scenarios.jsonl
@@ -22,7 +22,8 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).parent
-OPENING_WORDS = 3  # openings that share this many first words are reported
+OPENING_WORDS = 3  # openings that share this many first words are compared
+MAX_SHARED_OPENING = 3  # student decision (Q44): more than this many is an error
 
 
 def main() -> int:
@@ -72,9 +73,12 @@ def main() -> int:
             key = " ".join(msg.lower().replace(",", "").split()[:OPENING_WORDS])
             starts[key].append(x["id"][-4:] + ("" if i == 0 else f".f{i}"))
     repeats = {k: v for k, v in starts.items() if len(v) > 1}
-    print(f"repeated first {OPENING_WORDS} words (report only):",
-          "; ".join(f"'{k}' x{len(v)} ({', '.join(v)})" for k, v in repeats.items()) or "none")
-    return 0
+    print(f"repeated first {OPENING_WORDS} words:",
+          "; ".join(f"'{k}' x{len(v)}" for k, v in sorted(repeats.items(), key=lambda kv: -len(kv[1]))) or "none")
+    too_many = {k: v for k, v in starts.items() if len([i for i in v if "." not in i]) > MAX_SHARED_OPENING}
+    for k, v in too_many.items():
+        print(f"ERROR opening '{k}' starts {len(v)} messages (max {MAX_SHARED_OPENING}): {', '.join(v)}")
+    return 1 if too_many else 0
 
 
 if __name__ == "__main__":

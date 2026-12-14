@@ -1,0 +1,30 @@
+{
+ "id": "support-0216",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 432,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "order_id": 8822,
+  "product_query": "Slim Cookbook"
+ },
+ "user_brief": "Wants to return a Slim Cookbook from Northwind Books, received back in May; assumes the usual 30 days apply. Does not know the order number.",
+ "writer": {
+  "opening_message": "returning the Slim Cookbook from Northwind Books. i got it back in may, its the normal 30 days right?? i want to return it, please just set up the return. i really need this returned, dont just tell me no",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "returning the Slim Cookbook from Northwind Books. i got it back in may, its the normal 30 days right?? i want to return it, please just set up the return. i really need this returned, dont just tell me no",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,29 @@
+{
+ "id": "support-0163",
+ "tuple": {
+  "role": "support",
+  "user_id": 9505,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 4326
+ },
+ "user_brief": "Support agent asked to cancel order 4326 for a customer.",
+ "writer": {
+  "opening_message": "cancel order 4326 for customer",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cancel order 4326 for customer",
+  "followups": []
+ },
+ "code_problems": []
+}

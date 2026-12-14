@@ -1,0 +1,35 @@
+{
+ "id": "support-0193",
+ "tuple": {
+  "role": "support",
+  "user_id": 9504,
+  "intent": "refund",
+  "record_state": "order_damaged",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 2,
+  "order_id": 8001
+ },
+ "user_brief": "Support agent asked whether order 8001 can still be refunded.",
+ "writer": {
+  "opening_message": "can order 8001 still be refunded? just a short answer pls",
+  "followups": [
+   "so yes or no on refunding 8001? no explanation needed"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up's \"so yes or no\" assumes the assistant had not already given a clear yes or no."
+  ]
+ },
+ "final": {
+  "opening_message": "can order 8001 still be refunded? just a short answer pls",
+  "followups": [
+   "just need it short for 8001, refund still possible? no explanation needed"
+  ]
+ },
+ "code_problems": []
+}

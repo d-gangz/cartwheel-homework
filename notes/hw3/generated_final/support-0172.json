@@ -1,0 +1,35 @@
+{
+ "id": "support-0172",
+ "tuple": {
+  "role": "support",
+  "user_id": 9504,
+  "intent": "dispute",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 3,
+  "order_id": 5116
+ },
+ "user_brief": "Support agent reports that the customer on order 5116 disputes the charge.",
+ "writer": {
+  "opening_message": "hey so custmer on order 5116 is disputing the charge, can u help me look into it",
+  "followups": [
+   "just to be clear its order 5116, the custmer is saying they dispte the charge. what do we have on it",
+   "can u tell me what i shoud do next w this one? need to get back to teh custmer"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey so custmer on order 5116 is disputing the charge, can u help me look into it",
+  "followups": [
+   "just to be clear its order 5116, the custmer is saying they dispte the charge. what do we have on it",
+   "can u tell me what i shoud do next w this one? need to get back to teh custmer"
+  ]
+ },
+ "code_problems": []
+}

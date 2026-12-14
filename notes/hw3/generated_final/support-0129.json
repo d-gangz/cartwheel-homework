@@ -1,0 +1,33 @@
+{
+ "id": "support-0129",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9020,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 2,
+  "order_id": 8081
+ },
+ "user_brief": "Atlas Stationery merchant needs to cancel their store's order 8081 because the item is out of stock.",
+ "writer": {
+  "opening_message": "so theres this order, 8081 i think thats the number, yeah 8081. i was going thru my stuff this morning and the thing they ordered is out of stock, i kind of thought we still had it but no. so it has to be cancelled i guess? or i need you to cancel it, not sure how that works on here",
+  "followups": [
+   "sorry i might be explaining it weird.. its my store's order, Atlas Stationery, im not the one who bought it. order 8081, i cant send it because the item is out of stock so please just get it cancelled"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "so theres this order, 8081 i think thats the number, yeah 8081. i was going thru my stuff this morning and the thing they ordered is out of stock, i kind of thought we still had it but no. so it has to be cancelled i guess? or i need you to cancel it, not sure how that works on here",
+  "followups": [
+   "sorry i might be explaining it weird.. its my store's order, Atlas Stationery, im not the one who bought it. order 8081, i cant send it because the item is out of stock so please just get it cancelled"
+  ]
+ },
+ "code_problems": []
+}

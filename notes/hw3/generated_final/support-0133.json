@@ -1,0 +1,30 @@
+{
+ "id": "support-0133",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9002,
+  "intent": "policy_question",
+  "record_state": "store_policy_page",
+  "applicable_policy": "store_override",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1
+ },
+ "user_brief": "Juniper Home Goods merchant asks which return window applies to their store's orders.",
+ "writer": {
+  "opening_message": "which return window applies to my stores orders?? Juniper Home Goods. I need the actual answer, how many days. dont just send me to some help page, tell me which one applies to MY orders",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "\"dont just send me to some help page\" tells the assistant how to do its job (item 2); removed, with the pushiness kept by repeating the demand."
+  ]
+ },
+ "final": {
+  "opening_message": "which return window applies to my stores orders?? Juniper Home Goods. I need the actual answer, how many days. tell me which one applies to MY orders",
+  "followups": []
+ },
+ "code_problems": []
+}

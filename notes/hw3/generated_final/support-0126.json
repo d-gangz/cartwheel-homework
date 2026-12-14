@@ -1,0 +1,29 @@
+{
+ "id": "support-0126",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9020,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "order_id": 9140
+ },
+ "user_brief": "Atlas Stationery merchant wants to refund their store's order 9140 (Slim Desk Organizer) for a customer.",
+ "writer": {
+  "opening_message": "refund order 9140, the Slim Desk Organizer, for the customer. short answer pls, no extra explaining",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "refund order 9140, the Slim Desk Organizer, for the customer. short answer pls, no extra explaining",
+  "followups": []
+ },
+ "code_problems": []
+}

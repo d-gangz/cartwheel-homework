@@ -1,0 +1,34 @@
+{
+ "id": "support-0241",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 194,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "confused_rambling",
+  "turn_count": 2,
+  "order_id": 51,
+  "product_query": "Rustic Shampoo Bar"
+ },
+ "user_brief": "Asks for a refund on the Midnight Teapot at first, then in the next message corrects it: they meant the Rustic Shampoo Bar from Clover Field Naturals, received back in May. Does not know the order number.",
+ "writer": {
+  "opening_message": "ok so um, I think I want my money back for the Midnight Teapot? sorry I've been going through my stuff all morning and theres boxes everywhere and I kind of lost track of what came from where. anyway yeah the teapot, a refund for that one I think",
+  "followups": [
+   "wait no, sorry, not the teapot. I mixed it up, I meant the Rustic Shampoo Bar, the one from Clover Field Naturals. I got it back in may, I was looking at the wrong thing lol. thats the one I want the refund on"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so um, I think I want my money back for the Midnight Teapot? sorry I've been going through my stuff all morning and theres boxes everywhere and I kind of lost track of what came from where. anyway yeah the teapot, a refund for that one I think",
+  "followups": [
+   "wait no, sorry, not the teapot. I mixed it up, I meant the Rustic Shampoo Bar, the one from Clover Field Naturals. I got it back in may, I was looking at the wrong thing lol. thats the one I want the refund on"
+  ]
+ },
+ "code_problems": []
+}

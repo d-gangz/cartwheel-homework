@@ -1,0 +1,31 @@
+{
+ "id": "support-0002",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 71,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 129,
+  "product_query": "Serving Bowl"
+ },
+ "user_brief": "Wants money back for a Handmade Serving Bowl from Blue Heron Ceramics, got it a few weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "want money back for serving bowl from blue heron ceramics",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "want money back for serving bowl from blue heron ceramics",
+  "followups": []
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0002"
+}

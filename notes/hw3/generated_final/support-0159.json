@@ -1,0 +1,29 @@
+{
+ "id": "support-0159",
+ "tuple": {
+  "role": "support",
+  "user_id": 9501,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "order_id": 8802
+ },
+ "user_brief": "Support agent processing a refund for order 8802 (Everyday Mechanical Keyboard, $40.25).",
+ "writer": {
+  "opening_message": "Hi, I'm processing a refund for order 8802, the Everyday Mechanical Keyboard at $40.25. Could you help me with it?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I'm processing a refund for order 8802, the Everyday Mechanical Keyboard at $40.25. Could you help me with it?",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,30 @@
+{
+ "id": "support-0031",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 421,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 8438,
+  "product_query": "Everyday Desk Lamp"
+ },
+ "user_brief": "Wants to know the status of their Everyday Desk Lamp from Bright Socket Electronics. Does not know the order number.",
+ "writer": {
+  "opening_message": "status on my Everyday Desk Lamp ord from Bright Socket Electronics? pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "status on my Everyday Desk Lamp ord from Bright Socket Electronics? pls",
+  "followups": []
+ },
+ "code_problems": []
+}

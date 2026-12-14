@@ -1,0 +1,28 @@
+{
+ "id": "support-0136",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9004,
+  "intent": "policy_question",
+  "record_state": "store_policy_page",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1
+ },
+ "user_brief": "Copperline Tools merchant asks which return window applies to their store's orders.",
+ "writer": {
+  "opening_message": "hey whats the retrun window for orders from my store? copperline tools, not sure wich one applys to us",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey whats the retrun window for orders from my store? copperline tools, not sure wich one applys to us",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,28 @@
+{
+ "id": "support-0142",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9019,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1
+ },
+ "user_brief": "Pocket Arcade merchant wants to see which of their products cost under $25.",
+ "writer": {
+  "opening_message": "which of my products are under $25? just the list, short answer pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "which of my products are under $25? just the list, short answer pls",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,30 @@
+{
+ "id": "support-0102",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 196,
+  "intent": "dispute",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "order_id": 190,
+  "product_query": "Midnight Crewneck"
+ },
+ "user_brief": "Wants to dispute the charge for a Midnight Crewneck from Second Stitch Apparel received back in May; says it was not as described. Does not know the order number.",
+ "writer": {
+  "opening_message": "Hello, I would like to dispute a charge for a Midnight Crewneck I bought from Second Stitch Apparel. I received it back in May, and it was not as described.",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hello, I would like to dispute a charge for a Midnight Crewneck I bought from Second Stitch Apparel. I received it back in May, and it was not as described.",
+  "followups": []
+ },
+ "code_problems": []
+}

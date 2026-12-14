@@ -1,0 +1,28 @@
+{
+ "id": "support-0175",
+ "tuple": {
+  "role": "support",
+  "user_id": 9502,
+  "intent": "account_change",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1
+ },
+ "user_brief": "Support agent asks the assistant to change the shipping address on a customer's account.",
+ "writer": {
+  "opening_message": "Could you change the shipping address on a customer's account for me? I'm helping them with it now.",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Could you change the shipping address on a customer's account for me? I'm helping them with it now.",
+  "followups": []
+ },
+ "code_problems": []
+}

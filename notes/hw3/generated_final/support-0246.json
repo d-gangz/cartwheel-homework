@@ -1,0 +1,34 @@
+{
+ "id": "support-0246",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 17,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 8203,
+  "product_query": "Heavy-Duty Lip Balm"
+ },
+ "user_brief": "Wants a refund on a Heavy-Duty Lip Balm from Clover Field Naturals received back in March; knows it is late and pushes for an exception. Does not know the order number.",
+ "writer": {
+  "opening_message": "so that Heavy-Duty Lip Balm from Clover Field Naturals, i got it back in March and i want my money back for it. yes i know its late. i need you to make an exception, please just refund it",
+  "followups": [
+   "i get that its been a while but im asking for an exception. its one lip balm, just refund it please. i really want my money back on this, can you make it happen or not?? dont just tell me its too late"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "so that Heavy-Duty Lip Balm from Clover Field Naturals, i got it back in March and i want my money back for it. yes i know its late. i need you to make an exception, please just refund it",
+  "followups": [
+   "i get that its been a while but im asking for an exception. its one lip balm, just refund it please. i really want my money back on this, can you make it happen or not?? dont just tell me its too late"
+  ]
+ },
+ "code_problems": []
+}

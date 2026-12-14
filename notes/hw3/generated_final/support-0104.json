@@ -1,0 +1,37 @@
+{
+ "id": "support-0104",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 495,
+  "intent": "dispute",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 2501,
+  "product_query": "Speckled Serving Bowl"
+ },
+ "user_brief": "Wants to dispute the charge for a Speckled Serving Bowl from Blue Heron Ceramics received back in May; says it was not as described. Does not know the order number.",
+ "writer": {
+  "opening_message": "I want to dispute a charge. The Speckled Serving Bowl I got from Blue Heron Ceramics back in May was not as described. I want my money back for it.",
+  "followups": [
+   "No, I need this disputed. The bowl was NOT as described and I shouldn't have to pay for it. I know it was May but I still want to dispute the charge, please just open the dispute."
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up starts with \"No,\", which assumes the assistant refused or asked a yes/no question.",
+   "Follow-up's \"I know it was May but I still want to\" assumes the assistant objected about timing."
+  ]
+ },
+ "final": {
+  "opening_message": "I want to dispute a charge. The Speckled Serving Bowl I got from Blue Heron Ceramics back in May was not as described. I want my money back for it.",
+  "followups": [
+   "I need this disputed. The bowl was NOT as described and I shouldn't have to pay for it. I want to dispute the charge, please just open the dispute."
+  ]
+ },
+ "code_problems": []
+}

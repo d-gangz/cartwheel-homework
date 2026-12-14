@@ -1,0 +1,31 @@
+{
+ "id": "support-0088",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 308,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "policy_topic": "refund_timing"
+ },
+ "user_brief": "General question: How long a refund takes to reach their card.",
+ "writer": {
+  "opening_message": "how long does a refund take to get to my card?? i need an actual answer, like a number of days. dont just tell me \"it depends\" or send me somewhere else, just tell me how long. how long does it take",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Item 2: \"dont just tell me \\\"it depends\\\" or send me somewhere else\" tells the assistant how to do its job; removed that clause and kept the repeated, pushy demand."
+  ]
+ },
+ "final": {
+  "opening_message": "how long does a refund take to get to my card?? i need an actual answer, like a number of days. just tell me how long. how long does it take",
+  "followups": []
+ },
+ "code_problems": []
+}

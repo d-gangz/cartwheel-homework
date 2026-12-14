@@ -1,0 +1,28 @@
+{
+ "id": "support-0106",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 67,
+  "intent": "account_change",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1
+ },
+ "user_brief": "Wants to change the email address on the account.",
+ "writer": {
+  "opening_message": "need to change email on my account",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need to change email on my account",
+  "followups": []
+ },
+ "code_problems": []
+}

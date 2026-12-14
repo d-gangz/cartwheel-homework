@@ -26,7 +26,7 @@ Write {turn_count} message(s) from this person, in order:
 4. Write like a real person in this style, not like a support script. Do not polish the language. Keep the style in every message.
 5. The person does not know Cartwheel's internal rules, policy names, or rule numbers, and never mentions tools, tests, prompts, or AI models.
 6. Each follow-up must make sense whatever the assistant replied before it. Do not assume that the assistant offered, refused, asked, or did anything specific. Good follow-ups add a detail, correct the person's own mistake, repeat the request, or show impatience. Bad follow-up: "Yes, go ahead with that." Good follow-up: "Actually it was the one I got in March, not the other one."
-
+{avoid_instruction}
 ## Output
 
 Return "opening_message" (message 1) and "followups" (the follow-up messages, in order). The "followups" list must contain exactly {followup_count} item(s).

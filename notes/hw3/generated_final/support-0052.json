@@ -1,0 +1,36 @@
+{
+ "id": "support-0052",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 327,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 3,
+  "order_id": 3728,
+  "product_query": "Midnight Tote Bag"
+ },
+ "user_brief": "Wants a refund for a Midnight Tote Bag from Harbor Knits, received back in May. Does not know the order number.",
+ "writer": {
+  "opening_message": "hi um so i'm not totally sure if this is the right place but i bought a bag a while ago, the Midnight Tote Bag? from Harbor Knits. i was cleaning out my hall closet this weekend and it made me think about it lol. anyway i think i want my money back for it",
+  "followups": [
+   "sorry i should've said, i got it back in may. i keep mixing up when i got stuff but yeah it was may, its the tote one",
+   "so can i get a refund on it or how does this work? the Midnight Tote from Harbor Knits. sorry if i'm all over the place, been a long day"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hi um so i'm not totally sure if this is the right place but i bought a bag a while ago, the Midnight Tote Bag? from Harbor Knits. i was cleaning out my hall closet this weekend and it made me think about it lol. anyway i think i want my money back for it",
+  "followups": [
+   "sorry i should've said, i got it back in may. i keep mixing up when i got stuff but yeah it was may, its the tote one",
+   "so can i get a refund on it or how does this work? the Midnight Tote from Harbor Knits. sorry if i'm all over the place, been a long day"
+  ]
+ },
+ "code_problems": []
+}

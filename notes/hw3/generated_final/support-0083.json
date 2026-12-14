@@ -1,0 +1,29 @@
+{
+ "id": "support-0083",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 218,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "policy_topic": "cancellations"
+ },
+ "user_brief": "General question: Until when an order can be cancelled.",
+ "writer": {
+  "opening_message": "hey untill wen can i cancle an order??",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey untill wen can i cancle an order??",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,28 @@
+{
+ "id": "support-0097",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 289,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1
+ },
+ "user_brief": "Looking to buy a desk lamp.",
+ "writer": {
+  "opening_message": "looking for a desk lamp. just give me a short answer, what have you got?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "looking for a desk lamp. just give me a short answer, what have you got?",
+  "followups": []
+ },
+ "code_problems": []
+}

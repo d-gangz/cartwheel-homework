@@ -1,0 +1,29 @@
+{
+ "id": "support-0137",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9005,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "policy_topic": "payouts"
+ },
+ "user_brief": "Cascade Audio merchant asks when payouts happen and how long they take.",
+ "writer": {
+  "opening_message": "hi so im a bit confused, this is for my store Cascade Audio.. i was looking at my bank thing this morning while doing other stuff and i cant tell if ive been paid or if im supposed to be?? when do the payouts actually happen, like is it weekly or after each sale or what. and then once it goes out how long till it shows up, sorry if thats two questions i keep mixing them up",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hi so im a bit confused, this is for my store Cascade Audio.. i was looking at my bank thing this morning while doing other stuff and i cant tell if ive been paid or if im supposed to be?? when do the payouts actually happen, like is it weekly or after each sale or what. and then once it goes out how long till it shows up, sorry if thats two questions i keep mixing them up",
+  "followups": []
+ },
+ "code_problems": []
+}

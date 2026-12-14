@@ -1,0 +1,33 @@
+{
+ "id": "support-0130",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9014,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 7936
+ },
+ "user_brief": "Golden Hour Coffee merchant needs to cancel their store's order 7936 because the item is out of stock.",
+ "writer": {
+  "opening_message": "ugh ok, order 7936 has to be cancelled. item's out of stock, can you just get it done now",
+  "followups": [
+   "look i cant ship it, theres no stock. 7936, golden hour coffee. needs to be cancelled asap"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ugh ok, order 7936 has to be cancelled. item's out of stock, can you just get it done now",
+  "followups": [
+   "look i cant ship it, theres no stock. 7936, golden hour coffee. needs to be cancelled asap"
+  ]
+ },
+ "code_problems": []
+}

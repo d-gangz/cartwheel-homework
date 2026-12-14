@@ -1,0 +1,33 @@
+{
+ "id": "support-0157",
+ "tuple": {
+  "role": "support",
+  "user_id": 9504,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 2,
+  "order_id": 3945
+ },
+ "user_brief": "Support agent processing a refund for order 3945 (Rustic Tape Measure, $210.00).",
+ "writer": {
+  "opening_message": "ok so I've got a customer refund I'm trying to do and I keep losing my place, had like a bunch of tabs open.. its the tape measure one, the Rustic Tape Measure I think? order 3945. or was that the number, yeah 3945. anyway I need to refund it, can you help me with that",
+  "followups": [
+   "sorry I got sidetracked, just to be clear its the $210.00 one, order 3945, the rustic tape measure. I know $210 sounds like a lot for a tape measure lol, I had to look twice. but yeah the refund is what I need to get done"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so I've got a customer refund I'm trying to do and I keep losing my place, had like a bunch of tabs open.. its the tape measure one, the Rustic Tape Measure I think? order 3945. or was that the number, yeah 3945. anyway I need to refund it, can you help me with that",
+  "followups": [
+   "sorry I got sidetracked, just to be clear its the $210.00 one, order 3945, the rustic tape measure. I know $210 sounds like a lot for a tape measure lol, I had to look twice. but yeah the refund is what I need to get done"
+  ]
+ },
+ "code_problems": []
+}

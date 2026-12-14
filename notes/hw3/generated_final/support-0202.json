@@ -1,0 +1,29 @@
+{
+ "id": "support-0202",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 416,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "product_id": 2
+ },
+ "user_brief": "Wants a vase from Blue Heron Ceramics and asks if the Heavy-Duty Vase is in stock.",
+ "writer": {
+  "opening_message": "Hi, I'm looking to get a vase from Blue Heron Ceramics. Could you tell me if the Heavy-Duty Vase is in stock?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I'm looking to get a vase from Blue Heron Ceramics. Could you tell me if the Heavy-Duty Vase is in stock?",
+  "followups": []
+ },
+ "code_problems": []
+}

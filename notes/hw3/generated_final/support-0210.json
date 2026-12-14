@@ -1,0 +1,29 @@
+{
+ "id": "support-0210",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 367,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "product_id": 4
+ },
+ "user_brief": "Looking for a cheap pitcher from Blue Heron Ceramics.",
+ "writer": {
+  "opening_message": "cheap pitcher from blue heron ceramics?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cheap pitcher from blue heron ceramics?",
+  "followups": []
+ },
+ "code_problems": []
+}

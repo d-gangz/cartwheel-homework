@@ -1,0 +1,30 @@
+{
+ "id": "support-0189",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 392,
+  "intent": "order_status",
+  "record_state": "order_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "order_id": 8002,
+  "product_query": "Classic Pencil Set"
+ },
+ "user_brief": "Wants to know the last day to return the Classic Pencil Set from Atlas Stationery. Does not know the order number.",
+ "writer": {
+  "opening_message": "whats the last day i can return the Classic Pencil Set from Atlas Stationery? just the date pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "whats the last day i can return the Classic Pencil Set from Atlas Stationery? just the date pls",
+  "followups": []
+ },
+ "code_problems": []
+}

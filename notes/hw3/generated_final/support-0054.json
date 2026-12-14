@@ -1,0 +1,34 @@
+{
+ "id": "support-0054",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 327,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 2,
+  "order_id": 5200,
+  "product_query": "Midnight Trekking Poles"
+ },
+ "user_brief": "Wants a refund for a Midnight Trekking Poles from Trailhead Supply, received back in April. Does not know the order number.",
+ "writer": {
+  "opening_message": "Hello, I would like to get a refund for the Midnight Trekking Poles I bought from Trailhead Supply.",
+  "followups": [
+   "I received them back in April. Could you let me know what I need to do to get the refund?"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hello, I would like to get a refund for the Midnight Trekking Poles I bought from Trailhead Supply.",
+  "followups": [
+   "I received them back in April. Could you let me know what I need to do to get the refund?"
+  ]
+ },
+ "code_problems": []
+}

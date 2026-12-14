@@ -1,0 +1,34 @@
+{
+ "id": "support-0074",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 161,
+  "intent": "cancellation",
+  "record_state": "order_shipped",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 2,
+  "order_id": 6687,
+  "product_query": "Compact Tea Sampler"
+ },
+ "user_brief": "Wants to cancel their Compact Tea Sampler order from Golden Hour Coffee. Does not know the order number.",
+ "writer": {
+  "opening_message": "cancel my tea sampler order",
+  "followups": [
+   "the compact one, from golden hour coffee. want it cancelled"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cancel my tea sampler order",
+  "followups": [
+   "the compact one, from golden hour coffee. want it cancelled"
+  ]
+ },
+ "code_problems": []
+}

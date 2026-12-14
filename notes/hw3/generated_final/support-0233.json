@@ -1,0 +1,29 @@
+{
+ "id": "support-0233",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 281,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "order_id": 1499
+ },
+ "user_brief": "Asks about order 1499, which a friend placed (not their own order); wants its status.",
+ "writer": {
+  "opening_message": "um so my friend placed this order, not me, its number 1499 i think thats the one.. we were talking about it the other day and i got kinda mixed up if it already came or not, or if it even shipped?? anyway can you tell me whats going on with it, the status i mean",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "um so my friend placed this order, not me, its number 1499 i think thats the one.. we were talking about it the other day and i got kinda mixed up if it already came or not, or if it even shipped?? anyway can you tell me whats going on with it, the status i mean",
+  "followups": []
+ },
+ "code_problems": []
+}

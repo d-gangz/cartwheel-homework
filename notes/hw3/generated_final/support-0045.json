@@ -1,0 +1,34 @@
+{
+ "id": "support-0045",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 198,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 6010,
+  "product_query": "Woven Puzzle"
+ },
+ "user_brief": "Wants a refund for a Woven Puzzle from Little Fox Toys, received a couple of days ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "i need a refund for the Woven Puzzle i got from Little Fox Toys. it only came a couple days ago. can you sort this out now please",
+  "followups": [
+   "look i just want my money back for the puzzle. Woven Puzzle, Little Fox Toys, arrived like 2 days ago. how long is this gonna take??"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "i need a refund for the Woven Puzzle i got from Little Fox Toys. it only came a couple days ago. can you sort this out now please",
+  "followups": [
+   "look i just want my money back for the puzzle. Woven Puzzle, Little Fox Toys, arrived like 2 days ago. how long is this gonna take??"
+  ]
+ },
+ "code_problems": []
+}

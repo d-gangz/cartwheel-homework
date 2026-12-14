@@ -1,0 +1,29 @@
+{
+ "id": "support-0124",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9004,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 8969
+ },
+ "user_brief": "Copperline Tools merchant wants to refund their store's order 8969 (Speckled Hammer) for a customer.",
+ "writer": {
+  "opening_message": "pls refund ord 8969 for cx, speckled hammer",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "pls refund ord 8969 for cx, speckled hammer",
+  "followups": []
+ },
+ "code_problems": []
+}

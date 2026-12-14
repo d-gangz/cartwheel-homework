@@ -1,0 +1,30 @@
+{
+ "id": "support-0213",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 155,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "order_id": 4283,
+  "product_query": "Everyday Dry Bag"
+ },
+ "user_brief": "Wants to return a Everyday Dry Bag from Meridian Cycles, received about a month ago; assumes the usual 30 days apply. Does not know the order number.",
+ "writer": {
+  "opening_message": "ok so I have to send back the Everyday Dry Bag I got from Meridian Cycles. had it about a month, should still be within the 30 days. how do i get this sorted, quickly please",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so I have to send back the Everyday Dry Bag I got from Meridian Cycles. had it about a month, should still be within the 30 days. how do i get this sorted, quickly please",
+  "followups": []
+ },
+ "code_problems": []
+}

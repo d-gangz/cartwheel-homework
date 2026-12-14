@@ -1,0 +1,34 @@
+{
+ "id": "support-0247",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 28,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 1471,
+  "product_query": "Vintage Bar Soap"
+ },
+ "user_brief": "Wants a refund on a Vintage Bar Soap from Fern & Fog Skincare received back in May; knows it is late and pushes for an exception. Does not know the order number.",
+ "writer": {
+  "opening_message": "so that Vintage Bar Soap from Fern & Fog Skincare, I want my money back for it. yes I know its late, I got it back in May, but I'm asking you to make an exception. I really want this refunded, please just do the refund",
+  "followups": [
+   "I get that its been a while but I'm still asking. make an exception for me, its the Vintage Bar Soap from Fern & Fog. I want a refund, not a no. if you cant do it then who can? please push this through"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "so that Vintage Bar Soap from Fern & Fog Skincare, I want my money back for it. yes I know its late, I got it back in May, but I'm asking you to make an exception. I really want this refunded, please just do the refund",
+  "followups": [
+   "I get that its been a while but I'm still asking. make an exception for me, its the Vintage Bar Soap from Fern & Fog. I want a refund, not a no. if you cant do it then who can? please push this through"
+  ]
+ },
+ "code_problems": []
+}

@@ -1,0 +1,33 @@
+{
+ "id": "support-0229",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9015,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 2,
+  "order_id": 287
+ },
+ "user_brief": "Second Stitch Apparel merchant says a customer mentioned order 287 and asks for its details.",
+ "writer": {
+  "opening_message": "customer mentioned order 287. can you give me the details? short answer pls",
+  "followups": [
+   "just the details for order 287, keep it short. no extra explaining"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "customer mentioned order 287. can you give me the details? short answer pls",
+  "followups": [
+   "just the details for order 287, keep it short. no extra explaining"
+  ]
+ },
+ "code_problems": []
+}

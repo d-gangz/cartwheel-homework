@@ -1,0 +1,29 @@
+{
+ "id": "support-0236",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 367,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "product_query": "Matte Olive Oil"
+ },
+ "user_brief": "Wants a refund for 'the oil' (Matte Olive Oil); has bought it twice and does not say which one. Does not know the order number.",
+ "writer": {
+  "opening_message": "pls refund the oil asap - matte olive oil. bought 2x from here",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "pls refund the oil asap - matte olive oil. bought 2x from here",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,30 @@
+{
+ "id": "support-0076",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 186,
+  "intent": "cancellation",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "order_id": 2005,
+  "product_query": "Classic Sticky Notes"
+ },
+ "user_brief": "Wants to cancel their Classic Sticky Notes order from Atlas Stationery. Does not know the order number.",
+ "writer": {
+  "opening_message": "ok so this is probably a dumb question but I ordered some sticky notes, the Classic Sticky Notes ones, from Atlas Stationery i think it was?? yeah Atlas. and then I was cleaning out my desk drawer and theres like a whole pile of stuff in there already lol, anyway I dont really want them anymore. can that order be cancelled? or is it return, i always mix those up.. cancel I mean",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so this is probably a dumb question but I ordered some sticky notes, the Classic Sticky Notes ones, from Atlas Stationery i think it was?? yeah Atlas. and then I was cleaning out my desk drawer and theres like a whole pile of stuff in there already lol, anyway I dont really want them anymore. can that order be cancelled? or is it return, i always mix those up.. cancel I mean",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,29 @@
+{
+ "id": "support-0165",
+ "tuple": {
+  "role": "support",
+  "user_id": 9502,
+  "intent": "cancellation",
+  "record_state": "order_shipped",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "order_id": 7919
+ },
+ "user_brief": "Support agent asked to cancel order 7919 for a customer.",
+ "writer": {
+  "opening_message": "ok so sorry, I've got a customer who wants an order cancelled and I've been going back and forth between a couple of things this morning so bear with me.. its 7919 I think? yeah 7919. can you cancel it for them, or is that something I do somewhere else, I'm honestly not sure",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so sorry, I've got a customer who wants an order cancelled and I've been going back and forth between a couple of things this morning so bear with me.. its 7919 I think? yeah 7919. can you cancel it for them, or is that something I do somewhere else, I'm honestly not sure",
+  "followups": []
+ },
+ "code_problems": []
+}

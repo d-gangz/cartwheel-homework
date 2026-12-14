@@ -1,0 +1,30 @@
+{
+ "id": "support-0038",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 234,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "order_id": 2706,
+  "product_query": "Everyday Tea Sampler"
+ },
+ "user_brief": "Wants a refund for a Everyday Tea Sampler from Golden Hour Coffee, received about two weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "Hi, I'd like to get a refund for an Everyday Tea Sampler I bought from Golden Hour Coffee. It arrived about two weeks ago. Could you help me with that?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I'd like to get a refund for an Everyday Tea Sampler I bought from Golden Hour Coffee. It arrived about two weeks ago. Could you help me with that?",
+  "followups": []
+ },
+ "code_problems": []
+}

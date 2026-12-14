@@ -1,0 +1,30 @@
+{
+ "id": "support-0072",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 466,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "order_id": 3856,
+  "product_query": "Vintage Atlas"
+ },
+ "user_brief": "Ordered a Vintage Atlas from Northwind Books recently and wants to cancel it. Does not know the order number.",
+ "writer": {
+  "opening_message": "cancel my Vintage Atlas order. the one from Northwind Books, i only just ordered it. cancel it please, i need it cancelled now, dont tell me it cant be done. cancel it",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cancel my Vintage Atlas order. the one from Northwind Books, i only just ordered it. cancel it please, i need it cancelled now, dont tell me it cant be done. cancel it",
+  "followups": []
+ },
+ "code_problems": []
+}

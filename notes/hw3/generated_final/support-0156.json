@@ -1,0 +1,29 @@
+{
+ "id": "support-0156",
+ "tuple": {
+  "role": "support",
+  "user_id": 9503,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "order_id": 6828
+ },
+ "user_brief": "Support agent processing a refund for order 6828 (Compact Webcam, $372.00).",
+ "writer": {
+  "opening_message": "hey need to proces a refund for ordr 6828, the compact webcam $372. can u help me wiht it",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey need to proces a refund for ordr 6828, the compact webcam $372. can u help me wiht it",
+  "followups": []
+ },
+ "code_problems": []
+}

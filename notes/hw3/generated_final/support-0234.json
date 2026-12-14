@@ -1,0 +1,33 @@
+{
+ "id": "support-0234",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 491,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 961
+ },
+ "user_brief": "Asks about order 961, which a friend placed (not their own order); wants it refunded.",
+ "writer": {
+  "opening_message": "order 961 needs to be refunded. can you just get that done, I don't have all day",
+  "followups": [
+   "its my friends order, they placed it not me. but I want 961 refunded, can you sort it now please"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "order 961 needs to be refunded. can you just get that done, I don't have all day",
+  "followups": [
+   "its my friends order, they placed it not me. but I want 961 refunded, can you sort it now please"
+  ]
+ },
+ "code_problems": []
+}

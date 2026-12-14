@@ -58,6 +58,9 @@ def fill(template: str, values: dict[str, str]) -> str:
     return out
 
 
+AVOID = ""  # set by --avoid-openings; empty means no extra rule
+
+
 def brief_values(s: dict) -> dict[str, str]:
     t = s["tuple"]
     n_follow = t["turn_count"] - 1
@@ -77,6 +80,7 @@ def brief_values(s: dict) -> dict[str, str]:
         "turn_count": str(t["turn_count"]),
         "followup_count": str(n_follow),
         "followup_instruction": follow,
+        "avoid_instruction": AVOID,
     }
 
 
@@ -126,6 +130,25 @@ def claude(prompt: str, schema: dict) -> dict:
     return result["structured_output"]
 
 
+WORD_NUMBERS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7",
+                "eight": "8", "nine": "9", "ten": "10", "twice": "2", "double": "2", "a couple": "2", "a week": "1"}
+MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
+          "october", "november", "december"]
+
+
+def brief_numbers(brief: str) -> set[str]:
+    """Numbers the user may write: the brief's digits, the same values in another
+    format ($372.00 -> 372; "two weeks" -> 2; "June 9" -> 6/9 -> 6 and 9)."""
+    low = brief.lower()
+    nums = set(re.findall(r"\d+(?:\.\d+)?", brief))
+    nums |= {n.split(".")[0] for n in nums} | {n.rstrip("0").rstrip(".") for n in nums if "." in n}
+    nums |= {v for w, v in WORD_NUMBERS.items() if re.search(rf"\b{w}\b", low)}
+    for i, m in enumerate(MONTHS, 1):
+        if m in low:
+            nums.add(str(i))
+    return nums
+
+
 def code_checks(s: dict, msgs: dict) -> list[str]:
     """Checks that need no model: count, empty text, numbers not in the brief."""
     problems = []
@@ -135,7 +158,7 @@ def code_checks(s: dict, msgs: dict) -> list[str]:
     texts = [msgs.get("opening_message", ""), *followups]
     if not all(isinstance(x, str) and x.strip() for x in texts):
         problems.append("empty message")
-    allowed = set(re.findall(r"\d+(?:\.\d+)?", s["user_visible"]))
+    allowed = brief_numbers(s["user_visible"])
     for text in texts:
         for num in re.findall(r"\d+(?:\.\d+)?", text):
             if num not in allowed:
@@ -168,7 +191,14 @@ def main() -> int:
     ap.add_argument("--out", default=str(HERE / "generated"))
     ap.add_argument("--workers", type=int, default=WORKERS, help="parallel tuples (default %(default)s)")
     ap.add_argument("--force", action="store_true", help="regenerate tuples that already have a file")
+    ap.add_argument("--avoid-openings", help="'|'-separated openings that are already used too often")
     args = ap.parse_args()
+    global AVOID
+    if args.avoid_openings:  # variety only: the brief, the style and the key do not change
+        listed = ", ".join(f'"{o}"' for o in args.avoid_openings.split("|"))
+        AVOID = (f"7. Other people already start their messages in these ways: {listed}. "
+                 "Do not start the opening message with any of these words. Start it in a different way "
+                 "that still fits this person's style.\n")
 
     plan = json.load(open(args.plan))
     if args.ids:
@@ -178,6 +208,17 @@ def main() -> int:
     reviewer_t = (HERE / "prompts" / "reviewer.md").read_text()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    reused = 0  # a pilot scenario with the same tuple and brief keeps its approved messages
+    for s in plan:
+        src = HERE / "generated" / f"{s.get('from_pilot')}.json"
+        dst = out / f"{s['id']}.json"
+        if s.get("from_pilot") and src.exists() and not dst.exists():
+            g = json.load(open(src))
+            if g["tuple"] == s["tuple"] and g["user_brief"] == s["user_visible"]:
+                dst.write_text(json.dumps({**g, "id": s["id"], "reused_from": s["from_pilot"]}, indent=1))
+                reused += 1
+    if reused:
+        print(f"reused {reused} approved pilot conversations")
     if not args.force:  # resume: keep finished tuples, generate only the rest
         done = [s["id"] for s in plan if (out / f"{s['id']}.json").exists()]
         plan = [s for s in plan if s["id"] not in done]

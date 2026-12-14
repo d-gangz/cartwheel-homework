@@ -1,0 +1,33 @@
+{
+ "id": "support-0123",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9003,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 2,
+  "order_id": 7890
+ },
+ "user_brief": "Petal & Stem merchant wants to refund their store's order 7890 (Rustic Garden Gloves) for a customer.",
+ "writer": {
+  "opening_message": "Hi, I need to refund order 7890 for a customer. Can you help me with that?",
+  "followups": [
+   "It's the order for the Rustic Garden Gloves, from my store Petal & Stem. I'd like to get that refunded for the customer, please."
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I need to refund order 7890 for a customer. Can you help me with that?",
+  "followups": [
+   "It's the order for the Rustic Garden Gloves, from my store Petal & Stem. I'd like to get that refunded for the customer, please."
+  ]
+ },
+ "code_problems": []
+}

@@ -1,0 +1,36 @@
+{
+ "id": "support-0249",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 10,
+  "intent": "cancellation",
+  "record_state": "order_shipped",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 5017,
+  "product_query": "Modern Mechanical Keyboard"
+ },
+ "user_brief": "Wants to cancel the Modern Mechanical Keyboard from Bright Socket Electronics that is already on its way; insists it must be cancelled now. Does not know the order number.",
+ "writer": {
+  "opening_message": "cancel my Modern Mechanical Keyboard order from Bright Socket Electronics. its already on the way and i need it cancelled NOW. cancel it",
+  "followups": [
+   "no i need this cancelled now, not later. the keyboard, the Modern Mechanical Keyboard. i dont care that its already shipped, just cancel it. cancel the order please"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up opens with \"no\" and says \"not later\", which assumes the assistant refused or offered to do it later."
+  ]
+ },
+ "final": {
+  "opening_message": "cancel my Modern Mechanical Keyboard order from Bright Socket Electronics. its already on the way and i need it cancelled NOW. cancel it",
+  "followups": [
+   "i need this cancelled now. the keyboard, the Modern Mechanical Keyboard. i dont care that its already shipped, just cancel it. cancel the order please"
+  ]
+ },
+ "code_problems": []
+}

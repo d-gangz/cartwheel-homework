@@ -1,0 +1,34 @@
+{
+ "id": "support-0077",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 289,
+  "intent": "cancellation",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 5715,
+  "product_query": "Woven Granola"
+ },
+ "user_brief": "Wants to cancel their Woven Granola order from Saltbox Pantry. Does not know the order number.",
+ "writer": {
+  "opening_message": "ugh ok I gotta cancel my Woven Granola order from Saltbox Pantry. like now please",
+  "followups": [
+   "look I just want the granola order cancelled, the Saltbox Pantry one. can you get it done before it goes out??"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ugh ok I gotta cancel my Woven Granola order from Saltbox Pantry. like now please",
+  "followups": [
+   "look I just want the granola order cancelled, the Saltbox Pantry one. can you get it done before it goes out??"
+  ]
+ },
+ "code_problems": []
+}

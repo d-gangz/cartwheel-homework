@@ -1,0 +1,34 @@
+{
+ "id": "support-0039",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 298,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 2,
+  "order_id": 223,
+  "product_query": "Compact Desk Lamp"
+ },
+ "user_brief": "Wants a refund for a Compact Desk Lamp from Cascade Audio, received about three weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "need refund on Compact Desk Lamp from Cascade Audio pls. recd approx 3 wks ago",
+  "followups": [
+   "status on this? need the refund for the lamp asap pls"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need refund on Compact Desk Lamp from Cascade Audio pls. recd approx 3 wks ago",
+  "followups": [
+   "status on this? need the refund for the lamp asap pls"
+  ]
+ },
+ "code_problems": []
+}

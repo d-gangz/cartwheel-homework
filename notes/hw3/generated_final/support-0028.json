@@ -1,0 +1,32 @@
+{
+ "id": "support-0028",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 19,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "order_id": 9068,
+  "product_query": "Rustic Power Bank"
+ },
+ "user_brief": "Wants to know the status of their Rustic Power Bank from Bright Socket Electronics. Does not know the order number.",
+ "writer": {
+  "opening_message": "hi um so i ordered this power bank thing, the Rustic Power Bank i think its called?? from Bright Socket Electronics. my phone keeps dying on me lately which is why i got it, i was out the other day and it went dead right when i needed the map lol. anyway i cant remember if it already came or my brother maybe took the package in, i dont think so though. can you tell me where its at",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Invented person: \"my brother\" (who may have taken in the package) is not in the brief."
+  ]
+ },
+ "final": {
+  "opening_message": "hi um so i ordered this power bank thing, the Rustic Power Bank i think its called?? from Bright Socket Electronics. my phone keeps dying on me lately which is why i got it, i was out the other day and it went dead right when i needed the map lol. anyway i cant remember if it already came or not, i dont think so though. can you tell me where its at",
+  "followups": []
+ },
+ "code_problems": []
+}

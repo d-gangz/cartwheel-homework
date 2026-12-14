@@ -1,0 +1,31 @@
+{
+ "id": "support-0203",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 51,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "product_id": 3
+ },
+ "user_brief": "Saw a $9.75 item from Blue Heron Ceramics with no name and asks what it is.",
+ "writer": {
+  "opening_message": "saw a $9.75 item from Blue Heron Ceramics, no name on it. what is it?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Style: reads as ordinary casual sentences, with little of the clipped work shorthand or abbreviations the brief asks for."
+  ]
+ },
+ "final": {
+  "opening_message": "saw $9.75 item from Blue Heron Ceramics, no name. what is it? pls advise",
+  "followups": []
+ },
+ "code_problems": []
+}

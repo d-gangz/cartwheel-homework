@@ -1,0 +1,28 @@
+{
+ "id": "support-0146",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9012,
+  "intent": "account_change",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1
+ },
+ "user_brief": "Wooden Whale Workshop merchant wants to change the store's display name.",
+ "writer": {
+  "opening_message": "ok how do i change my store name?? the display name, the one showing for Wooden Whale Workshop right now. need it fixed asap",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok how do i change my store name?? the display name, the one showing for Wooden Whale Workshop right now. need it fixed asap",
+  "followups": []
+ },
+ "code_problems": []
+}

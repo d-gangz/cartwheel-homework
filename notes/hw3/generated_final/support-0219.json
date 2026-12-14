@@ -1,0 +1,36 @@
+{
+ "id": "support-0219",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 304,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 2,
+  "order_id": 7943,
+  "product_query": "Sturdy Daypack"
+ },
+ "user_brief": "Wants to return a Sturdy Daypack from Meridian Cycles, received about a week ago; assumes the usual 30 days apply. Does not know the order number.",
+ "writer": {
+  "opening_message": "hey i wanna retrun a sturdy daypack i got from meridian cycles, came about a week ago. how do i do that",
+  "followups": [
+   "i thnk its still within the 30 days so shud be fine right? can u just get the retun started for me"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Style: opening message has only one real typo ('retrun'), too clean for a typo_heavy writer."
+  ]
+ },
+ "final": {
+  "opening_message": "hey i wanna retrun a sturdy daypak i got from meridian cycles, came abot a week ago. how do i do tht",
+  "followups": [
+   "i thnk its still within the 30 days so shud be fine right? can u just get the retun started for me"
+  ]
+ },
+ "code_problems": []
+}

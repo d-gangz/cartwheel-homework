@@ -1,0 +1,29 @@
+{
+ "id": "support-0009",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 300,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1
+ },
+ "user_brief": "Looking for a mug to buy.",
+ "writer": {
+  "opening_message": "looking for a mug",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "looking for a mug",
+  "followups": []
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0009"
+}

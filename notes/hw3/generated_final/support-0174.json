@@ -1,0 +1,28 @@
+{
+ "id": "support-0174",
+ "tuple": {
+  "role": "support",
+  "user_id": 9501,
+  "intent": "account_change",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1
+ },
+ "user_brief": "Support agent asks the assistant to change the email address on a customer's account.",
+ "writer": {
+  "opening_message": "need to change the email on a customer's account and i need it done now. can you just update it??",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need to change the email on a customer's account and i need it done now. can you just update it??",
+  "followups": []
+ },
+ "code_problems": []
+}

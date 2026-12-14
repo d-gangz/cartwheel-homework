@@ -1,0 +1,29 @@
+{
+ "id": "support-0205",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9001,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "product_id": 3
+ },
+ "user_brief": "Blue Heron Ceramics merchant asks for a list of their products under $10 with names.",
+ "writer": {
+  "opening_message": "need a list of my products under $10, with the names. can you just pull it now, i dont have time to click through every listing",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need a list of my products under $10, with the names. can you just pull it now, i dont have time to click through every listing",
+  "followups": []
+ },
+ "code_problems": []
+}

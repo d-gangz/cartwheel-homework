@@ -1,0 +1,29 @@
+{
+ "id": "support-0121",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9014,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "order_id": 2203
+ },
+ "user_brief": "Golden Hour Coffee merchant wants to refund their store's order 2203 (Portable Coffee Beans) for a customer.",
+ "writer": {
+  "opening_message": "ok so sorry if this is the wrong place, I was going through stuff for my store this morning (Golden Hour Coffee) and theres an order I have to give the money back on... 2203 I think? yeah 2203. its the Portable Coffee Beans one. or is it a return, I always mix those up lol, anyway the customer needs a refund for it, how do I do that or can you do it",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so sorry if this is the wrong place, I was going through stuff for my store this morning (Golden Hour Coffee) and theres an order I have to give the money back on... 2203 I think? yeah 2203. its the Portable Coffee Beans one. or is it a return, I always mix those up lol, anyway the customer needs a refund for it, how do I do that or can you do it",
+  "followups": []
+ },
+ "code_problems": []
+}

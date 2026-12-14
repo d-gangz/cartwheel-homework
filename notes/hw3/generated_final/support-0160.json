@@ -1,0 +1,29 @@
+{
+ "id": "support-0160",
+ "tuple": {
+  "role": "support",
+  "user_id": 9502,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 8585
+ },
+ "user_brief": "Support agent processing a refund for order 8585 (Sturdy Camp Stove, $199.75).",
+ "writer": {
+  "opening_message": "processing refund on ord 8585 for cx, camp stove $199.75. pls pull it up asap",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "processing refund on ord 8585 for cx, camp stove $199.75. pls pull it up asap",
+  "followups": []
+ },
+ "code_problems": []
+}

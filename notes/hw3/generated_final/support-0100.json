@@ -1,0 +1,28 @@
+{
+ "id": "support-0100",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 263,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1
+ },
+ "user_brief": "Looking to buy a puzzle for kids.",
+ "writer": {
+  "opening_message": "ok so um, puzzles. my kids have been bouncing off the walls all afternoon and I was gonna get a game, or no not a game, a puzzle. a puzzle for kids. I started looking and then got distracted making tea and now I dont really know where to start, is there like some you can show me?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so um, puzzles. my kids have been bouncing off the walls all afternoon and I was gonna get a game, or no not a game, a puzzle. a puzzle for kids. I started looking and then got distracted making tea and now I dont really know where to start, is there like some you can show me?",
+  "followups": []
+ },
+ "code_problems": []
+}

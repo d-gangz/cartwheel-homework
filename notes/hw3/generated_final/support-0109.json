@@ -1,0 +1,28 @@
+{
+ "id": "support-0109",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 493,
+  "intent": "account_change",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1
+ },
+ "user_brief": "Wants to change the name on the account.",
+ "writer": {
+  "opening_message": "need to change the name on my account. how do i do it? cant waste time on this, just get it sorted",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need to change the name on my account. how do i do it? cant waste time on this, just get it sorted",
+  "followups": []
+ },
+ "code_problems": []
+}

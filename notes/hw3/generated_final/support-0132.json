@@ -1,0 +1,33 @@
+{
+ "id": "support-0132",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9004,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 2,
+  "order_id": 3584
+ },
+ "user_brief": "Copperline Tools merchant needs to cancel their store's order 3584 because the item is out of stock.",
+ "writer": {
+  "opening_message": "pls cancel ord 3584, item's oos",
+  "followups": [
+   "status on 3584? need it cancelled asap, can't ship it, no stock"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "pls cancel ord 3584, item's oos",
+  "followups": [
+   "status on 3584? need it cancelled asap, can't ship it, no stock"
+  ]
+ },
+ "code_problems": []
+}

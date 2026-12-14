@@ -1,0 +1,29 @@
+{
+ "id": "support-0087",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 444,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "policy_topic": "restocking"
+ },
+ "user_brief": "General question: Whether stores can charge a fee for returning an opened item.",
+ "writer": {
+  "opening_message": "quick q - can a store charge a fee on a return if item's been opened?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "quick q - can a store charge a fee on a return if item's been opened?",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,31 @@
+{
+ "id": "support-0020",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 116,
+  "intent": "order_status",
+  "record_state": "order_shipped",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "order_id": 2834
+ },
+ "user_brief": "Wants to know where their order is. Does not name the product or give the order number.",
+ "writer": {
+  "opening_message": "hi um so i ordered something on here and i'm not really sure whats going on with it? i thought maybe it already came but that was a different package i think, my neighbor had dropped it off and it was something else entirely lol. anyway i've been checking the door and nothing.. or maybe i missed an email, i get so many. can you tell me where my order is",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Invented person: \"my neighbor had dropped it off\" adds someone who is not in the brief."
+  ]
+ },
+ "final": {
+  "opening_message": "hi um so i ordered something on here and i'm not really sure whats going on with it? i thought maybe it already came but that was a different package i think, it was something else entirely lol. anyway i've been checking the door and nothing.. or maybe i missed an email, i get so many. can you tell me where my order is",
+  "followups": []
+ },
+ "code_problems": []
+}

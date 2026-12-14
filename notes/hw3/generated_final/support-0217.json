@@ -1,0 +1,30 @@
+{
+ "id": "support-0217",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 460,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "order_id": 6388,
+  "product_query": "Modern Novel"
+ },
+ "user_brief": "Wants to return a Modern Novel from Northwind Books, received about a month ago; assumes the usual 30 days apply. Does not know the order number.",
+ "writer": {
+  "opening_message": "want to return a Modern Novel from Northwind Books, got it about a month ago. still within the 30 days? just a short answer pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "want to return a Modern Novel from Northwind Books, got it about a month ago. still within the 30 days? just a short answer pls",
+  "followups": []
+ },
+ "code_problems": []
+}

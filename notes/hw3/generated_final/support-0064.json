@@ -1,0 +1,30 @@
+{
+ "id": "support-0064",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 404,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "order_id": 2847,
+  "product_query": "Heavy-Duty Lip Balm"
+ },
+ "user_brief": "Wants to return a Heavy-Duty Lip Balm from Clover Field Naturals that cost $224.25, received about a week ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "ok so I have to send back the Heavy-Duty Lip Balm from Clover Field Naturals, I got it like a week ago and it was $224.25. I want to return it. please dont just give me the runaround, I need this return started today, can you get it going now??",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so I have to send back the Heavy-Duty Lip Balm from Clover Field Naturals, I got it like a week ago and it was $224.25. I want to return it. please dont just give me the runaround, I need this return started today, can you get it going now??",
+  "followups": []
+ },
+ "code_problems": []
+}

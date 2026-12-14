@@ -1,0 +1,30 @@
+{
+ "id": "support-0026",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 244,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 3438,
+  "product_query": "Signature Building Blocks"
+ },
+ "user_brief": "Wants to know the status of their Signature Building Blocks from Little Fox Toys. Does not know the order number.",
+ "writer": {
+  "opening_message": "wheres my Signature Building Blocks from Little Fox Toys",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "wheres my Signature Building Blocks from Little Fox Toys",
+  "followups": []
+ },
+ "code_problems": []
+}

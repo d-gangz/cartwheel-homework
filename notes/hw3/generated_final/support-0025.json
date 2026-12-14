@@ -1,0 +1,30 @@
+{
+ "id": "support-0025",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 183,
+  "intent": "order_status",
+  "record_state": "order_past_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "order_id": 1802,
+  "product_query": "Handmade Garden Gloves"
+ },
+ "user_brief": "Wants to know the status of their Handmade Garden Gloves from Petal & Stem. Does not know the order number.",
+ "writer": {
+  "opening_message": "where's my Handmade Garden Gloves order from Petal & Stem? just the status, short answer pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "where's my Handmade Garden Gloves order from Petal & Stem? just the status, short answer pls",
+  "followups": []
+ },
+ "code_problems": []
+}

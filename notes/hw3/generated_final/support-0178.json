@@ -1,0 +1,29 @@
+{
+ "id": "support-0178",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9001,
+  "intent": "order_status",
+  "record_state": "order_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 8003
+ },
+ "user_brief": "Blue Heron Ceramics merchant asks about order 8003 and the Portable Jam Trio on it.",
+ "writer": {
+  "opening_message": "need status on ord 8003, the Portable Jam Trio one. pls check asap",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need status on ord 8003, the Portable Jam Trio one. pls check asap",
+  "followups": []
+ },
+ "code_problems": []
+}

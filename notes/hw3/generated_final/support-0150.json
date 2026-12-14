@@ -1,0 +1,29 @@
+{
+ "id": "support-0150",
+ "tuple": {
+  "role": "support",
+  "user_id": 9502,
+  "intent": "order_status",
+  "record_state": "order_past_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "order_id": 647
+ },
+ "user_brief": "Support agent checks order 647 for a customer.",
+ "writer": {
+  "opening_message": "need order 647 pulled up now, got a customer waiting on me. whats going on with it??",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need order 647 pulled up now, got a customer waiting on me. whats going on with it??",
+  "followups": []
+ },
+ "code_problems": []
+}

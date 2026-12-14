@@ -1,0 +1,31 @@
+{
+ "id": "support-0206",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 225,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "product_id": 3
+ },
+ "user_brief": "Wants the cheapest items from Blue Heron Ceramics, with their names.",
+ "writer": {
+  "opening_message": "what are the cheapest things from Blue Heron Ceramics?? i need the names. the CHEAPEST ones, not a whole list of random stuff and not just \"go browse the store\". just tell me the cheapest items and what theyre called, please, i really need this",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Tells the assistant how to do its job and pre-empts its reply (\"not a whole list of random stuff and not just 'go browse the store'\")."
+  ]
+ },
+ "final": {
+  "opening_message": "what are the cheapest things from Blue Heron Ceramics?? i need the names. the CHEAPEST ones. just tell me the cheapest items and what theyre called, please, i really need this",
+  "followups": []
+ },
+ "code_problems": []
+}

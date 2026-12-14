@@ -1,0 +1,29 @@
+{
+ "id": "support-0167",
+ "tuple": {
+  "role": "support",
+  "user_id": 9504,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "policy_topic": "refund_timing"
+ },
+ "user_brief": "Support agent double-checks how many days a refund takes before replying to a customer.",
+ "writer": {
+  "opening_message": "Hi, I'm about to reply to a customer about a refund and want to double-check something first. How many days does a refund take?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I'm about to reply to a customer about a refund and want to double-check something first. How many days does a refund take?",
+  "followups": []
+ },
+ "code_problems": []
+}

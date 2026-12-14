@@ -1,0 +1,29 @@
+{
+ "id": "support-0138",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9016,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "policy_topic": "payouts"
+ },
+ "user_brief": "Harbor Knits merchant asks when payouts happen and how long they take.",
+ "writer": {
+  "opening_message": "when do payouts actually go out?? and how long till the money shows up, need to know asap",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "when do payouts actually go out?? and how long till the money shows up, need to know asap",
+  "followups": []
+ },
+ "code_problems": []
+}

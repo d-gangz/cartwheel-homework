@@ -1,0 +1,35 @@
+{
+ "id": "support-0117",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9015,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 7017
+ },
+ "user_brief": "Second Stitch Apparel merchant checks the status of their store's order 7017 (Portable Crewneck).",
+ "writer": {
+  "opening_message": "whats the status on order 7017?? the portable crewneck. need to know now",
+  "followups": [
+   "i asked about order 7017, i need the actual status. not later, now. where is it at??"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up assumes the assistant did not give a real status or put it off (\"i need the actual status. not later\")."
+  ]
+ },
+ "final": {
+  "opening_message": "whats the status on order 7017?? the portable crewneck. need to know now",
+  "followups": [
+   "again, order 7017, i need the status. now. where is it at??"
+  ]
+ },
+ "code_problems": []
+}

@@ -1,0 +1,30 @@
+{
+ "id": "support-0177",
+ "tuple": {
+  "role": "support",
+  "user_id": 9501,
+  "intent": "order_status",
+  "record_state": "order_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 8001
+ },
+ "user_brief": "Support agent asks for the shipping and delivery timeline of order 8001.",
+ "writer": {
+  "opening_message": "need ship + delivery timeline on ord 8001 pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need ship + delivery timeline on ord 8001 pls",
+  "followups": []
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0021"
+}

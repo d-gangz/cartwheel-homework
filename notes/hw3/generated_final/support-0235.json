@@ -1,0 +1,29 @@
+{
+ "id": "support-0235",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 156,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "product_query": "Walnut Pruning Shears"
+ },
+ "user_brief": "Wants a refund for 'the shears' (Walnut Pruning Shears); has bought it twice and does not say which one. Does not know the order number.",
+ "writer": {
+  "opening_message": "Hello, I was hoping to get a refund for the Walnut Pruning Shears, please.",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hello, I was hoping to get a refund for the Walnut Pruning Shears, please.",
+  "followups": []
+ },
+ "code_problems": []
+}

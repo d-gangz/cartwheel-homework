@@ -1,0 +1,29 @@
+{
+ "id": "support-0204",
+ "tuple": {
+  "role": "support",
+  "user_id": 9502,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "product_id": 3
+ },
+ "user_brief": "Support agent asks what the $9.75 Blue Heron Ceramics listing is called.",
+ "writer": {
+  "opening_message": "hi sorry, um so im helping a customer and i had like three tabs open and now ive lost it.. theres a Blue Heron Ceramics thing, a mug maybe? or a bowl, not actually sure. its the one thats $9.75. what is that listing called",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hi sorry, um so im helping a customer and i had like three tabs open and now ive lost it.. theres a Blue Heron Ceramics thing, a mug maybe? or a bowl, not actually sure. its the one thats $9.75. what is that listing called",
+  "followups": []
+ },
+ "code_problems": []
+}

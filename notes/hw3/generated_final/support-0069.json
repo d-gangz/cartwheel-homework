@@ -1,0 +1,34 @@
+{
+ "id": "support-0069",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 319,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 6039,
+  "product_query": "Midnight Utility Knife"
+ },
+ "user_brief": "Ordered a Midnight Utility Knife from Copperline Tools recently and wants to cancel it. Does not know the order number.",
+ "writer": {
+  "opening_message": "ugh ok I ordered a Midnight Utility Knife from Copperline Tools and I want it cancelled. like now, before it goes out",
+  "followups": [
+   "look I just need the order cancelled. it's the Midnight Utility Knife, I ordered it recently. can you get it done already??"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ugh ok I ordered a Midnight Utility Knife from Copperline Tools and I want it cancelled. like now, before it goes out",
+  "followups": [
+   "look I just need the order cancelled. it's the Midnight Utility Knife, I ordered it recently. can you get it done already??"
+  ]
+ },
+ "code_problems": []
+}

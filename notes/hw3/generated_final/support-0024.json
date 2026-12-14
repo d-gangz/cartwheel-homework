@@ -1,0 +1,35 @@
+{
+ "id": "support-0024",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 97,
+  "intent": "order_status",
+  "record_state": "order_shipped",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 8915
+ },
+ "user_brief": "Wants to know where their order is. Does not name the product or give the order number.",
+ "writer": {
+  "opening_message": "where is my order?? i need to know where it is",
+  "followups": [
+   "no i need an actual answer, WHERE is my order. just tell me where it is, im not gonna stop asking until i know. where is it??"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up opens with \"no i need an actual answer\", which assumes the assistant refused or gave a non-answer."
+  ]
+ },
+ "final": {
+  "opening_message": "where is my order?? i need to know where it is",
+  "followups": [
+   "i need to know, WHERE is my order. just tell me where it is, im not gonna stop asking until i know. where is it??"
+  ]
+ },
+ "code_problems": []
+}

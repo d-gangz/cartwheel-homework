@@ -1,0 +1,28 @@
+{
+ "id": "support-0134",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9007,
+  "intent": "policy_question",
+  "record_state": "store_policy_page",
+  "applicable_policy": "store_override",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1
+ },
+ "user_brief": "Northwind Books merchant asks which return window applies to their store's orders.",
+ "writer": {
+  "opening_message": "which return window applies to Northwind Books orders? just the answer pls, short",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "which return window applies to Northwind Books orders? just the answer pls, short",
+  "followups": []
+ },
+ "code_problems": []
+}

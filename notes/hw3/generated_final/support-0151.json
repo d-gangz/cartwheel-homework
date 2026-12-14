@@ -1,0 +1,33 @@
+{
+ "id": "support-0151",
+ "tuple": {
+  "role": "support",
+  "user_id": 9503,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 2,
+  "order_id": 2586
+ },
+ "user_brief": "Support agent checks order 2586 for a customer.",
+ "writer": {
+  "opening_message": "Hello, can you check order 2586 for me? I'm helping a customer with it.",
+  "followups": [
+   "Just to be clear, it's order 2586. Could you tell me what you can see on it so I can update the customer?"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hello, can you check order 2586 for me? I'm helping a customer with it.",
+  "followups": [
+   "Just to be clear, it's order 2586. Could you tell me what you can see on it so I can update the customer?"
+  ]
+ },
+ "code_problems": []
+}

@@ -1,0 +1,29 @@
+{
+ "id": "support-0091",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 204,
+  "intent": "policy_question",
+  "record_state": "store_policy_page",
+  "applicable_policy": "store_override",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "store_id": 10
+ },
+ "user_brief": "Thinking of buying from Meridian Cycles and wants to know that store's return window.",
+ "writer": {
+  "opening_message": "hey im thinkin of buyin from meridian cycles, whats there retrun window? wanna know befor i order",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey im thinkin of buyin from meridian cycles, whats there retrun window? wanna know befor i order",
+  "followups": []
+ },
+ "code_problems": []
+}

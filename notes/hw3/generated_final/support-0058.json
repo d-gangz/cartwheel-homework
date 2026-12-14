@@ -1,0 +1,30 @@
+{
+ "id": "support-0058",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 476,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 906,
+  "product_query": "Classic Wool Socks"
+ },
+ "user_brief": "Wants to return a Classic Wool Socks from Second Stitch Apparel that cost $180.25, received about a week ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "need to return wool socks from Second Stitch Apparel, got them like a week ago",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need to return wool socks from Second Stitch Apparel, got them like a week ago",
+  "followups": []
+ },
+ "code_problems": []
+}

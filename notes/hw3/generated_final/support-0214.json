@@ -1,0 +1,34 @@
+{
+ "id": "support-0214",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 354,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 2,
+  "order_id": 908,
+  "product_query": "Heavy-Duty Dry Bag"
+ },
+ "user_brief": "Wants to return a Heavy-Duty Dry Bag from Meridian Cycles, received about a month ago; assumes the usual 30 days apply. Does not know the order number.",
+ "writer": {
+  "opening_message": "Hello, I'd like some help returning a Heavy-Duty Dry Bag that I bought from Meridian Cycles. I received it about a month ago.",
+  "followups": [
+   "I assumed the usual 30 days would apply to it. Could you let me know whether I can still send it back?"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hello, I'd like some help returning a Heavy-Duty Dry Bag that I bought from Meridian Cycles. I received it about a month ago.",
+  "followups": [
+   "I assumed the usual 30 days would apply to it. Could you let me know whether I can still send it back?"
+  ]
+ },
+ "code_problems": []
+}

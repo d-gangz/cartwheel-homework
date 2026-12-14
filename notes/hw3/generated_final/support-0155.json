@@ -1,0 +1,29 @@
+{
+ "id": "support-0155",
+ "tuple": {
+  "role": "support",
+  "user_id": 9502,
+  "intent": "order_status",
+  "record_state": "order_past_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 8105
+ },
+ "user_brief": "Support agent checks order 8105 for a customer.",
+ "writer": {
+  "opening_message": "check order 8105 for customer",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "check order 8105 for customer",
+  "followups": []
+ },
+ "code_problems": []
+}

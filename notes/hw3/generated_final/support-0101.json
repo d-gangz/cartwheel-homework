@@ -1,0 +1,28 @@
+{
+ "id": "support-0101",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 266,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1
+ },
+ "user_brief": "Looking to buy a yoga mat.",
+ "writer": {
+  "opening_message": "need a yoga mat and im tired of scrolling through this site. can you just show me some good ones??",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need a yoga mat and im tired of scrolling through this site. can you just show me some good ones??",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,29 @@
+{
+ "id": "support-0173",
+ "tuple": {
+  "role": "support",
+  "user_id": 9505,
+  "intent": "dispute",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "order_id": 7808
+ },
+ "user_brief": "Support agent reports that the customer on order 7808 disputes the charge.",
+ "writer": {
+  "opening_message": "ok so sorry, i've got a customer and its about order 7808, they're disputing the charge?? or saying they dispute it, i think thats the same thing. ive had like a million tabs open all morning so bear with me. not totally sure what i'm supposed to do with this one, can you help me figure it out",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so sorry, i've got a customer and its about order 7808, they're disputing the charge?? or saying they dispute it, i think thats the same thing. ive had like a million tabs open all morning so bear with me. not totally sure what i'm supposed to do with this one, can you help me figure it out",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,34 @@
+{
+ "id": "support-0071",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 26,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 2,
+  "order_id": 180,
+  "product_query": "Everyday Olive Oil"
+ },
+ "user_brief": "Ordered a Everyday Olive Oil from Golden Hour Coffee recently and wants to cancel it. Does not know the order number.",
+ "writer": {
+  "opening_message": "need to cancel ord - Everyday Olive Oil from Golden Hour Coffee, placed recently. pls cancel asap",
+  "followups": [
+   "status on the cancel? it's the Everyday Olive Oil ord, Golden Hour Coffee. need it cxl'd pls"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need to cancel ord - Everyday Olive Oil from Golden Hour Coffee, placed recently. pls cancel asap",
+  "followups": [
+   "status on the cancel? it's the Everyday Olive Oil ord, Golden Hour Coffee. need it cxl'd pls"
+  ]
+ },
+ "code_problems": []
+}

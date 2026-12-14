@@ -1,0 +1,29 @@
+{
+ "id": "support-0090",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 252,
+  "intent": "policy_question",
+  "record_state": "store_policy_page",
+  "applicable_policy": "store_override",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "store_id": 7
+ },
+ "user_brief": "Thinking of buying from Northwind Books and wants to know that store's return window.",
+ "writer": {
+  "opening_message": "return window for northwind books?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "return window for northwind books?",
+  "followups": []
+ },
+ "code_problems": []
+}

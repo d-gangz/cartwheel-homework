@@ -1,0 +1,36 @@
+{
+ "id": "support-0158",
+ "tuple": {
+  "role": "support",
+  "user_id": 9505,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 5030
+ },
+ "user_brief": "Support agent processing a refund for order 5030 (Rustic Puzzle, $155.75).",
+ "writer": {
+  "opening_message": "need to refund order 5030, the rustic puzzle. $155.75. can you just get this done, i've got a customer waiting",
+  "followups": [
+   "order 5030, full $155.75. i really dont have time to go back and forth on this, whats the holdup on getting the refund through??"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up assumes the refund has not gone through and that there has been back-and-forth ('whats the holdup').",
+   "Follow-up adds 'full' refund, which the brief does not state."
+  ]
+ },
+ "final": {
+  "opening_message": "need to refund order 5030, the rustic puzzle. $155.75. can you just get this done, i've got a customer waiting",
+  "followups": [
+   "order 5030, $155.75 refund. i really dont have time to mess around with this, need it sorted now"
+  ]
+ },
+ "code_problems": []
+}

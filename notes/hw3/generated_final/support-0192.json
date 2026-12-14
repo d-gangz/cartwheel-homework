@@ -1,0 +1,33 @@
+{
+ "id": "support-0192",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9016,
+  "intent": "order_status",
+  "record_state": "order_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 2,
+  "order_id": 8001
+ },
+ "user_brief": "Harbor Knits merchant asks for the delivery date of their store's order 8001.",
+ "writer": {
+  "opening_message": "when was order 8001 delivered? just the date pls",
+  "followups": [
+   "just need the delivery date for 8001, short answer is fine"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "when was order 8001 delivered? just the date pls",
+  "followups": [
+   "just need the delivery date for 8001, short answer is fine"
+  ]
+ },
+ "code_problems": []
+}

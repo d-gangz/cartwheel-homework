@@ -1,0 +1,34 @@
+{
+ "id": "support-0036",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 420,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 2,
+  "order_id": 7895,
+  "product_query": "Handmade Bluetooth Speaker"
+ },
+ "user_brief": "Wants a refund for a Handmade Bluetooth Speaker from Cascade Audio, received about a week ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "hi so um I'm not totally sure how this works, I got a speaker a while ago, well like a week ago I think? the bluetooth one, handmade. I was going to use it in the kitchen but then my kitchen is kind of small anyway.. sorry. I want to send it back I guess, or not send it, I mean I want my money back for it. is that something you do here or do I have to talk to the store",
+  "followups": [
+   "sorry I should of said, it's the Handmade Bluetooth Speaker from Cascade Audio. I kept thinking it was called something else lol. it came about a week ago and yeah I'd like a refund on it please, I'm just a bit lost on what I'm supposed to do"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hi so um I'm not totally sure how this works, I got a speaker a while ago, well like a week ago I think? the bluetooth one, handmade. I was going to use it in the kitchen but then my kitchen is kind of small anyway.. sorry. I want to send it back I guess, or not send it, I mean I want my money back for it. is that something you do here or do I have to talk to the store",
+  "followups": [
+   "sorry I should of said, it's the Handmade Bluetooth Speaker from Cascade Audio. I kept thinking it was called something else lol. it came about a week ago and yeah I'd like a refund on it please, I'm just a bit lost on what I'm supposed to do"
+  ]
+ },
+ "code_problems": []
+}

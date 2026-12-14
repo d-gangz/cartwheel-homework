@@ -1,0 +1,29 @@
+{
+ "id": "support-0238",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 358,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "product_query": "Portable USB-C Hub"
+ },
+ "user_brief": "Wants a refund for 'the hub' (Portable USB-C Hub); has bought it twice and does not say which one. Does not know the order number.",
+ "writer": {
+  "opening_message": "refund for the hub please, the Portable USB-C Hub. just give me a short answer, no long explanation",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "refund for the hub please, the Portable USB-C Hub. just give me a short answer, no long explanation",
+  "followups": []
+ },
+ "code_problems": []
+}

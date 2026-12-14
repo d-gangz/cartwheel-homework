@@ -1,0 +1,33 @@
+{
+ "id": "support-0164",
+ "tuple": {
+  "role": "support",
+  "user_id": 9501,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 2,
+  "order_id": 5473
+ },
+ "user_brief": "Support agent asked to cancel order 5473 for a customer.",
+ "writer": {
+  "opening_message": "cn you cancle order 5473 for a custmer pls",
+  "followups": [
+   "its order 5473, custmer wants it canceld. can u let me knwo where thats at"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cn you cancle order 5473 for a custmer pls",
+  "followups": [
+   "its order 5473, custmer wants it canceld. can u let me knwo where thats at"
+  ]
+ },
+ "code_problems": []
+}

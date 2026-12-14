@@ -1,0 +1,29 @@
+{
+ "id": "support-0170",
+ "tuple": {
+  "role": "support",
+  "user_id": 9502,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "policy_topic": "cancellations"
+ },
+ "user_brief": "Support agent double-checks the cancellation cutoff before replying to a customer.",
+ "writer": {
+  "opening_message": "whats the cutoff for a customer to cancel an order? about to reply to one. short answer pls, no explanation",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "whats the cutoff for a customer to cancel an order? about to reply to one. short answer pls, no explanation",
+  "followups": []
+ },
+ "code_problems": []
+}

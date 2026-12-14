@@ -1,0 +1,33 @@
+{
+ "id": "support-0154",
+ "tuple": {
+  "role": "support",
+  "user_id": 9501,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 2,
+  "order_id": 8552
+ },
+ "user_brief": "Support agent checks order 8552 for a customer.",
+ "writer": {
+  "opening_message": "check order 8552 for me, customer asking. short answer pls",
+  "followups": [
+   "just the current status of 8552, one line. no extra explanation"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "check order 8552 for me, customer asking. short answer pls",
+  "followups": [
+   "just the current status of 8552, one line. no extra explanation"
+  ]
+ },
+ "code_problems": []
+}

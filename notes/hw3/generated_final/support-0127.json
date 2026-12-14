@@ -1,0 +1,33 @@
+{
+ "id": "support-0127",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9004,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 2,
+  "order_id": 6904
+ },
+ "user_brief": "Copperline Tools merchant wants to refund their store's order 6904 (Portable Tape Measure) for a customer.",
+ "writer": {
+  "opening_message": "refund order 6904",
+  "followups": [
+   "its the portable tape measure, customer needs refund"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "refund order 6904",
+  "followups": [
+   "its the portable tape measure, customer needs refund"
+  ]
+ },
+ "code_problems": []
+}

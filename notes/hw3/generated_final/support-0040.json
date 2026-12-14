@@ -1,0 +1,30 @@
+{
+ "id": "support-0040",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 270,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "order_id": 8231,
+  "product_query": "Signature Building Blocks"
+ },
+ "user_brief": "Wants a refund for a Signature Building Blocks from Little Fox Toys, received about a week ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "I want a refund for the Signature Building Blocks I got from Little Fox Toys. It came about a week ago and I want my money back. Refund please, can you sort it now? I'm not going to be fobbed off on this, I want the refund.",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "I want a refund for the Signature Building Blocks I got from Little Fox Toys. It came about a week ago and I want my money back. Refund please, can you sort it now? I'm not going to be fobbed off on this, I want the refund.",
+  "followups": []
+ },
+ "code_problems": []
+}

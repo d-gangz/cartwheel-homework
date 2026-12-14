@@ -1,0 +1,29 @@
+{
+ "id": "support-0152",
+ "tuple": {
+  "role": "support",
+  "user_id": 9504,
+  "intent": "order_status",
+  "record_state": "order_shipped",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 9748
+ },
+ "user_brief": "Support agent checks order 9748 for a customer.",
+ "writer": {
+  "opening_message": "checking ord 9748 for cx, can u pull it up pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "checking ord 9748 for cx, can u pull it up pls",
+  "followups": []
+ },
+ "code_problems": []
+}

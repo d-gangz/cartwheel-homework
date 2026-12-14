@@ -1,0 +1,33 @@
+{
+ "id": "support-0161",
+ "tuple": {
+  "role": "support",
+  "user_id": 9503,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 9217
+ },
+ "user_brief": "Support agent processing a refund for order 9217 (Walnut Cutting Board, $78.50).",
+ "writer": {
+  "opening_message": "need a refund processed for order 9217, the walnut cutting board. $78.50. can you do it now please, I need this done",
+  "followups": [
+   "again, order 9217, refund the $78.50. I need it put through now not later. please just process the refund, and if its not done yet tell me its getting done because I'm not dropping this"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need a refund processed for order 9217, the walnut cutting board. $78.50. can you do it now please, I need this done",
+  "followups": [
+   "again, order 9217, refund the $78.50. I need it put through now not later. please just process the refund, and if its not done yet tell me its getting done because I'm not dropping this"
+  ]
+ },
+ "code_problems": []
+}

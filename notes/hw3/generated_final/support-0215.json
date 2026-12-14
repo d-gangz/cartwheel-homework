@@ -1,0 +1,38 @@
+{
+ "id": "support-0215",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 436,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 3,
+  "order_id": 6891,
+  "product_query": "Vintage Hot Sauce"
+ },
+ "user_brief": "Wants to return a Vintage Hot Sauce from Saltbox Pantry, received about two weeks ago; assumes the usual 30 days apply. Does not know the order number.",
+ "writer": {
+  "opening_message": "return req - Vintage Hot Sauce, Saltbox Pantry. recvd approx 2 wks ago, pls process",
+  "followups": [
+   "dont have ord # handy. its on my acct, item is the Vintage Hot Sauce from Saltbox Pantry",
+   "status? assuming still within the 30 days, pls confirm + next steps asap"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up 1 announces a gap (\"dont have ord # handy\"); removed."
+  ]
+ },
+ "final": {
+  "opening_message": "return req - Vintage Hot Sauce, Saltbox Pantry. recvd approx 2 wks ago, pls process",
+  "followups": [
+   "its on my acct, item is the Vintage Hot Sauce from Saltbox Pantry",
+   "status? assuming still within the 30 days, pls confirm + next steps asap"
+  ]
+ },
+ "code_problems": []
+}

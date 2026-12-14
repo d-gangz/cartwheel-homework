@@ -1,0 +1,28 @@
+{
+ "id": "support-0095",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 433,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1
+ },
+ "user_brief": "Looking to buy a gift under $30.",
+ "writer": {
+  "opening_message": "need gift under $30, any recs? pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need gift under $30, any recs? pls",
+  "followups": []
+ },
+ "code_problems": []
+}

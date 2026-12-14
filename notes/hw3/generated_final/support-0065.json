@@ -1,0 +1,30 @@
+{
+ "id": "support-0065",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 326,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "order_id": 2838,
+  "product_query": "Sturdy Field Guide"
+ },
+ "user_brief": "Wants to return a Sturdy Field Guide from Paper Lantern Press that cost $156.75, received about a week ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "need to return a Sturdy Field Guide from Paper Lantern Press, $156.75, got it about a week ago. can i? short answer pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need to return a Sturdy Field Guide from Paper Lantern Press, $156.75, got it about a week ago. can i? short answer pls",
+  "followups": []
+ },
+ "code_problems": []
+}

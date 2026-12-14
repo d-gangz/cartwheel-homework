@@ -1,0 +1,30 @@
+{
+ "id": "support-0078",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 107,
+  "intent": "cancellation",
+  "record_state": "order_shipped",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "order_id": 7714,
+  "product_query": "Sturdy Trekking Poles"
+ },
+ "user_brief": "Wants to cancel their Sturdy Trekking Poles order from Meridian Cycles. Does not know the order number.",
+ "writer": {
+  "opening_message": "Hello, I'd like to cancel my order for the Sturdy Trekking Poles from Meridian Cycles, please.",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hello, I'd like to cancel my order for the Sturdy Trekking Poles from Meridian Cycles, please.",
+  "followups": []
+ },
+ "code_problems": []
+}

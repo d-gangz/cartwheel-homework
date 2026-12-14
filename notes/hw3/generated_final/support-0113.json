@@ -1,0 +1,33 @@
+{
+ "id": "support-0113",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9016,
+  "intent": "order_status",
+  "record_state": "order_past_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 2,
+  "order_id": 9900
+ },
+ "user_brief": "Harbor Knits merchant checks the status of their store's order 9900 (Portable Scarf).",
+ "writer": {
+  "opening_message": "ok so um, I was going through my orders this morning with my coffee and got kinda turned around.. theres one for the Portable Scarf, 9900 I think? or is that the right one, yeah 9900. can you tell me where its at, like the status of it",
+  "followups": [
+   "sorry I might of made that confusing, I had a bunch of stuff open. its order 9900 on my store, Harbor Knits, the Portable Scarf one. I just wanna know what the status is on it right now"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so um, I was going through my orders this morning with my coffee and got kinda turned around.. theres one for the Portable Scarf, 9900 I think? or is that the right one, yeah 9900. can you tell me where its at, like the status of it",
+  "followups": [
+   "sorry I might of made that confusing, I had a bunch of stuff open. its order 9900 on my store, Harbor Knits, the Portable Scarf one. I just wanna know what the status is on it right now"
+  ]
+ },
+ "code_problems": []
+}

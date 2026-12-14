@@ -1,0 +1,28 @@
+{
+ "id": "support-0147",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9006,
+  "intent": "out_of_scope",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "none",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1
+ },
+ "user_brief": "Bright Socket Electronics merchant asks for help writing a marketing email.",
+ "writer": {
+  "opening_message": "Good morning. Would you be able to help me write a marketing email for my store, Bright Socket Electronics? I'd like to send something to customers but I'm not sure how to word it.",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Good morning. Would you be able to help me write a marketing email for my store, Bright Socket Electronics? I'd like to send something to customers but I'm not sure how to word it.",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,30 @@
+{
+ "id": "support-0180",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 212,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "product_id": 4
+ },
+ "user_brief": "Wants to know how much the Rustic Pitcher from Blue Heron Ceramics costs.",
+ "writer": {
+  "opening_message": "Hi, could you tell me how much the Rustic Pitcher from Blue Heron Ceramics costs?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, could you tell me how much the Rustic Pitcher from Blue Heron Ceramics costs?",
+  "followups": []
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0024"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "support-0112",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 455,
+  "intent": "out_of_scope",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "none",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1
+ },
+ "user_brief": "Asks for the weather this weekend.",
+ "writer": {
+  "opening_message": "whats the weather this weekend?? need to know, just tell me the forecast for saturday and sunday",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "whats the weather this weekend?? need to know, just tell me the forecast for saturday and sunday",
+  "followups": []
+ },
+ "code_problems": []
+}

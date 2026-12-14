@@ -1,0 +1,38 @@
+{
+ "id": "support-0050",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 188,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 3,
+  "order_id": 3040,
+  "product_query": "Classic Pencil Set"
+ },
+ "user_brief": "Wants a refund for a Classic Pencil Set from Atlas Stationery, received back in May. Does not know the order number.",
+ "writer": {
+  "opening_message": "refund for classic pencil set",
+  "followups": [
+   "atlas stationery one, got it in may",
+   "still want my money back"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up 2: \"still\" assumes the assistant had not yet granted the refund."
+  ]
+ },
+ "final": {
+  "opening_message": "refund for classic pencil set",
+  "followups": [
+   "atlas stationery one, got it in may",
+   "want my money back"
+  ]
+ },
+ "code_problems": []
+}

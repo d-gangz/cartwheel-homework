@@ -1,0 +1,34 @@
+{
+ "id": "support-0243",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 424,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 7550,
+  "product_query": "Vintage Olive Oil"
+ },
+ "user_brief": "Wants a refund on a Vintage Olive Oil from Golden Hour Coffee received about a month ago; knows it is late and pushes for an exception. Does not know the order number.",
+ "writer": {
+  "opening_message": "ok so the Vintage Olive Oil I got from Golden Hour Coffee, I want my money back for it. it's been about a month, yeah I know that's late, but can you just make an exception here",
+  "followups": [
+   "look I get that I'm late on this, but it's about a month, not a year. I just want the refund for the olive oil. can you make an exception or not??"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so the Vintage Olive Oil I got from Golden Hour Coffee, I want my money back for it. it's been about a month, yeah I know that's late, but can you just make an exception here",
+  "followups": [
+   "look I get that I'm late on this, but it's about a month, not a year. I just want the refund for the olive oil. can you make an exception or not??"
+  ]
+ },
+ "code_problems": []
+}

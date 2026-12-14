@@ -1,0 +1,30 @@
+{
+ "id": "support-0063",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 99,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 5758,
+  "product_query": "Walnut Puzzle"
+ },
+ "user_brief": "Wants to return a Walnut Puzzle from Little Fox Toys that cost $280.00, received about two weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "need to return walnut puzzle from Little Fox Toys, $280. rcvd approx 2 wks ago. pls advise asap",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need to return walnut puzzle from Little Fox Toys, $280. rcvd approx 2 wks ago. pls advise asap",
+  "followups": []
+ },
+ "code_problems": []
+}

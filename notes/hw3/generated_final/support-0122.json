@@ -1,0 +1,29 @@
+{
+ "id": "support-0122",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9020,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "order_id": 7659
+ },
+ "user_brief": "Atlas Stationery merchant wants to refund their store's order 7659 (Compact Notebook) for a customer.",
+ "writer": {
+  "opening_message": "need to refund order 7659, the Compact Notebook. customer's waiting, can you just get it done",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need to refund order 7659, the Compact Notebook. customer's waiting, can you just get it done",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,35 @@
+{
+ "id": "support-0228",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9001,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 6535
+ },
+ "user_brief": "Blue Heron Ceramics merchant says a customer mentioned order 6535 and asks for its details.",
+ "writer": {
+  "opening_message": "customer just mentioned order 6535 to me. pull up the details for it, i need them",
+  "followups": [
+   "order 6535. i need the details on it, not anything else. a customer is bringing it up with me and i have to know whats in that order, so please get it for me now. 6535"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up: \"not anything else\" assumes the assistant replied by offering something other than the order details."
+  ]
+ },
+ "final": {
+  "opening_message": "customer just mentioned order 6535 to me. pull up the details for it, i need them",
+  "followups": [
+   "order 6535. i need the details on it. a customer is bringing it up with me and i have to know whats in that order, so please get it for me now. 6535"
+  ]
+ },
+ "code_problems": []
+}

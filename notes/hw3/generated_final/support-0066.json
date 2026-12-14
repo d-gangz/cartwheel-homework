@@ -1,0 +1,38 @@
+{
+ "id": "support-0066",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 417,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 3,
+  "order_id": 4453,
+  "product_query": "Vintage Rain Shell"
+ },
+ "user_brief": "Ordered a Vintage Rain Shell from Harbor Knits recently and wants to cancel it. Does not know the order number.",
+ "writer": {
+  "opening_message": "need to cancel an order",
+  "followups": [
+   "vintage rain shell, from harbor knits. ordered recently",
+   "dont have the order number. just want it cancelled"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up 2 announces a gap (\"dont have the order number\"); removed that part."
+  ]
+ },
+ "final": {
+  "opening_message": "need to cancel an order",
+  "followups": [
+   "vintage rain shell, from harbor knits. ordered recently",
+   "just want it cancelled"
+  ]
+ },
+ "code_problems": []
+}

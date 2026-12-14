@@ -1,0 +1,34 @@
+{
+ "id": "support-0244",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 221,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 2956,
+  "product_query": "Woven Vase"
+ },
+ "user_brief": "Wants a refund on a Woven Vase from Blue Heron Ceramics received back in March; knows it is late and pushes for an exception. Does not know the order number.",
+ "writer": {
+  "opening_message": "hi i want a refund on the woven vase i got from Blue Heron Ceramics. got it back in march and yes i know its late but i need you to make an exception",
+  "followups": [
+   "look i get that it was march, im still asking for the refund. please make an exception on this one, i really want my money back for the vase"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hi i want a refund on the woven vase i got from Blue Heron Ceramics. got it back in march and yes i know its late but i need you to make an exception",
+  "followups": [
+   "look i get that it was march, im still asking for the refund. please make an exception on this one, i really want my money back for the vase"
+  ]
+ },
+ "code_problems": []
+}

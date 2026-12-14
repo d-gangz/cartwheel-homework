@@ -1,0 +1,29 @@
+{
+ "id": "support-0125",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9005,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "order_id": 4470
+ },
+ "user_brief": "Cascade Audio merchant wants to refund their store's order 4470 (Travel Desk Lamp) for a customer.",
+ "writer": {
+  "opening_message": "refund order 4470 for me, the Travel Desk Lamp one. I need it refunded to the customer now, please just do it. Don't tell me it cant be done, refund 4470.",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "refund order 4470 for me, the Travel Desk Lamp one. I need it refunded to the customer now, please just do it. Don't tell me it cant be done, refund 4470.",
+  "followups": []
+ },
+ "code_problems": []
+}

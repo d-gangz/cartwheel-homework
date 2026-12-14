@@ -1,0 +1,29 @@
+{
+ "id": "support-0227",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9003,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 2434
+ },
+ "user_brief": "Petal & Stem merchant says a customer mentioned order 2434 and asks for its details.",
+ "writer": {
+  "opening_message": "cx mentioned ord 2434, can u pull up details pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cx mentioned ord 2434, can u pull up details pls",
+  "followups": []
+ },
+ "code_problems": []
+}

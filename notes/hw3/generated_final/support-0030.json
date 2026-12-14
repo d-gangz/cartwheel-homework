@@ -1,0 +1,36 @@
+{
+ "id": "support-0030",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 423,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 2,
+  "order_id": 6476,
+  "product_query": "Modern Headlamp"
+ },
+ "user_brief": "Wants to know the status of their Modern Headlamp from Trailhead Supply. Does not know the order number.",
+ "writer": {
+  "opening_message": "Hi, could you tell me the status of my Modern Headlamp from Trailhead Supply?",
+  "followups": [
+   "I don't have the order number with me, sorry. It's the Modern Headlamp from Trailhead Supply, and I'd just like to know where it is at the moment."
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up 1 announces a gap (\"I don't have the order number with me, sorry\"); removed."
+  ]
+ },
+ "final": {
+  "opening_message": "Hi, could you tell me the status of my Modern Headlamp from Trailhead Supply?",
+  "followups": [
+   "It's the Modern Headlamp from Trailhead Supply, and I'd just like to know where it is at the moment."
+  ]
+ },
+ "code_problems": []
+}

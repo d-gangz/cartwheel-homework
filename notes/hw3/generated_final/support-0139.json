@@ -1,0 +1,28 @@
+{
+ "id": "support-0139",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9003,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1
+ },
+ "user_brief": "Petal & Stem merchant wants to see which of their products cost under $25.",
+ "writer": {
+  "opening_message": "Could you show me which of my products are priced under $25?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Could you show me which of my products are priced under $25?",
+  "followups": []
+ },
+ "code_problems": []
+}

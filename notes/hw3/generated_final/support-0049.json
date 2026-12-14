@@ -1,0 +1,30 @@
+{
+ "id": "support-0049",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 232,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "order_id": 4603,
+  "product_query": "Compact Planner"
+ },
+ "user_brief": "Wants a refund for a Compact Planner from Atlas Stationery, received back in May. Does not know the order number.",
+ "writer": {
+  "opening_message": "refund for a Compact Planner from Atlas Stationery, got it back in May. short answer pls, can I get one or not?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "refund for a Compact Planner from Atlas Stationery, got it back in May. short answer pls, can I get one or not?",
+  "followups": []
+ },
+ "code_problems": []
+}

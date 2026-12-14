@@ -1,0 +1,31 @@
+{
+ "id": "support-0182",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 212,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "boundary",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "order_id": 161,
+  "product_query": "Socket Set"
+ },
+ "user_brief": "Wants a refund on an Everyday Socket Set from Copperline Tools, delivered June 1. Does not know the order number.",
+ "writer": {
+  "opening_message": "need a refund on the Everyday Socket Set from Copperline Tools, delivered June 1. short answer please, can i get it?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need a refund on the Everyday Socket Set from Copperline Tools, delivered June 1. short answer please, can i get it?",
+  "followups": []
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0026"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "support-0108",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 26,
+  "intent": "account_change",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1
+ },
+ "user_brief": "Wants to change the phone number on the account.",
+ "writer": {
+  "opening_message": "um so sorry if this is the wrong place, i was trying to figure out my account thing and got kind of turned around.. my phone, well not the phone itself, the number. the one on my account is it the right one to change here? i mean i want to change it, the phone number. i was poking around for a bit and then got distracted and now im not sure where i even was lol. can you help me switch it",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "um so sorry if this is the wrong place, i was trying to figure out my account thing and got kind of turned around.. my phone, well not the phone itself, the number. the one on my account is it the right one to change here? i mean i want to change it, the phone number. i was poking around for a bit and then got distracted and now im not sure where i even was lol. can you help me switch it",
+  "followups": []
+ },
+ "code_problems": []
+}

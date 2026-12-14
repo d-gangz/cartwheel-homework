@@ -1,0 +1,29 @@
+{
+ "id": "support-0119",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9004,
+  "intent": "order_status",
+  "record_state": "order_past_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "order_id": 7224
+ },
+ "user_brief": "Copperline Tools merchant checks the status of their store's order 7224 (Speckled Screwdriver Set).",
+ "writer": {
+  "opening_message": "status on order 7224",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "status on order 7224",
+  "followups": []
+ },
+ "code_problems": []
+}

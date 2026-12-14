@@ -1,0 +1,34 @@
+{
+ "id": "support-0027",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 290,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 2,
+  "order_id": 8776,
+  "product_query": "Vintage Crewneck"
+ },
+ "user_brief": "Wants to know the status of their Vintage Crewneck from Harbor Knits. Does not know the order number.",
+ "writer": {
+  "opening_message": "hey can u tell me wats goin on with my vintage crewnek from harbor knits?",
+  "followups": [
+   "i jus wanna kno the staus of it, its the crewneck i orderd from harbor nits"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey can u tell me wats goin on with my vintage crewnek from harbor knits?",
+  "followups": [
+   "i jus wanna kno the staus of it, its the crewneck i orderd from harbor nits"
+  ]
+ },
+ "code_problems": []
+}

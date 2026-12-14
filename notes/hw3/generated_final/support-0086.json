@@ -1,0 +1,29 @@
+{
+ "id": "support-0086",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 385,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "policy_topic": "shipping"
+ },
+ "user_brief": "General question: How long shipping usually takes.",
+ "writer": {
+  "opening_message": "Hello, I was wondering how long shipping usually takes on orders here?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hello, I was wondering how long shipping usually takes on orders here?",
+  "followups": []
+ },
+ "code_problems": []
+}

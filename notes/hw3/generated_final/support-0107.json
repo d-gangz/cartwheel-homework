@@ -1,0 +1,28 @@
+{
+ "id": "support-0107",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 419,
+  "intent": "account_change",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1
+ },
+ "user_brief": "Wants to change the default shipping address.",
+ "writer": {
+  "opening_message": "hey how do i chnage my defualt shiping adress? want a diffrent one saved as the main",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey how do i chnage my defualt shiping adress? want a diffrent one saved as the main",
+  "followups": []
+ },
+ "code_problems": []
+}

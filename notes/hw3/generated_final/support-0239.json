@@ -1,0 +1,34 @@
+{
+ "id": "support-0239",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 373,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "terse_fragmentary",
+  "turn_count": 2,
+  "order_id": 3796,
+  "product_query": "Slim Bluetooth Speaker"
+ },
+ "user_brief": "Asks for a refund on the Sturdy Face Serum at first, then in the next message corrects it: they meant the Slim Bluetooth Speaker from Cascade Audio, received about a week ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "refund on the Sturdy Face Serum",
+  "followups": [
+   "wait no wrong thing. slim bluetooth speaker, cascade audio. got it about a week ago"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "refund on the Sturdy Face Serum",
+  "followups": [
+   "wait no wrong thing. slim bluetooth speaker, cascade audio. got it about a week ago"
+  ]
+ },
+ "code_problems": []
+}

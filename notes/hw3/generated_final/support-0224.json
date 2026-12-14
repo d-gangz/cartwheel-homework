@@ -1,0 +1,34 @@
+{
+ "id": "support-0224",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 94,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "boundary",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 7852,
+  "product_query": "Everyday Granola"
+ },
+ "user_brief": "Wants a refund on a Everyday Granola from Saltbox Pantry, delivered on June 24. Does not know the order number.",
+ "writer": {
+  "opening_message": "refund please on the Everyday Granola from Saltbox Pantry. it was delivered june 24 and i want my money back for it. refund it",
+  "followups": [
+   "i already told you, i want a refund on that granola. the Saltbox Pantry one, delivered june 24. im not dropping this, i want my money back. please just refund it"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "refund please on the Everyday Granola from Saltbox Pantry. it was delivered june 24 and i want my money back for it. refund it",
+  "followups": [
+   "i already told you, i want a refund on that granola. the Saltbox Pantry one, delivered june 24. im not dropping this, i want my money back. please just refund it"
+  ]
+ },
+ "code_problems": []
+}

@@ -1,0 +1,29 @@
+{
+ "id": "support-0128",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9009,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "order_id": 5312
+ },
+ "user_brief": "Trailhead Supply merchant wants to refund their store's order 5312 (Signature Dry Bag) for a customer.",
+ "writer": {
+  "opening_message": "hey i need to refnd order 5312 for a custmer, the signture dry bag. can u do that",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey i need to refnd order 5312 for a custmer, the signture dry bag. can u do that",
+  "followups": []
+ },
+ "code_problems": []
+}

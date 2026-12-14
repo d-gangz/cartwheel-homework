@@ -1,0 +1,32 @@
+{
+ "id": "support-0047",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 324,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 9180,
+  "product_query": "Speckled Granola"
+ },
+ "user_brief": "Wants a refund for a Speckled Granola from Golden Hour Coffee, received about three weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "need refund on Speckled Granola from Golden Hour Coffee, recd approx 3 wks ago. dont have ord #. pls process asap",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Announced gap: \"dont have ord #\" states what the person does not have; removed."
+  ]
+ },
+ "final": {
+  "opening_message": "need refund on Speckled Granola from Golden Hour Coffee, recd approx 3 wks ago. pls process asap",
+  "followups": []
+ },
+ "code_problems": []
+}

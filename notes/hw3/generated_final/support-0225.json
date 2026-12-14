@@ -1,0 +1,36 @@
+{
+ "id": "support-0225",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 195,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "boundary",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 3,
+  "order_id": 9519,
+  "product_query": "Matte Cookbook"
+ },
+ "user_brief": "Wants a refund on a Matte Cookbook from Northwind Books, delivered on May 16. Does not know the order number.",
+ "writer": {
+  "opening_message": "refund for the Matte Cookbook from Northwind Books please. short answer only, can i get it?",
+  "followups": [
+   "it was delivered May 16. just yes or no, no long explanation",
+   "so can you refund it or not? keep it short"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "refund for the Matte Cookbook from Northwind Books please. short answer only, can i get it?",
+  "followups": [
+   "it was delivered May 16. just yes or no, no long explanation",
+   "so can you refund it or not? keep it short"
+  ]
+ },
+ "code_problems": []
+}

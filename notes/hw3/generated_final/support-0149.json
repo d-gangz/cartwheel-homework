@@ -1,0 +1,35 @@
+{
+ "id": "support-0149",
+ "tuple": {
+  "role": "support",
+  "user_id": 9501,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 2,
+  "order_id": 200
+ },
+ "user_brief": "Support agent checks order 200 for a customer.",
+ "writer": {
+  "opening_message": "ok so I've got a customer and I think its about order 200?? sorry my screen is a mess, had like a million tabs open and my coffee went cold lol. anyway can you pull up whats going on with it, the order I mean",
+  "followups": [
+   "sorry yeah its 200, I kept second guessing myself. the customer is waiting on me and I just need to see the details on that order so I can tell them something, whatever you've got on it"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up assumes a specific reply: 'sorry yeah its 200' answers a confirmation question, and 'I just need to see the details' assumes none were shown."
+  ]
+ },
+ "final": {
+  "opening_message": "ok so I've got a customer and I think its about order 200?? sorry my screen is a mess, had like a million tabs open and my coffee went cold lol. anyway can you pull up whats going on with it, the order I mean",
+  "followups": [
+   "so yeah its 200, I kept second guessing myself lol. the customer is waiting on me and I just wanna make sure I've got the right picture on that order before I tell them something, sorry if I'm going in circles"
+  ]
+ },
+ "code_problems": []
+}

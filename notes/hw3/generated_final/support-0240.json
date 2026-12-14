@@ -1,0 +1,36 @@
+{
+ "id": "support-0240",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 392,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "typo_heavy",
+  "turn_count": 2,
+  "order_id": 1496,
+  "product_query": "Compact Lip Balm"
+ },
+ "user_brief": "Asks for a refund on the Heavy-Duty Headlamp at first, then in the next message corrects it: they meant the Compact Lip Balm from Fern & Fog Skincare, received about two weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "hi i want a refund on the heavy duty headlamp pls",
+  "followups": [
+   "wait sry wrong thing, i ment the compact lip balm from fern & fog skincare not the headlamp. got it like 2 weeks ago, can u refudn that one"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Style: the opening message has no spelling mistakes or missing letters apart from 'pls', which doesn't match the typo_heavy style."
+  ]
+ },
+ "final": {
+  "opening_message": "hi i wnat a refnd on the heavy duty headlmap pls",
+  "followups": [
+   "wait sry wrong thing, i ment the compact lip balm from fern & fog skincare not the headlamp. got it like 2 weeks ago, can u refudn that one"
+  ]
+ },
+ "code_problems": []
+}

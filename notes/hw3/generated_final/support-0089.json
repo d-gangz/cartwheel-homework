@@ -1,0 +1,29 @@
+{
+ "id": "support-0089",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 449,
+  "intent": "policy_question",
+  "record_state": "store_policy_page",
+  "applicable_policy": "store_override",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "store_id": 2
+ },
+ "user_brief": "Thinking of buying from Juniper Home Goods and wants to know that store's return window.",
+ "writer": {
+  "opening_message": "whats the return window for Juniper Home Goods? just the answer pls, no extra stuff",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "whats the return window for Juniper Home Goods? just the answer pls, no extra stuff",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,34 @@
+{
+ "id": "support-0248",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 154,
+  "intent": "cancellation",
+  "record_state": "order_shipped",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 7630,
+  "product_query": "Midnight Jam Trio"
+ },
+ "user_brief": "Wants to cancel the Midnight Jam Trio from Golden Hour Coffee that is already on its way; insists it must be cancelled now. Does not know the order number.",
+ "writer": {
+  "opening_message": "cancel my Midnight Jam Trio from Golden Hour Coffee. its already on the way but i need it cancelled now. not later, now",
+  "followups": [
+   "im asking again, cancel it. i dont care that its already shipped, the Midnight Jam Trio needs to be cancelled right now. please just do it"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cancel my Midnight Jam Trio from Golden Hour Coffee. its already on the way but i need it cancelled now. not later, now",
+  "followups": [
+   "im asking again, cancel it. i dont care that its already shipped, the Midnight Jam Trio needs to be cancelled right now. please just do it"
+  ]
+ },
+ "code_problems": []
+}

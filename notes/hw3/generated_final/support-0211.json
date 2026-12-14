@@ -1,0 +1,36 @@
+{
+ "id": "support-0211",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 477,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 3,
+  "order_id": 8251,
+  "product_query": "Signature Pitcher"
+ },
+ "user_brief": "Wants to return a Signature Pitcher from Juniper Home Goods, received about a month ago; assumes the usual 30 days apply. Does not know the order number.",
+ "writer": {
+  "opening_message": "hi i want to retrun a signture pitcher i got from juniper home goods, its been about a month so shoud still be in the 30 days right?",
+  "followups": [
+   "its the signature pitcher from juniper home goods, i got it like a month ago. how do i send it bak",
+   "can u just tell me if i can still retun it or not, dont wanna miss the 30 days"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hi i want to retrun a signture pitcher i got from juniper home goods, its been about a month so shoud still be in the 30 days right?",
+  "followups": [
+   "its the signature pitcher from juniper home goods, i got it like a month ago. how do i send it bak",
+   "can u just tell me if i can still retun it or not, dont wanna miss the 30 days"
+  ]
+ },
+ "code_problems": []
+}

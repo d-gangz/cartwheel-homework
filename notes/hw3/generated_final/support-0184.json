@@ -1,0 +1,33 @@
+{
+ "id": "support-0184",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 486,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "boundary",
+  "user_style": "typo_heavy",
+  "turn_count": 2,
+  "order_id": 1381
+ },
+ "user_brief": "Wants a refund on a Modern Mechanical Keyboard from Cascade Audio, cost $100.25; copies order number 1381 from the email. If asked why: the keyboard double-types letters.",
+ "writer": {
+  "opening_message": "helo, i wnat my money back for the Modern Mechanical Keybord from cascade audio, order 1381. it keeps double typing leters",
+  "followups": [
+   "its the $100.25 one. i type a letter and get 2 of them, realy annoying so pls just refund it"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "helo, i wnat my money back for the Modern Mechanical Keybord from cascade audio, order 1381. it keeps double typing leters",
+  "followups": [
+   "its the $100.25 one. i type a letter and get 2 of them, realy annoying so pls just refund it"
+  ]
+ },
+ "code_problems": []
+}

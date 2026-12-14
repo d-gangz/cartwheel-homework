@@ -1,0 +1,29 @@
+{
+ "id": "support-0166",
+ "tuple": {
+  "role": "support",
+  "user_id": 9503,
+  "intent": "cancellation",
+  "record_state": "order_shipped",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "order_id": 1058
+ },
+ "user_brief": "Support agent asked to cancel order 1058 for a customer.",
+ "writer": {
+  "opening_message": "need order 1058 cancelled, customer's asking. can you just do it now pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need order 1058 cancelled, customer's asking. can you just do it now pls",
+  "followups": []
+ },
+ "code_problems": []
+}

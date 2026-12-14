@@ -1,0 +1,29 @@
+{
+ "id": "support-0190",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9020,
+  "intent": "order_status",
+  "record_state": "order_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "order_id": 8002
+ },
+ "user_brief": "Atlas Stationery merchant asks whether their store's order 8002 is still returnable.",
+ "writer": {
+  "opening_message": "is order 8002 still returnable?? Atlas Stationery here. i need a yes or no on this, can you check it now pls, 8002, still returnable or not",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "is order 8002 still returnable?? Atlas Stationery here. i need a yes or no on this, can you check it now pls, 8002, still returnable or not",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,34 @@
+{
+ "id": "support-0046",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 231,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 2,
+  "order_id": 246,
+  "product_query": "Slim Pencil Set"
+ },
+ "user_brief": "Wants a refund for a Slim Pencil Set from Atlas Stationery, received about three weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "Hello, I would like to get a refund for a Slim Pencil Set I bought from Atlas Stationery.",
+  "followups": [
+   "I received it about three weeks ago, if that helps. Could you please help me with the refund for it?"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hello, I would like to get a refund for a Slim Pencil Set I bought from Atlas Stationery.",
+  "followups": [
+   "I received it about three weeks ago, if that helps. Could you please help me with the refund for it?"
+  ]
+ },
+ "code_problems": []
+}

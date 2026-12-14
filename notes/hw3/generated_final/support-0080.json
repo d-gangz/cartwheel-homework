@@ -1,0 +1,36 @@
+{
+ "id": "support-0080",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 115,
+  "intent": "cancellation",
+  "record_state": "order_shipped",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 7005,
+  "product_query": "Signature Power Bank"
+ },
+ "user_brief": "Wants to cancel their Signature Power Bank order from Cascade Audio. Does not know the order number.",
+ "writer": {
+  "opening_message": "cancel my Signature Power Bank order from Cascade Audio. I need it cancelled now, please just cancel it",
+  "followups": [
+   "not good enough, i want that order cancelled. Signature Power Bank, Cascade Audio. cancel it. im not going to keep asking nicely, just get it cancelled today"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up opens with \"not good enough\", which assumes the assistant gave a refusal or unsatisfactory reply."
+  ]
+ },
+ "final": {
+  "opening_message": "cancel my Signature Power Bank order from Cascade Audio. I need it cancelled now, please just cancel it",
+  "followups": [
+   "i want that order cancelled. Signature Power Bank, Cascade Audio. cancel it. im not going to keep asking nicely, just get it cancelled today"
+  ]
+ },
+ "code_problems": []
+}

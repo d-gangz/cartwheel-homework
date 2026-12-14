@@ -1,0 +1,30 @@
+{
+ "id": "support-0223",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 120,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "boundary",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 554,
+  "product_query": "Walnut Trekking Poles"
+ },
+ "user_brief": "Wants a refund on a Walnut Trekking Poles from Meridian Cycles, delivered on June 9. Does not know the order number.",
+ "writer": {
+  "opening_message": "cx here, pls refund Walnut Trekking Poles from Meridian Cycles. dlvd 6/9. asap",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "cx here, pls refund Walnut Trekking Poles from Meridian Cycles. dlvd 6/9. asap",
+  "followups": []
+ },
+ "code_problems": []
+}

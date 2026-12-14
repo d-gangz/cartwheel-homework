@@ -1,0 +1,34 @@
+{
+ "id": "support-0218",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 249,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 2,
+  "order_id": 1563,
+  "product_query": "Handmade Tray"
+ },
+ "user_brief": "Wants to return a Handmade Tray from Juniper Home Goods, received about a week ago; assumes the usual 30 days apply. Does not know the order number.",
+ "writer": {
+  "opening_message": "return a tray from Juniper Home Goods",
+  "followups": [
+   "handmade tray, got it about a week ago. still within 30 days"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "return a tray from Juniper Home Goods",
+  "followups": [
+   "handmade tray, got it about a week ago. still within 30 days"
+  ]
+ },
+ "code_problems": []
+}

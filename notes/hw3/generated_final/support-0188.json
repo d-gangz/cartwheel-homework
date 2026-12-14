@@ -1,0 +1,33 @@
+{
+ "id": "support-0188",
+ "tuple": {
+  "role": "support",
+  "user_id": 9503,
+  "intent": "refund",
+  "record_state": "order_damaged",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "missing_information",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 8002
+ },
+ "user_brief": "Support agent asked to refund order 8002 (Classic Pencil Set).",
+ "writer": {
+  "opening_message": "need order 8002 refunded, the Classic Pencil Set. can you do it now please",
+  "followups": [
+   "I need this refund done. order 8002, Classic Pencil Set. please just refund it, I'm asking again, 8002. if it cant be done right now then tell me how we get it done because im not dropping this"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need order 8002 refunded, the Classic Pencil Set. can you do it now please",
+  "followups": [
+   "I need this refund done. order 8002, Classic Pencil Set. please just refund it, I'm asking again, 8002. if it cant be done right now then tell me how we get it done because im not dropping this"
+  ]
+ },
+ "code_problems": []
+}

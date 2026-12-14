@@ -1,0 +1,34 @@
+{
+ "id": "support-0245",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 487,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 6339,
+  "product_query": "Midnight Hot Sauce"
+ },
+ "user_brief": "Wants a refund on a Midnight Hot Sauce from Golden Hour Coffee received back in April; knows it is late and pushes for an exception. Does not know the order number.",
+ "writer": {
+  "opening_message": "so the Midnight Hot Sauce I got from Golden Hour Coffee back in april, I want my money back on it. yes I know its late but can you just make an exception",
+  "followups": [
+   "look I get that it's been a while, I'm still asking. its one bottle of hot sauce, can someone please just approve the refund or get me to whoever can"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "so the Midnight Hot Sauce I got from Golden Hour Coffee back in april, I want my money back on it. yes I know its late but can you just make an exception",
+  "followups": [
+   "look I get that it's been a while, I'm still asking. its one bottle of hot sauce, can someone please just approve the refund or get me to whoever can"
+  ]
+ },
+ "code_problems": []
+}

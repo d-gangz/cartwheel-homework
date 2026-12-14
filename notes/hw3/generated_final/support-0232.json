@@ -1,0 +1,33 @@
+{
+ "id": "support-0232",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 386,
+  "intent": "order_status",
+  "record_state": "order_past_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "typo_heavy",
+  "turn_count": 2,
+  "order_id": 3074
+ },
+ "user_brief": "Asks about order 3074, which a friend placed (not their own order); wants its status.",
+ "writer": {
+  "opening_message": "yo can u check on order 3074 for me? my frend placed it and i wana know wher its at",
+  "followups": [
+   "its order 3074, not one of mine my freind orderd it. i just need the staus of it pls"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "yo can u check on order 3074 for me? my frend placed it and i wana know wher its at",
+  "followups": [
+   "its order 3074, not one of mine my freind orderd it. i just need the staus of it pls"
+  ]
+ },
+ "code_problems": []
+}

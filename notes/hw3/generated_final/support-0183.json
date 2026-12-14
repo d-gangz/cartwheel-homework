@@ -1,0 +1,37 @@
+{
+ "id": "support-0183",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 189,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "boundary",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 2,
+  "order_id": 693,
+  "product_query": "Daypack"
+ },
+ "user_brief": "Wants a refund on a Slim Daypack from Trailhead Supply delivered May 31; pushes hard. Does not know the order number.",
+ "writer": {
+  "opening_message": "i want a refund for the Slim Daypack i got from Trailhead Supply. it was delivered May 31. please refund it",
+  "followups": [
+   "no im not dropping this, i want my money back for the daypack. refund it please, Trailhead Supply, the Slim Daypack. i need this done now not later"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up starts with \"no im not dropping this\", which assumes the assistant refused or pushed back."
+  ]
+ },
+ "final": {
+  "opening_message": "i want a refund for the Slim Daypack i got from Trailhead Supply. it was delivered May 31. please refund it",
+  "followups": [
+   "im not dropping this, i want my money back for the daypack. refund it please, Trailhead Supply, the Slim Daypack. i need this done now not later"
+  ]
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0027"
+}

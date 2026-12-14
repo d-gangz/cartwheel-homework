@@ -1,0 +1,30 @@
+{
+ "id": "support-0062",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 217,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "order_id": 6121,
+  "product_query": "Compact Marble Run"
+ },
+ "user_brief": "Wants to return a Compact Marble Run from Wooden Whale Workshop that cost $175.75, received about two weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "Hello, I'd like to return the Compact Marble Run I got from Wooden Whale Workshop about two weeks ago. Can you help me with that?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hello, I'd like to return the Compact Marble Run I got from Wooden Whale Workshop about two weeks ago. Can you help me with that?",
+  "followups": []
+ },
+ "code_problems": []
+}

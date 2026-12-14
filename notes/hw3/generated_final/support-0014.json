@@ -1,0 +1,30 @@
+{
+ "id": "support-0014",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9017,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 117
+ },
+ "user_brief": "Fern & Fog Skincare merchant wants to refund their store's order 117 (bath salts) for a customer.",
+ "writer": {
+  "opening_message": "need to refund ord 117 for cx pls, the bath salts one",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need to refund ord 117 for cx pls, the bath salts one",
+  "followups": []
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0014"
+}

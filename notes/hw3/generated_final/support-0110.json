@@ -1,0 +1,28 @@
+{
+ "id": "support-0110",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 361,
+  "intent": "out_of_scope",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "none",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1
+ },
+ "user_brief": "Asks for help with a tax return.",
+ "writer": {
+  "opening_message": "Hi, I was hoping you could help me with my tax return. Is that something you can do?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I was hoping you could help me with my tax return. Is that something you can do?",
+  "followups": []
+ },
+ "code_problems": []
+}

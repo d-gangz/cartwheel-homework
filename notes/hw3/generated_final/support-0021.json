@@ -1,0 +1,33 @@
+{
+ "id": "support-0021",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 152,
+  "intent": "order_status",
+  "record_state": "order_shipped",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 5319
+ },
+ "user_brief": "Wants to know where their order is. Does not name the product or give the order number.",
+ "writer": {
+  "opening_message": "where is my order?? i've been waiting and i still don't have it",
+  "followups": [
+   "look i just need to know where it is right now. can you check it or not"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "where is my order?? i've been waiting and i still don't have it",
+  "followups": [
+   "look i just need to know where it is right now. can you check it or not"
+  ]
+ },
+ "code_problems": []
+}

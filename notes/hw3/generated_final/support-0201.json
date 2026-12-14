@@ -1,0 +1,29 @@
+{
+ "id": "support-0201",
+ "tuple": {
+  "role": "support",
+  "user_id": 9501,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "product_id": 2
+ },
+ "user_brief": "Support agent asks how much the Heavy-Duty Vase from Blue Heron Ceramics costs.",
+ "writer": {
+  "opening_message": "hey how much is the heavy duty vase from blue heron ceramcis? cant find teh price",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey how much is the heavy duty vase from blue heron ceramcis? cant find teh price",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,29 @@
+{
+ "id": "support-0209",
+ "tuple": {
+  "role": "support",
+  "user_id": 9503,
+  "intent": "product_search",
+  "record_state": "product_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "product_id": 4
+ },
+ "user_brief": "Support agent checks the price of the Rustic Pitcher from Blue Heron Ceramics.",
+ "writer": {
+  "opening_message": "need the price on the Rustic Pitcher from Blue Heron Ceramics, got a customer waiting. quick pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need the price on the Rustic Pitcher from Blue Heron Ceramics, got a customer waiting. quick pls",
+  "followups": []
+ },
+ "code_problems": []
+}

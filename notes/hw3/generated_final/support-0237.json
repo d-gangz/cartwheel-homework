@@ -1,0 +1,29 @@
+{
+ "id": "support-0237",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 422,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "product_query": "Speckled Mechanical Keyboard"
+ },
+ "user_brief": "Wants a refund for 'the keyboard' (Speckled Mechanical Keyboard); has bought it twice and does not say which one. Does not know the order number.",
+ "writer": {
+  "opening_message": "REFUND for the keyboard please, the Speckled Mechanical Keyboard. I want my money back. I want the refund, can you just do it, refund the keyboard",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "REFUND for the keyboard please, the Speckled Mechanical Keyboard. I want my money back. I want the refund, can you just do it, refund the keyboard",
+  "followups": []
+ },
+ "code_problems": []
+}

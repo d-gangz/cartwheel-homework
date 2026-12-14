@@ -1,0 +1,28 @@
+{
+ "id": "support-0148",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9018,
+  "intent": "out_of_scope",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "none",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1
+ },
+ "user_brief": "Clover Field Naturals merchant asks for advice on which shipping carrier to sign up with.",
+ "writer": {
+  "opening_message": "which shipping carrier should i sign up w/ for the store? need a rec pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "which shipping carrier should i sign up w/ for the store? need a rec pls",
+  "followups": []
+ },
+ "code_problems": []
+}

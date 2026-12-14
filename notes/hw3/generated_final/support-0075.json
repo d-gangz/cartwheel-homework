@@ -1,0 +1,32 @@
+{
+ "id": "support-0075",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 167,
+  "intent": "cancellation",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "order_id": 6191,
+  "product_query": "Classic Screwdriver Set"
+ },
+ "user_brief": "Wants to cancel their Classic Screwdriver Set order from Copperline Tools. Does not know the order number.",
+ "writer": {
+  "opening_message": "hey i need to cancle my order for the Classic Screwdriver Set from copperline tools, can u help me wiht that",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Style: too clean for a typo-heavy writer, with only two swapped-letter typos, no clearly missing letters, and capitalized product words."
+  ]
+ },
+ "final": {
+  "opening_message": "hey i ned to cancle my ordr for the classic screwdriver set from copperline tools, can u hlep me wiht that",
+  "followups": []
+ },
+ "code_problems": []
+}

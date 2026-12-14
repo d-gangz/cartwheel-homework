@@ -1,0 +1,37 @@
+{
+ "id": "support-0043",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 1,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 2,
+  "order_id": 3380,
+  "product_query": "Walnut Field Guide"
+ },
+ "user_brief": "Wants a refund for a Walnut Field Guide from Paper Lantern Press, received about two weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "hi i wanna get a refund for a walnut feild guide i got from paper lantern press",
+  "followups": [
+   "it came abuot 2 weeks ago if that helps. can u sort the refnud for me pls"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Style: opening message has only one misspelling and no missing letters, too clean for typo_heavy",
+   "Style: follow-up has swapped letters but no missing letters"
+  ]
+ },
+ "final": {
+  "opening_message": "hi i wanna get a refnd for a walnut feild guide i got from paper lantern pres",
+  "followups": [
+   "it came abuot 2 weks ago if that helps. can u sort the refnud for me pls"
+  ]
+ },
+ "code_problems": []
+}

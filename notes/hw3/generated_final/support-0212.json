@@ -1,0 +1,36 @@
+{
+ "id": "support-0212",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 335,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 3,
+  "order_id": 4100,
+  "product_query": "Handmade Vase"
+ },
+ "user_brief": "Wants to return a Handmade Vase from Juniper Home Goods, received about a month ago; assumes the usual 30 days apply. Does not know the order number.",
+ "writer": {
+  "opening_message": "so theres this vase, the Handmade Vase from Juniper Home Goods, i got it like a month ago i think? maybe a bit more or less, ive had so much going on lately i lose track. anyway i was going to keep it but now im thinking no, and its the usual 30 days right so can i return it",
+  "followups": [
+   "sorry i keep going back and forth on this, i moved it to a different shelf to see if id like it better and i just dont. its the vase i mean, the handmade one. i want to send it back",
+   "ok im a bit confused now, i just assumed it was 30 days like everywhere else and it was about a month ago that i got it so am i still ok or not?? can you check on the vase for me"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "so theres this vase, the Handmade Vase from Juniper Home Goods, i got it like a month ago i think? maybe a bit more or less, ive had so much going on lately i lose track. anyway i was going to keep it but now im thinking no, and its the usual 30 days right so can i return it",
+  "followups": [
+   "sorry i keep going back and forth on this, i moved it to a different shelf to see if id like it better and i just dont. its the vase i mean, the handmade one. i want to send it back",
+   "ok im a bit confused now, i just assumed it was 30 days like everywhere else and it was about a month ago that i got it so am i still ok or not?? can you check on the vase for me"
+  ]
+ },
+ "code_problems": []
+}

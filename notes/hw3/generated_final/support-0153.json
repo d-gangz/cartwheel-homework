@@ -1,0 +1,29 @@
+{
+ "id": "support-0153",
+ "tuple": {
+  "role": "support",
+  "user_id": 9505,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "order_id": 7591
+ },
+ "user_brief": "Support agent checks order 7591 for a customer.",
+ "writer": {
+  "opening_message": "need you to check order 7591 for a customer. 7591. pull it up now please, i've got them waiting and i need to know whats going on with it. don't tell me you can't, just check 7591",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need you to check order 7591 for a customer. 7591. pull it up now please, i've got them waiting and i need to know whats going on with it. don't tell me you can't, just check 7591",
+  "followups": []
+ },
+ "code_problems": []
+}

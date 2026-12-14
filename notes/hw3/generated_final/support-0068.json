@@ -1,0 +1,30 @@
+{
+ "id": "support-0068",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 213,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "order_id": 6360,
+  "product_query": "Rustic Headphones"
+ },
+ "user_brief": "Ordered a Rustic Headphones from Bright Socket Electronics recently and wants to cancel it. Does not know the order number.",
+ "writer": {
+  "opening_message": "ok so this is maybe a dumb question, i was on here the other night ordering stuff, well one thing, the Rustic Headphones from Bright Socket Electronics, and my old ones only work on one side so thats why i got them but now im thinking i dont want them?? is that something i can cancel or is it too late, i dont really know how this works sorry",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so this is maybe a dumb question, i was on here the other night ordering stuff, well one thing, the Rustic Headphones from Bright Socket Electronics, and my old ones only work on one side so thats why i got them but now im thinking i dont want them?? is that something i can cancel or is it too late, i dont really know how this works sorry",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,28 @@
+{
+ "id": "support-0140",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9011,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1
+ },
+ "user_brief": "Little Fox Toys merchant wants to see which of their products cost under $25.",
+ "writer": {
+  "opening_message": "need list of my products under $25 pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need list of my products under $25 pls",
+  "followups": []
+ },
+ "code_problems": []
+}

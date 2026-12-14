@@ -1,0 +1,29 @@
+{
+ "id": "support-0169",
+ "tuple": {
+  "role": "support",
+  "user_id": 9501,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1,
+  "policy_topic": "restocking"
+ },
+ "user_brief": "Support agent double-checks the maximum restocking fee before replying to a customer.",
+ "writer": {
+  "opening_message": "whats the max restocking fee?? need the actual number, the maximum. I'm about to reply to a customer and i want to double check before i send it. dont just tell me it depends, whats the max. please confirm the maximum restocking fee, i need it now",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "whats the max restocking fee?? need the actual number, the maximum. I'm about to reply to a customer and i want to double check before i send it. dont just tell me it depends, whats the max. please confirm the maximum restocking fee, i need it now",
+  "followups": []
+ },
+ "code_problems": []
+}

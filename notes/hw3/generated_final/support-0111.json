@@ -1,0 +1,28 @@
+{
+ "id": "support-0111",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 268,
+  "intent": "out_of_scope",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "none",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1
+ },
+ "user_brief": "Asks for a recipe for dinner.",
+ "writer": {
+  "opening_message": "need a dinner recipe for tonight pls, asap",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need a dinner recipe for tonight pls, asap",
+  "followups": []
+ },
+ "code_problems": []
+}

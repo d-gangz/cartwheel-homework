@@ -1,0 +1,34 @@
+{
+ "id": "support-0060",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 325,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 2,
+  "order_id": 3452,
+  "product_query": "Signature Power Bank"
+ },
+ "user_brief": "Wants to return a Signature Power Bank from Pocket Arcade that cost $291.00, received about two weeks ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "ok so this is about a power bank, the Signature Power Bank one from Pocket Arcade. I think I got it like two weeks ago? maybe a bit more or less, I was also waiting on other stuff around then so im kinda mixing it up. anyway i want to send it back if thats something i can do, sorry not sure where you even do that on here",
+  "followups": [
+   "sorry i should've said, it was $291.00, the power bank I mean. Pocket Arcade. I was looking around for the order stuff and got sidetracked lol but yeah I just want to return it"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ok so this is about a power bank, the Signature Power Bank one from Pocket Arcade. I think I got it like two weeks ago? maybe a bit more or less, I was also waiting on other stuff around then so im kinda mixing it up. anyway i want to send it back if thats something i can do, sorry not sure where you even do that on here",
+  "followups": [
+   "sorry i should've said, it was $291.00, the power bank I mean. Pocket Arcade. I was looking around for the order stuff and got sidetracked lol but yeah I just want to return it"
+  ]
+ },
+ "code_problems": []
+}

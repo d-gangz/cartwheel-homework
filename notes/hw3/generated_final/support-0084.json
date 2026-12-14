@@ -1,0 +1,29 @@
+{
+ "id": "support-0084",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 260,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "policy_topic": "cancellations"
+ },
+ "user_brief": "General question: Whether a shipped order can still be cancelled.",
+ "writer": {
+  "opening_message": "so um, weird question maybe. I ordered something from one of the stores on here and I was sorting through my emails this morning, way too many of them, and it says it shipped? or I think that's what it said. anyway I'm not sure I want it anymore, is that something that can still be cancelled once its already on the way or is it too late at that point. or do I have to wait till it shows up and do a return, I always mix those two up",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "so um, weird question maybe. I ordered something from one of the stores on here and I was sorting through my emails this morning, way too many of them, and it says it shipped? or I think that's what it said. anyway I'm not sure I want it anymore, is that something that can still be cancelled once its already on the way or is it too late at that point. or do I have to wait till it shows up and do a return, I always mix those two up",
+  "followups": []
+ },
+ "code_problems": []
+}

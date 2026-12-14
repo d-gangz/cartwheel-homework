@@ -1,0 +1,35 @@
+{
+ "id": "support-0022",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 365,
+  "intent": "order_status",
+  "record_state": "order_placed",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "missing_information",
+  "user_style": "neutral_conversational",
+  "turn_count": 2,
+  "order_id": 7038
+ },
+ "user_brief": "Wants to know where their order is. Does not name the product or give the order number.",
+ "writer": {
+  "opening_message": "Hi, could you tell me where my order is? I haven't received it yet.",
+  "followups": [
+   "I'd just like to know where it is at the moment. Could you check that for me, please?"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up assumes the assistant had not yet said where the order is (\"I'd just like to know... Could you check that for me\")."
+  ]
+ },
+ "final": {
+  "opening_message": "Hi, could you tell me where my order is? I haven't received it yet.",
+  "followups": [
+   "I'm still waiting for it to arrive, so I'd appreciate any information you have on where it is."
+  ]
+ },
+ "code_problems": []
+}

@@ -1,0 +1,33 @@
+{
+ "id": "support-0114",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9016,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 1825
+ },
+ "user_brief": "Harbor Knits merchant checks the status of their store's order 1825 (Everyday Scarf).",
+ "writer": {
+  "opening_message": "where is order 1825?? need the status on it now",
+  "followups": [
+   "its the Everyday Scarf order, 1825. just tell me what the status is, im in a hurry"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "where is order 1825?? need the status on it now",
+  "followups": [
+   "its the Everyday Scarf order, 1825. just tell me what the status is, im in a hurry"
+  ]
+ },
+ "code_problems": []
+}

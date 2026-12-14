@@ -1,0 +1,38 @@
+{
+ "id": "support-0191",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 174,
+  "intent": "order_status",
+  "record_state": "order_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "terse_fragmentary",
+  "turn_count": 3,
+  "order_id": 8001,
+  "product_query": "Woven Wool Socks"
+ },
+ "user_brief": "Wants to know when their Woven Wool Socks from Harbor Knits shipped and arrived. Does not know the order number.",
+ "writer": {
+  "opening_message": "when did my wool socks ship",
+  "followups": [
+   "the woven wool socks from harbor knits. and when did they arrive",
+   "need both dates, shipped and delivered"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Opening message asks only about shipping and leaves out arrival, so it does not fully express the goal. Added arrival, and trimmed the now-redundant arrival question from follow-up 1."
+  ]
+ },
+ "final": {
+  "opening_message": "when did my wool socks ship and arrive",
+  "followups": [
+   "the woven wool socks from harbor knits",
+   "need both dates, shipped and delivered"
+  ]
+ },
+ "code_problems": []
+}

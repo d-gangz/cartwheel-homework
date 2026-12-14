@@ -1,0 +1,29 @@
+{
+ "id": "support-0131",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9007,
+  "intent": "cancellation",
+  "record_state": "order_placed",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "order_id": 6083
+ },
+ "user_brief": "Northwind Books merchant needs to cancel their store's order 6083 because the item is out of stock.",
+ "writer": {
+  "opening_message": "Hello, could you please cancel order 6083 for my store? The item is out of stock, so I'm not able to fulfill it.",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hello, could you please cancel order 6083 for my store? The item is out of stock, so I'm not able to fulfill it.",
+  "followups": []
+ },
+ "code_problems": []
+}

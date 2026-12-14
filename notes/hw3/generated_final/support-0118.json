@@ -1,0 +1,29 @@
+{
+ "id": "support-0118",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9002,
+  "intent": "order_status",
+  "record_state": "order_past_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1,
+  "order_id": 2315
+ },
+ "user_brief": "Juniper Home Goods merchant checks the status of their store's order 2315 (Travel Teapot).",
+ "writer": {
+  "opening_message": "status of order 2315, the travel teapot? just the short answer pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "status of order 2315, the travel teapot? just the short answer pls",
+  "followups": []
+ },
+ "code_problems": []
+}

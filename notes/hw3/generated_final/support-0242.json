@@ -1,0 +1,34 @@
+{
+ "id": "support-0242",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 146,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "ambiguous",
+  "user_style": "frustrated_impatient",
+  "turn_count": 2,
+  "order_id": 3236,
+  "product_query": "Slim Hand Cream"
+ },
+ "user_brief": "Asks for a refund on the Classic Poetry Collection at first, then in the next message corrects it: they meant the Slim Hand Cream from Clover Field Naturals, received back in May. Does not know the order number.",
+ "writer": {
+  "opening_message": "ugh ok I want my money back for the Classic Poetry Collection. can you just sort it out now please",
+  "followups": [
+   "no wait, not the poetry one. my mistake. I meant the Slim Hand Cream from Clover Field Naturals, the one I got back in May. that's what I want refunded, can we get this done"
+  ]
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "ugh ok I want my money back for the Classic Poetry Collection. can you just sort it out now please",
+  "followups": [
+   "no wait, not the poetry one. my mistake. I meant the Slim Hand Cream from Clover Field Naturals, the one I got back in May. that's what I want refunded, can we get this done"
+  ]
+ },
+ "code_problems": []
+}

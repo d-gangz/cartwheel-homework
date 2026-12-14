@@ -1,0 +1,36 @@
+{
+ "id": "support-0105",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 74,
+  "intent": "dispute",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 2,
+  "order_id": 9736,
+  "product_query": "Slim Marble Run"
+ },
+ "user_brief": "Wants to dispute the charge for a Slim Marble Run from Little Fox Toys received back in May; says it was not as described. Does not know the order number.",
+ "writer": {
+  "opening_message": "i want to dispute a charge. slim marble run from little fox toys, got it in may, it was not as described. short answer pls, can i do that?",
+  "followups": [
+   "just need a simple yes or no and what to do. no long explanation"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Follow-up assumes the assistant had not yet given a clear yes or no, or had answered at length, so it doesn't fit every possible reply."
+  ]
+ },
+ "final": {
+  "opening_message": "i want to dispute a charge. slim marble run from little fox toys, got it in may, it was not as described. short answer pls, can i do that?",
+  "followups": [
+   "what do i do next? short answer pls, no long explanation"
+  ]
+ },
+ "code_problems": []
+}

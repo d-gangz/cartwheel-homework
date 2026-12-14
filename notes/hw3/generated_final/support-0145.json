@@ -1,0 +1,28 @@
+{
+ "id": "support-0145",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9008,
+  "intent": "account_change",
+  "record_state": "none",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1
+ },
+ "user_brief": "Paper Lantern Press merchant wants to change the bank account used for payouts.",
+ "writer": {
+  "opening_message": "so um, sorry if this is the wrong place, i was doing some store stuff for Paper Lantern Press this morning and got sidetracked, anyway the bank thing. the account where the payout money goes, i need it to be a different one?? i think its called payouts, not the card i pay with or whatever, the one where money comes TO me. how do i switch that or can you do it",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "so um, sorry if this is the wrong place, i was doing some store stuff for Paper Lantern Press this morning and got sidetracked, anyway the bank thing. the account where the payout money goes, i need it to be a different one?? i think its called payouts, not the card i pay with or whatever, the one where money comes TO me. how do i switch that or can you do it",
+  "followups": []
+ },
+ "code_problems": []
+}

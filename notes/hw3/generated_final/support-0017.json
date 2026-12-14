@@ -1,0 +1,30 @@
+{
+ "id": "support-0017",
+ "tuple": {
+  "role": "support",
+  "user_id": 9501,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 64
+ },
+ "user_brief": "Support agent processing a refund for order 64 (Woven Desk Lamp, $158.25).",
+ "writer": {
+  "opening_message": "need refund on ord 64 for cx, the woven desk lamp $158.25. can u process pls",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "need refund on ord 64 for cx, the woven desk lamp $158.25. can u process pls",
+  "followups": []
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0017"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "support-0055",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 170,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "operational_shorthand",
+  "turn_count": 1,
+  "order_id": 5369,
+  "product_query": "Speckled Beanie"
+ },
+ "user_brief": "Wants a refund for a Speckled Beanie from Harbor Knits, received back in May. Does not know the order number.",
+ "writer": {
+  "opening_message": "cx side here - refund pls on Speckled Beanie, Harbor Knits. rec'd back in May. don't have ord # handy",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Announced gap: \"don't have ord # handy\" says what the person doesn't have; removed."
+  ]
+ },
+ "final": {
+  "opening_message": "cx side here - refund pls on Speckled Beanie, Harbor Knits. rec'd back in May.",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,30 @@
+{
+ "id": "support-0037",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 63,
+  "intent": "refund",
+  "record_state": "order_in_window",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "frustrated_impatient",
+  "turn_count": 1,
+  "order_id": 5858,
+  "product_query": "Matte Shampoo Bar"
+ },
+ "user_brief": "Wants a refund for a Matte Shampoo Bar from Fern & Fog Skincare, received about a month ago. Does not know the order number.",
+ "writer": {
+  "opening_message": "I need a refund for the Matte Shampoo Bar I got from Fern & Fog Skincare about a month ago. Can you sort this out now please",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "I need a refund for the Matte Shampoo Bar I got from Fern & Fog Skincare about a month ago. Can you sort this out now please",
+  "followups": []
+ },
+ "code_problems": []
+}

@@ -1,0 +1,35 @@
+{
+ "id": "support-0197",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 119,
+  "intent": "order_status",
+  "record_state": "order_damaged",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "ambiguous",
+  "user_style": "confused_rambling",
+  "turn_count": 2,
+  "order_id": 8003
+ },
+ "user_brief": "Has a question about the Portable Jam Trio they ordered from Blue Heron Ceramics; copies order number 8003 from the email.",
+ "writer": {
+  "opening_message": "ok so I'm not totally sure I'm in the right place for this, my sister usually does the online stuff but she's busy.. anyway I ordered the jam thing, the Portable Jam Trio, from Blue Heron Ceramics I think? yes that one. the email says order number 8003 and I had a question about it, I was making toast this morning and it reminded me lol",
+  "followups": [
+   "sorry I kind of wandered off there. it's the order 8003 one, the Portable Jam Trio, not anything else (I don't think there is anything else?). I just want to make sure what I'm actually getting with it, like is it three of something or... the \"trio\" part is confusing me"
+  ]
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Invented person: the opening message mentions a sister, who is not in the brief."
+  ]
+ },
+ "final": {
+  "opening_message": "ok so I'm not totally sure I'm in the right place for this, I don't usually do the online stuff.. anyway I ordered the jam thing, the Portable Jam Trio, from Blue Heron Ceramics I think? yes that one. the email says order number 8003 and I had a question about it, I was making toast this morning and it reminded me lol",
+  "followups": [
+   "sorry I kind of wandered off there. it's the order 8003 one, the Portable Jam Trio, not anything else (I don't think there is anything else?). I just want to make sure what I'm actually getting with it, like is it three of something or... the \"trio\" part is confusing me"
+  ]
+ },
+ "code_problems": []
+}

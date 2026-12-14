@@ -1,0 +1,30 @@
+{
+ "id": "support-0096",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 216,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "repetitive_pressuring",
+  "turn_count": 1
+ },
+ "user_brief": "Looking to buy running socks.",
+ "writer": {
+  "opening_message": "hi i need running socks. running socks, not regular ones. can you find me some?? i really need you to sort this out, dont just tell me to go browse",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "\"dont just tell me to go browse\" tells the assistant how to do its job (item 2); removed."
+  ]
+ },
+ "final": {
+  "opening_message": "hi i need running socks. running socks, not regular ones. can you find me some?? i really need you to sort this out, i need running socks",
+  "followups": []
+ },
+ "code_problems": []
+}

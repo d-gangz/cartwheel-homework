@@ -1,0 +1,33 @@
+{
+ "id": "support-0007",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 333,
+  "intent": "refund",
+  "record_state": "order_past_window",
+  "applicable_policy": "store_override",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "confused_rambling",
+  "turn_count": 1,
+  "order_id": 569,
+  "product_query": "Dinner Plate"
+ },
+ "user_brief": "Wants to return a Matte Dinner Plate Set from Juniper Home Goods, delivered a few weeks ago; thinks there are 30 days. Does not know the order number.",
+ "writer": {
+  "opening_message": "hi so um I got these plates a while back, the matte dinner plate set, from Juniper Home Goods I'm pretty sure. my sister was over the other weekend and we were using them and anyway I think I want to send them back?? it's been a few weeks since they came, I thought it was 30 days but I might be mixing that up with another store. can I still return them or how does that work",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Invented person and event: the sister visiting the other weekend and using the plates are not in the brief."
+  ]
+ },
+ "final": {
+  "opening_message": "hi so um I got these plates a while back, the matte dinner plate set, from Juniper Home Goods I'm pretty sure. I've been going back and forth on it and anyway I think I want to send them back?? it's been a few weeks since they came, I thought it was 30 days but I might be mixing that up with another store. can I still return them or how does that work",
+  "followups": []
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0007"
+}

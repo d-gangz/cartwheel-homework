@@ -1,0 +1,29 @@
+{
+ "id": "support-0016",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9013,
+  "intent": "policy_question",
+  "record_state": "store_policy_page",
+  "applicable_policy": "store_override",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "requests_short_plain_answer",
+  "turn_count": 1
+ },
+ "user_brief": "Saltbox Pantry merchant asks what return window applies to their store.",
+ "writer": {
+  "opening_message": "what's the return window for my store? just the answer pls, keep it short",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "what's the return window for my store? just the answer pls, keep it short",
+  "followups": []
+ },
+ "code_problems": [],
+ "reused_from": "pilot-0016"
+}

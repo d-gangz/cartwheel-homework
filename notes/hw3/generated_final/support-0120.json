@@ -1,0 +1,29 @@
+{
+ "id": "support-0120",
+ "tuple": {
+  "role": "merchant",
+  "user_id": 9013,
+  "intent": "order_status",
+  "record_state": "order_in_window",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "order_id": 3604
+ },
+ "user_brief": "Saltbox Pantry merchant checks the status of their store's order 3604 (Woven Granola).",
+ "writer": {
+  "opening_message": "hey can u chek the staus of order 3604 for me? its the woven granola one",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "hey can u chek the staus of order 3604 for me? its the woven granola one",
+  "followups": []
+ },
+ "code_problems": []
+}

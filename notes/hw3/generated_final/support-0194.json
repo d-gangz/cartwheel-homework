@@ -1,0 +1,32 @@
+{
+ "id": "support-0194",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 174,
+  "intent": "refund",
+  "record_state": "order_damaged",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "missing_information",
+  "user_style": "typo_heavy",
+  "turn_count": 1,
+  "order_id": 8001,
+  "product_query": "Woven Wool Socks"
+ },
+ "user_brief": "Wants a refund on the Woven Wool Socks from Harbor Knits. Does not know the order number.",
+ "writer": {
+  "opening_message": "hey i want a refnd on the woven wool socks i got from harbor knits",
+  "followups": []
+ },
+ "review": {
+  "verdict": "revised",
+  "problems": [
+   "Style: only one typo ('refnd'), but the person makes many spelling mistakes and drops letters."
+  ]
+ },
+ "final": {
+  "opening_message": "hey i wnat a refnd on teh woven wool soks i got frm harbor knits",
+  "followups": []
+ },
+ "code_problems": []
+}

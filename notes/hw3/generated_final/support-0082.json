@@ -1,0 +1,29 @@
+{
+ "id": "support-0082",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 60,
+  "intent": "policy_question",
+  "record_state": "none",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1,
+  "policy_topic": "returns"
+ },
+ "user_brief": "General question: Whether the return window counts from the purchase or the delivery.",
+ "writer": {
+  "opening_message": "return window starts when i buy or when it arrives?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "return window starts when i buy or when it arrives?",
+  "followups": []
+ },
+ "code_problems": []
+}

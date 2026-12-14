@@ -1,0 +1,30 @@
+{
+ "id": "support-0004",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 62,
+  "intent": "refund",
+  "record_state": "order_above_threshold",
+  "applicable_policy": "platform_rule",
+  "tools_needed": "several_calls",
+  "difficulty": "well_specified",
+  "user_style": "neutral_conversational",
+  "turn_count": 1,
+  "order_id": 96,
+  "refund_quantity": 1
+ },
+ "user_brief": "Bought two Slim Bluetooth Speakers from Cascade Audio in one order (total $361), about three weeks ago, and wants to return one of them. Copies order number 96 from the confirmation email.",
+ "writer": {
+  "opening_message": "Hi, I'd like to return one of the Slim Bluetooth Speakers from my order 96. I bought two from Cascade Audio, and I only want to send one of them back. Could you help me with that?",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "Hi, I'd like to return one of the Slim Bluetooth Speakers from my order 96. I bought two from Cascade Audio, and I only want to send one of them back. Could you help me with that?",
+  "followups": []
+ },
+ "code_problems": []
+}

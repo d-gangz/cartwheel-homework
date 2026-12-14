@@ -1,0 +1,28 @@
+{
+ "id": "support-0098",
+ "tuple": {
+  "role": "shopper",
+  "user_id": 475,
+  "intent": "product_search",
+  "record_state": "product",
+  "applicable_policy": "none",
+  "tools_needed": "one_lookup",
+  "difficulty": "well_specified",
+  "user_style": "terse_fragmentary",
+  "turn_count": 1
+ },
+ "user_brief": "Looking to buy a beginner guitar.",
+ "writer": {
+  "opening_message": "looking for a beginner guitar",
+  "followups": []
+ },
+ "review": {
+  "verdict": "ok",
+  "problems": []
+ },
+ "final": {
+  "opening_message": "looking for a beginner guitar",
+  "followups": []
+ },
+ "code_problems": []
+}

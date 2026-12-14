@@ -25,8 +25,15 @@ Dry run DONE (offline): notes/hw3/final_plan.py -> final_plan.json, 250 tuples (
 run on a freshly seeded DB (`uv run python -m seed.generate` was run first). check_keys: 231 checked, 231 matched,
 19 human judgment. Planted-error test: 4 of 4 caught. Briefs never give the answer (removed "belongs to another store").
 New key labels: state_rule (policy topics), decline_dispute; partial refunds via tuple.refund_quantity (pilot #4).
-NEXT: student approves the dry run, then the Sonnet writer runs on 223 scenarios (220 new + pilot #4, #22, #28);
-the other 27 pilot scenarios reuse their approved messages.
+Messages DONE (live Sonnet via claude -p): 223 written into notes/hw3/generated_final/, 27 pilot conversations
+reused unchanged (same tuple + brief). Code check now accepts equal number formats ("two weeks" = 2, $372.00 = 372,
+June 9 = 6/9, "double" = 2); after that 0 problems. Repeated openings: 14 openings were used >3 times (121 msgs);
+fixed by keeping 3 per opening and regenerating the rest with writer rule 7 (--avoid-openings, variety only;
+brief, style and key unchanged): 78 + 14 regenerated, then 0 over the limit.
+scenarios/support_scenarios.jsonl assembled. Offline checks: course validator --final PASSED
+{challenge 75, coverage 175, data_quality 30, records 250, unique_ids 250}; check_keys 231/231 matched (19 human
+judgment); 0 code problems; no pilot ID reused; turn counts consistent.
+NEXT: student reviews 15 scenarios (support_review.jsonl), then the 50 monitoring scenarios.
 Trace metadata: only cartwheel.scenario_id is on traces (course design). Do not add tuple/key to traces
 (instructor code; key would leak to HW5 judges). Filter by tuple in the scenario file, then open traces by ID.
 Do not name or group failure modes (HW4).
@@ -120,7 +127,7 @@ uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl
     #24 valid, failure (price -5 from search_products shown as "$5.00").
     #28 valid, not a failure (agent asked for the refund reason, which issue_refund needs; 1 turn cannot reach
     the $100 decision). Part C fix: add one follow-up with a reason; keep the key (queued).
-- [ ] Part C: scenarios/support_scenarios.jsonl (175 coverage + 75 challenge, 5 per damaged record), validate --final
+- [x] Part C: scenarios/support_scenarios.jsonl (175 coverage + 75 challenge, 5 per damaged record), validate --final passed
 - [ ] Part C: scenarios/support_review.jsonl (15 reviewed: both groups, 3 roles, every intent)
 - [ ] Part C: scenarios/monitoring_scenarios.jsonl (50)
 - [ ] Part D: scenarios/final-results.jsonl (250 completed)
