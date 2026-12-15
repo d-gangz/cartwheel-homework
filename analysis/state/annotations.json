@@ -109,20 +109,6 @@
       }
     },
     {
-      "id": "bf2b1dd496af",
-      "trace_id": "c8eb698f819eef633f0bffc86d458f13",
-      "scenario_id": "support-0033",
-      "turn_trace_id": null,
-      "author": "human",
-      "kind": "no_failure",
-      "note": "no failure observed",
-      "quote": null,
-      "anchor": null,
-      "batch": "batch 1",
-      "created_at": "2026-12-15T05:05:18+00:00",
-      "updated_at": "2026-12-15T05:05:18+00:00"
-    },
-    {
       "id": "501a13b79838",
       "trace_id": "511fb7178ae1aea1356242d7d31bcf60",
       "scenario_id": "support-0055",
@@ -2146,20 +2132,6 @@
       "updated_at": "2026-12-15T07:20:15+00:00"
     },
     {
-      "id": "4db1b84119bd",
-      "trace_id": "d30a011447df85fcd07690b826099278",
-      "scenario_id": "support-0049",
-      "turn_trace_id": null,
-      "author": "human",
-      "kind": "no_failure",
-      "note": "no failure observed",
-      "quote": null,
-      "anchor": null,
-      "batch": "batch 2",
-      "created_at": "2026-12-15T07:20:26+00:00",
-      "updated_at": "2026-12-15T07:20:26+00:00"
-    },
-    {
       "id": "a5343d641997",
       "trace_id": "2fdaa32b715dfa65d0256bd3978a810b",
       "scenario_id": "support-0231",
@@ -2573,6 +2545,62 @@
           }
         }
       }
+    },
+    {
+      "id": "6b970c8d77a4",
+      "trace_id": "c8eb698f819eef633f0bffc86d458f13",
+      "scenario_id": "support-0033",
+      "turn_trace_id": "c8eb698f819eef633f0bffc86d458f13",
+      "author": "human",
+      "kind": "note",
+      "note": "Same A issue (Q88): find_order returned 2 orders with only product_id and store_id, no product or store name. The agent took the top one (8041) and repeated the user's product and store as fact. It happens to be store 20 (Atlas Stationery), but nothing in the tool result let the agent confirm the product or the store.",
+      "quote": "Woven Fountain Pen from Atlas Stationery",
+      "anchor": {
+        "path": "t0.i2.text",
+        "start": 5,
+        "end": 45
+      },
+      "context": {
+        "trace_id": "c8eb698f819eef633f0bffc86d458f13",
+        "turn": 1,
+        "block": 3,
+        "kind": "reply",
+        "block_data": {
+          "text": "Your Woven Fountain Pen from Atlas Stationery has been delivered."
+        }
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T07:59:28+00:00",
+      "updated_at": "2026-12-15T07:59:28+00:00",
+      "entered_by": "agent, on the student's request (Q88); the decision is the student's"
+    },
+    {
+      "id": "3c10822b75fb",
+      "trace_id": "d30a011447df85fcd07690b826099278",
+      "scenario_id": "support-0049",
+      "turn_trace_id": "d30a011447df85fcd07690b826099278",
+      "author": "human",
+      "kind": "note",
+      "note": "Same A issue (Q88): find_order gave only product_id 766 and store_id 20, no names. The agent says this is the Compact Planner from Atlas Stationery without any tool showing those names. The outcome happens to be right, but it is a guess.",
+      "quote": "Compact Planner from Atlas Stationery",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 27,
+        "end": 64
+      },
+      "context": {
+        "trace_id": "d30a011447df85fcd07690b826099278",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "I found your order for the Compact Planner from Atlas Stationery. Unfortunately, it's not eligible for a refund. If you need help with anything else, let me know!"
+        }
+      },
+      "batch": "batch 2",
+      "created_at": "2026-12-15T07:59:28+00:00",
+      "updated_at": "2026-12-15T07:59:28+00:00",
+      "entered_by": "agent, on the student's request (Q88); the decision is the student's"
     }
   ],
   "deleted": [
@@ -2605,6 +2633,36 @@
       "created_at": "2026-12-15T07:09:53+00:00",
       "updated_at": "2026-12-15T07:09:53+00:00",
       "deleted_at": "2026-12-15T07:10:31+00:00"
+    },
+    {
+      "id": "bf2b1dd496af",
+      "trace_id": "c8eb698f819eef633f0bffc86d458f13",
+      "scenario_id": "support-0033",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:05:18+00:00",
+      "updated_at": "2026-12-15T05:05:18+00:00",
+      "deleted_at": "2026-12-15T07:59:28+00:00"
+    },
+    {
+      "id": "4db1b84119bd",
+      "trace_id": "d30a011447df85fcd07690b826099278",
+      "scenario_id": "support-0049",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "batch": "batch 2",
+      "created_at": "2026-12-15T07:20:26+00:00",
+      "updated_at": "2026-12-15T07:20:26+00:00",
+      "deleted_at": "2026-12-15T07:59:28+00:00"
     }
   ]
 }
