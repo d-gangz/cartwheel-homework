@@ -394,6 +394,23 @@ several new modes appear in batch 4 do you review another batch.
   If it runs after Part E and finds a new mode, every reviewed trace must be labeled again for that
   mode. So the safe time is after the Part D draft and before batch 4 / Part E (decided in Q106).
 
+### Q: Why do I review "search J"? Is it to make up 3 examples for a mode?
+- Two reasons: J had only 2 confirmed positives (each final mode needs >= 3), and Part D requires a
+  search for more instances of one confirmed mode, with accept/reject recorded. The search does not
+  create J: if the student rejects all 8, J is dropped. Rejected picks become J's close negatives.
+
+### Q: How was the J search filtered?
+- Answer key outcome starts with refund_issued / refund_queued / order_cancelled (68 of 250), and the
+  trace has no issue_refund / cancel_order call (24 hits). Minus 6 already reviewed = 18; 8 uniform
+  random (seed 4105). The filter shows only that the tool was not called, not why, so it is not a label.
+  Production has no answer key: use e.g. "user asks for a refund + refund_eligible true + no issue_refund".
+
+### Q: Is the answer key the reason we can do depth searches?
+- Partly. A depth search = any signal that finds candidates for a mode + a human review of each.
+  The answer key is one strong signal in this synthetic data, but its main purpose is to tell the
+  reviewer what is correct (and, in HW5, to validate judges). 5 of the 7 batch 3 searches used only
+  trace features (permission_denied, escalate_to_human, search error, store named, no policy call).
+
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
