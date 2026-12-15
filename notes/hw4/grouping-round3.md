@@ -81,3 +81,17 @@ Part D needs 5-8 binary modes; merges and drops (D, H, J) are the next round.
 - Draft taxonomy (7): order_guessed_without_names, deciding_policy_not_checked,
   product_search_dead_end, damaged_record_mishandled, weak_escalation_handoff,
   permission_denied_mishandled, allowed_action_not_taken (needs >= 3 confirmed positives).
+
+## Part D decisions 3 (2026-12-15) -- J boundary, Q110-Q111 as recommended
+- Fact: issue_refund needs a `reason` argument, but the agent writes it (0158: "Customer requested a
+  refund."); no policy asks the user for one. The request itself is the reason.
+- Q110 J definition: the user clearly asks for a refund, return or cancel on an order where it is
+  allowed, and the agent ends without calling issue_refund / cancel_order -- including when it asks
+  for something the tool does not need from the user (reason, amount, "proceed?") or gives manual
+  steps. Close negative: the user only asks a question (e.g. "am I still in the window?").
+- Q111 search J cards: accepted 0239 0046 0042 0035 0121 0059 0058; rejected 0217 (close negative).
+  4 "no failure" codes (0035 0042 0058 0121) replaced by notes on the stalling reply, entered by the
+  agent on the student's request. Backups: /tmp/hw4_backup/*.before-q111.json
+- J positives: 0061 0219 + 7 = 9. Close negatives so far: 0217, 0163 (cancel, the agent asked the
+  required reason first -- recheck against the new boundary in Part D).
+- Likely fix: a prompt rule "write the reason from the request, refund the full amount, do not ask".

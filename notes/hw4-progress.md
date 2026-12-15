@@ -206,6 +206,12 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
   rejects each card. Then: names and definitions, patterns.json, AgentDebug comparison.
 - Order (Q106): Part D draft -> Part C (Workshop) -> batch 4 (15 random) -> Part E labels.
 
+## Part D: J search reviewed (2026-12-15) -- Q110-Q111 as recommended
+- Student reviewed search J (8). After the reason fact check, J boundary set (Q110) and cards changed
+  (Q111): 7 accepted, 1 rejected (0217). J now has 9 positives. Details: notes/hw4/grouping-round3.md.
+- Next: Part D draft (names, binary definitions, >= 3 positives / close negatives, boundary,
+  evaluator type, SPEC source) -> patterns.json -> AgentDebug comparison -> Part C -> batch 4.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -443,7 +449,8 @@ several new modes appear in batch 4 do you review another batch.
   from the request (0158 used "Customer requested a refund."). "I want a refund on X" is the reason.
 - The search J agents asked for a reason or an amount (0035, 0042, 0046, 0121, 0239), asked to
   proceed (0058), or gave manual steps (0059). The conversations end at a fixed turn count, so the
-  refund never happened. Whether this counts as J is the student's boundary decision (Q110-Q111).
+  refund never happened. Student decision (Q110-Q111): this counts as J. The reason is optional and already in the request,
+  so the agent should just process the refund.
 
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)

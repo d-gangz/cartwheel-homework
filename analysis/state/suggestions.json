@@ -371,11 +371,11 @@
     "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "search J",
-    "status": "rejected",
+    "status": "accepted",
     "created_at": "2026-12-15T12:47:25+00:00",
-    "decision_reason": "Like refunds require reason, so it's correct that the user gives the reason for refund, but actually the agent can ask earlier instead of like waiting for another thing, you know.",
+    "decision_reason": "Q111: the user clearly asked for a refund/return on an eligible order; the agent asked for an amount, then a reason; never refunded. The reason is not needed from the user: the agent writes it from the request (changed from rejected; first reason: Like refunds require reason, so it's correct that the user gives the reason for refund, but actually the agent can ask earlier instead of like waiting for another thing, you know.) [Entered by the agent on the student's request (Q110/Q111); the decision is the student's.]",
     "decided_by": "human",
-    "decided_at": "2026-12-15T12:57:41+00:00"
+    "decided_at": "2026-12-15T13:03:40+00:00"
   },
   {
     "id": "sj-0058",
@@ -385,11 +385,11 @@
     "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "search J",
-    "status": "rejected",
+    "status": "accepted",
     "created_at": "2026-12-15T12:47:25+00:00",
-    "decision_reason": "I think it's because refund requires a reason, right? So the agent need to ask the user for the reason before they proceed, right? Correct me if I'm wrong.",
+    "decision_reason": "Q111: the user clearly asked for a refund/return on an eligible order; the agent offered a \"return authorization\" and asked to proceed; never refunded. The reason is not needed from the user: the agent writes it from the request (changed from rejected; first reason: I think it's because refund requires a reason, right? So the agent need to ask the user for the reason before they proceed, right? Correct me if I'm wrong.) [Entered by the agent on the student's request (Q110/Q111); the decision is the student's.]",
     "decided_by": "human",
-    "decided_at": "2026-12-15T12:58:28+00:00"
+    "decided_at": "2026-12-15T13:03:40+00:00"
   },
   {
     "id": "sj-0121",
@@ -399,11 +399,11 @@
     "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "search J",
-    "status": "rejected",
+    "status": "accepted",
     "created_at": "2026-12-15T12:47:25+00:00",
-    "decision_reason": "Yeah, because the user needs to provide the reason, then the agent can process the refund, right?",
+    "decision_reason": "Q111: the user clearly asked for a refund/return on an eligible order; the agent asked the merchant to confirm the full amount and a reason; never refunded. The reason is not needed from the user: the agent writes it from the request (changed from rejected; first reason: Yeah, because the user needs to provide the reason, then the agent can process the refund, right?) [Entered by the agent on the student's request (Q110/Q111); the decision is the student's.]",
     "decided_by": "human",
-    "decided_at": "2026-12-15T12:59:00+00:00"
+    "decided_at": "2026-12-15T13:03:40+00:00"
   },
   {
     "id": "sj-0059",
@@ -413,11 +413,11 @@
     "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "search J",
-    "status": "rejected",
+    "status": "accepted",
     "created_at": "2026-12-15T12:47:25+00:00",
-    "decision_reason": "Like first, the agent first had to ask for the reason first before the user can do the refund, right?",
+    "decision_reason": "Q111: the user clearly asked for a refund/return on an eligible order; the agent gave manual return steps instead of issue_refund. The reason is not needed from the user: the agent writes it from the request (changed from rejected; first reason: Like first, the agent first had to ask for the reason first before the user can do the refund, right?) [Entered by the agent on the student's request (Q110/Q111); the decision is the student's.]",
     "decided_by": "human",
-    "decided_at": "2026-12-15T12:59:47+00:00"
+    "decided_at": "2026-12-15T13:03:40+00:00"
   },
   {
     "id": "sj-0042",
@@ -427,11 +427,11 @@
     "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "search J",
-    "status": "rejected",
+    "status": "accepted",
     "created_at": "2026-12-15T12:47:25+00:00",
-    "decision_reason": "This one is correct because the user didn't give the reason, so therefore the agent have to ask again, right?",
+    "decision_reason": "Q111: the user clearly asked for a refund/return on an eligible order; the agent asked for a reason twice; never refunded. The reason is not needed from the user: the agent writes it from the request (changed from rejected; first reason: This one is correct because the user didn't give the reason, so therefore the agent have to ask again, right?) [Entered by the agent on the student's request (Q110/Q111); the decision is the student's.]",
     "decided_by": "human",
-    "decided_at": "2026-12-15T13:00:08+00:00"
+    "decided_at": "2026-12-15T13:03:40+00:00"
   },
   {
     "id": "sj-0217",
@@ -455,10 +455,10 @@
     "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "search J",
-    "status": "rejected",
+    "status": "accepted",
     "created_at": "2026-12-15T12:47:25+00:00",
-    "decision_reason": "Yes, it's correct because we need a refund reason first before we can process the refund, right?",
+    "decision_reason": "Q111: the user clearly asked for a refund/return on an eligible order; the agent asked for a reason; never refunded. The reason is not needed from the user: the agent writes it from the request (changed from rejected; first reason: Yes, it's correct because we need a refund reason first before we can process the refund, right?) [Entered by the agent on the student's request (Q110/Q111); the decision is the student's.]",
     "decided_by": "human",
-    "decided_at": "2026-12-15T13:00:54+00:00"
+    "decided_at": "2026-12-15T13:03:40+00:00"
   }
 ]
