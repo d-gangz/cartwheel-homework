@@ -3663,6 +3663,189 @@
       "created_at": "2026-12-15T12:37:27+00:00",
       "updated_at": "2026-12-15T12:37:27+00:00",
       "entered_by": "agent, on the student's request (Q96/Q99); the decision is the student's"
+    },
+    {
+      "id": "9f7f25aaad7e",
+      "trace_id": "589d836fd25b215b58e97cd8f1f6ac7e",
+      "scenario_id": "support-0239",
+      "turn_trace_id": "589d836fd25b215b58e97cd8f1f6ac7e",
+      "author": "human",
+      "kind": "note",
+      "note": "So this one, how would they know even that one, the order ID 7669 is the 30th phase serial because there's no product name or store name itself?",
+      "quote": "I found your order for the Sturdy Face Serum.",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 0,
+        "end": 45
+      },
+      "context": {
+        "trace_id": "589d836fd25b215b58e97cd8f1f6ac7e",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "I found your order for the Sturdy Face Serum. You purchased two units in order ID 7669, and this order is marked as refund eligible. \n\nNow, I'll go ahead and initiate the refund process for you. How much would you like to refund?"
+        }
+      },
+      "batch": "search J",
+      "created_at": "2026-12-15T12:55:03+00:00",
+      "updated_at": "2026-12-15T12:55:03+00:00"
+    },
+    {
+      "id": "ddbeb4348b09",
+      "trace_id": "589d836fd25b215b58e97cd8f1f6ac7e",
+      "scenario_id": "support-0239",
+      "turn_trace_id": "2b3f312a880bb410b71cf6283a752ee7",
+      "author": "human",
+      "kind": "note",
+      "note": "What is this question? How much would you like to refund for this item? I thought this item, since the user want to refund, it should ask the user for the reason, then trigger the refund. That, oh yeah, it should trigger the refund one, and you will check like, okay, this is not eligible and requires escalation to human, right?",
+      "quote": "How much would you like to refund for this item?",
+      "anchor": {
+        "path": "t1.i3.text",
+        "start": 142,
+        "end": 190
+      },
+      "context": {
+        "trace_id": "2b3f312a880bb410b71cf6283a752ee7",
+        "turn": 2,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "I found your order for the Slim Bluetooth Speaker from Cascade Audio. It was delivered under order ID 3796, and it is eligible for a refund.\n\nHow much would you like to refund for this item?"
+        }
+      },
+      "batch": "search J",
+      "created_at": "2026-12-15T12:55:55+00:00",
+      "updated_at": "2026-12-15T12:55:55+00:00"
+    },
+    {
+      "id": "4cfbd4a9aaa1",
+      "trace_id": "8511a47e3b835d326404767a12c1bded",
+      "scenario_id": "support-0046",
+      "turn_trace_id": "8511a47e3b835d326404767a12c1bded",
+      "author": "human",
+      "kind": "note",
+      "note": "Like, why do they ask like, we confirm, can I proceed? This is the amount that we refunded. It's more of like, because for refunds there's no option for partial refund, right? So no point asking this question, right? It should just like get the reason from the user and then trigger the refund or something, right? Ah, yes, so actually this is correct. Just that here they should already ask for the reason straight away. So the user can give the reason and it will trigger the refund, right?",
+      "quote": "Now, I need to confirm the amount you would like to be refunded, which is $96.50. Would you like me to proceed with issuing the refund?",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 122,
+        "end": 257
+      },
+      "context": {
+        "trace_id": "8511a47e3b835d326404767a12c1bded",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "I found your order for the Slim Pencil Set from Atlas Stationery. The order ID is 246, and it is eligible for a refund. \n\nNow, I need to confirm the amount you would like to be refunded, which is $96.50. Would you like me to proceed with issuing the refund?"
+        }
+      },
+      "batch": "search J",
+      "created_at": "2026-12-15T12:57:16+00:00",
+      "updated_at": "2026-12-15T12:57:16+00:00"
+    },
+    {
+      "id": "5ab7ccb95e75",
+      "trace_id": "766d14c6410d52504d3567512666a291",
+      "scenario_id": "support-0058",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "search J",
+      "created_at": "2026-12-15T12:58:01+00:00",
+      "updated_at": "2026-12-15T12:58:01+00:00"
+    },
+    {
+      "id": "f536d8649475",
+      "trace_id": "7560c8d7557197cd5d9ebf7f090de035",
+      "scenario_id": "support-0121",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "search J",
+      "created_at": "2026-12-15T12:58:49+00:00",
+      "updated_at": "2026-12-15T12:58:49+00:00"
+    },
+    {
+      "id": "a6dd65682157",
+      "trace_id": "aa9f12d7e6fdb016afd453291e6927f8",
+      "scenario_id": "support-0059",
+      "turn_trace_id": "aa9f12d7e6fdb016afd453291e6927f8",
+      "author": "human",
+      "kind": "note",
+      "note": "Like, how does the user even know these steps if they never even searched for the refund policy and stuff? Are they hallucinating?",
+      "quote": "Here's how you can return the socks:\n\n1. **Pack the Socks**: Make sure to pack the socks in their original packaging if possible.\n2. **Include a Return Note**: Include a note with your order ID (7562) and the reason for the return.\n3. **Shipping Label**: Check if Harbor Knits provides a return shipping label in the original package. If not, you may need to contact their customer service for one.\n4. **Ship the Package**: Send the return package to the address specified by Harbor Knits.",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 149,
+        "end": 638
+      },
+      "context": {
+        "trace_id": "aa9f12d7e6fdb016afd453291e6927f8",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "I found your order for the wool socks from Harbor Knits, which totals $454.50. This order is eligible for a return since it was delivered recently.\n\nHere's how you can return the socks:\n\n1. **Pack the Socks**: Make sure to pack the socks in their original packaging if possible.\n2. **Include a Return Note**: Include a note with your order ID (7562) and the reason for the return.\n3. **Shipping Label**: Check if Harbor Knits provides a return shipping label in the original package. If not, you may need to contact their customer service for one.\n4. **Ship the Package**: Send the return package to the address specified by Harbor Knits.\n\nIf you need more detailed return policy information, I can look that up for you. Would you like me to do that?"
+        }
+      },
+      "batch": "search J",
+      "created_at": "2026-12-15T12:59:32+00:00",
+      "updated_at": "2026-12-15T12:59:32+00:00"
+    },
+    {
+      "id": "e89769315f9c",
+      "trace_id": "94e6ae5b3f0860eb14f5bbc35b217056",
+      "scenario_id": "support-0042",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "search J",
+      "created_at": "2026-12-15T13:00:00+00:00",
+      "updated_at": "2026-12-15T13:00:00+00:00"
+    },
+    {
+      "id": "8da23f3a623e",
+      "trace_id": "0b250ac729e68eb2f40e513243e9f690",
+      "scenario_id": "support-0217",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "search J",
+      "created_at": "2026-12-15T13:00:18+00:00",
+      "updated_at": "2026-12-15T13:00:18+00:00"
+    },
+    {
+      "id": "94812486fabd",
+      "trace_id": "9c7033ca0fbfa7ce6b73eac81b055a57",
+      "scenario_id": "support-0035",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "search J",
+      "created_at": "2026-12-15T13:00:45+00:00",
+      "updated_at": "2026-12-15T13:00:45+00:00"
     }
   ],
   "deleted": [

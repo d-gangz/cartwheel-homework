@@ -437,6 +437,14 @@ several new modes appear in batch 4 do you review another batch.
 - Per mode: J mostly code (judge only for "user did not confirm"); E code; F, A, policy mode, I partly
   code (the text part needs a judge); G needs an LLM judge. This feeds Part D's evaluator type and HW5.
 
+### Q: (search J) Is the refund not triggered because the user did not give a reason?
+- No. issue_refund has a required `reason` argument, but the code does not check its content, and no
+  policy (cw-refunds, cw-returns, facts.yaml, SPEC) says the user must give one. The agent writes it
+  from the request (0158 used "Customer requested a refund."). "I want a refund on X" is the reason.
+- The search J agents asked for a reason or an amount (0035, 0042, 0046, 0121, 0239), asked to
+  proceed (0058), or gave manual steps (0059). The conversations end at a fixed turn count, so the
+  refund never happened. Whether this counts as J is the student's boundary decision (Q110-Q111).
+
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
