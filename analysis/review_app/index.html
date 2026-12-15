@@ -28,7 +28,7 @@
   .chip.done { background:#d1fae5; color:#065f46; }
   main.review { flex:1; min-height:0; display:grid; grid-template-columns: 1fr 380px; }
   .left { overflow-y:auto; display:grid; grid-template-columns: 1fr 270px; align-items:start; min-height:0; }
-  .convo { padding:16px 20px; background:#fff; min-height:100%; }
+  .convo { padding:16px 20px 70vh; background:#fff; min-height:100%; } /* bottom space: the last turn can scroll to the top, so its user message can pin */
   .margin { position:relative; align-self:stretch; background:#fafafa; border-left:1px dashed var(--line); padding:16px 10px; }
   .ctx { overflow-y:auto; min-height:0; padding:16px; background:#fff; border-left:1px solid var(--line); }
   .legend { font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; gap:12px; margin-bottom:10px; }
@@ -41,6 +41,10 @@
   .who { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; margin-bottom:2px; display:flex; gap:8px; align-items:center; }
   .txt { white-space:pre-wrap; }
   .user { border-color:var(--user); background:#eff6ff; } .user .who { color:var(--user); }
+  /* The turn's user message stays at the top while its turn scrolls; the next turn's message takes over
+     (sticky is limited to its .turn). Long messages scroll inside so they do not cover the turn. */
+  .turn > .msg.user { position:sticky; top:0; z-index:5; margin-top:0; max-height:35vh; overflow-y:auto;
+    box-shadow:0 6px 8px -6px rgba(0,0,0,.25); }
   .reply { border-color:var(--reply); background:#ecfdf5; } .reply .who { color:var(--reply); }
   .thinking { border-color:var(--think); background:#f5f3ff; color:#4c1d95; } .thinking .txt { font-style:italic; } .thinking .who { color:var(--think); }
   .tool { border-color:var(--tool); background:#fffbeb; } .tool .who { color:var(--tool); }
