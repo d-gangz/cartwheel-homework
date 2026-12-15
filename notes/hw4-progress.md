@@ -77,6 +77,23 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
   reject without reason blocked; label save + supersede; all 5 tabs render; reload keeps notes; no console errors.
   One test label wrote a real Langfuse score "test_mode" on support-0132; it was deleted (0 left).
 
+## Part B batch 1: selected (2026-12-15) -- student open codes next
+- Script: notes/hw4/select_batch1.py (seed 4101) -> analysis/state/sample_manifest.json, entry "batch 1".
+- 15 uniform random: support-0208, 0135, 0199, 0150, 0033, 0055, 0087, 0014, 0044, 0038, 0061, 0153, 0086, 0032, 0100.
+- 15 cluster representatives (k-means k=15, member closest to the centroid): support-0181, 0113, 0088, 0186,
+  0063, 0215, 0227, 0066, 0002, 0050, 0220, 0083, 0133, 0241, 0205.
+- Features (per conversation): user turns, tool calls, distinct tools, help-center/policy search used,
+  total tokens, total latency. No outcome or failure signal is used.
+- Why not the course helper: its features are wrong for this data (tokens = word count of turn 1, turn_count
+  counts messages incl. thinking, has_retrieval misses search_help_center, distinct_tools not updated on merge),
+  its k-means left 2 of 15 clusters empty (28 picks), and it takes the first cluster member in file order,
+  not the one closest to the centroid as its docstring says.
+- Mix: roles shopper 20 / merchant 8 / support 2; intents refund 12, order_status 6, policy 6, product_search 5,
+  cancellation 1; turns 1:23, 2:3, 3:4; coverage 21 / challenge 9; 4 with a damaged record.
+  Support role and cancellation are thin here; batch 2 (one dimension, chosen before results) can fix that.
+- Check: tests/test_hw_holes.py -k "m2 or manifest or select" 18 passed, 3 skipped (offline).
+- Start the app: `uv run --env-file .env python -m analysis.review_app.server` -> http://localhost:8030 (batch 1 is selected).
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -164,6 +181,7 @@ first search in batch 3 (the skill alone would allow a search after about 5 note
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
+- [ ] Part B: batch 1 selected (30); open coding pending
 - [ ] Part B: >=100 traces in 4 batches (15 random + 15 cluster; 30 by one dimension; 25 depth; 15 random)
 - [ ] Part C (optional): Raindrop Workshop -- student decides
 - [ ] Part D: 5-8 binary modes (definition, >=3 pos, >=3 close neg, boundary, evaluator type, SPEC source),
