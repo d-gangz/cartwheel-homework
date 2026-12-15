@@ -94,6 +94,18 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Check: tests/test_hw_holes.py -k "m2 or manifest or select" 18 passed, 3 skipped (offline).
 - Start the app: `uv run --env-file .env python -m analysis.review_app.server` -> http://localhost:8030 (batch 1 is selected).
 
+## Part B grouping round 1: student decisions (2026-12-15)
+- Q74 AGREED: group A = the agent's claim without evidence (observable, binary). Root cause = order tools return
+  product_id but no product name, so the agent assumes the top result is the product.
+- Kept as candidates: B store_override_missed, E product_search_dead_end, F damaged_record_mishandled,
+  H reply_could_be_better, I permission_error_reveals_existence.
+- A renamed order_guessed_from_id_only (order tools give product_id only; agent guesses the order).
+- Q75 AGREED: C answer_not_looked_up stays separate from A.
+- Q76 AGREED: D acts_before_verifying kept as a candidate.
+- G weak_escalation_handoff RESTORED (0215 has it).
+- Q77 AGREED: batch 2 = user role dimension, 10 shopper / 10 merchant / 10 support.
+- Draft: notes/hw4/grouping-round1.md (revision 2): 9 candidate groups A-I.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
