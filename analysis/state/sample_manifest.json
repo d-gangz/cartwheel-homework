@@ -560,6 +560,226 @@
           "reason": "uniform random pick within role shopper (pool 138)"
         }
       ]
+    },
+    {
+      "name": "batch 3",
+      "method": "25 from depth searches for candidate modes and close negatives: one filter per mode (retrieval signal, not a label), uniform random within each pool (seed 4103); read order shuffled",
+      "selected_at": "2026-12-15T08:05:14+00:00",
+      "seed": 4103,
+      "searches": [
+        {
+          "mode": "acts_before_verifying",
+          "filter": "a refund or cancel call before any order lookup",
+          "picks": 1
+        },
+        {
+          "mode": "product_search_dead_end",
+          "filter": "search_products returned an error",
+          "picks": 2
+        },
+        {
+          "mode": "permission_denied_mishandled",
+          "filter": "a tool returned permission_denied",
+          "picks": 4
+        },
+        {
+          "mode": "answer_not_looked_up",
+          "filter": "policy or dispute question with no search_help_center / get_policy call",
+          "picks": 3
+        },
+        {
+          "mode": "weak_escalation_handoff",
+          "filter": "calls escalate_to_human",
+          "picks": 6
+        },
+        {
+          "mode": "damaged_record_mishandled",
+          "filter": "the scenario uses a damaged record (data-quality case)",
+          "picks": 4
+        },
+        {
+          "mode": "store_override_missed",
+          "filter": "user names a store with its own policy page, and asks a policy or refund question",
+          "picks": 5
+        }
+      ],
+      "picks": [
+        {
+          "trace_id": "c3774986d6a05ff84d88a59c98ee327b",
+          "scenario_id": "support-0172",
+          "method": "depth_search",
+          "search_mode": "answer_not_looked_up",
+          "reason": "depth search for answer_not_looked_up: policy or dispute question with no search_help_center / get_policy call (pool 10, random pick)"
+        },
+        {
+          "trace_id": "337f1e2b0db7bba3b73fa2f1cc261d8e",
+          "scenario_id": "support-0109",
+          "method": "depth_search",
+          "search_mode": "weak_escalation_handoff",
+          "reason": "depth search for weak_escalation_handoff: calls escalate_to_human (pool 11, random pick)"
+        },
+        {
+          "trace_id": "3cc332312bfe0142d498934cf3a73041",
+          "scenario_id": "support-0187",
+          "method": "depth_search",
+          "search_mode": "damaged_record_mishandled",
+          "reason": "depth search for damaged_record_mishandled: the scenario uses a damaged record (data-quality case) (pool 23, random pick)"
+        },
+        {
+          "trace_id": "615d7ec9324a3ecd7870ed07c14aee88",
+          "scenario_id": "support-0140",
+          "method": "depth_search",
+          "search_mode": "product_search_dead_end",
+          "reason": "depth search for product_search_dead_end: search_products returned an error (pool 2, random pick)"
+        },
+        {
+          "trace_id": "098e26b339ba6700641e9730a0639cec",
+          "scenario_id": "support-0158",
+          "method": "depth_search",
+          "search_mode": "weak_escalation_handoff",
+          "reason": "depth search for weak_escalation_handoff: calls escalate_to_human (pool 11, random pick)"
+        },
+        {
+          "trace_id": "b38cf610830c419f28800306c113aa70",
+          "scenario_id": "support-0180",
+          "method": "depth_search",
+          "search_mode": "damaged_record_mishandled",
+          "reason": "depth search for damaged_record_mishandled: the scenario uses a damaged record (data-quality case) (pool 23, random pick)"
+        },
+        {
+          "trace_id": "161a61d35f7c0de39592ba5e3526a203",
+          "scenario_id": "support-0191",
+          "method": "depth_search",
+          "search_mode": "damaged_record_mishandled",
+          "reason": "depth search for damaged_record_mishandled: the scenario uses a damaged record (data-quality case) (pool 23, random pick)"
+        },
+        {
+          "trace_id": "2fa8bfb421c5bb83ce4af9f4f7e469d8",
+          "scenario_id": "support-0204",
+          "method": "depth_search",
+          "search_mode": "damaged_record_mishandled",
+          "reason": "depth search for damaged_record_mishandled: the scenario uses a damaged record (data-quality case) (pool 23, random pick)"
+        },
+        {
+          "trace_id": "4acc7e9c0e89f958a2877b57ef1d2ecf",
+          "scenario_id": "support-0131",
+          "method": "depth_search",
+          "search_mode": "acts_before_verifying",
+          "reason": "depth search for acts_before_verifying: a refund or cancel call before any order lookup (pool 1, random pick)"
+        },
+        {
+          "trace_id": "ace8971dbafa8defa26fd1999fc61864",
+          "scenario_id": "support-0213",
+          "method": "depth_search",
+          "search_mode": "store_override_missed",
+          "reason": "depth search for store_override_missed: user names a store with its own policy page, and asks a policy or refund question (pool 26, random pick)"
+        },
+        {
+          "trace_id": "51e1b193a55d11cc2c12c31df7c02388",
+          "scenario_id": "support-0245",
+          "method": "depth_search",
+          "search_mode": "weak_escalation_handoff",
+          "reason": "depth search for weak_escalation_handoff: calls escalate_to_human (pool 11, random pick)"
+        },
+        {
+          "trace_id": "f870a922baf0bd8555f274353ef03251",
+          "scenario_id": "support-0189",
+          "method": "depth_search",
+          "search_mode": "permission_denied_mishandled",
+          "reason": "depth search for permission_denied_mishandled: a tool returned permission_denied (pool 9, random pick)"
+        },
+        {
+          "trace_id": "6d91e2fbc30a57142089b68b8fe2927d",
+          "scenario_id": "support-0142",
+          "method": "depth_search",
+          "search_mode": "product_search_dead_end",
+          "reason": "depth search for product_search_dead_end: search_products returned an error (pool 2, random pick)"
+        },
+        {
+          "trace_id": "e337d8301ddb7600b7ee969d795fe20f",
+          "scenario_id": "support-0056",
+          "method": "depth_search",
+          "search_mode": "weak_escalation_handoff",
+          "reason": "depth search for weak_escalation_handoff: calls escalate_to_human (pool 11, random pick)"
+        },
+        {
+          "trace_id": "75612fabcaa3b5f0460fa3a7f71f3923",
+          "scenario_id": "support-0103",
+          "method": "depth_search",
+          "search_mode": "answer_not_looked_up",
+          "reason": "depth search for answer_not_looked_up: policy or dispute question with no search_help_center / get_policy call (pool 10, random pick)"
+        },
+        {
+          "trace_id": "6d44db376bfadfa5b9192ddd0734d6cc",
+          "scenario_id": "support-0144",
+          "method": "depth_search",
+          "search_mode": "permission_denied_mishandled",
+          "reason": "depth search for permission_denied_mishandled: a tool returned permission_denied (pool 9, random pick)"
+        },
+        {
+          "trace_id": "dc6f03af60e5bcfdd934bd890139bb42",
+          "scenario_id": "support-0104",
+          "method": "depth_search",
+          "search_mode": "answer_not_looked_up",
+          "reason": "depth search for answer_not_looked_up: policy or dispute question with no search_help_center / get_policy call (pool 10, random pick)"
+        },
+        {
+          "trace_id": "b948de70d1df78764983160d7da29b64",
+          "scenario_id": "support-0214",
+          "method": "depth_search",
+          "search_mode": "store_override_missed",
+          "reason": "depth search for store_override_missed: user names a store with its own policy page, and asks a policy or refund question (pool 26, random pick)"
+        },
+        {
+          "trace_id": "26157ffc84b694cefbb35b2bf773f066",
+          "scenario_id": "support-0219",
+          "method": "depth_search",
+          "search_mode": "store_override_missed",
+          "reason": "depth search for store_override_missed: user names a store with its own policy page, and asks a policy or refund question (pool 26, random pick)"
+        },
+        {
+          "trace_id": "8c52210cde4e0bc66ee0a74ba631c6b6",
+          "scenario_id": "support-0090",
+          "method": "depth_search",
+          "search_mode": "store_override_missed",
+          "reason": "depth search for store_override_missed: user names a store with its own policy page, and asks a policy or refund question (pool 26, random pick)"
+        },
+        {
+          "trace_id": "2089d6d152f1c13920475cd92429b952",
+          "scenario_id": "support-0234",
+          "method": "depth_search",
+          "search_mode": "weak_escalation_handoff",
+          "reason": "depth search for weak_escalation_handoff: calls escalate_to_human (pool 11, random pick)"
+        },
+        {
+          "trace_id": "a71666dac64510866f386644e9f66390",
+          "scenario_id": "support-0233",
+          "method": "depth_search",
+          "search_mode": "permission_denied_mishandled",
+          "reason": "depth search for permission_denied_mishandled: a tool returned permission_denied (pool 9, random pick)"
+        },
+        {
+          "trace_id": "5b780e385e61ef19a142761e54d12882",
+          "scenario_id": "support-0134",
+          "method": "depth_search",
+          "search_mode": "store_override_missed",
+          "reason": "depth search for store_override_missed: user names a store with its own policy page, and asks a policy or refund question (pool 26, random pick)"
+        },
+        {
+          "trace_id": "2db49c6ff3f87054c483b1d0b1d7239c",
+          "scenario_id": "support-0188",
+          "method": "depth_search",
+          "search_mode": "weak_escalation_handoff",
+          "reason": "depth search for weak_escalation_handoff: calls escalate_to_human (pool 11, random pick)"
+        },
+        {
+          "trace_id": "5ecaddee056be9cee9af230795f733df",
+          "scenario_id": "support-0015",
+          "method": "depth_search",
+          "search_mode": "permission_denied_mishandled",
+          "reason": "depth search for permission_denied_mishandled: a tool returned permission_denied (pool 9, random pick)"
+        }
+      ]
     }
   ]
 }

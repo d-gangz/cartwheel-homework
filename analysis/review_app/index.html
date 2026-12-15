@@ -526,7 +526,7 @@ function renderSuggestions(){
   const el = $("#suggestions");
   if (!S.sugg.length) { el.innerHTML = `<h2>Suggestions</h2><div class="sub">Agent search results, kept apart from your notes.</div><div class="empty">No suggestions yet. The first ones come with batch 3 (depth searches), after candidate modes exist.</div>`; return; }
   const by = st => S.sugg.filter(s => (s.status || "pending") === st);
-  const list = arr => arr.length ? `<table class="grid" style="width:100%"><tr><th>Conversation</th><th>Mode</th><th>Agent's reason</th><th>Status</th><th>Your reason</th></tr>${arr.map(s => `<tr><td class="l">${openLink(s.trace_id)}${isReviewed(s.trace_id) ? "" : ' <span class="hint">(open-code it first)</span>'}</td><td><code>${esc(s.mode)}</code></td><td class="l">${esc(s.reason)}</td><td>${esc(s.status || "pending")}</td><td class="l">${esc(s.decision_reason || "")}</td></tr>`).join("")}</table>` : `<div class="hint">none</div>`;
+  const list = arr => arr.length ? `<table class="grid" style="width:100%"><tr><th>Conversation</th><th>Mode</th><th>Agent's reason</th><th>Status</th><th>Your reason</th></tr>${arr.map(s => `<tr><td class="l">${openLink(s.trace_id)}${isReviewed(s.trace_id) ? "" : ' <span class="hint">(open-code it first)</span>'}</td>${isReviewed(s.trace_id) ? `<td><code>${esc(s.mode)}</code></td><td class="l">${esc(s.reason)}</td>` : `<td colspan="2" class="hint">hidden until you open-code this conversation (Q72)</td>`}<td>${esc(s.status || "pending")}</td><td class="l">${esc(s.decision_reason || "")}</td></tr>`).join("")}</table>` : `<div class="hint">none</div>`;
   el.innerHTML = `<h2>Suggestions</h2><div class="sub">A suggestion shows on a trace only after you save your open code for it. Accept or reject it there. At least one rejection must be saved.</div>
     <h3>Pending (${by("pending").length})</h3>${list(by("pending"))}<h3>Accepted (${by("accepted").length})</h3>${list(by("accepted"))}<h3>Rejected (${by("rejected").length})</h3>${list(by("rejected"))}`;
 }
@@ -540,7 +540,7 @@ function renderProgress(){
   for (const b of batches) {
     const ids = b.picks.map(p => p.trace_id), n = ids.filter(isReviewed).length;
     h += `<div class="batch"><b>${esc(b.name)}</b> · ${n} of ${ids.length} reviewed <span class="hint">· ${esc(b.method || "")}</span>
-      <div class="dots">${b.picks.map(p => { const a = annsFor(p.trace_id); const cls = a.some(x => x.kind === "note") ? "has-note" : a.length ? "nofail" : ""; return `<span class="dot ${cls}" data-open="${p.trace_id}" title="${esc(p.reason || "")}">${esc(sid(p.trace_id).replace("support-", ""))}</span>`; }).join("")}</div></div>`;
+      <div class="dots">${b.picks.map(p => { const a = annsFor(p.trace_id); const cls = a.some(x => x.kind === "note") ? "has-note" : a.length ? "nofail" : ""; return `<span class="dot ${cls}" data-open="${p.trace_id}" title="${esc(a.length || p.method !== "depth_search" ? (p.reason || "") : "depth search (mode hidden until you open-code it)")}">${esc(sid(p.trace_id).replace("support-", ""))}</span>`; }).join("")}</div></div>`;
   }
   const roles = ["shopper", "merchant", "support"], intents = [...new Set(S.list.map(c => c.intent))].sort();
   h += `<h3>Coverage: reviewed / total (role × intent)</h3><table class="grid"><tr><th></th>${roles.map(r => `<th>${r}</th>`).join("")}<th>all</th></tr>` +

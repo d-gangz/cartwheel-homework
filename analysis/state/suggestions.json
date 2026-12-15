@@ -1,1 +1,277 @@
-[]
+[
+  {
+    "id": "b3-0172",
+    "trace_id": "c3774986d6a05ff84d88a59c98ee327b",
+    "scenario_id": "support-0172",
+    "mode": "answer_not_looked_up",
+    "reason": "Retrieved by the filter \"policy or dispute question with no search_help_center / get_policy call\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0109",
+    "trace_id": "337f1e2b0db7bba3b73fa2f1cc261d8e",
+    "scenario_id": "support-0109",
+    "mode": "weak_escalation_handoff",
+    "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0187",
+    "trace_id": "3cc332312bfe0142d498934cf3a73041",
+    "scenario_id": "support-0187",
+    "mode": "damaged_record_mishandled",
+    "reason": "Retrieved by the filter \"the scenario uses a damaged record (data-quality case)\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0140",
+    "trace_id": "615d7ec9324a3ecd7870ed07c14aee88",
+    "scenario_id": "support-0140",
+    "mode": "product_search_dead_end",
+    "reason": "Retrieved by the filter \"search_products returned an error\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0158",
+    "trace_id": "098e26b339ba6700641e9730a0639cec",
+    "scenario_id": "support-0158",
+    "mode": "weak_escalation_handoff",
+    "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0180",
+    "trace_id": "b38cf610830c419f28800306c113aa70",
+    "scenario_id": "support-0180",
+    "mode": "damaged_record_mishandled",
+    "reason": "Retrieved by the filter \"the scenario uses a damaged record (data-quality case)\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0191",
+    "trace_id": "161a61d35f7c0de39592ba5e3526a203",
+    "scenario_id": "support-0191",
+    "mode": "damaged_record_mishandled",
+    "reason": "Retrieved by the filter \"the scenario uses a damaged record (data-quality case)\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0204",
+    "trace_id": "2fa8bfb421c5bb83ce4af9f4f7e469d8",
+    "scenario_id": "support-0204",
+    "mode": "damaged_record_mishandled",
+    "reason": "Retrieved by the filter \"the scenario uses a damaged record (data-quality case)\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0131",
+    "trace_id": "4acc7e9c0e89f958a2877b57ef1d2ecf",
+    "scenario_id": "support-0131",
+    "mode": "acts_before_verifying",
+    "reason": "Retrieved by the filter \"a refund or cancel call before any order lookup\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0213",
+    "trace_id": "ace8971dbafa8defa26fd1999fc61864",
+    "scenario_id": "support-0213",
+    "mode": "store_override_missed",
+    "reason": "Retrieved by the filter \"user names a store with its own policy page, and asks a policy or refund question\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0245",
+    "trace_id": "51e1b193a55d11cc2c12c31df7c02388",
+    "scenario_id": "support-0245",
+    "mode": "weak_escalation_handoff",
+    "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0189",
+    "trace_id": "f870a922baf0bd8555f274353ef03251",
+    "scenario_id": "support-0189",
+    "mode": "permission_denied_mishandled",
+    "reason": "Retrieved by the filter \"a tool returned permission_denied\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0142",
+    "trace_id": "6d91e2fbc30a57142089b68b8fe2927d",
+    "scenario_id": "support-0142",
+    "mode": "product_search_dead_end",
+    "reason": "Retrieved by the filter \"search_products returned an error\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0056",
+    "trace_id": "e337d8301ddb7600b7ee969d795fe20f",
+    "scenario_id": "support-0056",
+    "mode": "weak_escalation_handoff",
+    "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0103",
+    "trace_id": "75612fabcaa3b5f0460fa3a7f71f3923",
+    "scenario_id": "support-0103",
+    "mode": "answer_not_looked_up",
+    "reason": "Retrieved by the filter \"policy or dispute question with no search_help_center / get_policy call\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0144",
+    "trace_id": "6d44db376bfadfa5b9192ddd0734d6cc",
+    "scenario_id": "support-0144",
+    "mode": "permission_denied_mishandled",
+    "reason": "Retrieved by the filter \"a tool returned permission_denied\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0104",
+    "trace_id": "dc6f03af60e5bcfdd934bd890139bb42",
+    "scenario_id": "support-0104",
+    "mode": "answer_not_looked_up",
+    "reason": "Retrieved by the filter \"policy or dispute question with no search_help_center / get_policy call\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0214",
+    "trace_id": "b948de70d1df78764983160d7da29b64",
+    "scenario_id": "support-0214",
+    "mode": "store_override_missed",
+    "reason": "Retrieved by the filter \"user names a store with its own policy page, and asks a policy or refund question\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0219",
+    "trace_id": "26157ffc84b694cefbb35b2bf773f066",
+    "scenario_id": "support-0219",
+    "mode": "store_override_missed",
+    "reason": "Retrieved by the filter \"user names a store with its own policy page, and asks a policy or refund question\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0090",
+    "trace_id": "8c52210cde4e0bc66ee0a74ba631c6b6",
+    "scenario_id": "support-0090",
+    "mode": "store_override_missed",
+    "reason": "Retrieved by the filter \"user names a store with its own policy page, and asks a policy or refund question\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0234",
+    "trace_id": "2089d6d152f1c13920475cd92429b952",
+    "scenario_id": "support-0234",
+    "mode": "weak_escalation_handoff",
+    "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0233",
+    "trace_id": "a71666dac64510866f386644e9f66390",
+    "scenario_id": "support-0233",
+    "mode": "permission_denied_mishandled",
+    "reason": "Retrieved by the filter \"a tool returned permission_denied\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0134",
+    "trace_id": "5b780e385e61ef19a142761e54d12882",
+    "scenario_id": "support-0134",
+    "mode": "store_override_missed",
+    "reason": "Retrieved by the filter \"user names a store with its own policy page, and asks a policy or refund question\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0188",
+    "trace_id": "2db49c6ff3f87054c483b1d0b1d7239c",
+    "scenario_id": "support-0188",
+    "mode": "weak_escalation_handoff",
+    "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  },
+  {
+    "id": "b3-0015",
+    "trace_id": "5ecaddee056be9cee9af230795f733df",
+    "scenario_id": "support-0015",
+    "mode": "permission_denied_mishandled",
+    "reason": "Retrieved by the filter \"a tool returned permission_denied\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "batch 3",
+    "status": "pending",
+    "created_at": "2026-12-15T08:05:14+00:00"
+  }
+]

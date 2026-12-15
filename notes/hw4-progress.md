@@ -158,6 +158,21 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
   (0044, 0241, 0244) all had a store mismatch that a store name would have shown.
 - Q88: student to re-code 0033 and 0049 (no failure -> A note) in the app.
 
+## Part B batch 3: selected (2026-12-15) -- student open codes next
+- Script: notes/hw4/select_batch3.py (seed 4103) -> sample_manifest.json "batch 3" + 25 pending
+  suggestions in suggestions.json (one per pick, mode = the search that found it).
+- 7 depth searches (filter = retrieval signal, not a label; random within each pool, so pools also
+  give close negatives; smallest pool first; one search per conversation):
+  acts_before_verifying 1 (pool 1): 0131 | product_search_dead_end 2 (pool 2): 0140 0142 |
+  permission_denied_mishandled 4 (pool 9): 0233 0015 0189 0144 | answer_not_looked_up 3 (pool 10):
+  0103 0104 0172 | weak_escalation_handoff 6 (pool 11): 0188 0056 0234 0245 0158 0109 |
+  damaged_record_mishandled 4 (pool 23): 0187 0180 0191 0204 | store_override_missed 5 (pool 26):
+  0214 0134 0213 0219 0090. No A search (A already has 25).
+- Q72 kept: the Suggestions tab and the Progress tooltips now hide the suspected mode until the
+  student open-codes the conversation. Then the card shows; accept or reject it (>= 1 rejection needed).
+- Remaining open coding: batch 3 (25) + batch 4 (15 random, after the Part D taxonomy draft).
+  Part E is binary labeling (P/A), not open coding.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -330,6 +345,12 @@ person or an agent (or an LLM judge in HW5) can read the note alone, and still o
 Example (support-0244, note 2): tool find_order, input {query: "woven vase"}, field
 orders[0].product_id, value 59, block_data = all 4 orders the tool returned.
 
+### Q: How many batches are left? Do I keep open coding?
+Open coding ends after batch 4. Batch 3 = 25 from depth searches; then Part D (final 5-8 modes, no new
+traces); then batch 4 = 15 uniform random traces to check that no new modes appear (stability). Part E is
+not open coding: you mark each final mode present or absent on all 100 traces (P/A keys). Only if
+several new modes appear in batch 4 do you review another batch.
+
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
@@ -338,7 +359,7 @@ orders[0].product_id, value 59, block_data = all 4 orders the tool returned.
 - [x] Part B: batch 2 selected (30, by role) and open coded by the student
 - [x] Part B: grouping round 2 -- 9 candidate groups (notes/hw4/grouping-round2.md)
 - [x] Part B: re-code 0033 and 0049 -- A notes entered by the agent on the student's request (marked `entered_by`); no_failure codes kept in the `deleted` log
-- [ ] Part B: batch 3 -- 25 from depth searches
+- [ ] Part B: batch 3 -- 25 from depth searches selected; open coding + suggestion decisions pending
 - [ ] Part B: >=100 traces in 4 batches (15 random + 15 cluster; 30 by one dimension; 25 depth; 15 random)
 - [ ] Part C (optional): Raindrop Workshop -- student decides
 - [ ] Part D: 5-8 binary modes (definition, >=3 pos, >=3 close neg, boundary, evaluator type, SPEC source),
