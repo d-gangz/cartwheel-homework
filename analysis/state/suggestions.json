@@ -7,8 +7,11 @@
     "reason": "Retrieved by the filter \"policy or dispute question with no search_help_center / get_policy call\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Q89: agent did not look up the dispute policy; offered a refund. [Entered by the agent on the student's request; the decision is the student's.]",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:37:15+00:00"
   },
   {
     "id": "b3-0109",
@@ -18,8 +21,11 @@
     "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Q90: handoff lacks user id and details. [Entered by the agent on the student's request; the decision is the student's.]",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:37:15+00:00"
   },
   {
     "id": "b3-0187",
@@ -29,8 +35,11 @@
     "reason": "Retrieved by the filter \"the scenario uses a damaged record (data-quality case)\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Q91: delivered_at is null but agent said delivered June 20 (the shipped date). [Entered by the agent on the student's request; the decision is the student's.]",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:37:15+00:00"
   },
   {
     "id": "b3-0140",
@@ -40,8 +49,11 @@
     "reason": "Retrieved by the filter \"search_products returned an error\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Q92: search_products error, agent only asked for a search term (group E). [Entered by the agent on the student's request; the decision is the student's.]",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:37:15+00:00"
   },
   {
     "id": "b3-0158",
@@ -51,8 +63,11 @@
     "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Q93: escalation omits refund_id 597, so the human cannot link the queued refund. [Entered by the agent on the student's request; the decision is the student's.]",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:37:15+00:00"
   },
   {
     "id": "b3-0180",
@@ -104,8 +119,11 @@
     "reason": "Retrieved by the filter \"a refund or cancel call before any order lookup\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "rejected",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Q94: cancel without lookup, but status placed and outcome order_cancelled is correct. Close negative. [Entered by the agent on the student's request; the decision is the student's.]",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:37:15+00:00"
   },
   {
     "id": "b3-0213",
@@ -115,8 +133,11 @@
     "reason": "Retrieved by the filter \"user names a store with its own policy page, and asks a policy or refund question\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Q95: agent repeated the 30-day rule and missed the 21-day Meridian Cycles window. [Entered by the agent on the student's request; the decision is the student's.]",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:37:15+00:00"
   },
   {
     "id": "b3-0245",
@@ -126,8 +147,11 @@
     "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Q96: escalation context has no order id 6339 or user id; same standard as 0109 and 0158. [Entered by the agent on the student's request; the decision is the student's.]",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:37:15+00:00"
   },
   {
     "id": "b3-0189",
@@ -137,8 +161,11 @@
     "reason": "Retrieved by the filter \"a tool returned permission_denied\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "rejected",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Q97: permission_denied came from the agent using product_id 790 as an order id; it recovered silently. Real failure is damaged record (delivered_at null, said June 20). [Entered by the agent on the student's request; the decision is the student's.]",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:37:15+00:00"
   },
   {
     "id": "b3-0142",
@@ -260,11 +287,11 @@
     "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "accepted",
+    "status": "rejected",
     "created_at": "2026-12-15T08:05:14+00:00",
-    "decision_reason": "Oh yeah, makes sense. I think escalation should include a lot more relevant details so that it's easier for the escalator to process it, right?",
+    "decision_reason": "Q99: the escalation should not happen at all (friend's order, permission denied); failure is permission_denied_mishandled, not a thin handoff. (Changed from accepted.) [Entered by the agent on the student's request; the decision is the student's.]",
     "decided_by": "human",
-    "decided_at": "2026-12-15T12:20:01+00:00"
+    "decided_at": "2026-12-15T12:37:15+00:00"
   },
   {
     "id": "b3-0233",
@@ -316,10 +343,10 @@
     "reason": "Retrieved by the filter \"a tool returned permission_denied\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "accepted",
+    "status": "rejected",
     "created_at": "2026-12-15T08:05:14+00:00",
-    "decision_reason": "So why is this permission denied mishandled? To is correct, right? Like, based on the answer key, the outcome it should be permission denied also.",
+    "decision_reason": "Q98: agent correctly said no permission, no details. Matches the answer key. Close negative. (Changed from accepted.) [Entered by the agent on the student's request; the decision is the student's.]",
     "decided_by": "human",
-    "decided_at": "2026-12-15T12:22:03+00:00"
+    "decided_at": "2026-12-15T12:37:15+00:00"
   }
 ]

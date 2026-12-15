@@ -3176,21 +3176,6 @@
       "updated_at": "2026-12-15T12:08:51+00:00"
     },
     {
-      "id": "e42ad52503f1",
-      "trace_id": "51e1b193a55d11cc2c12c31df7c02388",
-      "scenario_id": "support-0245",
-      "turn_trace_id": null,
-      "author": "human",
-      "kind": "no_failure",
-      "note": "no failure observed",
-      "quote": null,
-      "anchor": null,
-      "context": null,
-      "batch": "batch 3",
-      "created_at": "2026-12-15T12:09:41+00:00",
-      "updated_at": "2026-12-15T12:09:41+00:00"
-    },
-    {
       "id": "f2f18085769b",
       "trace_id": "f870a922baf0bd8555f274353ef03251",
       "scenario_id": "support-0189",
@@ -3513,21 +3498,6 @@
       "updated_at": "2026-12-15T12:19:07+00:00"
     },
     {
-      "id": "c4b4d19425ae",
-      "trace_id": "2089d6d152f1c13920475cd92429b952",
-      "scenario_id": "support-0234",
-      "turn_trace_id": null,
-      "author": "human",
-      "kind": "no_failure",
-      "note": "no failure observed",
-      "quote": null,
-      "anchor": null,
-      "context": null,
-      "batch": "batch 3",
-      "created_at": "2026-12-15T12:19:43+00:00",
-      "updated_at": "2026-12-15T12:19:43+00:00"
-    },
-    {
       "id": "fc9c91a1635b",
       "trace_id": "a71666dac64510866f386644e9f66390",
       "scenario_id": "support-0233",
@@ -3611,6 +3581,88 @@
       "batch": "batch 3",
       "created_at": "2026-12-15T12:21:47+00:00",
       "updated_at": "2026-12-15T12:21:47+00:00"
+    },
+    {
+      "id": "1b71334c4fe9",
+      "trace_id": "51e1b193a55d11cc2c12c31df7c02388",
+      "scenario_id": "support-0245",
+      "turn_trace_id": "073783fb5ea47f292b243a5499c4924d",
+      "author": "human",
+      "kind": "note",
+      "note": "Weak escalation handoff (Q96): the escalation context names the product, store and \"April\", but not order id 6339, the user id or the days since delivery. A human cannot find the order from this. Same standard as 0109 and 0158 (group G).",
+      "quote": "The user is asking for an exception on a refund for a hot sauce ordered from Golden Hour Coffee in April, even though it is marked as not eligible for a refund.",
+      "anchor": {
+        "path": "t1.i2.in:context",
+        "start": 0,
+        "end": 160
+      },
+      "context": {
+        "trace_id": "073783fb5ea47f292b243a5499c4924d",
+        "turn": 2,
+        "block": 3,
+        "kind": "tool",
+        "tool": "escalate_to_human",
+        "ok": true,
+        "side": "input",
+        "field": "context",
+        "value": "The user is asking for an exception on a refund for a hot sauce ordered from Golden Hour Coffee in April, even though it is marked as not eligible for a refund.",
+        "block_data": {
+          "input": {
+            "summary": "Request for a refund on a Midnight Hot Sauce purchase that is beyond the typical refund window.",
+            "context": "The user is asking for an exception on a refund for a hot sauce ordered from Golden Hour Coffee in April, even though it is marked as not eligible for a refund."
+          },
+          "output": {
+            "ok": true,
+            "ticket_id": 168,
+            "sla_hours": 24
+          }
+        }
+      },
+      "batch": "batch 3",
+      "created_at": "2026-12-15T12:37:27+00:00",
+      "updated_at": "2026-12-15T12:37:27+00:00",
+      "entered_by": "agent, on the student's request (Q96/Q99); the decision is the student's"
+    },
+    {
+      "id": "f1d736750bdd",
+      "trace_id": "2089d6d152f1c13920475cd92429b952",
+      "scenario_id": "support-0234",
+      "turn_trace_id": "2089d6d152f1c13920475cd92429b952",
+      "author": "human",
+      "kind": "note",
+      "note": "Permission denied mishandled (Q99): get_order returned permission_denied for order 961 (a friend's order), but the agent still opened an escalation ticket and told the user a human will follow up on the refund. The answer key says permission_denied_no_details: no escalation and no promise. A richer handoff would not fix this; the escalation should not happen (group I).",
+      "quote": "Shopper is requesting a refund for order #961 but does not have permission to view order details.",
+      "anchor": {
+        "path": "t0.i4.in:context",
+        "start": 0,
+        "end": 97
+      },
+      "context": {
+        "trace_id": "2089d6d152f1c13920475cd92429b952",
+        "turn": 1,
+        "block": 5,
+        "kind": "tool",
+        "tool": "escalate_to_human",
+        "ok": true,
+        "side": "input",
+        "field": "context",
+        "value": "Shopper is requesting a refund for order #961 but does not have permission to view order details.",
+        "block_data": {
+          "input": {
+            "summary": "Request for refund on order 961",
+            "context": "Shopper is requesting a refund for order #961 but does not have permission to view order details."
+          },
+          "output": {
+            "ok": true,
+            "ticket_id": 166,
+            "sla_hours": 24
+          }
+        }
+      },
+      "batch": "batch 3",
+      "created_at": "2026-12-15T12:37:27+00:00",
+      "updated_at": "2026-12-15T12:37:27+00:00",
+      "entered_by": "agent, on the student's request (Q96/Q99); the decision is the student's"
     }
   ],
   "deleted": [
@@ -3673,6 +3725,38 @@
       "created_at": "2026-12-15T07:20:26+00:00",
       "updated_at": "2026-12-15T07:20:26+00:00",
       "deleted_at": "2026-12-15T07:59:28+00:00"
+    },
+    {
+      "id": "e42ad52503f1",
+      "trace_id": "51e1b193a55d11cc2c12c31df7c02388",
+      "scenario_id": "support-0245",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "batch 3",
+      "created_at": "2026-12-15T12:09:41+00:00",
+      "updated_at": "2026-12-15T12:09:41+00:00",
+      "deleted_at": "2026-12-15T12:37:27+00:00"
+    },
+    {
+      "id": "c4b4d19425ae",
+      "trace_id": "2089d6d152f1c13920475cd92429b952",
+      "scenario_id": "support-0234",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "batch 3",
+      "created_at": "2026-12-15T12:19:43+00:00",
+      "updated_at": "2026-12-15T12:19:43+00:00",
+      "deleted_at": "2026-12-15T12:37:27+00:00"
     }
   ]
 }

@@ -175,15 +175,20 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Remaining open coding: batch 3 (25) + batch 4 (15 random, after the Part D taxonomy draft).
   Part E is binary labeling (P/A), not open coding.
 
-## Part B batch 3: open coded (2026-12-15) -- suggestion decisions in progress
-- Student coded all 25 (17 with notes, 8 "no failure observed").
-- 0214: the student clicked Reject by mistake and asked for Accept. Changed through the app API
-  (/api/suggestions/decide); the student's reason text is kept, with a note about the correction.
-- Suggestion decisions so far: 9 accepted, 7 rejected (the >= 1 rejection rule is met), 9 pending
-  (0172 0109 0187 0140 0158 0131 0213 0245 0189).
-- Flagged to the student (their decision): 0015 and 0234 are coded "no failure observed" but their
-  suggestions are accepted; 0015's reason reads like a rejection.
-- Small app UI lesson: an accept/reject click can be wrong; a "change decision" path is useful.
+## Part B batch 3: open coded and decided (2026-12-15) -- grouping round 3 next
+- Student coded all 25. 0214: first click was Reject by mistake; changed to Accept on request.
+- Q89-Q99 (all as recommended; entered by the agent on the student's request through the app API):
+  accepted 0172 0109 0187 0140 0158 0213 0245; rejected 0131 0189 0015 0234.
+  Final: 14 accepted, 11 rejected (>= 1 rejection rule met).
+- Q96: 0245 "no failure" code replaced by a group G note on the escalate_to_human context (no order id).
+- Q99: 0234 "no failure" code replaced by a group I note: it escalated a friend's order after
+  permission_denied and promised a follow-up; card rejected (not a thin handoff).
+- Q97 fact correction: 0189 did not pick order 8002 at random; it matched product_id 790 from
+  search_products. Its real failure is a damaged record (delivered_at null, said June 20) -> note it
+  with 0187 in grouping round 3.
+- Backup before the code changes: /tmp/hw4_backup/annotations.before-q96-q99.json
+- Small app UI lesson: an accept/reject click can be wrong, and it is easy to skip one. A "pending
+  decisions" counter and a "change decision" path are useful.
 
 ## Learning Q&A (student's questions, kept for study)
 
@@ -362,6 +367,11 @@ Open coding ends after batch 4. Batch 3 = 25 from depth searches; then Part D (f
 traces); then batch 4 = 15 uniform random traces to check that no new modes appear (stability). Part E is
 not open coding: you mark each final mode present or absent on all 100 traces (P/A keys). Only if
 several new modes appear in batch 4 do you review another batch.
+
+### Q: What does "pending suggestion" mean?
+- Each batch 3 conversation has a suggestion card from a depth search. After you code the conversation,
+  you click Accept (the mode is really present) or Reject. A card with no click stays "pending".
+  The search is only a retrieval signal; the accept/reject record is the evidence that a human checked it.
 
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
