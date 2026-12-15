@@ -100,6 +100,13 @@ The following cases always go to a human:
   order record.
 - **ESC-4.** Any case where the agent is unsure whether policy allows an action.
 
+**ESC-5.** Every escalation hands the human enough to act without asking the user again: the
+caller's user id and role, the order id (when there is one), what the user asked for (including any
+new value, such as a new email or address), and the facts the agent found (status, dates,
+eligibility, refund or ticket ids). *Revision added in HW4 (2026-12-15); motivating annotations:
+the student's notes on support-0174 and support-0175 (mode `weak_escalation_handoff`). Not yet
+implemented in the agent.*
+
 ## 6. Other response requirements
 
 Requirements that do not fit in the sections above, including tone and style guidelines.

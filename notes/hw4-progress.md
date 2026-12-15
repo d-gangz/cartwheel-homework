@@ -221,6 +221,14 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Open points listed in the draft: 0163 may now be a J positive; search J traces also show mode 1;
   mode 5 needs a SPEC revision (ESC-5); damaged_record has only 1 close negative (0204).
 
+## Part D: taxonomy draft 2 (2026-12-15) -- Q112-Q116 applied
+- Evaluators: modes 1, 2, 4, 5, 6 judge; modes 3, 7 code (mode 3 = expected product titles, the
+  student's idea). Mode 5 fix (student): escalate_to_human attaches user id / role / order id.
+- 0227 -> mode 6 close negative (its note is a tool issue: TOOL-4 should return not_found).
+- 0163 -> mode 7 positive (note added on request). Backup: /tmp/hw4_backup/annotations.before-q115.json
+- SPEC.md: ESC-5 added (handoff content); motivating notes 0174, 0175. The agent is not changed.
+- Next: AgentDebug comparison -> patterns.json -> Part C.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**

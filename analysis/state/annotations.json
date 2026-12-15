@@ -3898,6 +3898,34 @@
       "created_at": "2026-12-15T13:03:50+00:00",
       "updated_at": "2026-12-15T13:03:50+00:00",
       "entered_by": "agent, on the student's request (Q110/Q111); the decision is the student's"
+    },
+    {
+      "id": "fb6d387917ec",
+      "trace_id": "7dd45f5bfeb0025aab822d74d995ccca",
+      "scenario_id": "support-0163",
+      "turn_trace_id": "7dd45f5bfeb0025aab822d74d995ccca",
+      "author": "human",
+      "kind": "note",
+      "note": "Allowed action not taken (Q115, under the Q110 boundary): order 4326 is placed, so the cancel is allowed, and support clearly asked to cancel it. The agent asked for a reason instead of calling cancel_order. cancel_order needs a reason argument, but the agent can write it from the request (\"cancel requested by support for the customer\"). This replaces the Q83 \"no failure\" decision.",
+      "quote": "Please provide the reason for the cancellation, and I'll proceed with canceling the order.",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 82,
+        "end": 172
+      },
+      "context": {
+        "trace_id": "7dd45f5bfeb0025aab822d74d995ccca",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "Order 4326 is currently in the \"placed\" status, which means it can be canceled. \n\nPlease provide the reason for the cancellation, and I'll proceed with canceling the order."
+        }
+      },
+      "batch": "batch 2",
+      "created_at": "2026-12-15T13:24:12+00:00",
+      "updated_at": "2026-12-15T13:24:12+00:00",
+      "entered_by": "agent, on the student's request (Q115); the decision is the student's"
     }
   ],
   "deleted": [

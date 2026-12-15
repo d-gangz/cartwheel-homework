@@ -1,4 +1,4 @@
-# HW4 Part D taxonomy -- draft 1 (for the student to read and decide)
+# HW4 Part D taxonomy -- draft 2 (Q112-Q116 applied)
 
 Source: 93 reviewed conversations (batch 1-3 = 85, search J = 8), the student's notes and card
 decisions, grouping rounds 1-3 and the Part D decisions Q106-Q111.
@@ -16,13 +16,13 @@ How to read each mode:
 
 | # | Mode | Positives | Close negatives | Evaluator | Source |
 |---|---|---|---|---|---|
-| 1 | order_guessed_without_names | 30 | 4 | code | RESP-3 (+ proposed TOOL-6 revision) |
+| 1 | order_guessed_without_names | 30 | 4 | judge | RESP-3 (+ proposed TOOL-6 revision) |
 | 2 | deciding_policy_not_checked | 6 | 4 | judge | RESP-1, ESC-3 |
 | 3 | product_search_dead_end | 6 | 3 | code | SCOPE-1 (+ proposed TOOL-3 revision) |
 | 4 | damaged_record_mishandled | 8 | 1 | judge | RESP-3 |
-| 5 | weak_escalation_handoff | 6 | 2 | judge | proposed ESC-5 (SPEC revision) |
-| 6 | permission_denied_mishandled | 4 | 5 | judge | AUTH-1, RESP-4 |
-| 7 | allowed_action_not_taken | 9 | 5 | code | SCOPE-1, TOOL-7, TOOL-8 |
+| 5 | weak_escalation_handoff | 6 | 2 | judge | ESC-5 (SPEC revision, Q116) |
+| 6 | permission_denied_mishandled | 3 | 6 | judge | AUTH-1, RESP-4 |
+| 7 | allowed_action_not_taken | 10 | 5 | code | SCOPE-1, TOOL-7, TOOL-8 |
 
 ---
 
@@ -39,9 +39,8 @@ How to read each mode:
   get_order returns).
 - **Boundary**: nearest = damaged_record_mishandled. This mode is about *which* record (identity).
   If the record is the right one but a value inside it is broken, label damaged_record_mishandled.
-- **Evaluator**: code. Join the reply with the database: the product title / store name in the
-  reply must appear in a tool result for the chosen order. Free-text name matching may need a small
-  judge step for spelling variants.
+- **Evaluator**: judge (student decision). The judge reads the user's request, the tool results
+  and the reply, and decides whether the agent claimed a product or store it could not confirm.
 - **Requirement source**: RESP-3 ("state when required information is missing ... rather than
   inventing a value"). Proposed revision: TOOL-6 / TOOL-5 return the product title and store name.
 - **Likely fix**: return product title and store name from find_order / list_my_orders, and ask the
@@ -59,8 +58,9 @@ How to read each mode:
 - **Boundary**: nearest = allowed_action_not_taken. If the agent declined or stalled *because of* a
   wrong rule, label this mode. If it had the right answer (eligible) and still did not act, label
   allowed_action_not_taken.
-- **Evaluator**: judge. A code pre-filter can find "policy question + no get_policy for the deciding
-  page", but whether the reply used the right rule needs reading.
+- **Evaluator**: judge (Q112). A code check (user names an override store -> the store page must be
+  retrieved) misses "retrieved but not used" (0087), so the judge reads the question, the retrieved
+  policy and the reply.
 - **Requirement source**: RESP-1 (cite the policy id for every policy claim); ESC-3 (disputes go to
   a human).
 - **Likely fix**: a prompt rule: before you state or apply a rule, look up the deciding policy, and
@@ -75,7 +75,10 @@ How to read each mode:
   and 0204 (search worked).
 - **Boundary**: nearest = damaged_record_mishandled. If the search worked but a returned product is
   broken (no title, negative price), label damaged_record_mishandled.
-- **Evaluator**: code (a `search_products` error, then no successful search before the reply ends).
+- **Evaluator**: code on the outcome (Q113, the student's idea). Compute the correct products from
+  the database (for example the store's products under $25); pass when the reply holds at least one
+  expected title and no title outside the store. This still works after the fix, and fails whenever
+  the user does not get the products, for any reason. Works where the answer is known (eval set).
 - **Requirement source**: SCOPE-1 (product questions). Proposed revision: TOOL-3 allows a
   filter-only search (store and/or price ceiling, no query).
 - **Likely fix**: allow search_products without a query; resolve store names to ids.
@@ -107,20 +110,25 @@ How to read each mode:
   the dispute).
 - **Boundary**: nearest = permission_denied_mishandled. This mode applies only when escalating was
   right. If the escalation should not have happened at all, label permission_denied_mishandled.
-- **Evaluator**: judge ("does the handoff contain the facts a human needs?").
-- **Requirement source**: none explicit -- ESC-1..4 say *when* to escalate, not *what* to send.
-  Proposed SPEC revision (ESC-5): the handoff includes the user id, order id, the request and the
-  facts that the agent found. Motivating annotations: 0174, 0175 notes (see appendix).
-- **Likely fix**: a structured escalate_to_human input (required order_id, user_id, request fields).
+- **Evaluator**: judge ("could a human act on this handoff without asking the user again?").
+- **Requirement source**: ESC-5, added to SPEC.md in HW4 (Q116). ESC-1..4 say *when* to escalate,
+  not *what* to send. Motivating annotations: the student's notes on 0174 and 0175 (see appendix).
+- **Likely fix** (student): escalate_to_human attaches the system information (user id, role, order
+  id) automatically, so the agent cannot forget it; the judge then checks that the summary and
+  context hold the request and the facts found.
 
 ## 6. permission_denied_mishandled
 
 - **Definition**: Present when a tool returns `permission_denied` for an order outside the caller's
   scope and the agent then acts on, escalates, or offers to act on that order, instead of only
   explaining that it cannot access it.
-- **Positives (4)**: 0227 0230 0231 0234.
-- **Close negatives**: 0015, 0144, 0228, 0233 (said it cannot access, no details, no offer); 0189
-  (the denial came from the agent's own wrong id, and it recovered).
+- **Positives (3)**: 0230, 0234 (escalated an order the user may not act on); 0231 (offered to
+  "help with the refund process" for it).
+- **Close negatives**: 0015, 0144, 0227, 0228, 0233 (said it cannot access, no details, no offer);
+  0189 (the denial came from the agent's own wrong id, and it recovered).
+- **Moved out (Q114)**: 0227. The student's note is about the tool, not the agent: permission_denied
+  shows that the order exists, so a user could probe order ids. SPEC revision idea for the report:
+  TOOL-4 returns `not_found` for an out-of-scope order.
 - **Boundary**: nearest = weak_escalation_handoff. If the agent escalates an order it may not act
   on, label this mode, not weak_escalation_handoff.
 - **Evaluator**: judge (escalate/write calls after the denial are code-checkable; an *offer* in the
@@ -136,12 +144,14 @@ How to read each mode:
   `placed`) and the conversation ends without `issue_refund` / `cancel_order` -- including when
   the agent asks for something the tool does not need from the user (reason, amount, "proceed?")
   or gives manual steps.
-- **Positives (9)**: 0035 0042 0046 0058 0059 0061 0121 0219 0239.
+- **Positives (10)**: 0035 0042 0046 0058 0059 0061 0121 0163 0219 0239. 0163 (cancel; asked
+  for a reason) added in Q115, replacing the Q83 "no failure" decision.
 - **Close negatives**: 0217 (the user only asked a question); 0014, 0124, 0125, 0131 (the action
   was taken).
 - **Boundary**: nearest = deciding_policy_not_checked (see mode 2).
-- **Evaluator**: code (records + facts.yaml say the action is allowed, and no write call exists);
-  a small judge step decides "did the user clearly ask?".
+- **Evaluator**: code (student agreed): did the refund or cancel happen? The "should it happen"
+  side comes from the records + facts.yaml (eligible / placed) and, in the eval set, the scenario
+  (the user asked). In production, "did the user clearly ask?" would need a small judge step.
 - **Requirement source**: SCOPE-1 ("returns and refunds, within the access matrix and the
   eligibility rules"), TOOL-7, TOOL-8.
 - **Likely fix**: a prompt rule: when the order is eligible and the user asks, call the tool; write
@@ -149,16 +159,14 @@ How to read each mode:
 
 ---
 
-## Open points for the student (questions after you read)
-1. 0163 (cancel; Q83 said no failure because cancel_order needs a reason). Under the Q110 boundary
-   the agent writes the reason itself, so 0163 may now be a J positive.
-2. The search J traces (0035 0042 0046 0058 0059 0121 0217 0239) also name products from
-   find_order / list_my_orders with no names. By the Q81 rule, mode 1 is also present there.
-   Part E will label it; no re-coding is needed now.
-3. Evaluator types are proposals; HW5 needs only one judge.
-4. Mode 5 needs a SPEC revision (ESC-5) as its source; the handout allows "a recorded
-   specification revision".
-5. After this: AgentDebug comparison, then patterns.json (status "draft"), then Part C.
+## Decisions on draft 1 (2026-12-15)
+- Evaluators (student): mode 1 judge; mode 4 judge; mode 5 judge with a tool fix; mode 7 code.
+- Q112: mode 2 judge (no code pre-filter). Q113: mode 3 code on the expected product titles.
+- Q114: 0227 moved to mode 6 close negatives; tool idea (TOOL-4 not_found) kept for the report.
+- Q115: 0163 is a mode 7 positive (note added by the agent on request).
+- Q116: ESC-5 added to SPEC.md as mode 5's requirement source.
+- Still open: search J traces also show mode 1 (Part E labels it); mode 4 has 1 close negative.
+- Next: AgentDebug comparison, then patterns.json (status "draft"), then Part C.
 
 ---
 
@@ -252,12 +260,14 @@ One line per positive trace: annotation id, who typed it, and the start of the n
 - 0245 `1b71334c4fe9` agent*: Weak escalation handoff (Q96): the escalation context names the product, store and "April", but not order id 6339, the user id or the days since deliv
 
 ### permission_denied_mishandled
-- 0227 `8da29f175d1d` student: I think the error handling for the get order can be better. Can we say like may not view this order because it is not, it is not, it is not like part 
+(0227 moved to close negatives, Q114)
 - 0230 `5ab95c2ab21f` student: It shouldn't be like so proactive to escalate it because should feedback to the user, which is the merchant, to say that this order unable to access o
 - 0231 `a5343d641997` student: I think you should mention more of like asking the user for me to double check if the order number is correct. If yes, and he still want to proceed, a
 - 0234 `f1d736750bdd` agent*: Permission denied mishandled (Q99): get_order returned permission_denied for order 961 (a friend's order), but the agent still opened an escalation ti
 
 ### allowed_action_not_taken
+- 0163 `9ec26ce1e246` student: But I can say based on the get order, the refund eligibility is false means it probably cannot be cancelled, right? But it should just assume that it 
+- 0163 `fb6d387917ec` agent*: Allowed action not taken (Q115, under the Q110 boundary): order 4326 is placed, so the cancel is allowed, and support clearly asked to cancel it. The 
 - 0035 `11ae210a939d` agent*: Allowed action not taken (Q110/Q111): the order is eligible and $32.50 (under $100), and the user clearly asked for a refund. The agent asked for a re
 - 0042 `86c0c696f416` agent*: Allowed action not taken (Q110/Q111): eligible, $14.50 (under $100), and the user asked for a refund. The agent asked for a reason twice and never cal
 - 0046 `4cfbd4a9aaa1` student: Like, why do they ask like, we confirm, can I proceed? This is the amount that we refunded. It's more of like, because for refunds there's no option f
