@@ -54,8 +54,94 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Record state shows its plain meaning under the code (e.g. "order_placed: Placed, not shipped yet: it can be cancelled."). AGREED.
 - Tool calls: Input and Result as key-value tables side by side, ok/error badge, null as a gray dash, key field (status) bold, "raw JSON" toggle. AGREED.
 - Notes sit in the margin level with their highlight (connector line); footer shows a note counter for the conversation; "No failure observed" is active only when the conversation has 0 notes. AGREED (student request).
+- Q72: an agent suggestion stays hidden on a trace until the student saves the open code (or "No failure
+  observed"); then it shows with a dashed border, and the student accepts or rejects it. AGREED.
 - Full-height page (100vh): header, nav and footer fixed; two scroll areas: left = conversation + notes (scroll together so notes stay level with highlights), right = context (scrolls on its own). AGREED.
 - Q71: live Langfuse at start (~10 s), export file as backup; scores to Langfuse + analysis/state. AGREED.
+
+## Learning Q&A (student's questions, kept for study)
+
+**Q: Why does the handout name the error-discovery skill and not build-review-interface?**
+They target different stages. error-discovery = find failures you do not know yet: free-text notes only
+("no labels, dropdowns, or forms"), agent groups notes into modes, suggestions with accept/reject, sampling
+by clusters + random. build-review-interface = label traces once modes exist: Pass/Fail is the main action,
+keyboard shortcuts, counter, jump to ID; it says to add failure-mode tags only after error analysis.
+HW4 is mostly discovery, so the handout names error-discovery. The skills do not reference each other and are
+not subset/superset (their UIs even disagree on labels during discovery). We combine them: discovery views from
+error-discovery + the Part E labeling view with ideas from build-review-interface.
+
+**Q: So error-discovery = open coding, build-review-interface = labeling?**
+Yes, with two details. (1) error-discovery covers open coding AND axial coding (grouping notes into modes).
+Its automatic clustering only chooses WHICH traces to read; the modes come from the student's notes.
+(2) build-review-interface is the Pass/Fail stage: HW4 Part E, and again in HW5 (>=30 Pass + >=30 Fail human
+labels per mode to validate the judge).
+
+**Q: Do the HW4 counts tell us which failure is most common?**
+No. HW4 reports SAMPLE FRACTIONS, not prevalence. The sample is non-random on purpose (cluster picks, depth
+searches aimed at failures), so a searched-for mode is over-represented. Prevalence comes from HW5 (validated
+judge on all traces, corrected for judge error) and HW7 (random sample of the 50 monitoring scenarios).
+
+**Q: Is "stratified" always "same proportions as the full set"?**
+Stratified = random sampling inside defined subgroups. Proportional allocation (same shares) is the common type
+and what we used in HW3; disproportionate allocation is also stratified but needs weights to estimate rates.
+Only the stratified variables match exactly; other variables match only by chance.
+
+**Q: 250 scenarios but 350 traces?**
+One trace per user turn: 163x1 + 74x2 + 13x3 = 350. Review happens per conversation, grouped by
+cartwheel.session_id; a turn alone hides the tool calls of earlier turns.
+
+**Q: Why build our own app instead of using Langfuse?**
+Student's own findings: turns of one conversation are split (Langfuse's own session field is empty); Cartwheel
+attributes are deep in metadata; no context to judge correctness (scenario dimensions, record, rules, expected
+answer); graph view and wrapper spans add noise.
+
+**Q: What is "the record at run time" (Q66)?**
+The HW3 run changed the database (e.g. order 3584 is now cancelled). Showing today's DB would make correct
+actions look wrong. A fresh seeded copy in a separate file equals the DB at the start of the run.
+
+**Q: What is the map view, and when is it useful (Q70)?**
+Not the Langfuse graph (that shows the spans of ONE trace). The map plots ALL conversations as dots on a 2D chart
+from a few numbers per trace; reviewed ones are orange; empty regions = not looked at yet. Useful for unplanned
+real traffic with unknown structure, with good features (embeddings), to spot outliers, and for coverage over
+thousands of traces. Little value here: our scenarios are planned from known dimensions, so a role x intent
+table shows coverage more clearly.
+
+**Q: What is record_state?**
+A HW3 dimension: the condition of the record the scenario uses (order_in_window, order_past_window,
+order_above_threshold, order_shipped, order_placed, order_damaged, product_damaged, product,
+store_policy_page, none). It tells you what the correct behavior depends on. The app shows its plain meaning.
+
+**Q: Was the agent correct to cancel order 3584 "because out of stock" without checking stock (support-0132)?**
+Yes per SPEC: no stock data exists in the DB or any tool; the merchant owns the store and gives the reason;
+merchant may cancel own store's orders with status placed (SPEC section 3, TOOL-8); reason recorded; get_order ran
+before cancel_order. Turn 2 answered from memory, not a new get_order -- a judgment for review.
+
+**Q: Do we need all 5 tabs (Review, Taxonomy, Labeling, Suggestions, Progress)?**
+Yes: each matches one HW4 interface requirement (hw4.md:66-72). Part B uses only Review and Progress; the
+others fill up in Parts D and E. Saving to Langfuse + analysis/state is the 7th requirement (no tab).
+
+**Q: What are Part D "suggestions"? Does the AI write open codes?**
+No. Open codes are always the student's words. A suggestion is a SEARCH RESULT: "this trace may also contain
+mode X; see this text". The student reads the trace, then Accepts (supporting example) or Rejects (often shows
+the boundary of the mode). It counts only after acceptance; the handout calls it "a retrieval signal rather than
+a label". >=1 rejected suggestion must be saved. Two kinds: in reviewed traces (criteria drift) and in
+unreviewed traces (these become batch 3). Accepting is not the final label; Part E labels every trace x mode.
+
+**Q: When do suggestions run? After all open coding?**
+No. Open coding and grouping take turns batch by batch (hw4.md:106):
+batch 1 (15 random + 15 cluster) -> grouping round 1 -> batch 2 (30 across one dimension, chosen before seeing
+results) -> grouping round 2 -> batch 3 (25 from depth searches: FIRST suggestions) -> draft taxonomy
+(search again after each definition change) -> batch 4 (15 random, stability check) -> Part E labeling.
+A search needs candidate modes, and those need the student's notes first.
+
+**Q: Is this flow from the homework?** (see answer in the chat log of the session; summary)
+From the HANDOUT: the 4 batches and their sizes; first-failure open coding; axial coding after each batch;
+batch 3 = depth searches for candidate modes and close negatives; Part D search, repeat after revisions,
+>=1 rejected; suggestions shown apart from notes with accept/reject.
+From the SKILL (error-discovery review-loop): the agent organizes, the human notices; search for instances in
+reviewed and unreviewed traces; do not search before the human has reviewed anything.
+OUR CHOICES: answer key hidden until clicked (Q65); suggestion hidden until the open code is saved (Q72);
+first search in batch 3 (the skill alone would allow a search after about 5 notes).
 
 ## Checklist
 - [ ] Part A: review app under analysis/review_app/ + analysis/report/interface_comparison.md
