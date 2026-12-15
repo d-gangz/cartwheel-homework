@@ -485,6 +485,9 @@ several new modes appear in batch 4 do you review another batch.
   grouped by the part of the agent that failed (memory, reflection, planning, action, system). It
   knows nothing about Cartwheel. Use it as an outside checklist: find a possible omission (add a mode
   only if our own traces and notes support it) or an unclear name. It is not a grade or a label source.
+- Student summary (confirmed): once our modes are stable, check them against AgentDebug to refine
+  names and boundaries, and to look for an omission. Do it after the taxonomy is stable (as the
+  handout says): looking first can bias how we read our own traces.
 
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
