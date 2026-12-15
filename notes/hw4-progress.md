@@ -77,6 +77,33 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
   reject without reason blocked; label save + supersede; all 5 tabs render; reload keeps notes; no console errors.
   One test label wrote a real Langfuse score "test_mode" on support-0132; it was deleted (0 left).
 
+## Part A step 4b: note context upgrade (2026-12-15, Q79 + Q80)
+- Each note now saves a `context` block (analysis/review_app/context.py): turn trace id, turn and block
+  numbers (1-based), block kind, tool name, input/output side, field, cell value, and `block_data` =
+  the whole block (tool input + full output, or the full message text). Q79: whole block, because the
+  other rows (for example the other orders) are often the evidence.
+- The anchor path names the field, not a row number: `t0.i2.out:orders[0].product_id`
+  (old: `t0.i2.out.2`). Row numbers depended on the key order of the trace source: Langfuse and the
+  offline export order the keys differently, so the same row number pointed to different cells.
+- Q80: backfilled all 56 existing notes from the Langfuse traces (`uv run --env-file .env python -m
+  analysis.review_app.context backfill`). Each quote was checked against its cell first: 56 matched,
+  0 skipped. Note text, quote, offsets, batch and history did not change. Backup before the change:
+  /tmp/hw4_backup/annotations.before-context.json (not committed).
+- Checks: on a copy of the state with the export source (other key order), all 56 highlights landed
+  on their exact quote text; a new note saved the full find_order block (4 orders) and the field
+  `orders[0].total_usd`; no console errors. Then the real file was backfilled and the app restarted.
+
+### Review UI lessons (use in analysis/report/interface_comparison.md)
+1. A note must be readable without the trace. A quote like "59" means nothing alone; save the block it
+   came from (tool, input, full output) and the field name.
+2. Anchor by meaning (field path), not by position (row number). Positions break when the data source,
+   key order or layout changes.
+3. Keep a pointer back to the source (trace id, turn, block) as well, for the full conversation.
+4. Name every reviewer-only value. The header shows names the agent never saw in gray italics, so the
+   reviewer does not judge the agent on facts it did not have.
+5. Check old annotations when the format changes: upgrade them, verify each quote, and keep a backup.
+6. Test with both data sources: the export source found the key-order bug that Langfuse hid.
+
 ## Part B batch 1: selected (2026-12-15) -- student open codes next
 - Script: notes/hw4/select_batch1.py (seed 4101) -> analysis/state/sample_manifest.json, entry "batch 1".
 - 15 uniform random: support-0208, 0135, 0199, 0150, 0033, 0055, 0087, 0014, 0044, 0038, 0061, 0153, 0086, 0032, 0100.
@@ -278,6 +305,17 @@ It then fuzzy-matches the query words against product titles inside that scope, 
 Example support-0044: all three results (4962, 1549, 176) belong to user 172. Because matching is word by word,
 one shared word is enough ("Atlas" -> "Compact Atlas", "Slim" -> "Slim Dinner Plate Set"), so wrong products
 can come back; only the scope is strict, not the product match.
+
+### Q: When I highlight "59" in a tool result, what context is saved with the note? Can an agent understand it?
+Before the upgrade: only the quote ("59"), the trace/turn ids and a position (`t0.i2.out.2` = turn 1,
+block 3, result row 2). The tool name, the tool input, the field name and the other rows were not
+saved, so a reader had to open the trace and follow the position. The position was also fragile:
+row 2 is `product_id` in Langfuse but `ordered_at` in the offline export, because the key order differs.
+After the upgrade (Q79, Q80): each note saves `context` with the turn, block, tool, field
+(`orders[0].product_id`), value and the whole block (input + full output, or the message text). So a
+person or an agent (or an LLM judge in HW5) can read the note alone, and still open the trace by id.
+Example (support-0244, note 2): tool find_order, input {query: "woven vase"}, field
+orders[0].product_id, value 59, block_data = all 4 orders the tool returned.
 
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)

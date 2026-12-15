@@ -212,25 +212,27 @@ function flatten(obj, prefix="", out=[]){
   for (const k of keys) flatten(obj[k], prefix ? `${prefix}.${k}` : k, out);
   return out;
 }
-function kvTable(obj, path){
+function kvTable(obj, path, prefix = ""){
   let rows = flatten(obj).filter(([k]) => k !== "ok");
-  // A single nested object (e.g. {"order": {...}}) is shown with its name in the heading.
-  return `<table>${rows.map(([k, v], i) => {
+  // A single nested object (e.g. {"order": {...}}) is shown with its name in the heading; prefix puts the
+  // name back, so data-path holds the full field path ("t0.i2.out:orders[0].product_id"), not a row number.
+  const full = k => !prefix ? k : k.startsWith("[") ? prefix + k : prefix + "." + k;
+  return `<table>${rows.map(([k, v]) => {
     const short = k.split(".").pop(); const isNull = v === null || v === undefined;
-    return `<tr><td class="k">${esc(k)}</td><td class="v ${isNull?"nul":""} ${STRONG.has(short)?"strong":""}" data-path="${path}.${i}">${isNull ? "—" : esc(typeof v === "string" ? v : JSON.stringify(v))}</td></tr>`;
+    return `<tr><td class="k">${esc(k)}</td><td class="v ${isNull?"nul":""} ${STRONG.has(short)?"strong":""}" data-path="${esc(path + ":" + full(k))}">${isNull ? "—" : esc(typeof v === "string" ? v : JSON.stringify(v))}</td></tr>`;
   }).join("")}</table>`;
 }
 function itemHTML(it, ti, ii){
   const p = `t${ti}.i${ii}`;
   if (it.kind === "tool") {
     const badge = it.ok === true ? `<span class="badge ok">ok</span>` : it.ok === false ? `<span class="badge err">error</span>` : `<span class="badge na">no status</span>`;
-    let out = it.output, head = "Result";
+    let out = it.output, head = "Result", outKey = "";
     if (out && typeof out === "object" && !Array.isArray(out)) {
       const ks = Object.keys(out).filter(k => k !== "ok");
-      if (ks.length === 1 && out[ks[0]] && typeof out[ks[0]] === "object") { head = "Result · " + ks[0]; out = out[ks[0]]; }
+      if (ks.length === 1 && out[ks[0]] && typeof out[ks[0]] === "object") { head = "Result · " + ks[0]; outKey = ks[0]; out = out[ks[0]]; }
     }
     return `<div class="msg tool"><div class="who">Tool · ${esc(it.name)} ${badge}</div>
-      <div class="io"><div><h4>Input</h4>${kvTable(it.input ?? {}, p+".in")}</div><div><h4>${esc(head)}</h4>${kvTable(out ?? {}, p+".out")}</div></div>
+      <div class="io"><div><h4>Input</h4>${kvTable(it.input ?? {}, p+".in")}</div><div><h4>${esc(head)}</h4>${kvTable(out ?? {}, p+".out", outKey)}</div></div>
       <details class="raw"><summary>raw JSON</summary><pre>${esc(JSON.stringify({input:it.input, output:it.output}, null, 2))}</pre></details></div>`;
   }
   const [cls, label] = KIND[it.kind] || ["user", it.kind];

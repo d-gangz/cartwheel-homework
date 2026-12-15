@@ -13,7 +13,9 @@ is only a backup for when Langfuse is down; the source in use shows in the app.
 State files (under ``analysis/state/``, the course layout):
 
 - ``annotations.json``  {"annotations": [...]}: open codes (author "human").
-  An edit keeps the earlier text in ``history``.
+  An edit keeps the earlier text in ``history``. Each note saves ``context``:
+  the whole highlighted block (tool input and output, or the message text),
+  the turn, block, tool and field, so it can be read without the trace.
 - ``patterns.json``     {"modes": [...]}: the taxonomy (written by the agent
   after the student decides; the app shows it).
 - ``suggestions.json``  [...]: agent search results; the student accepts or
@@ -37,6 +39,7 @@ from typing import Any
 from urllib.parse import unquote
 
 from analysis.helpers import _state
+from analysis.review_app import context as note_context
 from analysis.review_app import data as review_data
 
 HERE = Path(__file__).resolve().parent
@@ -204,7 +207,9 @@ def _save_annotation(ann: dict[str, Any]) -> dict[str, Any]:
         "kind": ann.get("kind", "note"),  # "note" or "no_failure"
         "note": ann.get("note", ""),
         "quote": ann.get("quote"),
-        "anchor": ann.get("anchor"),  # {"path": "...", "start": n, "end": n}
+        "anchor": ann.get("anchor"),  # {"path": "t0.i2.out:orders[0].product_id", "start": n, "end": n}
+        # The whole highlighted block, so the note can be read without the trace (see context.py).
+        "context": note_context.build(conv, ann.get("anchor")) if ann.get("kind", "note") == "note" else None,
         "batch": ann.get("batch"),
         "created_at": _now(),
         "updated_at": _now(),
