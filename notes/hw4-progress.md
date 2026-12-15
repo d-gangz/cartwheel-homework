@@ -419,6 +419,16 @@ several new modes appear in batch 4 do you review another batch.
   the mode's definition: where in the trace does the failure show? This also hints at the evaluator
   type in Part D: a clear structured signal -> code check; reading and judgment -> LLM judge.
 
+### Q: Without an answer key, where do I find search signals?
+- Five places: (1) the trace: tool calls/inputs/outputs/errors, reply text, turns, latency;
+  (2) the system's records: compare what the agent said with the database (A: named product vs
+  product_id; F: delivered_at null but a date stated); (3) policy + spec: rebuild part of the answer
+  key from the record (J: refund_eligible and <= $100 -> issue_refund expected); (4) user behavior:
+  repeats, frustration, asks for a human, thumbs down, reopened tickets; (5) models: embeddings
+  ("similar to 0219"), an LLM classifier. Start from the mode definition ("what would I see?"), pick
+  the cheapest place that shows it. Every signal gives candidates only; a human decides.
+  Our answer key = the spec applied to the record.
+
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
