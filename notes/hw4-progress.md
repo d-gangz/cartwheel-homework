@@ -145,6 +145,13 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
   not see them. Row 2 = turns/latency/tokens, model, prompt hash, group. Color legend removed. "Record at run
   time" no longer repeats the caller; it keeps only the caller's store policy settings (overrides).
 
+## Part B grouping round 2: draft (2026-12-15) -- waiting on Q81-Q86
+- Batch 2 open coded by the student: 30/30; 27 notes on 20 conversations, 10 no_failure.
+- Draft with fact checks: notes/hw4/grouping-round2.md. Main findings: get_order DOES return store_name
+  (only find_order/list_my_orders lack it); 0244 used the wrong order (5190, not 2956); 0195 is a damaged
+  record (F); 0173 missed the required dispute escalation; 0163's cancel was allowed (status placed).
+- A now 21 of 60 reviewed (23 if 0159/0161 count).
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -322,7 +329,8 @@ orders[0].product_id, value 59, block_data = all 4 orders the tool returned.
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
 - [x] Part B: batch 1 open coded by the student (30: 25 with notes / 29 notes, 5 no failure) 2026-12-15
 - [x] Part B: grouping round 1 -- 9 candidate groups A-I (notes/hw4/grouping-round1.md)
-- [ ] Part B: batch 2 selected (30, by role); open coding pending
+- [x] Part B: batch 2 selected (30, by role) and open coded by the student
+- [ ] Part B: grouping round 2 -- draft in notes/hw4/grouping-round2.md, student to decide (Q81-Q86)
 - [ ] Part B: >=100 traces in 4 batches (15 random + 15 cluster; 30 by one dimension; 25 depth; 15 random)
 - [ ] Part C (optional): Raindrop Workshop -- student decides
 - [ ] Part D: 5-8 binary modes (definition, >=3 pos, >=3 close neg, boundary, evaluator type, SPEC source),
