@@ -429,6 +429,14 @@ several new modes appear in batch 4 do you review another batch.
   the cheapest place that shows it. Every signal gives candidates only; a human decides.
   Our answer key = the spec applied to the record.
 
+### Q: How can a mode get a code check without the answer key? (e.g. check the DB for eligibility)
+- Correct idea, plus one step: a DB fact alone only shows where a failure could happen. A code check
+  joins (1) what should happen (record + facts.yaml rules) with (2) what the agent did (tool calls,
+  reply), and flags disagreement. Eligible + <= $100 + no issue_refund -> J; not eligible + issue_refund
+  -> a different failure (wrong refund); not eligible + declined -> close negative.
+- Per mode: J mostly code (judge only for "user did not confirm"); E code; F, A, policy mode, I partly
+  code (the text part needs a judge); G needs an LLM judge. This feeds Part D's evaluator type and HW5.
+
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
