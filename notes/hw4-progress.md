@@ -337,7 +337,7 @@ orders[0].product_id, value 59, block_data = all 4 orders the tool returned.
 - [x] Part B: grouping round 1 -- 9 candidate groups A-I (notes/hw4/grouping-round1.md)
 - [x] Part B: batch 2 selected (30, by role) and open coded by the student
 - [x] Part B: grouping round 2 -- 9 candidate groups (notes/hw4/grouping-round2.md)
-- [ ] Part B: re-code 0033 and 0049 (student, Q88)
+- [x] Part B: re-code 0033 and 0049 -- A notes entered by the agent on the student's request (marked `entered_by`); no_failure codes kept in the `deleted` log
 - [ ] Part B: batch 3 -- 25 from depth searches
 - [ ] Part B: >=100 traces in 4 batches (15 random + 15 cluster; 30 by one dimension; 25 depth; 15 random)
 - [ ] Part C (optional): Raindrop Workshop -- student decides
