@@ -212,6 +212,15 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Next: Part D draft (names, binary definitions, >= 3 positives / close negatives, boundary,
   evaluator type, SPEC source) -> patterns.json -> AgentDebug comparison -> Part C -> batch 4.
 
+## Part D: taxonomy draft 1 written (2026-12-15) -- student reads it next
+- File: notes/hw4/taxonomy-draft.md. 7 modes, each with definition, positives, close negatives,
+  boundary, evaluator, SPEC source, likely fix, plus an appendix of originating notes.
+- patterns.json format checked (analysis/helpers/reporting.py, tests/test_hw_holes.py): fields
+  name, status, definition, requirement_source, evaluator_type, example_trace_ids, created_from
+  (the test needs trace ids of human annotations). Not written yet.
+- Open points listed in the draft: 0163 may now be a J positive; search J traces also show mode 1;
+  mode 5 needs a SPEC revision (ESC-5); damaged_record has only 1 close negative (0204).
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
