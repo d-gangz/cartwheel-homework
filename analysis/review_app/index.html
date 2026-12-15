@@ -53,6 +53,7 @@
   .raw pre { font-size:11px; white-space:pre-wrap; background:#fff; padding:6px; border-radius:4px; max-height:260px; overflow:auto; }
   mark.h { background:#fde68a; padding:0 1px; border-radius:2px; cursor:pointer; }
   mark.h.active { outline:2px solid #f59e0b; }
+  ::highlight(pending-note) { background-color:#fde68a; }
   mark.s { background:#cffafe; border-bottom:2px dashed var(--sugg); padding:0 1px; }
   .note, .scard { position:absolute; left:10px; right:10px; background:#fff; border:1px solid #fbbf24; border-radius:6px; padding:6px 8px; font-size:12.5px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
   .note::before, .scard::before { content:""; position:absolute; left:-11px; top:10px; width:10px; border-top:2px solid #fbbf24; }
@@ -78,7 +79,7 @@
   .hint { font-size:12px; color:var(--muted); }
   #pop { position:fixed; display:none; z-index:20; background:#111827; color:#fff; border-radius:8px; padding:8px; width:320px; box-shadow:0 6px 20px rgba(0,0,0,.25); }
   #pop textarea { width:100%; height:80px; font:inherit; font-size:13px; border-radius:6px; padding:6px; }
-  #pop .q { font-size:12px; color:#fde68a; margin-bottom:6px; max-height:60px; overflow:hidden; }
+  #pop .q { font-size:11px; color:#d1d5db; margin-bottom:6px; text-transform:uppercase; letter-spacing:.05em; }
   #pop .row { display:flex; gap:6px; justify-content:flex-end; margin-top:6px; }
   #toast { position:fixed; bottom:60px; right:20px; background:#111827; color:#fff; padding:8px 12px; border-radius:8px; font-size:13px; display:none; z-index:30; }
   #drawer { position:fixed; top:0; right:0; bottom:0; width:min(760px, 90vw); background:#fff; box-shadow:-6px 0 20px rgba(0,0,0,.2); display:none; flex-direction:column; z-index:25; }
@@ -364,7 +365,7 @@ function selectionAnchor(){
   const pre = document.createRange(); pre.selectNodeContents(a); pre.setEnd(r.startContainer, r.startOffset);
   const start = pre.toString().length, quote = r.toString(), end = start + quote.length;
   if (!quote.trim()) return null;
-  return { path: a.dataset.path, start, end, quote, rect: r.getBoundingClientRect() };
+  return { path: a.dataset.path, start, end, quote, rect: r.getBoundingClientRect(), range: r.cloneRange() };
 }
 $("#convo").addEventListener("mouseup", () => {
   setTimeout(() => {
@@ -372,17 +373,25 @@ $("#convo").addEventListener("mouseup", () => {
     if (an.error) { toast(an.error); return; }
     if (annsFor(S.conv.id).some(a => a.kind === "no_failure")) { toast('Undo "No failure observed" first.'); return; }
     S.pending = an; S.editing = null;
-    $("#popq").textContent = "“" + an.quote.slice(0, 160) + (an.quote.length > 160 ? "…" : "") + "”";
+    // Keep the selected text highlighted while the box is open (focus on the box clears the browser selection).
+    if (window.CSS && CSS.highlights) CSS.highlights.set("pending-note", new Highlight(an.range));
+    $("#popq").textContent = "New note on the highlighted text";
     $("#popt").value = ""; showPop(an.rect);
   }, 0);
 });
 function showPop(rect){
+  // Open in the notes margin, level with the selection, so the conversation text stays readable.
   const p = $("#pop"); p.style.display = "block";
-  p.style.left = Math.min(rect.left, innerWidth - 340) + "px";
-  p.style.top = Math.min(rect.bottom + 8, innerHeight - 190) + "px";
+  const marginLeft = $("#convo").getBoundingClientRect().right + 8;
+  p.style.left = Math.min(marginLeft, innerWidth - p.offsetWidth - 8) + "px";
+  p.style.top = Math.max(8, Math.min(rect.top - 8, innerHeight - p.offsetHeight - 8)) + "px";
   $("#popt").focus();
 }
-function hidePop(){ $("#pop").style.display = "none"; S.pending = null; S.editing = null; }
+function hidePop(){
+  $("#pop").style.display = "none"; S.pending = null; S.editing = null;
+  if (window.CSS && CSS.highlights) CSS.highlights.delete("pending-note");
+  $$("mark.h.active").forEach(m => m.classList.remove("active"));
+}
 $("#popc").onclick = hidePop;
 $("#pops").onclick = saveNote;
 $("#popt").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveNote(); if (e.key === "Escape") hidePop(); });
@@ -398,7 +407,9 @@ async function saveNote(){
 }
 $("#margin").addEventListener("click", async e => {
   const t = e.target;
-  if (t.dataset.edit) { const a = S.ann.find(x => x.id === t.dataset.edit); S.editing = a.id; S.pending = null; $("#popq").textContent = "Edit note (the earlier text is kept in history)"; $("#popt").value = a.note; showPop(t.getBoundingClientRect()); }
+  if (t.dataset.edit) { const a = S.ann.find(x => x.id === t.dataset.edit); S.editing = a.id; S.pending = null;
+    const m = $(`mark[data-id="${a.id}"]`, $("#convo")); if (m) m.classList.add("active");
+    $("#popq").textContent = "Edit note · the earlier text is kept in history"; $("#popt").value = a.note; showPop((m || t).getBoundingClientRect()); }
   if (t.dataset.del && confirm("Delete this note? Use this only for a note made by mistake. To change your mind, edit it instead.")) {
     await api("/api/annotations/delete", { id: t.dataset.del }); S.ann = S.ann.filter(a => a.id !== t.dataset.del); renderReview(); }
   if (t.dataset.acc || t.dataset.rej) {

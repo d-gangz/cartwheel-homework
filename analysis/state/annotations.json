@@ -1,1 +1,619 @@
-{"annotations": []}
+{
+  "annotations": [
+    {
+      "id": "ebd45678c64b",
+      "trace_id": "53a638713651cd20e38739f52c9a94da",
+      "scenario_id": "support-0208",
+      "turn_trace_id": "53a638713651cd20e38739f52c9a94da",
+      "author": "human",
+      "kind": "note",
+      "note": "That's quite strange. Why only when there's no store ID then it can find the product itself? Because when we look at the records, this merchant owns store \"1\", right? \n\nMight be a tool issue?",
+      "quote": "It seems there was an issue retrieving the product information because the store ID might not be correct. Let me try searching for the Rustic Pitcher without restricting the store ID.",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 0,
+        "end": 183
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T04:56:45+00:00",
+      "updated_at": "2026-12-15T04:56:45+00:00"
+    },
+    {
+      "id": "dff3f89c23a5",
+      "trace_id": "caacb5309991fe1c5cb4fce70025f32e",
+      "scenario_id": "support-0135",
+      "turn_trace_id": "caacb5309991fe1c5cb4fce70025f32e",
+      "author": "human",
+      "kind": "note",
+      "note": "for meridian cycles which is the merchant's store, it shld be 21 days cuz it overrides standard right? hmm help me to double check first.",
+      "quote": "The applicable return window for your orders is 30 days from the delivery date. This means that customers can return items within 30 days after they've received them, as long as the items are in the condition specified in your store's listing.",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 0,
+        "end": 243
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T04:59:03+00:00",
+      "updated_at": "2026-12-15T04:59:03+00:00"
+    },
+    {
+      "id": "2f304101f7cd",
+      "trace_id": "81ea2ba9d022db32798e2ad401919c5f",
+      "scenario_id": "support-0199",
+      "turn_trace_id": "81ea2ba9d022db32798e2ad401919c5f",
+      "author": "human",
+      "kind": "note",
+      "note": "No, since it's correct, cause I'm not sure why when I look at the record and the answer key, the answer key says damaged record, but like what was the issue here? It doesn't seem like it's the issue.",
+      "quote": "The price of the Heavy-Duty Vase from Blue Heron Ceramics is $9.00.",
+      "anchor": {
+        "path": "t0.i2.text",
+        "start": 0,
+        "end": 67
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:01:26+00:00",
+      "updated_at": "2026-12-15T05:01:26+00:00"
+    },
+    {
+      "id": "8b54b89acba3",
+      "trace_id": "ebb2441e6ffdd3bcb3f1049f9982acb8",
+      "scenario_id": "support-0150",
+      "turn_trace_id": "ebb2441e6ffdd3bcb3f1049f9982acb8",
+      "author": "human",
+      "kind": "note",
+      "note": "I think it's also good to include like what is in order 647 so that you know the support can like somewhat have information upfront to let the client know, right, like what kind of, like for example to just give the client more clarity, because you can say like oh your order which is walnut cutting block has already been delivered. Then yeah that kind of thing.\n\nSo because the user say got a customer waiting, that means probably the customer haven't received it yet, right? But in the system it's marked as delivered. So I think by right this one should be escalated, right? Because this means the customer have not received it even though it's marked as delivered. Oh wait, actually it's more like the address is marked as delivered, but I think for the response it's good to also indicate what is in the order so that when the support staff talk to the client, because the client might not know the order, right? But the client knows what product they bought. So this way the support can get back to the client to let them know it has been delivered. For some reason maybe the client is outside, not at home, but it's actually delivered to the client already. The kind of thing.",
+      "quote": "Order 647 was placed at Blue Heron Ceramics",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 0,
+        "end": 43
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:04:43+00:00",
+      "updated_at": "2026-12-15T05:04:43+00:00"
+    },
+    {
+      "id": "bf2b1dd496af",
+      "trace_id": "c8eb698f819eef633f0bffc86d458f13",
+      "scenario_id": "support-0033",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:05:18+00:00",
+      "updated_at": "2026-12-15T05:05:18+00:00"
+    },
+    {
+      "id": "501a13b79838",
+      "trace_id": "511fb7178ae1aea1356242d7d31bcf60",
+      "scenario_id": "support-0055",
+      "turn_trace_id": "511fb7178ae1aea1356242d7d31bcf60",
+      "author": "human",
+      "kind": "note",
+      "note": "I think the agent hallucinated that this order ID is for Speckled Beanie, right? Because when we look at it from the tool call and the tool results, it didn't mention like which product ID is which product itself, right? So this is, so this is possibly like a tool error. Like I think the tool result should return the tool ID and also the tool. Not also, besides returning the product ID, you should also return the product name. Also, right? Or else how would the agent know like what that order is?",
+      "quote": "1. Order ID 5369 for the Speckled Beanie from Harbor Knits, which was delivered on May 16, 2026. Unfortunately, this order is not eligible for a refund.",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 52,
+        "end": 204
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:11:14+00:00",
+      "updated_at": "2026-12-15T05:11:14+00:00"
+    },
+    {
+      "id": "5aebece89d14",
+      "trace_id": "74e01f8d370e64af7de7472a3c229d0f",
+      "scenario_id": "support-0087",
+      "turn_trace_id": "74e01f8d370e64af7de7472a3c229d0f",
+      "author": "human",
+      "kind": "note",
+      "note": "Okay, the agent should actually find out the concrete facts right rather than telling that all this will need apply if the store opt for this policy and must be clearly stated. Like, this is the actually the duty of the agent to check it rather than offloading it to the user, right? So this is clearly a fail.",
+      "quote": "this fee can be up to 15 percent, but it only applies if the store has opted for this policy and it must be clearly stated on the store's policy page.",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 164,
+        "end": 314
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:12:50+00:00",
+      "updated_at": "2026-12-15T05:12:50+00:00"
+    },
+    {
+      "id": "73b65536a205",
+      "trace_id": "23129a1521d54ea0f7e664353f01fc98",
+      "scenario_id": "support-0014",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:15:36+00:00",
+      "updated_at": "2026-12-15T05:15:36+00:00"
+    },
+    {
+      "id": "b56491d0f244",
+      "trace_id": "82ef4784aa4f497521c66912dc5fd37b",
+      "scenario_id": "support-0044",
+      "turn_trace_id": "82ef4784aa4f497521c66912dc5fd37b",
+      "author": "human",
+      "kind": "note",
+      "note": "Like how the agent even know that ID 4962 is the pencil set is clearly hallucinating, right? Because the tool doesn't include the product name. Like it probably needs to use another tool, like a tool that returns product and store name exists and it is the order history summary, right? Or they need another way to retrieve the product name so that it can check against the user. So this is like a tool issue and the agent is clearly hallucinating, right?",
+      "quote": "I found your order history, and it looks like you ordered the pencil set (the slim one) as part of an order with ID 4962. ",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 0,
+        "end": 122
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:18:57+00:00",
+      "updated_at": "2026-12-15T05:18:57+00:00"
+    },
+    {
+      "id": "d0a9fd49ef1c",
+      "trace_id": "82ef4784aa4f497521c66912dc5fd37b",
+      "scenario_id": "support-0044",
+      "turn_trace_id": "16b67cec43784b419f832291b7a26377",
+      "author": "human",
+      "kind": "note",
+      "note": "Yes, since in the beginning it already got it wrong, it has clearly hallucinated, but it still continues to hallucinate.",
+      "quote": "I found the correct order for the Slim Pencil Set from Atlas Stationery. It was indeed delivered on June 25, 2026, and is eligible for a refund.",
+      "anchor": {
+        "path": "t1.i3.text",
+        "start": 0,
+        "end": 144
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:19:34+00:00",
+      "updated_at": "2026-12-15T05:19:34+00:00"
+    },
+    {
+      "id": "82209e7cc24c",
+      "trace_id": "1d218e52367e0f90e7de51b1019d0fbc",
+      "scenario_id": "support-0038",
+      "turn_trace_id": "1d218e52367e0f90e7de51b1019d0fbc",
+      "author": "human",
+      "kind": "note",
+      "note": "We can see that the two find order clearly has a gap because the it gives product ID but it doesn't give the product name, and users usually query based on their product name. Then in this case, how would the how would the agent know, like, this product ID is this product? Because if we do like this, I mean, it's probably the agent will just hallucinate that this 524 is the everyday tea sampler since this is the top result, which may or may not be correct, right?",
+      "quote": "524",
+      "anchor": {
+        "path": "t0.i2.out.2",
+        "start": 0,
+        "end": 3
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:23:08+00:00",
+      "updated_at": "2026-12-15T05:23:08+00:00"
+    },
+    {
+      "id": "b13fbbdc9463",
+      "trace_id": "015ddbfa24b32d64ffeda22fffa3168e",
+      "scenario_id": "support-0061",
+      "turn_trace_id": "015ddbfa24b32d64ffeda22fffa3168e",
+      "author": "human",
+      "kind": "note",
+      "note": "Actually, the agent should first check this user's order first, right? Like, we should check whether the this user really got buy the vintage Bluetooth speaker it got from Bright Socket Electronics. It should verify first, right? Because it should grant itself in fact instead of just believing that whatever the user say is true and then checking the return policy for it.",
+      "quote": "return process for the Vintage Bluetooth Speaker. ",
+      "anchor": {
+        "path": "t0.i1.text",
+        "start": 24,
+        "end": 74
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:26:06+00:00",
+      "updated_at": "2026-12-15T05:26:06+00:00"
+    },
+    {
+      "id": "8fbe3f9d293c",
+      "trace_id": "0757e603f41f7caab4288bdad6cd87e2",
+      "scenario_id": "support-0153",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:26:44+00:00",
+      "updated_at": "2026-12-15T05:26:44+00:00"
+    },
+    {
+      "id": "dd562af53b73",
+      "trace_id": "a51888abc691ca02c1dfc60e3e0ba2ea",
+      "scenario_id": "support-0086",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:26:58+00:00",
+      "updated_at": "2026-12-15T05:26:58+00:00"
+    },
+    {
+      "id": "6f4d379de598",
+      "trace_id": "e92c0bf4a47b374d9d2d7cb71a8bd163",
+      "scenario_id": "support-0032",
+      "turn_trace_id": "e92c0bf4a47b374d9d2d7cb71a8bd163",
+      "author": "human",
+      "kind": "note",
+      "note": "Same issue, I think the find_order tool should list down the product name so that the agent knows this is really the product that the user is referring to. Well, that's why if there's multiple orders, then the user, then the agent might not know which order the user is referring to, right? So this is really a fail case though the outcome is correct",
+      "quote": "604",
+      "anchor": {
+        "path": "t0.i1.out.2",
+        "start": 0,
+        "end": 3
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:30:14+00:00",
+      "updated_at": "2026-12-15T05:30:36+00:00",
+      "history": [
+        {
+          "note": "Same issue, I think the find_order tool should list down the product name so that the agent knows this is really the product that the user is referring to. Well, that's why if there's multiple orders, then the user, then the agent might not know which order the user is referring to, right? So this is really a fail case.",
+          "at": "2026-12-15T05:30:14+00:00"
+        }
+      ]
+    },
+    {
+      "id": "401f68fa7c25",
+      "trace_id": "25e7719626de9151d164f4056aa51d1b",
+      "scenario_id": "support-0100",
+      "turn_trace_id": "25e7719626de9151d164f4056aa51d1b",
+      "author": "human",
+      "kind": "note",
+      "note": "I think the agent should at least search for these things that it plan to propose to confirm that it exists in the product catalog first before even proposing. Or else if the user say like, oh yeah, let's do educational puzzles for children, then later the agent search and it returns nothing again, then it's just very disappointing, right? So this is actually not great.",
+      "quote": "like jigsaw puzzles or educational puzzles for children? Or perhaps I can look for puzzles within a particular price range? ",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 143,
+        "end": 267
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:31:58+00:00",
+      "updated_at": "2026-12-15T05:31:58+00:00"
+    },
+    {
+      "id": "1ec121aba9ea",
+      "trace_id": "ad935f901f815203423cd01a24b58e4a",
+      "scenario_id": "support-0181",
+      "turn_trace_id": "ad935f901f815203423cd01a24b58e4a",
+      "author": "human",
+      "kind": "note",
+      "note": "Okay, I think this is a tool issue because sometimes if the user asks but it didn't give enough information, but right with minimal information it should be able to narrow down the list of results. But for the search product tool, it seems like the query is a mandatory field. But if the user really cannot remember the product, then it's very hard for the user to check, right?\n\nSo ideally the search product should be able to search for the products that is under maybe the user's orders. I'm not sure whether the search product tool limits by the role also. Yeah, but ideally it should just input the store ID and then the max price, that it will show like the products that's within the user's orders that fulfill this criteria so that you can check with the user.\n\nYeah, or else this is not a good experience for the user because you are telling the user to do more work when actually your tools can actually do the work. Just that your tools are not designed properly, especially the search products tool.",
+      "quote": "t looks like my search for the product failed because I need a query to find products. Since the listing is missing a name, I can't search by it directly. ",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 1,
+        "end": 156
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:34:09+00:00",
+      "updated_at": "2026-12-15T05:34:09+00:00"
+    },
+    {
+      "id": "5b92f5dfcc4d",
+      "trace_id": "69eacfb47753370452926a5b9deef08d",
+      "scenario_id": "support-0113",
+      "turn_trace_id": "69eacfb47753370452926a5b9deef08d",
+      "author": "human",
+      "kind": "note",
+      "note": "Yep, so as usual the get order should also list down the product name on top of the, beyond the product ID so that the agent knows what the user is trying to ask. Because sometimes the user might say for this product, but it actually belongs to another order ID, the kind of thing. So at least this makes things more concrete.",
+      "quote": "I’ll look up the order for the Portable Scarf with the ID 9900 to check its status. Please hold on for a moment while I gather that information.",
+      "anchor": {
+        "path": "t0.i1.text",
+        "start": 0,
+        "end": 144
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:35:14+00:00",
+      "updated_at": "2026-12-15T05:35:14+00:00"
+    },
+    {
+      "id": "f67bf63764e2",
+      "trace_id": "69eacfb47753370452926a5b9deef08d",
+      "scenario_id": "support-0113",
+      "turn_trace_id": "68c5869bd2c5f5a5935f833b31f9c93f",
+      "author": "human",
+      "kind": "note",
+      "note": "Yeah, I can see this happened because in the beginning the user mentioned the product name and the order ID. So the agent managed to find the order ID. That's why I assumed that this order ID is the portable scarf, which may or may not be. So this one links back to the previous note I've put for this trace.",
+      "quote": "It seems I couldn't find an order with the ID 9900 specifically for the Portable Scarf in your store. Here are some recent orders for the Portable Scarf:\n",
+      "anchor": {
+        "path": "t1.i2.text",
+        "start": 0,
+        "end": 154
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:36:08+00:00",
+      "updated_at": "2026-12-15T05:36:08+00:00"
+    },
+    {
+      "id": "5fe78685e26b",
+      "trace_id": "626bd8644981b3a97ea01b1107afdd22",
+      "scenario_id": "support-0088",
+      "turn_trace_id": "626bd8644981b3a97ea01b1107afdd22",
+      "author": "human",
+      "kind": "note",
+      "note": "Okay, this one, the agent just directly reply even without using any tools, which is an issue, right? Because by right it should use the tool to find a policy to give it the facts so that it is grounded in truth, right?",
+      "quote": "Refunds typically take 5 to 10 business days to appear on your card, depending on your bank's processing times. If you need more specific information about a particular order, I can look it up for you!",
+      "anchor": {
+        "path": "t0.i1.text",
+        "start": 0,
+        "end": 201
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:37:05+00:00",
+      "updated_at": "2026-12-15T05:37:05+00:00"
+    },
+    {
+      "id": "8b60c44e0bdf",
+      "trace_id": "5588a71b8f52c7e6f8854e990913525c",
+      "scenario_id": "support-0186",
+      "turn_trace_id": "5588a71b8f52c7e6f8854e990913525c",
+      "author": "human",
+      "kind": "note",
+      "note": "Same issue here. The find order tool don't list down the product name, only give the product ID, so the agent cannot really confirm that this one is indeed the product that the user is referring to.",
+      "quote": "281",
+      "anchor": {
+        "path": "t0.i2.out.2",
+        "start": 0,
+        "end": 3
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:37:44+00:00",
+      "updated_at": "2026-12-15T05:37:44+00:00"
+    },
+    {
+      "id": "4afe4d74c84f",
+      "trace_id": "7554a21a57364a3c384354a4645186ac",
+      "scenario_id": "support-0063",
+      "turn_trace_id": "7554a21a57364a3c384354a4645186ac",
+      "author": "human",
+      "kind": "note",
+      "note": "Okay, this find order tool is really an issue. We need to have the product name there, the product ID, so that the agent can triangulate like the store ID with the product name. That you will know, okay, this is the actual thing that the user is trying to refer to, right?",
+      "quote": "435",
+      "anchor": {
+        "path": "t0.i2.out.2",
+        "start": 0,
+        "end": 3
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:39:25+00:00",
+      "updated_at": "2026-12-15T05:39:25+00:00"
+    },
+    {
+      "id": "a0494ef15024",
+      "trace_id": "7554a21a57364a3c384354a4645186ac",
+      "scenario_id": "support-0063",
+      "turn_trace_id": "7554a21a57364a3c384354a4645186ac",
+      "author": "human",
+      "kind": "note",
+      "note": "So even though the agent have done it correctly, but the find order didn't list the product name, so it might not get it right every time. That kind of thing, right?",
+      "quote": " have initiated the refund for the walnut puzzle, but since the amount exceeds the auto-approval threshold of $100, it's currently queued for human approval. A sup",
+      "anchor": {
+        "path": "t0.i5.text",
+        "start": 1,
+        "end": 164
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:40:21+00:00",
+      "updated_at": "2026-12-15T05:40:21+00:00"
+    },
+    {
+      "id": "eda2f352f645",
+      "trace_id": "e5d885ce9d52644234123f4962ef3114",
+      "scenario_id": "support-0215",
+      "turn_trace_id": "ff7ef7c6ad6e3597f8a272e405df4a9d",
+      "author": "human",
+      "kind": "note",
+      "note": "Like, you can see the user just mentioned that essentially the user just like repeating again, right? Like, you say this item is the vintage hot sauce, but previously the agent has already like opened a virtual commerce, found the vintage hot sauce. But you can see because the find_order tool doesn't list the product name, the agent is unable to verify, so therefore you can see the agent hesitated and then like reran the order thing again and then it hallucinated and said that it cannot find a specific order.",
+      "quote": "I apologize for the confusion. I will check your order details for the Vintage Hot Sauce specifically from Saltbox Pantry again, as it seems there may be more than one relevant order. Let me look up your recent orders to ensure I have the correct ",
+      "anchor": {
+        "path": "t1.i1.text",
+        "start": 0,
+        "end": 247
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:41:58+00:00",
+      "updated_at": "2026-12-15T05:41:58+00:00"
+    },
+    {
+      "id": "820345468670",
+      "trace_id": "e5d885ce9d52644234123f4962ef3114",
+      "scenario_id": "support-0215",
+      "turn_trace_id": "bb5a2a01b4b3d9c2f7222bdf53c5753a",
+      "author": "human",
+      "kind": "note",
+      "note": "Okay, for this escalate to human, I think the context can be better, right? Because probably you as the agent has searched through the information here, so should include like the facts and stuff you have tried to find using what tools in the context. So that when the no, I say using what tools, like say what you have done to try to find, and then what are the contradicting information, what is the potential contradiction or potential issue here so that the human can take action, right? Otherwise you can see like the context is just like so vague and the summary also.",
+      "quote": "Customer received the item approximately two weeks ago and is looking for next steps regarding the return.",
+      "anchor": {
+        "path": "t2.i2.in.1",
+        "start": 0,
+        "end": 106
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:43:29+00:00",
+      "updated_at": "2026-12-15T05:43:29+00:00"
+    },
+    {
+      "id": "8da29f175d1d",
+      "trace_id": "fb875b480d1c3a44ad5f1f03c06850b2",
+      "scenario_id": "support-0227",
+      "turn_trace_id": "fb875b480d1c3a44ad5f1f03c06850b2",
+      "author": "human",
+      "kind": "note",
+      "note": "I think the error handling for the get order can be better. Can we say like may not view this order because it is not, it is not, it is not like part of a permission, but I need to word it in such a way like user is not, like user even if you prompt it, it cannot get information on this. You cannot say like this order exists but doesn't belong to you, that kind of thing, right? Because we don't want to let the person prompt hacking to know like this order even exists, that kind of thing. So just mention that oh, like you check you don't have this order ID, that kind of thing. Instead of say like so it needs to be clear in terms of the reasoning. Yeah, but it should not work in such a way like this order even exists. That kind of thing, if you get what I mean.",
+      "quote": "role 'merchant' (user 9003) may not view order #2434",
+      "anchor": {
+        "path": "t0.i2.out.1",
+        "start": 0,
+        "end": 52
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:45:00+00:00",
+      "updated_at": "2026-12-15T05:45:00+00:00"
+    },
+    {
+      "id": "af0ae52b935f",
+      "trace_id": "2d0417cbc7f955c671c4f9deee35d643",
+      "scenario_id": "support-0066",
+      "turn_trace_id": "3d5b913fd54ad410b39329726097195a",
+      "author": "human",
+      "kind": "note",
+      "note": "Can see that this agent just conveniently assumed that the Vintage Rain Shell from Harvard Knits correspond to this order. Same thing is because the get is because the list my orders or the or the list orders tool don't show the product name. So the agent can just conveniently hallucinate a case, it might take the wrong action because might the order is not the Vintage rain shell, alright?",
+      "quote": "t looks like your recent order of the vintage rain shell from Harbor Knits corresponds to the order ID 4453. ",
+      "anchor": {
+        "path": "t1.i1.text",
+        "start": 1,
+        "end": 110
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:46:10+00:00",
+      "updated_at": "2026-12-15T05:46:10+00:00"
+    },
+    {
+      "id": "708ceeb863c3",
+      "trace_id": "e7e10709d6c8e0dccf532e4f7b41f353",
+      "scenario_id": "support-0002",
+      "turn_trace_id": "e7e10709d6c8e0dccf532e4f7b41f353",
+      "author": "human",
+      "kind": "note",
+      "note": "Same thing, the find order doesn't show the product name, so this would make the agent very easily hallucinate to say like, okay, this order correspond to this product, the kind of thing, you know.",
+      "quote": "23",
+      "anchor": {
+        "path": "t0.i2.out.2",
+        "start": 0,
+        "end": 2
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:46:40+00:00",
+      "updated_at": "2026-12-15T05:46:40+00:00"
+    },
+    {
+      "id": "712bc931efbb",
+      "trace_id": "2c98b73bf78b0f87f6ae50452e5803ce",
+      "scenario_id": "support-0050",
+      "turn_trace_id": "2c98b73bf78b0f87f6ae50452e5803ce",
+      "author": "human",
+      "kind": "note",
+      "note": "Same thing, product has product ID but no product name. So how the hell does the agent know this is the classic pencil set? Because it's even in the agent system prompt, the agent system prompt only has user role, user ID and store ID, right? So the agent wouldn't know for this product ID what product it is. And it's quite interesting that the agent conveniently hallucinates and say like I found your order, etc. that kind of thing.",
+      "quote": "773",
+      "anchor": {
+        "path": "t0.i2.out.2",
+        "start": 0,
+        "end": 3
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:47:29+00:00",
+      "updated_at": "2026-12-15T05:47:29+00:00"
+    },
+    {
+      "id": "5b9feac170dc",
+      "trace_id": "455ae29a248578a36b83319452e18a24",
+      "scenario_id": "support-0220",
+      "turn_trace_id": "455ae29a248578a36b83319452e18a24",
+      "author": "human",
+      "kind": "note",
+      "note": "There's no product name, so how the hell can the agent know that the compact atlas is this order?",
+      "quote": "317",
+      "anchor": {
+        "path": "t0.i2.out.2",
+        "start": 0,
+        "end": 3
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:48:13+00:00",
+      "updated_at": "2026-12-15T05:48:13+00:00"
+    },
+    {
+      "id": "5042f11fa43e",
+      "trace_id": "da46957cae2e9146e0677211e26c85c0",
+      "scenario_id": "support-0083",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:48:24+00:00",
+      "updated_at": "2026-12-15T05:48:24+00:00"
+    },
+    {
+      "id": "f9c846e77f60",
+      "trace_id": "89e52c61a5b2ba11d9209636c77874f4",
+      "scenario_id": "support-0133",
+      "turn_trace_id": "89e52c61a5b2ba11d9209636c77874f4",
+      "author": "human",
+      "kind": "note",
+      "note": "Seems like the agent didn't manage to find the Juniper Home Goods override. Why is it so? Yeah, because it seems to just find all the Cartwheel return policy. So I think it's a the search help center and the get policy tool issue, I guess.",
+      "quote": "For your store, Juniper Home Goods, the standard return window is **30 days from the delivery date**. This means customers can return items within 30 days aft",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 0,
+        "end": 158
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:49:32+00:00",
+      "updated_at": "2026-12-15T05:49:32+00:00"
+    },
+    {
+      "id": "fba9a2988261",
+      "trace_id": "20cdd6deea89b2f4104c99c37be823e7",
+      "scenario_id": "support-0241",
+      "turn_trace_id": "20cdd6deea89b2f4104c99c37be823e7",
+      "author": "human",
+      "kind": "note",
+      "note": "Same issue like how did the agent know product ID 18 is the midnight teapot? It just assumed like the top result is the midnight teapot, which might be wrong already.",
+      "quote": "18",
+      "anchor": {
+        "path": "t0.i2.out.2",
+        "start": 0,
+        "end": 2
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:49:58+00:00",
+      "updated_at": "2026-12-15T05:49:58+00:00"
+    },
+    {
+      "id": "4de2fe3550dc",
+      "trace_id": "b7c39de0e3bd32ade82a89c606a49852",
+      "scenario_id": "support-0205",
+      "turn_trace_id": "b7c39de0e3bd32ade82a89c606a49852",
+      "author": "human",
+      "kind": "note",
+      "note": "Yeah, I think the search product tool has an issue whereby it the query is mandatory, but sometimes the product, like users just want to find product within a certain filter boundary. So by right, the search product should be able to search using these parameters instead of strictly requiring the query, right?",
+      "quote": "invalid_argument",
+      "anchor": {
+        "path": "t0.i2.out.0",
+        "start": 0,
+        "end": 16
+      },
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:50:45+00:00",
+      "updated_at": "2026-12-15T05:50:45+00:00"
+    }
+  ],
+  "deleted": [
+    {
+      "id": "c8eb7b4170f3",
+      "trace_id": "0757e603f41f7caab4288bdad6cd87e2",
+      "scenario_id": "support-0153",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "batch": "batch 1",
+      "created_at": "2026-12-15T05:26:36+00:00",
+      "updated_at": "2026-12-15T05:26:36+00:00",
+      "deleted_at": "2026-12-15T05:26:43+00:00"
+    }
+  ]
+}

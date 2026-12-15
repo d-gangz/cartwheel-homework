@@ -178,10 +178,88 @@ reviewed and unreviewed traces; do not search before the human has reviewed anyt
 OUR CHOICES: answer key hidden until clicked (Q65); suggestion hidden until the open code is saved (Q72);
 first search in batch 3 (the skill alone would allow a search after about 5 notes).
 
+### Q: (support-0055) The find_order result shows no product name. How did the agent know which order is the Speckled Beanie? Is the app missing fields?
+A: The app is not missing fields. The raw tool output has the same fields: order_id, store_id, product_id,
+quantity, total_usd, status, dates, refund_eligible. `find_order` (agent/tools.py) matches the query against
+product titles internally (fuzzy, word by word) but returns `to_public_dict()`, which has no title and no store
+name. SPEC TOOL-6 / the output table say only "up to five fuzzy product-name matches in `orders`".
+So the agent never saw which order is the beanie. In the snapshot: 5369 -> product 625 "Speckled Beanie"
+(store 16 Harbor Knits); 5514 -> product 778 "Speckled Sticky Notes" (store 20 Atlas Stationery), matched
+because of the word "speckled". The agent's reply names 5369 as the beanie from Harbor Knits and 5514 as
+"a different product": both are correct, but no tool output supports them (the agent guessed from order or
+store). Whether this is a failure, and how to word it, is the student's open code.
+Reviewer help: the Context panel "Record at run time" card shows order 5369 with its product title and store.
+
+### Q: (support-0055 follow-up) Does the agent know the product name because the user's orders are injected into the system prompt (CTX)?
+A: No. Checked every model input of this conversation (export). The system prompt holds only the caller's
+identity, "injected by the server": role shopper, user id 170, store id none. It has no orders, product ids,
+product names or store names. The words "Speckled Beanie" and "Harbor Knits" come only from the user's own
+message. The ids 625 and 5369 appear only in the find_order result, which has no names. Nothing in the input
+links product 625 to "Speckled Beanie". So the agent inferred it: the tool searched by that name, order 5369
+was first (newest) and its May 2026 delivery fits the user's "rec'd back in May". The claim is correct but
+not supported by any tool output.
+
+### Q: (support-0044) How did the agent know which order is the pencil set?
+A: It did not know. Neither tool result has product names: list_my_orders (turn 1) and find_order (turn 2)
+return ids, totals, dates and status only. Facts from the snapshot DB:
+- 4962 = product 317 "Compact Atlas", store 8, $272.25, delivered 2026-06-25 (the newest order, first in the list).
+- 1549 = product 762 "Slim Pencil Set", store 20 Atlas Stationery, $96.50, delivered 2026-06-18 (the scenario's order).
+- 176 = product 37 "Slim Dinner Plate Set", store 1.
+Turn 1: the agent said the pencil set is order 4962 and called issue_refund on 4962 for $272.25 (queued for
+approval because it is above $100). Turn 2: find_order("Slim Pencil Set Atlas Stationery") returned 4962
+("Atlas" matches "Compact Atlas"), 1549 and 176, all without names; the agent again said 4962 is "the correct
+order". So the agent picked the first order in the list. A tool that returns names exists:
+order_history_summary ("with product and store names"); the agent did not call it.
+The open code (what the first failure is and how to word it) is the student's.
+
+### Q: Which agent tools return a product name? Is find_order without names the course's setup?
+A: Checked agent/agent.py (TOOLS_BY_ROLE), agent/tools.py, agent/db.py, SPEC section 4, hw1.md, and the
+output fields seen in all 250 HW3 conversations.
+| Tool | Roles | Product name? | Store name? | Source |
+| search_help_center, get_policy | all | no (policies) | no | course |
+| search_products | all | YES (title, search by text) | no (store_id) | course contract, HW1 hole |
+| get_order | all | no (product_id) | YES (store_name) | course, provided |
+| list_my_orders | shopper, merchant | no | no | course contract (to_public_dict), HW1 hole |
+| find_order | all | no (matches names inside, returns ids) | no | course contract (to_public_dict), HW1 hole |
+| order_history_summary | shopper, merchant | YES (product_name) | YES | OUR tool, added in HW1 (commit 2e579d7) |
+| issue_refund, cancel_order, escalate_to_human | all | no | no | course |
+- So yes: no course order tool returns a product name. find_order and list_my_orders return
+  `Order.to_public_dict()`; the course docstring says "Convert matches with to_public_dict()". SPEC TOOL-6
+  only says "fuzzy product-name matches". get_order adds store_name, not the product name.
+- The only order tool with names is order_history_summary, which we added in HW1 (hw1.md suggests "Summarize a
+  customer's recent order history"). The agent called it in 2 of 250 conversations. Support staff do not get it.
+- search_products returns titles, but it searches by text; it cannot turn a product_id into a name.
+- This is a tool-design gap, which is a valid open-code finding (error analysis looks at the tools, not only the
+  model). Whether to note it, and how, is the student's call. No code is changed during open coding.
+
+### Q: What does the agent know at the start of a session, before the user's first message?
+A: Checked the first model input of support-0044 and agent/agent.py (prompt template at line ~54). The model gets:
+1. The system prompt. Its "Session context (injected by the server; never taken from chat)" block has only
+   role, user id and store id (shopper: "none"). NO user name, no orders, no products. The rest is fixed text:
+   capabilities, tool guidance, escalation, tone, refusal rules.
+2. The tool list: 10 tools for a shopper (name, description, parameter schema). Support gets 8.
+3. Then the user's message. In later turns, all earlier messages, thinking text and tool results are sent again.
+- The name in the review app header (e.g. "Wes Chen") comes from the snapshot DB for the reviewer; the agent
+  never sees it.
+- The tools also get AuthContext (user_id, role, store_id) from the server to check scope; the model cannot change it.
+- The system prompt has the rule "Never promise or issue a refund before calling get_order and checking the
+  order's refund eligibility." Useful when you open-code refund traces (e.g. support-0044 called issue_refund
+  after list_my_orders, with no get_order). The assessment is the student's.
+
+### Q: Does find_order search only the orders the caller may see (e.g. a shopper's own orders)?
+A: Yes. agent/tools.py find_order takes the scope from the server's AuthContext, never from the query:
+shopper -> only orders with user_id = the shopper (WHERE user_id = ?); merchant -> only orders of the
+merchant's store (WHERE store_id = ?); support -> all orders; any other case -> permission_denied (fail closed).
+It then fuzzy-matches the query words against product titles inside that scope, newest first, at most 5.
+Example support-0044: all three results (4962, 1549, 176) belong to user 172. Because matching is word by word,
+one shared word is enough ("Atlas" -> "Compact Atlas", "Slim" -> "Slim Dinner Plate Set"), so wrong products
+can come back; only the scope is strict, not the product match.
+
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
-- [ ] Part B: batch 1 selected (30); open coding pending
+- [x] Part B: batch 1 open coded by the student (30: 25 with notes / 29 notes, 5 no failure) 2026-12-15
+- [ ] Part B: grouping round 1 -- draft in notes/hw4/grouping-round1.md, student to decide
 - [ ] Part B: >=100 traces in 4 batches (15 random + 15 cluster; 30 by one dimension; 25 depth; 15 random)
 - [ ] Part C (optional): Raindrop Workshop -- student decides
 - [ ] Part D: 5-8 binary modes (definition, >=3 pos, >=3 close neg, boundary, evaluator type, SPEC source),
