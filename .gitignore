@@ -19,3 +19,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 scenarios/demo_pilot_gt.json
+
+# HW4 review app: seeded snapshot of the world at the start of the HW3 run
+data/review_snapshot.db

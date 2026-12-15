@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hw4-review",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "--env-file", ".env", "python", "-m", "analysis.review_app.server"],
+      "port": 8030
+    }
+  ]
+}

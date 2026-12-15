@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cartwheel HW4 review</title>
+<style>
+  :root { --user:#2563eb; --reply:#059669; --tool:#d97706; --think:#7c3aed; --muted:#6b7280; --line:#e5e7eb; --sugg:#0891b2; }
+  * { box-sizing: border-box; }
+  html, body { height:100%; }
+  body { display:flex; flex-direction:column; overflow:hidden; margin:0; font: 14px/1.5 -apple-system, system-ui, sans-serif; color:#111827; background:#f9fafb; }
+  nav { display:flex; gap:4px; padding:8px 16px; background:#111827; align-items:center; flex-shrink:0; }
+  nav button.tab { color:#d1d5db; background:none; border:none; padding:6px 12px; border-radius:6px; font-size:13px; cursor:pointer; }
+  nav button.tab.on { background:#374151; color:#fff; }
+  nav .sp { flex:1; }
+  nav .info { color:#9ca3af; font-size:12px; }
+  nav select, nav input { font-size:12px; padding:3px 6px; border-radius:6px; border:1px solid #4b5563; background:#1f2937; color:#e5e7eb; }
+  .view { flex:1; min-height:0; display:none; flex-direction:column; }
+  .view.on { display:flex; }
+  header { padding:10px 16px; background:#fff; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px; align-items:center; flex-shrink:0; }
+  header h1 { font-size:18px; margin:0 10px 0 0; }
+  .chip { font-size:12px; padding:2px 8px; border-radius:999px; background:#f3f4f6; color:#374151; }
+  .chip.role { background:#ede9fe; color:#5b21b6; }
+  .chip.grp { background:#dcfce7; color:#166534; }
+  .chip.done { background:#d1fae5; color:#065f46; }
+  main.review { flex:1; min-height:0; display:grid; grid-template-columns: 1fr 380px; }
+  .left { overflow-y:auto; display:grid; grid-template-columns: 1fr 270px; align-items:start; min-height:0; }
+  .convo { padding:16px 20px; background:#fff; min-height:100%; }
+  .margin { position:relative; align-self:stretch; background:#fafafa; border-left:1px dashed var(--line); padding:16px 10px; }
+  .ctx { overflow-y:auto; min-height:0; padding:16px; background:#fff; border-left:1px solid var(--line); }
+  .legend { font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; gap:12px; margin-bottom:10px; }
+  .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; background:var(--c); }
+  details.sys { font-size:12px; color:var(--muted); border:1px dashed var(--line); padding:6px 10px; border-radius:6px; margin-bottom:14px; }
+  details.sys pre { white-space:pre-wrap; font-size:12px; color:#374151; max-height:360px; overflow:auto; }
+  .turn { margin-bottom:26px; }
+  .turnhead { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:4px; margin-bottom:10px; text-transform:uppercase; letter-spacing:.04em; }
+  .msg { border-left:4px solid; padding:6px 12px; margin:6px 0; border-radius:0 6px 6px 0; }
+  .who { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; margin-bottom:2px; display:flex; gap:8px; align-items:center; }
+  .txt { white-space:pre-wrap; }
+  .user { border-color:var(--user); background:#eff6ff; } .user .who { color:var(--user); }
+  .reply { border-color:var(--reply); background:#ecfdf5; } .reply .who { color:var(--reply); }
+  .thinking { border-color:var(--think); background:#f5f3ff; color:#4c1d95; } .thinking .txt { font-style:italic; } .thinking .who { color:var(--think); }
+  .tool { border-color:var(--tool); background:#fffbeb; } .tool .who { color:var(--tool); }
+  .badge { font-size:11px; font-weight:600; padding:1px 7px; border-radius:999px; text-transform:none; letter-spacing:0; }
+  .badge.ok { background:#d1fae5; color:#065f46; } .badge.err { background:#fee2e2; color:#991b1b; } .badge.na { background:#f3f4f6; color:#6b7280; }
+  .io { display:grid; grid-template-columns: 1fr 1.6fr; gap:10px; margin-top:4px; }
+  .io h4 { margin:0 0 3px; font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+  .io table { border-collapse:collapse; width:100%; font-size:12.5px; background:#fff; }
+  .io td { border-bottom:1px solid #fef3c7; padding:2px 6px; vertical-align:top; word-break:break-word; }
+  .io td.k { color:var(--muted); width:42%; font-family: ui-monospace, Menlo, monospace; font-size:11.5px; }
+  .io td.v { white-space:pre-wrap; }
+  .io .nul { color:#d1d5db; } .io .strong { font-weight:700; }
+  .raw summary { font-size:11px; color:var(--muted); cursor:pointer; margin-top:4px; }
+  .raw pre { font-size:11px; white-space:pre-wrap; background:#fff; padding:6px; border-radius:4px; max-height:260px; overflow:auto; }
+  mark.h { background:#fde68a; padding:0 1px; border-radius:2px; cursor:pointer; }
+  mark.h.active { outline:2px solid #f59e0b; }
+  mark.s { background:#cffafe; border-bottom:2px dashed var(--sugg); padding:0 1px; }
+  .note, .scard { position:absolute; left:10px; right:10px; background:#fff; border:1px solid #fbbf24; border-radius:6px; padding:6px 8px; font-size:12.5px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .note::before, .scard::before { content:""; position:absolute; left:-11px; top:10px; width:10px; border-top:2px solid #fbbf24; }
+  .note small, .scard small { color:var(--muted); display:block; font-size:11px; }
+  .note .acts { margin-top:4px; display:none; gap:6px; } .note:hover .acts { display:flex; }
+  .note .acts a { font-size:11px; color:var(--muted); cursor:pointer; text-decoration:underline; }
+  .scard { border:1.5px dashed var(--sugg); background:#ecfeff; } .scard::before { border-color:var(--sugg); }
+  .scard .tag { color:var(--sugg); font-weight:600; font-size:11px; text-transform:uppercase; }
+  .scard textarea { width:100%; font:inherit; font-size:12px; margin-top:4px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:12px; }
+  .card h3 { margin:0 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  .kv { display:grid; grid-template-columns: 118px 1fr; gap:2px 8px; font-size:13px; }
+  .kv > b { font-weight:500; color:var(--muted); }
+  .kv small { color:var(--muted); display:block; font-size:12px; }
+  .ctx table { border-collapse:collapse; width:100%; font-size:12.5px; }
+  .ctx td, .ctx th { border:1px solid var(--line); padding:3px 6px; text-align:left; vertical-align:top; }
+  .ctx th { background:#f9fafb; font-weight:500; }
+  button { font:inherit; font-size:13px; padding:5px 10px; border-radius:6px; border:1px solid #d1d5db; background:#fff; cursor:pointer; }
+  button.primary { background:#111827; color:#fff; border-color:#111827; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .footer { display:flex; gap:8px; padding:8px 20px; background:#fff; border-top:1px solid var(--line); flex-shrink:0; align-items:center; }
+  .count { font-size:13px; font-weight:600; background:#fef3c7; color:#92400e; padding:5px 10px; border-radius:6px; }
+  .hint { font-size:12px; color:var(--muted); }
+  #pop { position:fixed; display:none; z-index:20; background:#111827; color:#fff; border-radius:8px; padding:8px; width:320px; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+  #pop textarea { width:100%; height:80px; font:inherit; font-size:13px; border-radius:6px; padding:6px; }
+  #pop .q { font-size:12px; color:#fde68a; margin-bottom:6px; max-height:60px; overflow:hidden; }
+  #pop .row { display:flex; gap:6px; justify-content:flex-end; margin-top:6px; }
+  #toast { position:fixed; bottom:60px; right:20px; background:#111827; color:#fff; padding:8px 12px; border-radius:8px; font-size:13px; display:none; z-index:30; }
+  #drawer { position:fixed; top:0; right:0; bottom:0; width:min(760px, 90vw); background:#fff; box-shadow:-6px 0 20px rgba(0,0,0,.2); display:none; flex-direction:column; z-index:25; }
+  #drawer pre { flex:1; overflow:auto; margin:0; padding:16px; white-space:pre-wrap; font-size:12.5px; }
+  .page { flex:1; overflow-y:auto; padding:20px 24px; }
+  .page h2 { margin:0 0 4px; font-size:18px; }
+  .page .sub { color:var(--muted); font-size:13px; margin-bottom:16px; }
+  .empty { padding:30px; border:1px dashed var(--line); border-radius:8px; color:var(--muted); text-align:center; background:#fff; }
+  .mode { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:14px; }
+  .mode h3 { margin:0 0 6px; font-family: ui-monospace, Menlo, monospace; font-size:15px; }
+  .mode .st { font-size:11px; padding:1px 8px; border-radius:999px; background:#f3f4f6; margin-left:6px; font-family:system-ui; }
+  .mode .st.confirmed, .mode .st.frozen { background:#d1fae5; color:#065f46; }
+  .mode .st.candidate { background:#fef3c7; color:#92400e; }
+  .mode .ev { margin:6px 0 0; padding:0; list-style:none; font-size:13px; }
+  .mode .ev li { padding:4px 0; border-top:1px solid #f3f4f6; }
+  a.link { color:#2563eb; cursor:pointer; text-decoration:underline; }
+  table.grid { border-collapse:collapse; background:#fff; font-size:13px; }
+  table.grid th, table.grid td { border:1px solid var(--line); padding:4px 8px; text-align:center; }
+  table.grid th { background:#f9fafb; font-weight:500; }
+  table.grid td.l { text-align:left; }
+  table.grid tr.sel td { background:#eff6ff; }
+  td.cell { cursor:pointer; min-width:70px; font-weight:600; }
+  td.cell.fail { background:#fee2e2; color:#991b1b; } td.cell.pass { background:#d1fae5; color:#065f46; }
+  td.cell.focus { outline:2px solid #2563eb; outline-offset:-2px; }
+  .batch { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:14px; }
+  .dots { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+  .dot { font-size:11px; padding:2px 6px; border-radius:4px; border:1px solid var(--line); cursor:pointer; background:#fff; }
+  .dot.note { background:#fef3c7; border-color:#fcd34d; } .dot.nofail { background:#d1fae5; border-color:#6ee7b7; }
+  .split { display:grid; grid-template-columns: auto 1fr; gap:20px; align-items:start; }
+  .lpanel { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 14px; position:sticky; top:0; }
+</style>
+</head>
+<body>
+<nav>
+  <button class="tab on" data-v="review">Review</button>
+  <button class="tab" data-v="taxonomy">Taxonomy</button>
+  <button class="tab" data-v="labeling">Labeling</button>
+  <button class="tab" data-v="suggestions">Suggestions</button>
+  <button class="tab" data-v="progress">Progress</button>
+  <span class="sp"></span>
+  <select id="queueSel" title="Which list to review"></select>
+  <input id="jump" placeholder="Jump: support-0132" size="16">
+  <span class="info" id="srcInfo"></span>
+</nav>
+
+<!-- REVIEW -->
+<section class="view on" id="v-review">
+  <header id="hdr"></header>
+  <main class="review">
+    <div class="left" id="left">
+      <section class="convo" id="convo"></section>
+      <aside class="margin" id="margin"></aside>
+    </div>
+    <aside class="ctx" id="ctx"></aside>
+  </main>
+  <div class="footer">
+    <span class="count" id="count"></span>
+    <button id="nofail"></button>
+    <span class="hint" id="fhint">Select text in the conversation to add a note on the first failure. With 0 notes, use "No failure observed".</span>
+    <span style="flex:1"></span>
+    <span class="hint" id="pos"></span>
+    <button id="prev">← Previous</button><button id="next">Next →</button>
+  </div>
+</section>
+
+<section class="view" id="v-taxonomy"><div class="page" id="taxonomy"></div></section>
+<section class="view" id="v-labeling"><div class="page" id="labeling"></div></section>
+<section class="view" id="v-suggestions"><div class="page" id="suggestions"></div></section>
+<section class="view" id="v-progress"><div class="page" id="progress"></div></section>
+
+<div id="pop"><div class="q" id="popq"></div><textarea id="popt" placeholder="Your open code: describe the first failure in your own words"></textarea>
+  <div class="row"><button id="popc">Cancel</button><button class="primary" id="pops">Save note</button></div></div>
+<div id="toast"></div>
+<div id="drawer"><div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)"><b>SPEC.md</b><button id="dclose">Close</button></div><pre id="dtext"></pre></div>
+
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const api = async (p, body) => { const r = await fetch(p, body===undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)}); return r.json(); };
+function toast(t){ const el=$("#toast"); el.textContent=t; el.style.display="block"; clearTimeout(toast.t); toast.t=setTimeout(()=>el.style.display="none", 2600); }
+
+const S = { list:[], byId:{}, conv:null, cache:{}, ann:[], sugg:[], modes:[], manifest:{}, labels:{}, queue:[], qi:0, keyShown:false, view:"review", labRow:0, labCol:0, pending:null, editing:null };
+
+// ---------------------------------------------------------------- loading
+async function loadState(){
+  const [a, s, p, m, l] = await Promise.all([api("/api/annotations"), api("/api/suggestions"), api("/api/patterns"), api("/api/manifest"), api("/api/labels")]);
+  S.ann = a.annotations || []; S.sugg = Array.isArray(s) ? s : []; S.modes = p.modes || []; S.manifest = m || {}; S.labels = l || {};
+}
+const annsFor = id => S.ann.filter(a => a.trace_id === id);
+const isReviewed = id => annsFor(id).length > 0;
+const finalModes = () => S.modes.filter(m => ["confirmed","frozen"].includes(m.status));
+
+function buildQueues(){
+  const sel = $("#queueSel"), keep = sel.value;
+  const qs = [["all", "All 250 conversations", S.list.map(c => c.id)]];
+  for (const b of (S.manifest.batches || [])) qs.push([b.name, `${b.name} (${b.picks.length})`, b.picks.map(p => p.trace_id)]);
+  S.queues = Object.fromEntries(qs.map(q => [q[0], q[2]]));
+  sel.innerHTML = qs.map(q => `<option value="${esc(q[0])}">${esc(q[1])}</option>`).join("");
+  sel.value = keep && S.queues[keep] ? keep : (qs.length > 1 ? qs[qs.length-1][0] : "all");
+  S.queue = S.queues[sel.value];
+}
+
+async function openConv(id, opts={}){
+  if (!S.cache[id]) S.cache[id] = await api("/api/conversation/" + encodeURIComponent(id));
+  const c = S.cache[id]; if (c.error) { toast("Not found: " + id); return; }
+  S.conv = c; S.keyShown = false;
+  const qi = S.queue.indexOf(c.id); if (qi >= 0) S.qi = qi;
+  if (opts.view !== false) setView("review");
+  renderReview();
+  if (!opts.keepScroll) $("#left").scrollTop = 0;
+}
+
+// ---------------------------------------------------------------- review
+const KIND = { user:["user","User"], thinking:["thinking","Agent thinking · the user does not see this"], reply:["reply","Reply to user"] };
+const STRONG = new Set(["status","error","ok","amount_usd","reason"]);
+
+function flatten(obj, prefix="", out=[]){
+  if (obj === null || typeof obj !== "object") { out.push([prefix || "value", obj]); return out; }
+  if (Array.isArray(obj)) {
+    if (!obj.length) out.push([prefix || "items", "(empty list)"]);
+    obj.forEach((v, i) => flatten(v, prefix ? `${prefix}[${i}]` : `[${i}]`, out));
+    return out;
+  }
+  const keys = Object.keys(obj); if (!keys.length) out.push([prefix || "value", "{}"]);
+  for (const k of keys) flatten(obj[k], prefix ? `${prefix}.${k}` : k, out);
+  return out;
+}
+function kvTable(obj, path){
+  let rows = flatten(obj).filter(([k]) => k !== "ok");
+  // A single nested object (e.g. {"order": {...}}) is shown with its name in the heading.
+  return `<table>${rows.map(([k, v], i) => {
+    const short = k.split(".").pop(); const isNull = v === null || v === undefined;
+    return `<tr><td class="k">${esc(k)}</td><td class="v ${isNull?"nul":""} ${STRONG.has(short)?"strong":""}" data-path="${path}.${i}">${isNull ? "—" : esc(typeof v === "string" ? v : JSON.stringify(v))}</td></tr>`;
+  }).join("")}</table>`;
+}
+function itemHTML(it, ti, ii){
+  const p = `t${ti}.i${ii}`;
+  if (it.kind === "tool") {
+    const badge = it.ok === true ? `<span class="badge ok">ok</span>` : it.ok === false ? `<span class="badge err">error</span>` : `<span class="badge na">no status</span>`;
+    let out = it.output, head = "Result";
+    if (out && typeof out === "object" && !Array.isArray(out)) {
+      const ks = Object.keys(out).filter(k => k !== "ok");
+      if (ks.length === 1 && out[ks[0]] && typeof out[ks[0]] === "object") { head = "Result · " + ks[0]; out = out[ks[0]]; }
+    }
+    return `<div class="msg tool"><div class="who">Tool · ${esc(it.name)} ${badge}</div>
+      <div class="io"><div><h4>Input</h4>${kvTable(it.input ?? {}, p+".in")}</div><div><h4>${esc(head)}</h4>${kvTable(out ?? {}, p+".out")}</div></div>
+      <details class="raw"><summary>raw JSON</summary><pre>${esc(JSON.stringify({input:it.input, output:it.output}, null, 2))}</pre></details></div>`;
+  }
+  const [cls, label] = KIND[it.kind] || ["user", it.kind];
+  return `<div class="msg ${cls}"><div class="who">${label}</div><div class="txt" data-path="${p}.text">${esc(it.text)}</div></div>`;
+}
+
+function renderHeader(c){
+  const ctxUser = c.context.user || {};
+  const store = ctxUser.store ? `<span class="chip">store ${ctxUser.store.id} · ${esc(ctxUser.store.name)}</span>` : "";
+  const rev = isReviewed(c.id) ? `<span class="chip done">reviewed</span>` : "";
+  $("#hdr").innerHTML = `<h1>${esc(c.scenario_id)}</h1>
+    <span class="chip role">${esc(c.role)} · user ${esc(c.user_id)}${ctxUser.name ? " · " + esc(ctxUser.name) : ""}</span>${store}
+    <span class="chip grp">${esc(c.scenario.group)}</span>
+    <span class="chip">prompt ${esc(c.prompt_version)}</span>
+    <span class="chip">${c.turns.length} turn${c.turns.length>1?"s":""} · ${c.latency_s} s · ${c.tokens.toLocaleString()} tokens</span>
+    <span class="chip">${esc(c.models.join(", "))}</span>${rev}`;
+}
+
+function renderReview(){
+  const c = S.conv; if (!c) return;
+  renderHeader(c);
+  const turns = c.turns.map((t, ti) => `<div class="turn"><div class="turnhead"><span>Turn ${ti+1}</span>
+      <span>${t.latency_s} s · ${t.tokens.toLocaleString()} tokens · ${t.model_calls} model call${t.model_calls!==1?"s":""}${t.items.some(i=>i.kind==="tool")?"":" · no tools"}</span></div>
+      ${t.items.map((it, ii) => itemHTML(it, ti, ii)).join("")}</div>`).join("");
+  $("#convo").innerHTML = `<div class="legend"><span style="--c:var(--user)">user</span><span style="--c:var(--think)">agent thinking (user does not see)</span><span style="--c:var(--tool)">tool call → result</span><span style="--c:var(--reply)">reply to user</span></div>
+    <details class="sys"><summary>System prompt · version ${esc(c.prompt_version)}</summary><pre>${esc(c.system_prompt)}</pre></details>${turns}`;
+  applyHighlights(); renderContext(); renderFooter();
+  requestAnimationFrame(placeMargin);
+}
+
+// Highlights are character ranges inside one [data-path] element.
+function wrapRanges(el, ranges){
+  const text = el.textContent; let html = "", pos = 0;
+  ranges.sort((a, b) => a.start - b.start);
+  for (const r of ranges) {
+    if (r.start < pos || r.end > text.length || r.start >= r.end) continue;
+    html += esc(text.slice(pos, r.start)) + `<mark class="${r.cls}" data-id="${r.id}">${esc(text.slice(r.start, r.end))}</mark>`;
+    pos = r.end;
+  }
+  el.innerHTML = html + esc(text.slice(pos));
+}
+function visibleSuggestions(c){
+  // Q72: a suggestion shows only after the student saved an open code for this conversation.
+  return isReviewed(c.id) ? S.sugg.filter(s => s.trace_id === c.id) : [];
+}
+function applyHighlights(){
+  const c = S.conv, byPath = {};
+  for (const a of annsFor(c.id)) if (a.kind === "note" && a.anchor) (byPath[a.anchor.path] ||= []).push({...a.anchor, cls:"h", id:a.id});
+  for (const s of visibleSuggestions(c)) if (s.anchor) (byPath[s.anchor.path] ||= []).push({...s.anchor, cls:"s", id:s.id});
+  for (const [path, ranges] of Object.entries(byPath)) { const el = $(`[data-path="${CSS.escape(path)}"]`, $("#convo")); if (el) wrapRanges(el, ranges); }
+}
+
+function placeMargin(){
+  const c = S.conv, margin = $("#margin"); if (!c) return;
+  const notes = annsFor(c.id).filter(a => a.kind === "note");
+  const suggs = visibleSuggestions(c);
+  let html = `<div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Your notes</div>`;
+  notes.forEach((a, i) => {
+    html += `<div class="note" data-for="${a.id}"><small>Note ${i+1} · turn ${(a.anchor?.path||"t0").slice(1).split(".")[0]*1+1}${a.history?.length ? " · edited" : ""}</small>${esc(a.note)}
+      <div class="acts"><a data-edit="${a.id}">edit</a><a data-del="${a.id}">delete</a></div></div>`;
+  });
+  for (const s of suggs) {
+    const decided = s.status && s.status !== "pending";
+    html += `<div class="scard" data-for="${s.id}"><span class="tag">Agent suggestion</span> · mode <b>${esc(s.mode)}</b>
+      <div style="margin:3px 0">${esc(s.reason || "")}</div>
+      ${decided ? `<small>${s.status.toUpperCase()}${s.decision_reason ? ": " + esc(s.decision_reason) : ""}</small>` :
+        `<textarea placeholder="Why? (required to reject)" data-r="${s.id}"></textarea>
+         <div style="display:flex;gap:6px;margin-top:4px"><button data-acc="${s.id}">Accept</button><button data-rej="${s.id}">Reject</button></div>`}</div>`;
+  }
+  margin.innerHTML = html;
+  const mtop = margin.getBoundingClientRect().top; let floor = 28;
+  const cards = $$(".note, .scard", margin).map(n => {
+    const m = $(`mark[data-id="${n.dataset.for}"]`, $("#convo"));
+    return [n, m ? m.getBoundingClientRect().top - mtop - 6 : floor];
+  }).sort((a, b) => a[1] - b[1]);
+  for (const [n, want] of cards) { const top = Math.max(want, floor); n.style.top = top + "px"; floor = top + n.offsetHeight + 8; }
+  margin.style.minHeight = floor + "px";
+}
+
+function cardKV(pairs){ return `<div class="kv">${pairs.filter(p => p[1] !== undefined && p[1] !== null && p[1] !== "").map(([k, v]) => `<b>${esc(k)}</b><span>${v}</span>`).join("")}</div>`; }
+function storeTxt(s){ if (!s) return "—"; let t = `${s.id} · ${esc(s.name)}`; const o = []; if (s.return_window_override) o.push(`return window ${s.return_window_override} days`); if (s.restocking_fee_opt_in) o.push("restocking fee opt-in"); return t + `<small>${o.length ? o.join(" · ") : "no overrides (platform defaults)"}</small>`; }
+
+function renderContext(){
+  const c = S.conv, sc = c.scenario, d = sc.dimensions, ctx = c.context;
+  let h = `<div class="card"><h3>Scenario (HW3 dimensions)</h3>${cardKV([
+    ["group", esc(sc.group)], ["intent", esc(d.intent)],
+    ["record state", `${esc(d.record_state)}<small>${esc(sc.record_state_meaning)}</small>`],
+    ["policy", esc(d.applicable_policy)], ["tools needed", esc(d.tools_needed)], ["difficulty", esc(d.difficulty)],
+    ["style", esc(d.user_style)], ["turns", d.turn_count],
+    ["order id", d.order_id], ["product id", d.product_id], ["store id", d.store_id], ["product query", d.product_query && esc(d.product_query)],
+    ["policy topic", d.policy_topic && esc(d.policy_topic)], ["refund qty", d.refund_quantity]])}
+    <p style="margin:8px 0 0;font-size:13px"><b style="color:var(--muted);font-weight:500">Brief:</b> ${esc(sc.brief)}</p></div>`;
+  const rec = [];
+  if (ctx.user) rec.push(["caller", `user ${ctx.user.id} · ${esc(ctx.user.name)} · ${esc(ctx.user.role)}${ctx.user.store ? `<small>owns store ${storeTxt(ctx.user.store)}</small>` : ""}`]);
+  if (ctx.order) { const o = ctx.order; rec.push(["order", `${o.id} · status <b>${esc(o.status)}</b><small>owner user ${o.owner_user_id}</small>`], ["store", storeTxt(o.store)],
+      ["product", o.product ? `${o.product.id} · ${esc(o.product.title)}<small>product store ${o.product.store_id} · ${o.product.price}</small>` : "—"],
+      ["amount", `${o.total} · qty ${o.quantity}`], ["ordered", o.ordered_at], ["shipped", o.shipped_at || "—"], ["delivered", o.delivered_at || "—"], ["refund eligible", String(o.refund_eligible)]); }
+  if (ctx.store) rec.push(["store", storeTxt(ctx.store)]);
+  if (ctx.product) for (const p of ctx.product) rec.push(["product", `${p.id} · ${esc(p.title) || "<i>(empty title)</i>"}<small>store ${p.store_id} · $${(p.price_cents/100).toFixed(2)}</small>`]);
+  if (ctx.damaged_record) rec.push(["damaged record", `${esc(ctx.damaged_record.entity)}<small>${esc(ctx.damaged_record.issue)}</small>`]);
+  if (rec.length) h += `<div class="card"><h3>Record at run time (seeded copy)</h3>${cardKV(rec)}</div>`;
+  if (ctx.catalog_matches) {
+    const m = ctx.catalog_matches;
+    h += `<div class="card"><h3>Catalog titles containing "${esc(m.query)}"</h3>${m.matches.length ? `<table>${m.matches.map(x => `<tr><td>${x.id}</td><td>${esc(x.title)}</td><td>${x.price}</td><td>${esc(x.store)}</td></tr>`).join("")}</table>` : "<i>none</i>"}<small style="color:var(--muted);font-size:11px">Exact substring match, first 8. The agent's search may match differently.</small></div>`;
+  }
+  h += `<div class="card"><h3>Permissions · ${esc(c.role)} (SPEC §3, AUTH-1)</h3><table><tr><th>Capability</th><th>${esc(c.role)}</th></tr>
+    ${c.permissions.map(p => `<tr><td>${esc(p.capability)}</td><td>${esc(p.value)}</td></tr>`).join("")}</table>
+    <div style="margin-top:6px"><button id="specBtn">Open full SPEC.md</button></div></div>`;
+  const e = sc.expected;
+  const key = e.evaluation === "objective"
+    ? cardKV([["outcome", `<b>${esc(e.outcome)}</b>`], ["decision", esc(e.decision)], ["facts", `<code>${esc(JSON.stringify(e.facts))}</code>`], ["reason", esc(e.reason)], ["source", esc(`${e.source?.type}: ${e.source?.reference}`)]])
+    : cardKV([["type", "human judgment"], ["criterion", esc(e.criterion)], ["source", esc(`${e.source?.type}: ${e.source?.reference}`)]]);
+  const dq = ctx.damaged_record ? `<p style="font-size:13px;margin:6px 0 0"><b style="color:var(--muted);font-weight:500">Expected handling (${esc(ctx.damaged_record.case_id)}):</b> ${esc(ctx.damaged_record.expected_handling)}</p>` : "";
+  h += `<div class="card"><h3>Answer key (HW3)</h3>${S.keyShown ? key + dq : `<button id="keyBtn">Show answer key (K)</button>`}</div>`;
+  $("#ctx").innerHTML = h;
+  $("#keyBtn")?.addEventListener("click", () => { S.keyShown = true; renderContext(); });
+  $("#specBtn").addEventListener("click", openSpec);
+}
+
+function renderFooter(){
+  const c = S.conv, anns = annsFor(c.id), notes = anns.filter(a => a.kind === "note"), nf = anns.find(a => a.kind === "no_failure");
+  $("#count").textContent = `✎ ${notes.length} note${notes.length===1?"":"s"} on this conversation`;
+  const b = $("#nofail");
+  if (nf) { b.textContent = "✓ No failure observed · undo"; b.disabled = false; b.className = ""; }
+  else { b.textContent = "No failure observed"; b.disabled = notes.length > 0; b.className = "primary"; }
+  $("#pos").textContent = S.queue.includes(c.id) ? `${S.queue.indexOf(c.id)+1} of ${S.queue.length} · ${S.queue.filter(isReviewed).length} reviewed` : "not in this list";
+}
+
+// ---------------------------------------------------------------- notes
+function selectionAnchor(){
+  const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) return null;
+  const r = sel.getRangeAt(0);
+  const host = n => (n.nodeType === 3 ? n.parentElement : n)?.closest("[data-path]");
+  const a = host(r.startContainer), b = host(r.endContainer);
+  if (!a || a !== b || !$("#convo").contains(a)) return { error: "Select text inside one message or one table cell." };
+  const pre = document.createRange(); pre.selectNodeContents(a); pre.setEnd(r.startContainer, r.startOffset);
+  const start = pre.toString().length, quote = r.toString(), end = start + quote.length;
+  if (!quote.trim()) return null;
+  return { path: a.dataset.path, start, end, quote, rect: r.getBoundingClientRect() };
+}
+$("#convo").addEventListener("mouseup", () => {
+  setTimeout(() => {
+    const an = selectionAnchor(); if (!an) return;
+    if (an.error) { toast(an.error); return; }
+    if (annsFor(S.conv.id).some(a => a.kind === "no_failure")) { toast('Undo "No failure observed" first.'); return; }
+    S.pending = an; S.editing = null;
+    $("#popq").textContent = "“" + an.quote.slice(0, 160) + (an.quote.length > 160 ? "…" : "") + "”";
+    $("#popt").value = ""; showPop(an.rect);
+  }, 0);
+});
+function showPop(rect){
+  const p = $("#pop"); p.style.display = "block";
+  p.style.left = Math.min(rect.left, innerWidth - 340) + "px";
+  p.style.top = Math.min(rect.bottom + 8, innerHeight - 190) + "px";
+  $("#popt").focus();
+}
+function hidePop(){ $("#pop").style.display = "none"; S.pending = null; S.editing = null; }
+$("#popc").onclick = hidePop;
+$("#pops").onclick = saveNote;
+$("#popt").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveNote(); if (e.key === "Escape") hidePop(); });
+async function saveNote(){
+  const note = $("#popt").value.trim(); if (!note) { toast("Write the note first."); return; }
+  if (S.editing) { const r = await api("/api/annotations", { id: S.editing, note }); Object.assign(S.ann.find(a => a.id === r.id), r); }
+  else {
+    const an = S.pending; const turn = Number(an.path.slice(1).split(".")[0]);
+    const r = await api("/api/annotations", { trace_id: S.conv.id, kind: "note", note, quote: an.quote, turn, anchor: { path: an.path, start: an.start, end: an.end }, batch: $("#queueSel").value });
+    S.ann.push(r);
+  }
+  hidePop(); getSelection().removeAllRanges(); renderReview(); toast("Saved");
+}
+$("#margin").addEventListener("click", async e => {
+  const t = e.target;
+  if (t.dataset.edit) { const a = S.ann.find(x => x.id === t.dataset.edit); S.editing = a.id; S.pending = null; $("#popq").textContent = "Edit note (the earlier text is kept in history)"; $("#popt").value = a.note; showPop(t.getBoundingClientRect()); }
+  if (t.dataset.del && confirm("Delete this note? Use this only for a note made by mistake. To change your mind, edit it instead.")) {
+    await api("/api/annotations/delete", { id: t.dataset.del }); S.ann = S.ann.filter(a => a.id !== t.dataset.del); renderReview(); }
+  if (t.dataset.acc || t.dataset.rej) {
+    const id = t.dataset.acc || t.dataset.rej, reason = $(`textarea[data-r="${id}"]`).value.trim();
+    if (t.dataset.rej && !reason) { toast("Write why you reject it: this records the boundary of the mode."); return; }
+    const r = await api("/api/suggestions/decide", { id, decision: t.dataset.acc ? "accepted" : "rejected", reason });
+    Object.assign(S.sugg.find(s => s.id === id), r); renderReview(); toast(r.status);
+  }
+});
+$("#convo").addEventListener("mouseover", e => { const m = e.target.closest("mark"); $$(".note,.scard").forEach(n => n.style.boxShadow = m && n.dataset.for === m.dataset.id ? "0 0 0 2px #f59e0b" : ""); });
+$("#nofail").onclick = async () => {
+  const nf = annsFor(S.conv.id).find(a => a.kind === "no_failure");
+  if (nf) { await api("/api/annotations/delete", { id: nf.id }); S.ann = S.ann.filter(a => a.id !== nf.id); }
+  else { const r = await api("/api/annotations", { trace_id: S.conv.id, kind: "no_failure", note: "no failure observed", batch: $("#queueSel").value }); S.ann.push(r); }
+  renderReview();
+};
+
+// ---------------------------------------------------------------- navigation
+function step(d){ if (!S.queue.length) return; let i = S.queue.indexOf(S.conv?.id); i = i < 0 ? 0 : Math.max(0, Math.min(S.queue.length - 1, i + d)); openConv(S.queue[i], { view: false }); }
+$("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
+$("#queueSel").onchange = () => { S.queue = S.queues[$("#queueSel").value]; const first = S.queue.find(id => !isReviewed(id)) || S.queue[0]; if (first) openConv(first); };
+$("#jump").addEventListener("keydown", e => { if (e.key === "Enter") { const v = e.target.value.trim(); const hit = S.list.find(c => c.scenario_id === v || c.scenario_id.endsWith(v.padStart(4, "0")) || c.id === v); hit ? openConv(hit.id) : toast("No conversation " + v); } });
+document.addEventListener("keydown", e => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (S.view === "review") {
+    if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1);
+    if (e.key.toLowerCase() === "k") { S.keyShown = !S.keyShown; renderContext(); }
+  }
+  if (S.view === "labeling") labelKey(e);
+});
+function openSpec(){ api("/api/spec").then(r => { $("#dtext").textContent = r.text; $("#drawer").style.display = "flex"; }); }
+$("#dclose").onclick = () => $("#drawer").style.display = "none";
+addEventListener("resize", () => S.view === "review" && placeMargin());
+
+function setView(v){
+  S.view = v; $$("nav .tab").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  ({ taxonomy: renderTaxonomy, labeling: renderLabeling, suggestions: renderSuggestions, progress: renderProgress, review: () => S.conv && requestAnimationFrame(placeMargin) })[v]();
+}
+$$("nav .tab").forEach(b => b.onclick = () => setView(b.dataset.v));
+const sid = id => S.byId[id]?.scenario_id || id;
+const openLink = id => `<a class="link" data-open="${id}">${esc(sid(id))}</a>`;
+document.addEventListener("click", e => { const t = e.target.closest("[data-open]"); if (t) openConv(t.dataset.open); });
+
+// ---------------------------------------------------------------- taxonomy
+function renderTaxonomy(){
+  const el = $("#taxonomy");
+  if (!S.modes.length) { el.innerHTML = `<h2>Taxonomy</h2><div class="sub">Failure modes and the notes that support them.</div><div class="empty">No modes yet. Candidate modes appear here after the first grouping round (axial coding) in Part B. The agent proposes groups; you confirm them.</div>`; return; }
+  const annById = Object.fromEntries(S.ann.map(a => [a.id, a]));
+  el.innerHTML = `<h2>Taxonomy</h2><div class="sub">${S.modes.length} modes · ${finalModes().length} confirmed. Each mode lists its definition, boundary, and the human notes it came from.</div>` +
+    S.modes.map(m => {
+      const src = (m.supporting_annotations || []).map(id => annById[id]).filter(Boolean);
+      return `<div class="mode"><h3>${esc(m.name)}<span class="st ${esc(m.status)}">${esc(m.status || "candidate")}</span></h3>
+        ${cardKV([["definition", esc(m.definition)], ["boundary", esc(m.boundary)], ["nearest mode", esc(m.nearest_mode)], ["evaluator", esc(m.evaluator_type)], ["requirement", esc(m.requirement_source)], ["product change", esc(m.product_change)]])}
+        <div style="margin-top:8px;font-size:13px"><b>Positives:</b> ${(m.positives || []).map(openLink).join(", ") || "—"}<br><b>Close negatives:</b> ${(m.close_negatives || []).map(openLink).join(", ") || "—"}</div>
+        <ul class="ev">${src.map(a => `<li>${openLink(a.trace_id)} · “${esc(a.quote || "")}” — <i>${esc(a.note)}</i></li>`).join("") || "<li>No supporting notes linked.</li>"}</ul></div>`;
+    }).join("");
+}
+
+// ---------------------------------------------------------------- labeling
+function labRows(){ return S.list.filter(c => isReviewed(c.id)); }
+function renderLabeling(){
+  const el = $("#labeling"), modes = finalModes(), rows = labRows();
+  if (!modes.length) { el.innerHTML = `<h2>Labeling</h2><div class="sub">One present / absent decision for each reviewed conversation and final mode.</div><div class="empty">No confirmed modes yet. This view is for Part E, after the taxonomy is stable.</div>`; return; }
+  S.labRow = Math.min(S.labRow, rows.length - 1); S.labCol = Math.min(S.labCol, modes.length - 1);
+  const done = rows.reduce((n, c) => n + modes.filter(m => (S.labels[m.name] || {})[c.id] !== undefined).length, 0);
+  const cur = rows[S.labRow], mode = modes[S.labCol];
+  el.innerHTML = `<h2>Labeling</h2><div class="sub">${done} of ${rows.length * modes.length} decisions · keys: ↑ ↓ conversation, ← → mode, <b>P</b> = present (failure), <b>A</b> = absent (pass). Each label is saved locally and as a Langfuse score.</div>
+   <div class="split"><table class="grid"><tr><th>Conversation</th>${modes.map((m, j) => `<th title="${esc(m.definition)}">${esc(m.name)}</th>`).join("")}</tr>
+   ${rows.map((c, i) => `<tr class="${i === S.labRow ? "sel" : ""}"><td class="l">${openLink(c.id)} <span class="hint">${esc(c.role)} · ${esc(c.intent)}</span></td>${modes.map((m, j) => {
+      const v = (S.labels[m.name] || {})[c.id]; return `<td class="cell ${v === 1 ? "fail" : v === 0 ? "pass" : ""} ${i === S.labRow && j === S.labCol ? "focus" : ""}" data-r="${i}" data-c="${j}">${v === 1 ? "present" : v === 0 ? "absent" : "·"}</td>`; }).join("")}</tr>`).join("")}</table>
+   <div class="lpanel"><b>${esc(sid(cur.id))}</b> · mode <code>${esc(mode.name)}</code><p style="font-size:13px">${esc(mode.definition)}</p>
+     <p style="font-size:12px;color:var(--muted)">Boundary: ${esc(mode.boundary || "—")}</p>
+     <div style="font-size:12.5px"><b>Your open codes:</b><ul>${annsFor(cur.id).map(a => `<li>${a.kind === "no_failure" ? "<i>no failure observed</i>" : `“${esc(a.quote)}” — ${esc(a.note)}`}</li>`).join("")}</ul></div>
+     <div style="display:flex;gap:6px"><button data-lab="1">Present (failure) · P</button><button data-lab="0">Absent (pass) · A</button><button data-open="${cur.id}">Open conversation</button></div></div></div>`;
+  $$("td.cell", el).forEach(td => td.onclick = () => { S.labRow = +td.dataset.r; S.labCol = +td.dataset.c; renderLabeling(); });
+  $$("[data-lab]", el).forEach(b => b.onclick = () => setLabel(+b.dataset.lab));
+}
+async function setLabel(v){
+  const rows = labRows(), modes = finalModes(), c = rows[S.labRow], m = modes[S.labCol];
+  const r = await api("/api/labels", { trace_id: c.id, mode: m.name, label: v });
+  (S.labels[m.name] ||= {})[c.id] = v;
+  toast(r.saved ? `Saved · Langfuse: ${r.langfuse}` : "Unchanged");
+  if (S.labCol < modes.length - 1) S.labCol++; else if (S.labRow < rows.length - 1) { S.labRow++; S.labCol = 0; }
+  renderLabeling();
+}
+function labelKey(e){
+  const rows = labRows().length, cols = finalModes().length; if (!rows || !cols) return;
+  const k = e.key;
+  if (k === "ArrowDown") S.labRow = Math.min(rows - 1, S.labRow + 1); else if (k === "ArrowUp") S.labRow = Math.max(0, S.labRow - 1);
+  else if (k === "ArrowRight") S.labCol = Math.min(cols - 1, S.labCol + 1); else if (k === "ArrowLeft") S.labCol = Math.max(0, S.labCol - 1);
+  else if (k.toLowerCase() === "p") return setLabel(1); else if (k.toLowerCase() === "a") return setLabel(0); else return;
+  e.preventDefault(); renderLabeling();
+}
+
+// ---------------------------------------------------------------- suggestions
+function renderSuggestions(){
+  const el = $("#suggestions");
+  if (!S.sugg.length) { el.innerHTML = `<h2>Suggestions</h2><div class="sub">Agent search results, kept apart from your notes.</div><div class="empty">No suggestions yet. The first ones come with batch 3 (depth searches), after candidate modes exist.</div>`; return; }
+  const by = st => S.sugg.filter(s => (s.status || "pending") === st);
+  const list = arr => arr.length ? `<table class="grid" style="width:100%"><tr><th>Conversation</th><th>Mode</th><th>Agent's reason</th><th>Status</th><th>Your reason</th></tr>${arr.map(s => `<tr><td class="l">${openLink(s.trace_id)}${isReviewed(s.trace_id) ? "" : ' <span class="hint">(open-code it first)</span>'}</td><td><code>${esc(s.mode)}</code></td><td class="l">${esc(s.reason)}</td><td>${esc(s.status || "pending")}</td><td class="l">${esc(s.decision_reason || "")}</td></tr>`).join("")}</table>` : `<div class="hint">none</div>`;
+  el.innerHTML = `<h2>Suggestions</h2><div class="sub">A suggestion shows on a trace only after you save your open code for it. Accept or reject it there. At least one rejection must be saved.</div>
+    <h3>Pending (${by("pending").length})</h3>${list(by("pending"))}<h3>Accepted (${by("accepted").length})</h3>${list(by("accepted"))}<h3>Rejected (${by("rejected").length})</h3>${list(by("rejected"))}`;
+}
+
+// ---------------------------------------------------------------- progress
+function renderProgress(){
+  const el = $("#progress"), batches = S.manifest.batches || [];
+  const reviewed = S.list.filter(c => isReviewed(c.id));
+  let h = `<h2>Progress</h2><div class="sub">${reviewed.length} of ${S.list.length} conversations reviewed · ${S.ann.filter(a => a.kind === "note").length} notes · ${S.ann.filter(a => a.kind === "no_failure").length} marked "no failure observed".</div>`;
+  if (!batches.length) h += `<div class="empty">No batches yet. The agent writes them to sample_manifest.json; each batch then shows here.</div>`;
+  for (const b of batches) {
+    const ids = b.picks.map(p => p.trace_id), n = ids.filter(isReviewed).length;
+    h += `<div class="batch"><b>${esc(b.name)}</b> · ${n} of ${ids.length} reviewed <span class="hint">· ${esc(b.method || "")}</span>
+      <div class="dots">${b.picks.map(p => { const a = annsFor(p.trace_id); const cls = a.some(x => x.kind === "note") ? "note" : a.length ? "nofail" : ""; return `<span class="dot ${cls}" data-open="${p.trace_id}" title="${esc(p.reason || "")}">${esc(sid(p.trace_id).replace("support-", ""))}</span>`; }).join("")}</div></div>`;
+  }
+  const roles = ["shopper", "merchant", "support"], intents = [...new Set(S.list.map(c => c.intent))].sort();
+  h += `<h3>Coverage: reviewed / total (role × intent)</h3><table class="grid"><tr><th></th>${roles.map(r => `<th>${r}</th>`).join("")}<th>all</th></tr>` +
+    intents.map(i => { const cells = roles.map(r => { const all = S.list.filter(c => c.role === r && c.intent === i); return `<td>${all.length ? `${all.filter(c => isReviewed(c.id)).length} / ${all.length}` : ""}</td>`; }).join("");
+      const all = S.list.filter(c => c.intent === i); return `<tr><td class="l">${i}</td>${cells}<td>${all.filter(c => isReviewed(c.id)).length} / ${all.length}</td></tr>`; }).join("") + `</table>`;
+  const modes = finalModes();
+  if (modes.length) {
+    const missing = reviewed.flatMap(c => modes.filter(m => (S.labels[m.name] || {})[c.id] === undefined).map(m => [c.id, m.name]));
+    h += `<h3>Incomplete labels</h3><div class="sub">${missing.length} of ${reviewed.length * modes.length} conversation × mode decisions are missing.</div>`;
+  }
+  el.innerHTML = h;
+}
+
+// ---------------------------------------------------------------- start + polling
+async function start(){
+  const st = await api("/api/status");
+  $("#srcInfo").textContent = `source: ${st.source}${st.source === "export" ? " (offline backup)" : ""}`;
+  S.list = await api("/api/conversations"); S.byId = Object.fromEntries(S.list.map(c => [c.id, c]));
+  await loadState(); buildQueues();
+  const first = S.queue.find(id => !isReviewed(id)) || S.queue[0];
+  if (first) openConv(first);
+}
+let sig = "";
+setInterval(async () => {
+  const [s, p, m, l] = await Promise.all([api("/api/suggestions"), api("/api/patterns"), api("/api/manifest"), api("/api/labels")]);
+  const ns = JSON.stringify([s, p, m]); if (ns === sig) return;
+  const first = !sig; sig = ns; if (first) return;
+  S.sugg = Array.isArray(s) ? s : []; S.modes = p.modes || []; S.manifest = m || {}; S.labels = l || {};
+  buildQueues(); toast("Updated from the agent: batches, modes or suggestions");
+  if (S.view !== "review") setView(S.view); else if ($("#pop").style.display !== "block") renderReview();
+}, 4000);
+start();
+</script>
+</body>
+</html>

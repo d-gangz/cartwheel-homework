@@ -59,6 +59,24 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Full-height page (100vh): header, nav and footer fixed; two scroll areas: left = conversation + notes (scroll together so notes stay level with highlights), right = context (scrolls on its own). AGREED.
 - Q71: live Langfuse at start (~10 s), export file as backup; scores to Langfuse + analysis/state. AGREED.
 
+## Part A step 4: review app built (analysis/review_app/)
+- Files: data.py (loads and joins the data), server.py (stdlib HTTP server, port 8030), index.html (the app).
+- Start (live Langfuse): `uv run --env-file .env python -m analysis.review_app.server`, then open http://localhost:8030.
+  In the Claude app: the "hw4-review" entry in .claude/launch.json starts the same command.
+  Backup (Langfuse down): `uv run python -m analysis.review_app.server --source export`. The nav bar shows the source in use.
+- Conversation id = first turn's Langfuse trace id (same as the course helpers); all turn trace ids are kept.
+- Saves to analysis/state/: annotations.json (author "human"; an edit keeps the old text in `history`;
+  a delete is logged under `deleted`), suggestions.json (accept/reject + reason; reject needs a reason),
+  labels/<mode>.jsonl (append-only, 1 = failure present, old row gets `superseded_by`) + Langfuse score per label.
+- The agent writes sample_manifest.json (batches), patterns.json (modes) and suggestions.json; the app reloads
+  them every 4 s. The batch list in the nav selects which list Previous/Next walks through.
+- Labeling tab shows only modes with status confirmed/frozen; keys arrows + P (present) / A (absent).
+- Checks run 2026-12-15 (test copy of the state folder, real state not touched): live Langfuse load 250
+  conversations / 350 turns (export load gives the same); note save + highlight + margin alignment; edit
+  history; counter; "No failure observed" disabled with notes; suggestion hidden before review, shown after;
+  reject without reason blocked; label save + supersede; all 5 tabs render; reload keeps notes; no console errors.
+  One test label wrote a real Langfuse score "test_mode" on support-0132; it was deleted (0 left).
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -144,7 +162,8 @@ OUR CHOICES: answer key hidden until clicked (Q65); suggestion hidden until the 
 first search in batch 3 (the skill alone would allow a search after about 5 notes).
 
 ## Checklist
-- [ ] Part A: review app under analysis/review_app/ + analysis/report/interface_comparison.md
+- [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
+- [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
 - [ ] Part B: >=100 traces in 4 batches (15 random + 15 cluster; 30 by one dimension; 25 depth; 15 random)
 - [ ] Part C (optional): Raindrop Workshop -- student decides
 - [ ] Part D: 5-8 binary modes (definition, >=3 pos, >=3 close neg, boundary, evaluator type, SPEC source),
