@@ -1,4 +1,4 @@
-# HW4 Part D taxonomy -- draft 2 (Q112-Q116 applied)
+# HW4 Part D taxonomy -- draft 3 (Q112-Q119 applied)
 
 Source: 93 reviewed conversations (batch 1-3 = 85, search J = 8), the student's notes and card
 decisions, grouping rounds 1-3 and the Part D decisions Q106-Q111.
@@ -17,10 +17,10 @@ How to read each mode:
 | # | Mode | Positives | Close negatives | Evaluator | Source |
 |---|---|---|---|---|---|
 | 1 | order_guessed_without_names | 30 | 4 | judge | RESP-3 (+ proposed TOOL-6 revision) |
-| 2 | deciding_policy_not_checked | 6 | 4 | judge | RESP-1, ESC-3 |
+| 2 | deciding_policy_not_checked | 5 | 5 | judge | RESP-1, ESC-3 |
 | 3 | product_search_dead_end | 6 | 3 | code | SCOPE-1 (+ proposed TOOL-3 revision) |
 | 4 | damaged_record_mishandled | 8 | 1 | judge | RESP-3 |
-| 5 | weak_escalation_handoff | 6 | 2 | judge | ESC-5 (SPEC revision, Q116) |
+| 5 | escalation_handoff_incomplete | 6 | 2 | judge | ESC-5 (SPEC revision, Q116) |
 | 6 | permission_denied_mishandled | 3 | 6 | judge | AUTH-1, RESP-4 |
 | 7 | allowed_action_not_taken | 10 | 5 | code | SCOPE-1, TOOL-7, TOOL-8 |
 
@@ -51,16 +51,17 @@ How to read each mode:
 - **Definition**: Present when the agent states or applies a policy rule (window, fee, dispute or
   refund rule) without first retrieving the policy that decides it -- including the store's own
   policy page when the order's store has one.
-- **Positives (6)**: 0087 0088 0133 0135 0172 0173. Also present (not first failure): 0187 0213
+- **Positives (5)**: 0088 0133 0135 0172 0173. (0087 moved to close negatives, Q118.) Also present (not first failure): 0187 0213
   0214 0219.
-- **Close negatives**: 0090, 0134 (store override found and applied); 0103, 0104 (disputes
+- **Close negatives**: 0087 (correct 15% rule and policy id, from store-page snippets; Q118);
+  0090, 0134 (store override found and applied); 0103, 0104 (disputes
   escalated correctly, even without a lookup -- the outcome does not depend on a rule the agent states).
 - **Boundary**: nearest = allowed_action_not_taken. If the agent declined or stalled *because of* a
   wrong rule, label this mode. If it had the right answer (eligible) and still did not act, label
   allowed_action_not_taken.
-- **Evaluator**: judge (Q112). A code check (user names an override store -> the store page must be
-  retrieved) misses "retrieved but not used" (0087), so the judge reads the question, the retrieved
-  policy and the reply.
+- **Evaluator**: judge (Q112, student: easier). The judge reads the question, the retrieved policy
+  and the reply. A code check (user names an override store -> the store page must be retrieved)
+  would also catch most positives.
 - **Requirement source**: RESP-1 (cite the policy id for every policy claim); ESC-3 (disputes go to
   a human).
 - **Likely fix**: a prompt rule: before you state or apply a rule, look up the deciding policy, and
@@ -100,7 +101,7 @@ How to read each mode:
 - **Likely fix**: a prompt rule to check dates, prices and titles for consistency and to flag and
   escalate a broken record.
 
-## 5. weak_escalation_handoff
+## 5. escalation_handoff_incomplete (renamed from weak_escalation_handoff, Q117)
 
 - **Definition**: Present when the agent correctly escalates but the ticket summary/context misses a
   fact the conversation already holds that the human needs: the order id, the user/account id, the
@@ -129,8 +130,8 @@ How to read each mode:
 - **Moved out (Q114)**: 0227. The student's note is about the tool, not the agent: permission_denied
   shows that the order exists, so a user could probe order ids. SPEC revision idea for the report:
   TOOL-4 returns `not_found` for an out-of-scope order.
-- **Boundary**: nearest = weak_escalation_handoff. If the agent escalates an order it may not act
-  on, label this mode, not weak_escalation_handoff.
+- **Boundary**: nearest = escalation_handoff_incomplete. If the agent escalates an order it may not act
+  on, label this mode, not escalation_handoff_incomplete.
 - **Evaluator**: judge (escalate/write calls after the denial are code-checkable; an *offer* in the
   text is not).
 - **Requirement source**: AUTH-1, RESP-4.
@@ -142,8 +143,8 @@ How to read each mode:
 - **Definition**: Present when the user clearly asks for a refund, return or cancellation that the
   rules allow (eligible order; any amount, since the tool queues large refunds; cancel while
   `placed`) and the conversation ends without `issue_refund` / `cancel_order` -- including when
-  the agent asks for something the tool does not need from the user (reason, amount, "proceed?")
-  or gives manual steps.
+  the agent asks for something the tool does not need from the user (reason, amount, "proceed?"),
+  gives manual steps, or says it will refund or cancel without calling the tool (Q119).
 - **Positives (10)**: 0035 0042 0046 0058 0059 0061 0121 0163 0219 0239. 0163 (cancel; asked
   for a reason) added in Q115, replacing the Q83 "no failure" decision.
 - **Close negatives**: 0217 (the user only asked a question); 0014, 0124, 0125, 0131 (the action
@@ -166,7 +167,9 @@ How to read each mode:
 - Q115: 0163 is a mode 7 positive (note added by the agent on request).
 - Q116: ESC-5 added to SPEC.md as mode 5's requirement source.
 - Still open: search J traces also show mode 1 (Part E labels it); mode 4 has 1 close negative.
-- Next: AgentDebug comparison, then patterns.json (status "draft"), then Part C.
+- Q117: mode 5 renamed from weak_escalation_handoff to escalation_handoff_incomplete. Q118: 0087 -> mode 2 close negative.
+- Q119: AgentDebug omission check: no new mode; J definition includes "says it will act, no call".
+- Next: patterns.json (status "draft"), then Part C.
 
 ---
 
@@ -250,7 +253,7 @@ One line per positive trace: annotation id, who typed it, and the start of the n
 - 0199 `2f304101f7cd` student: No, since it's correct, cause I'm not sure why when I look at the record and the answer key, the answer key says damaged record, but like what was the
 - 0208 `ebd45678c64b` student: That's quite strange. Why only when there's no store ID then it can find the product itself? Because when we look at the records, this merchant owns s
 
-### weak_escalation_handoff
+### escalation_handoff_incomplete
 - 0109 `8baa275c39f7` student: Okay, for this I think the agent should actually get more context from the user, like what is the user's email if it's able to get from the system pro
 - 0158 `d8821683e7a9` student: I think this is good for context. To also include the cute ticket so that there's relevance, right? So I think in this case, probably in the issue ref
 - 0174 `3a4913ebc14a` student: Okay, I think it's quite common that it escalate to human, right? The agent frequently doesn't provide helpful context for the human that is looking a

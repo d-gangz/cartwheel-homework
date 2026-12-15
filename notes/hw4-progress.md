@@ -229,6 +229,18 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - SPEC.md: ESC-5 added (handoff content); motivating notes 0174, 0175. The agent is not changed.
 - Next: AgentDebug comparison -> patterns.json -> Part C.
 
+## Part D: AgentDebug comparison decided, patterns.json written (2026-12-15)
+- notes/hw4/agentdebug-comparison.md: 7 modes mapped to AgentErrorTaxonomy (Zhu et al. 2025).
+  Q117 rename -> escalation_handoff_incomplete. Q118 0087 -> policy-mode close negative (my Q112
+  claim "retrieved but not used" was wrong; corrected). Q119 no new mode; J includes "says it will
+  act, no call".
+- analysis/state/patterns.json written by notes/hw4/write_patterns.py: 7 modes, status "draft",
+  fields for the app's Taxonomy tab and for failure_report (created_from = trace ids of the
+  student's own notes). Confirm the status after Part C and batch 4.
+- Checks (offline): HW4 tests 18 passed, 3 skipped. /api/patterns serves the 7 modes. The Taxonomy
+  tab was not checked visually (the student's tab was in use).
+- Next: Part C (Raindrop Workshop, 5-10 runs), then batch 4, then Part E.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**

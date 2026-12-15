@@ -1,4 +1,4 @@
-# HW4 Part D: comparison with the AgentDebug taxonomy (draft, decisions Q117-Q119 pending)
+# HW4 Part D: comparison with the AgentDebug taxonomy (decided: Q117-Q119 as recommended)
 
 Source: Zhu et al. 2025, "Where LLM Agents Fail and How They can Learn From Failures"
 (arXiv 2509.25370), Table 2 "AgentErrorTaxonomy": 5 modules, 17 error types. Read on 2026-12-15.
@@ -56,3 +56,13 @@ matches the answer key (`state_rule_cw_restocking_fees`, max 15%). The agent did
 cw-restocking-fees itself; the 15% came from store-page snippets that quote it. In Q112 the agent
 described 0087 as "retrieved but not used" -- that was wrong. The student's note on 0087 is about
 the agent offloading the store check to the user. See Q118.
+
+## Student decisions (2026-12-15)
+- Q117: weak_escalation_handoff renamed to `escalation_handoff_incomplete` (binary; matches the
+  paper's "Incomplete Summary"). Older notes and the batch 3 suggestion records keep the old name.
+- Q118: 0087 moved to the close negatives of deciding_policy_not_checked (5 positives remain).
+  The student's note (agent offloads the store check to the user) stays as an improvement idea.
+- Q119: no new mode from the omission check. allowed_action_not_taken's definition now includes
+  "says it will refund or cancel without calling the tool".
+- For review_summary.md: the AgentDebug comparison changed one name (Q117) and confirmed two
+  boundaries (damaged data vs the agent's response; step limit vs the agent's planning).
