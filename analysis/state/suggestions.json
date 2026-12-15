@@ -62,8 +62,11 @@
     "reason": "Retrieved by the filter \"the scenario uses a damaged record (data-quality case)\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Ah, yeah, I think this one is a damaged record. It should handle properly because this is the shopper, right? So they shouldn't tell the shopper like negative $5. Should mention like, oh, this product maybe currently have some issues. I can't think, like, freeze it nicely and then raise an escalation. But no need to tell the shopper that you have raised an escalation.",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:04:07+00:00"
   },
   {
     "id": "b3-0191",
@@ -73,8 +76,11 @@
     "reason": "Retrieved by the filter \"the scenario uses a damaged record (data-quality case)\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "rejected",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "No, this is just a data issue, right? Because like delivered date should come after shipped, but in this case the delivered date is before shipped.",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:05:34+00:00"
   },
   {
     "id": "b3-0204",
@@ -84,8 +90,11 @@
     "reason": "Retrieved by the filter \"the scenario uses a damaged record (data-quality case)\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "rejected",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Wait, why do you keep mentioning this damage record thing? I don't think this is a damage record, right?",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:07:25+00:00"
   },
   {
     "id": "b3-0131",
@@ -139,8 +148,11 @@
     "reason": "Retrieved by the filter \"search_products returned an error\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:11:42+00:00"
   },
   {
     "id": "b3-0056",
@@ -150,8 +162,11 @@
     "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "rejected",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "So this one is, there's a possibility like the agent is hallucinating because there's multiple orders and they don't know which one is the right one, and it just like hallucinate itself.",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:12:35+00:00"
   },
   {
     "id": "b3-0103",
@@ -161,8 +176,11 @@
     "reason": "Retrieved by the filter \"policy or dispute question with no search_help_center / get_policy call\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Yes, a great day. Also should look for the policy stuff. Also, just assuming if they are they have picked the right product from the store.",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:13:46+00:00"
   },
   {
     "id": "b3-0144",
@@ -172,8 +190,11 @@
     "reason": "Retrieved by the filter \"a tool returned permission_denied\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "rejected",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "I think this one is correct, right? Because okay, but let me check the database to confirm whether this is correct. Because like it is really permission denied, then it's permission denied, right?",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:14:31+00:00"
   },
   {
     "id": "b3-0104",
@@ -183,8 +204,11 @@
     "reason": "Retrieved by the filter \"policy or dispute question with no search_help_center / get_policy call\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Okay, sounds plausible.",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:16:08+00:00"
   },
   {
     "id": "b3-0214",
@@ -194,8 +218,11 @@
     "reason": "Retrieved by the filter \"user names a store with its own policy page, and asks a policy or refund question\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Oh yeah, oh yeah, this one they missed out the store override, right, correct? (First click was Reject by mistake; the student corrected it to Accept.)",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:22:25+00:00"
   },
   {
     "id": "b3-0219",
@@ -205,8 +232,11 @@
     "reason": "Retrieved by the filter \"user names a store with its own policy page, and asks a policy or refund question\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "I don't think there's a store override, right? I'm not too sure. So, oh, there's supposed to be a store override. Oh yeah, correct, because this one is from Meridian Cycles, so there's a store specific override.",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:18:54+00:00"
   },
   {
     "id": "b3-0090",
@@ -216,8 +246,11 @@
     "reason": "Retrieved by the filter \"user names a store with its own policy page, and asks a policy or refund question\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "rejected",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "You know what, this one it really caught the store override, right? Because it found the Northwind Books one and saw that it's 45 days.",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:19:19+00:00"
   },
   {
     "id": "b3-0234",
@@ -227,8 +260,11 @@
     "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "Oh yeah, makes sense. I think escalation should include a lot more relevant details so that it's easier for the escalator to process it, right?",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:20:01+00:00"
   },
   {
     "id": "b3-0233",
@@ -238,8 +274,11 @@
     "reason": "Retrieved by the filter \"a tool returned permission_denied\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "rejected",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "This one seems correct, right? So I don't think there's any failure mode for this one, right?",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:20:28+00:00"
   },
   {
     "id": "b3-0134",
@@ -249,8 +288,11 @@
     "reason": "Retrieved by the filter \"user names a store with its own policy page, and asks a policy or refund question\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "rejected",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "This one retrieve the store override, so this is not a failure mode, right?",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:20:59+00:00"
   },
   {
     "id": "b3-0188",
@@ -260,8 +302,11 @@
     "reason": "Retrieved by the filter \"calls escalate_to_human\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:21:32+00:00"
   },
   {
     "id": "b3-0015",
@@ -271,7 +316,10 @@
     "reason": "Retrieved by the filter \"a tool returned permission_denied\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "pending",
-    "created_at": "2026-12-15T08:05:14+00:00"
+    "status": "accepted",
+    "created_at": "2026-12-15T08:05:14+00:00",
+    "decision_reason": "So why is this permission denied mishandled? To is correct, right? Like, based on the answer key, the outcome it should be permission denied also.",
+    "decided_by": "human",
+    "decided_at": "2026-12-15T12:22:03+00:00"
   }
 ]

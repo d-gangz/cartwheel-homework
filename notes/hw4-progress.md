@@ -175,6 +175,16 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Remaining open coding: batch 3 (25) + batch 4 (15 random, after the Part D taxonomy draft).
   Part E is binary labeling (P/A), not open coding.
 
+## Part B batch 3: open coded (2026-12-15) -- suggestion decisions in progress
+- Student coded all 25 (17 with notes, 8 "no failure observed").
+- 0214: the student clicked Reject by mistake and asked for Accept. Changed through the app API
+  (/api/suggestions/decide); the student's reason text is kept, with a note about the correction.
+- Suggestion decisions so far: 9 accepted, 7 rejected (the >= 1 rejection rule is met), 9 pending
+  (0172 0109 0187 0140 0158 0131 0213 0245 0189).
+- Flagged to the student (their decision): 0015 and 0234 are coded "no failure observed" but their
+  suggestions are accepted; 0015's reason reads like a rejection.
+- Small app UI lesson: an accept/reject click can be wrong; a "change decision" path is useful.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
