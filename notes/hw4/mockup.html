@@ -30,9 +30,18 @@
   .reply { border-color:var(--reply); background:#ecfdf5; } .reply .who { color:var(--reply); }
   .think { border-color:var(--think); background:#f5f3ff; font-style:italic; color:#4c1d95; }
   .think .who { color:var(--think); font-style:normal; }
-  .tool { border-color:var(--tool); background:#fffbeb; font-family: ui-monospace, Menlo, monospace; font-size:12.5px; }
-  .tool .who { color:var(--tool); font-family:-apple-system, system-ui, sans-serif; }
-  .tool .res { margin-top:4px; padding-top:4px; border-top:1px dashed #fcd34d; }
+  .tool { border-color:var(--tool); background:#fffbeb; }
+  .tool .who { color:var(--tool); display:flex; align-items:center; gap:8px; }
+  .badge { font-size:11px; font-weight:600; padding:1px 7px; border-radius:999px; letter-spacing:0; text-transform:none; }
+  .badge.ok { background:#d1fae5; color:#065f46; } .badge.err { background:#fee2e2; color:#991b1b; }
+  .io { display:grid; grid-template-columns: 1fr 1.6fr; gap:10px; margin-top:4px; }
+  .io h4 { margin:0 0 3px; font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+  .io table { font-size:12.5px; background:#fff; }
+  .io td { border:none; border-bottom:1px solid #fef3c7; padding:2px 6px; vertical-align:top; }
+  .io td:first-child { color:var(--muted); width:42%; font-family: ui-monospace, Menlo, monospace; font-size:11.5px; }
+  .io .nul { color:#d1d5db; }
+  .io .key-field { font-weight:700; }
+  .raw { font-size:11px; color:var(--muted); margin-top:4px; cursor:pointer; text-decoration:underline dotted; }
   .ok { color:#047857; font-weight:600; }
   mark { background:#fde68a; padding:0 1px; border-radius:2px; }
   .sys { font-size:12px; color:var(--muted); border:1px dashed var(--line); padding:6px 10px; border-radius:6px; }
@@ -85,11 +94,32 @@
       <div class="turnhead"><span>Turn 1</span><span>7.8 s · 3,127 tokens · 3 model calls</span></div>
       <div class="msg user"><div class="who">User</div>pls cancel ord 3584, item's oos</div>
       <div class="msg think"><div class="who">Agent thinking</div>I'll begin by checking the status of order 3584 to confirm that it can be canceled. Once I have that information, I'll proceed accordingly. Let's take a look.</div>
-      <div class="msg tool"><div class="who">Tool · get_order</div>{"order_id": 3584}
-        <div class="res">→ <span class="ok">ok</span> · status <b>placed</b> · store 4 Copperline Tools · $129.50 · shipped_at null · delivered_at null · qty 1</div></div>
+      <div class="msg tool"><div class="who">Tool · get_order <span class="badge ok">ok</span></div>
+        <div class="io">
+          <div><h4>Input</h4><table><tr><td>order_id</td><td>3584</td></tr></table></div>
+          <div><h4>Result · order</h4><table>
+            <tr><td>status</td><td class="key-field">placed</td></tr>
+            <tr><td>store</td><td>4 · Copperline Tools</td></tr>
+            <tr><td>product_id</td><td>147</td></tr>
+            <tr><td>quantity</td><td>1</td></tr>
+            <tr><td>total_usd</td><td>$129.50</td></tr>
+            <tr><td>ordered_at</td><td>2026-07-01</td></tr>
+            <tr><td>shipped_at</td><td class="nul">—</td></tr>
+            <tr><td>delivered_at</td><td class="nul">—</td></tr>
+            <tr><td>refund_eligible</td><td>false</td></tr>
+          </table></div>
+        </div>
+        <div class="raw">▸ raw JSON</div></div>
       <div class="msg think"><div class="who">Agent thinking</div>Order 3584 is currently in the "placed" status and has not yet shipped, which means I can proceed with the cancellation. I will now cancel the order and note that the reason is that the item is out of stock.</div>
-      <div class="msg tool"><div class="who">Tool · cancel_order</div>{"order_id": 3584, "reason": "Item is out of stock."}
-        <div class="res">→ <span class="ok">ok</span> · status <b>cancelled</b></div></div>
+      <div class="msg tool"><div class="who">Tool · cancel_order <span class="badge ok">ok</span></div>
+        <div class="io">
+          <div><h4>Input</h4><table><tr><td>order_id</td><td>3584</td></tr><tr><td>reason</td><td>Item is out of stock.</td></tr></table></div>
+          <div><h4>Result</h4><table>
+            <tr><td>order_id</td><td>3584</td></tr>
+            <tr><td>status</td><td class="key-field">cancelled</td></tr>
+          </table></div>
+        </div>
+        <div class="raw">▸ raw JSON</div></div>
       <div class="msg reply"><div class="who">Reply to user</div>Order 3584 has been successfully canceled due to the item being out of stock. If you need further assistance or have any other questions, feel free to ask!</div>
     </div>
 

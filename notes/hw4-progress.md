@@ -52,6 +52,7 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Q69: select text -> popover -> note in the margin beside it; "No failure observed" button. AGREED.
 - Q70: no map view; a role x intent coverage table in the Progress view instead. AGREED.
 - Record state shows its plain meaning under the code (e.g. "order_placed: Placed, not shipped yet: it can be cancelled."). AGREED.
+- Tool calls: Input and Result as key-value tables side by side, ok/error badge, null as a gray dash, key field (status) bold, "raw JSON" toggle. AGREED.
 - Q71: live Langfuse at start (~10 s), export file as backup; scores to Langfuse + analysis/state. AGREED.
 
 ## Checklist
