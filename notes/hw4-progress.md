@@ -170,6 +170,8 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
   0214 0134 0213 0219 0090. No A search (A already has 25).
 - Q72 kept: the Suggestions tab and the Progress tooltips now hide the suspected mode until the
   student open-codes the conversation. Then the card shows; accept or reject it (>= 1 rejection needed).
+- App change (student request): the answer key is now the first card in the right panel, always open
+  (no Show button, K shortcut removed). Earlier design kept it behind a button.
 - Remaining open coding: batch 3 (25) + batch 4 (15 random, after the Part D taxonomy draft).
   Part E is binary labeling (P/A), not open coding.
 

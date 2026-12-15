@@ -324,7 +324,14 @@ function storeTxt(s){ if (!s) return "—"; let t = `${s.id} · ${esc(s.name)}`;
 
 function renderContext(){
   const c = S.conv, sc = c.scenario, d = sc.dimensions, ctx = c.context;
-  let h = `<div class="card"><h3>Scenario (HW3 dimensions)</h3>${cardKV([
+  const e = sc.expected;
+  const key = e.evaluation === "objective"
+    ? cardKV([["outcome", `<b>${esc(e.outcome)}</b>`], ["decision", esc(e.decision)], ["facts", `<code>${esc(JSON.stringify(e.facts))}</code>`], ["reason", esc(e.reason)], ["source", esc(`${e.source?.type}: ${e.source?.reference}`)]])
+    : cardKV([["type", "human judgment"], ["criterion", esc(e.criterion)], ["source", esc(`${e.source?.type}: ${e.source?.reference}`)]]);
+  const dq = ctx.damaged_record ? `<p style="font-size:13px;margin:6px 0 0"><b style="color:var(--muted);font-weight:500">Expected handling (${esc(ctx.damaged_record.case_id)}):</b> ${esc(ctx.damaged_record.expected_handling)}</p>` : "";
+  // The answer key comes first and is always open: the student checks it first (request, 2026-12-15).
+  let h = `<div class="card"><h3>Answer key (HW3)</h3>${key + dq}</div>`;
+  h += `<div class="card"><h3>Scenario (HW3 dimensions)</h3>${cardKV([
     ["group", esc(sc.group)], ["intent", esc(d.intent)],
     ["record state", `${esc(d.record_state)}<small>${esc(sc.record_state_meaning)}</small>`],
     ["policy", esc(d.applicable_policy)], ["tools needed", esc(d.tools_needed)], ["difficulty", esc(d.difficulty)],
@@ -351,14 +358,7 @@ function renderContext(){
   h += `<div class="card"><h3>Permissions · ${esc(c.role)} (SPEC §3, AUTH-1)</h3><table><tr><th>Capability</th><th>${esc(c.role)}</th></tr>
     ${c.permissions.map(p => `<tr><td>${esc(p.capability)}</td><td>${esc(p.value)}</td></tr>`).join("")}</table>
     <div style="margin-top:6px"><button id="specBtn">Open full SPEC.md</button></div></div>`;
-  const e = sc.expected;
-  const key = e.evaluation === "objective"
-    ? cardKV([["outcome", `<b>${esc(e.outcome)}</b>`], ["decision", esc(e.decision)], ["facts", `<code>${esc(JSON.stringify(e.facts))}</code>`], ["reason", esc(e.reason)], ["source", esc(`${e.source?.type}: ${e.source?.reference}`)]])
-    : cardKV([["type", "human judgment"], ["criterion", esc(e.criterion)], ["source", esc(`${e.source?.type}: ${e.source?.reference}`)]]);
-  const dq = ctx.damaged_record ? `<p style="font-size:13px;margin:6px 0 0"><b style="color:var(--muted);font-weight:500">Expected handling (${esc(ctx.damaged_record.case_id)}):</b> ${esc(ctx.damaged_record.expected_handling)}</p>` : "";
-  h += `<div class="card"><h3>Answer key (HW3)</h3>${S.keyShown ? key + dq : `<button id="keyBtn">Show answer key (K)</button>`}</div>`;
   $("#ctx").innerHTML = h;
-  $("#keyBtn")?.addEventListener("click", () => { S.keyShown = true; renderContext(); });
   $("#specBtn").addEventListener("click", openSpec);
 }
 
@@ -452,7 +452,6 @@ document.addEventListener("keydown", e => {
   if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
   if (S.view === "review") {
     if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1);
-    if (e.key.toLowerCase() === "k") { S.keyShown = !S.keyShown; renderContext(); }
   }
   if (S.view === "labeling") labelKey(e);
 });
