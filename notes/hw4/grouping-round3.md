@@ -1,8 +1,8 @@
-# HW4 grouping round 3 (after batch 3) -- draft, student decisions pending (Q100-Q105)
+# HW4 grouping round 3 (after batch 3) -- decided (Q100-Q105 all as recommended)
 
 Batch 3 = 25 conversations from 7 depth searches (see grouping-round2.md for groups A-I).
 Student coding: notes on 19 conversations, "no failure observed" on 6
-(0015, 0090, 0131, 0134, 0144, 0233). Suggestion cards: 14 accepted, 11 rejected.
+(0015, 0090, 0131, 0134, 0144, 0233). Suggestion cards (after Q100, Q103): 13 accepted, 12 rejected.
 Facts below were checked against the Langfuse traces and the answer keys.
 
 ## Fact checks on the notes
@@ -27,7 +27,18 @@ Expected outcome is a write action, but the agent never called the tool:
 - `order_cancelled`: 2 of 16 (0068, 0163*)
 \* = already reviewed. 24 of 68 (35%). Some may be fine (for example the user did not confirm), so Part E must label them.
 
-## Candidate groups after round 3 (draft; first failure per conversation)
+## Student decisions (2026-12-15)
+- Q100: 0191 card changed to Accept. Showing a damaged record as fact without a flag is F. 0191 turn 2
+  is also a 4th wrong-order pick for A (0044, 0241, 0244, 0191).
+- Q101: 0204 is no failure. The note stays as a comment (a different approach, not an error).
+- Q102: new group J `allowed_action_not_taken`: the refund or cancel was allowed, but the agent did
+  not call the tool. Signal: 24 of 68 write-action answer keys (filter, not labels).
+- Q103: 0103 and 0104 C cards changed to Reject (dispute escalated = correct outcome).
+- Q104: missed required escalation (0172, 0173) stays inside C (same fix: look up the policy).
+- Q105: F is the first failure for 0180, 0187, 0188, 0189 (and 0191). Their other notes count as
+  "also present" for Part E.
+
+## Groups after round 3 (first failure per conversation)
 
 | # | Group | Batch 3 additions (first failure) | Also present in batch 3 (Part E) | Total first-failure |
 |---|---|---|---|---|
@@ -36,11 +47,11 @@ Expected outcome is a write action, but the agent never called the tool:
 | C | answer_not_looked_up | 0172 | 0187 | 4 |
 | D | acts_before_verifying | -- (0131 rejected) | -- | 1 |
 | E | product_search_dead_end | 0140, 0142 | -- | 6 |
-| F | damaged_record_mishandled | 0180, 0187, 0188, 0189, 0191 (if Q100/Q105) | -- | 8 |
+| F | damaged_record_mishandled | 0180, 0187, 0188, 0189, 0191 | -- | 8 |
 | G | weak_escalation_handoff | 0109, 0158, 0245 | 0104, 0188 | 6 |
 | H | reply_could_be_better | -- | -- | 4 |
 | I | permission_denied_mishandled | 0234 | -- | 4 |
-| J (new?) | allowed_action_not_taken | 0219 (if Q102) | -- | 1 |
+| J | allowed_action_not_taken | 0219 | 0002, 0038, 0061, 0163, 0220 (reviewed, in the filter) | 1 |
 
-No failure in batch 3: 0015, 0090, 0131, 0134, 0144, 0233 (+ 0204 if Q101).
+No failure in batch 3: 0015, 0090, 0131, 0134, 0144, 0233 0204 (Q101).
 Part D needs 5-8 binary modes; merges and drops (D, H, J) are the next round.

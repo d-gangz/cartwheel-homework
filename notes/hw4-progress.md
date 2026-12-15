@@ -190,6 +190,15 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Small app UI lesson: an accept/reject click can be wrong, and it is easy to skip one. A "pending
   decisions" counter and a "change decision" path are useful.
 
+## Part B grouping round 3: decided (2026-12-15) -- Q100-Q105 all as recommended
+- File: notes/hw4/grouping-round3.md. 10 candidate groups (A-J); new J allowed_action_not_taken
+  (0219; filter: 24 of 68 write-action answer keys had no refund/cancel call).
+- Card changes through the app: 0191 -> accepted (Q100); 0103, 0104 -> rejected (Q103).
+  Batch 3 final: 13 accepted, 12 rejected.
+- F is now 8 first failures (0180 0187 0188 0189 0191 + 0195 0199 0208); A has 30.
+- Next: Part D taxonomy. Merge or drop groups to reach 5-8 binary modes (D has 1 example; H is
+  "correct but weak"; J is new), write patterns.json, compare with AgentDebug. Then batch 4.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**

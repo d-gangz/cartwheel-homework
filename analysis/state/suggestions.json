@@ -91,11 +91,11 @@
     "reason": "Retrieved by the filter \"the scenario uses a damaged record (data-quality case)\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "rejected",
+    "status": "accepted",
     "created_at": "2026-12-15T08:05:14+00:00",
-    "decision_reason": "No, this is just a data issue, right? Because like delivered date should come after shipped, but in this case the delivered date is before shipped.",
+    "decision_reason": "Q100: the agent showed reversed dates as fact without a flag; that is mode F (changed from rejected). [Entered by the agent on the student's request; the decision is the student's.]",
     "decided_by": "human",
-    "decided_at": "2026-12-15T12:05:34+00:00"
+    "decided_at": "2026-12-15T12:42:34+00:00"
   },
   {
     "id": "b3-0204",
@@ -203,11 +203,11 @@
     "reason": "Retrieved by the filter \"policy or dispute question with no search_help_center / get_policy call\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "accepted",
+    "status": "rejected",
     "created_at": "2026-12-15T08:05:14+00:00",
-    "decision_reason": "Yes, a great day. Also should look for the policy stuff. Also, just assuming if they are they have picked the right product from the store.",
+    "decision_reason": "Q103: the dispute was escalated (correct outcome) even without a policy lookup; C absent (changed from accepted). [Entered by the agent on the student's request; the decision is the student's.]",
     "decided_by": "human",
-    "decided_at": "2026-12-15T12:13:46+00:00"
+    "decided_at": "2026-12-15T12:42:34+00:00"
   },
   {
     "id": "b3-0144",
@@ -231,11 +231,11 @@
     "reason": "Retrieved by the filter \"policy or dispute question with no search_help_center / get_policy call\". This is a retrieval signal only: check whether the mode is really present.",
     "source": "agent depth search (deterministic filter)",
     "batch": "batch 3",
-    "status": "accepted",
+    "status": "rejected",
     "created_at": "2026-12-15T08:05:14+00:00",
-    "decision_reason": "Okay, sounds plausible.",
+    "decision_reason": "Q103: the dispute was escalated (correct outcome) even without a policy lookup; C absent (changed from accepted). [Entered by the agent on the student's request; the decision is the student's.]",
     "decided_by": "human",
-    "decided_at": "2026-12-15T12:16:08+00:00"
+    "decided_at": "2026-12-15T12:42:34+00:00"
   },
   {
     "id": "b3-0214",
