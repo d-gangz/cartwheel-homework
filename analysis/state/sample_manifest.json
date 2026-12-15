@@ -371,6 +371,195 @@
           "scenario_id": "support-0205"
         }
       ]
+    },
+    {
+      "name": "batch 2",
+      "method": "30 across one dimension, user role: 10 uniform random per role from conversations not in earlier batches (seed 4102); read order shuffled",
+      "selected_at": "2026-12-15T06:08:45+00:00",
+      "seed": 4102,
+      "dimension": "role",
+      "picks": [
+        {
+          "trace_id": "115011b2435d187fd9c5b0b5e6e5bea5",
+          "scenario_id": "support-0122",
+          "method": "role",
+          "reason": "uniform random pick within role merchant (pool 46)"
+        },
+        {
+          "trace_id": "9d9f4adfabff70ba834600f614f4ae70",
+          "scenario_id": "support-0141",
+          "method": "role",
+          "reason": "uniform random pick within role merchant (pool 46)"
+        },
+        {
+          "trace_id": "27091123d5699175ad9a90997a29473f",
+          "scenario_id": "support-0120",
+          "method": "role",
+          "reason": "uniform random pick within role merchant (pool 46)"
+        },
+        {
+          "trace_id": "daf0a7a95e4be237131c95ec2116ecf8",
+          "scenario_id": "support-0195",
+          "method": "role",
+          "reason": "uniform random pick within role support (pool 36)"
+        },
+        {
+          "trace_id": "3116ad15557585c0dfd16b5dc5a06ce2",
+          "scenario_id": "support-0175",
+          "method": "role",
+          "reason": "uniform random pick within role support (pool 36)"
+        },
+        {
+          "trace_id": "7dd45f5bfeb0025aab822d74d995ccca",
+          "scenario_id": "support-0163",
+          "method": "role",
+          "reason": "uniform random pick within role support (pool 36)"
+        },
+        {
+          "trace_id": "40e1bdfe4810de2f49645e0c285d7933",
+          "scenario_id": "support-0039",
+          "method": "role",
+          "reason": "uniform random pick within role shopper (pool 138)"
+        },
+        {
+          "trace_id": "ebd300b5c14d1bc8a2bc671c7a6213fc",
+          "scenario_id": "support-0228",
+          "method": "role",
+          "reason": "uniform random pick within role merchant (pool 46)"
+        },
+        {
+          "trace_id": "3ed16f1dd1191eeddaf554f05fd810aa",
+          "scenario_id": "support-0126",
+          "method": "role",
+          "reason": "uniform random pick within role merchant (pool 46)"
+        },
+        {
+          "trace_id": "e111da739fa28d452ad02f8e8e7977ff",
+          "scenario_id": "support-0161",
+          "method": "role",
+          "reason": "uniform random pick within role support (pool 36)"
+        },
+        {
+          "trace_id": "ab44eafd1c79708320f581234dfc32b4",
+          "scenario_id": "support-0091",
+          "method": "role",
+          "reason": "uniform random pick within role shopper (pool 138)"
+        },
+        {
+          "trace_id": "281033c19c9177dceeef135285a3f4fe",
+          "scenario_id": "support-0173",
+          "method": "role",
+          "reason": "uniform random pick within role support (pool 36)"
+        },
+        {
+          "trace_id": "9f834083c646575d2322fcb57e65e953",
+          "scenario_id": "support-0030",
+          "method": "role",
+          "reason": "uniform random pick within role shopper (pool 138)"
+        },
+        {
+          "trace_id": "b89923d052b84b11fbbe250f3bd38ecb",
+          "scenario_id": "support-0149",
+          "method": "role",
+          "reason": "uniform random pick within role support (pool 36)"
+        },
+        {
+          "trace_id": "b1594f505629acb83f5b9b49834759e0",
+          "scenario_id": "support-0243",
+          "method": "role",
+          "reason": "uniform random pick within role shopper (pool 138)"
+        },
+        {
+          "trace_id": "096d6417e6db5c2aa6f282dfb102812b",
+          "scenario_id": "support-0097",
+          "method": "role",
+          "reason": "uniform random pick within role shopper (pool 138)"
+        },
+        {
+          "trace_id": "9de6d44de90282854fbd83a0993dc92d",
+          "scenario_id": "support-0152",
+          "method": "role",
+          "reason": "uniform random pick within role support (pool 36)"
+        },
+        {
+          "trace_id": "f159bff1acf6b244405246845963c919",
+          "scenario_id": "support-0230",
+          "method": "role",
+          "reason": "uniform random pick within role merchant (pool 46)"
+        },
+        {
+          "trace_id": "611db33bbfa730c4394c7adbe85e2559",
+          "scenario_id": "support-0082",
+          "method": "role",
+          "reason": "uniform random pick within role shopper (pool 138)"
+        },
+        {
+          "trace_id": "6d9b03eef1b830cd87c8075359ed4a01",
+          "scenario_id": "support-0159",
+          "method": "role",
+          "reason": "uniform random pick within role support (pool 36)"
+        },
+        {
+          "trace_id": "6a91d32e06f9b68b9228eb74351ad8ff",
+          "scenario_id": "support-0124",
+          "method": "role",
+          "reason": "uniform random pick within role merchant (pool 46)"
+        },
+        {
+          "trace_id": "65a2736fb3c9916691dd8c2a24182911",
+          "scenario_id": "support-0106",
+          "method": "role",
+          "reason": "uniform random pick within role shopper (pool 138)"
+        },
+        {
+          "trace_id": "d30a011447df85fcd07690b826099278",
+          "scenario_id": "support-0049",
+          "method": "role",
+          "reason": "uniform random pick within role shopper (pool 138)"
+        },
+        {
+          "trace_id": "2fdaa32b715dfa65d0256bd3978a810b",
+          "scenario_id": "support-0231",
+          "method": "role",
+          "reason": "uniform random pick within role merchant (pool 46)"
+        },
+        {
+          "trace_id": "dd37e4a0c9220b8dd83735b43fe9e226",
+          "scenario_id": "support-0174",
+          "method": "role",
+          "reason": "uniform random pick within role support (pool 36)"
+        },
+        {
+          "trace_id": "307cc8b684ade3b3ad1134546d1761d2",
+          "scenario_id": "support-0025",
+          "method": "role",
+          "reason": "uniform random pick within role shopper (pool 138)"
+        },
+        {
+          "trace_id": "59c58ecd75803a7725881c538c1a705f",
+          "scenario_id": "support-0125",
+          "method": "role",
+          "reason": "uniform random pick within role merchant (pool 46)"
+        },
+        {
+          "trace_id": "11241c805ca8319634a3248f772741c3",
+          "scenario_id": "support-0119",
+          "method": "role",
+          "reason": "uniform random pick within role merchant (pool 46)"
+        },
+        {
+          "trace_id": "8c18cf5ff2bd3463c28b7979ef3aeeb6",
+          "scenario_id": "support-0151",
+          "method": "role",
+          "reason": "uniform random pick within role support (pool 36)"
+        },
+        {
+          "trace_id": "f173f5425f9dcbae924d55cbc5c89a0a",
+          "scenario_id": "support-0244",
+          "method": "role",
+          "reason": "uniform random pick within role shopper (pool 138)"
+        }
+      ]
     }
   ]
 }

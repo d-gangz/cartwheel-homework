@@ -16,8 +16,12 @@
   nav select, nav input { font-size:12px; padding:3px 6px; border-radius:6px; border:1px solid #4b5563; background:#1f2937; color:#e5e7eb; }
   .view { flex:1; min-height:0; display:none; flex-direction:column; }
   .view.on { display:flex; }
-  header { padding:10px 16px; background:#fff; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px; align-items:center; flex-shrink:0; }
-  header h1 { font-size:18px; margin:0 10px 0 0; }
+  header { padding:8px 16px; background:#fff; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
+  header .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  header h1 { font-size:18px; margin:0 6px 0 0; }
+  header .lbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .chip .mute { color:#9ca3af; font-style:italic; }
+  .chip.todo { background:#fef3c7; color:#92400e; }
   .chip { font-size:12px; padding:2px 8px; border-radius:999px; background:#f3f4f6; color:#374151; }
   .chip.role { background:#ede9fe; color:#5b21b6; }
   .chip.grp { background:#dcfce7; color:#166534; }
@@ -234,15 +238,23 @@ function itemHTML(it, ti, ii){
 }
 
 function renderHeader(c){
+  // Row 1: what the system prompt gives the agent (role, user id, store id). Names in gray italics are
+  // for the reviewer only: the agent does not see them.
   const ctxUser = c.context.user || {};
-  const store = ctxUser.store ? `<span class="chip">store ${ctxUser.store.id} · ${esc(ctxUser.store.name)}</span>` : "";
-  const rev = isReviewed(c.id) ? `<span class="chip done">reviewed</span>` : "";
-  $("#hdr").innerHTML = `<h1>${esc(c.scenario_id)}</h1>
-    <span class="chip role">${esc(c.role)} · user ${esc(c.user_id)}${ctxUser.name ? " · " + esc(ctxUser.name) : ""}</span>${store}
-    <span class="chip grp">${esc(c.scenario.group)}</span>
-    <span class="chip">prompt ${esc(c.prompt_version)}</span>
-    <span class="chip">${c.turns.length} turn${c.turns.length>1?"s":""} · ${c.latency_s} s · ${c.tokens.toLocaleString()} tokens</span>
-    <span class="chip">${esc(c.models.join(", "))}</span>${rev}`;
+  const hidden = "Reviewer only: not in the system prompt";
+  const name = ctxUser.name ? ` <span class="mute" title="${hidden}">${esc(ctxUser.name)}</span>` : "";
+  const st = ctxUser.store;
+  const store = st ? `store ${st.id} <span class="mute" title="${hidden}">${esc(st.name)}</span>` : "store none";
+  const rev = isReviewed(c.id) ? `<span class="chip done">reviewed</span>` : `<span class="chip todo">not reviewed</span>`;
+  $("#hdr").innerHTML = `<div class="row"><h1>${esc(c.scenario_id)}</h1>${rev}
+      <span class="lbl" title="Values injected into the system prompt">System prompt:</span>
+      <span class="chip role">${esc(c.role)}</span>
+      <span class="chip">user ${esc(c.user_id)}${name}</span>
+      <span class="chip">${store}</span></div>
+    <div class="row"><span class="chip">${c.turns.length} turn${c.turns.length>1?"s":""} · ${c.latency_s} s · ${c.tokens.toLocaleString()} tokens</span>
+      <span class="chip">${esc(c.models.join(", "))}</span>
+      <span class="chip">prompt ${esc(c.prompt_version)}</span>
+      <span class="chip grp">${esc(c.scenario.group)}</span></div>`;
 }
 
 function renderReview(){
@@ -251,8 +263,7 @@ function renderReview(){
   const turns = c.turns.map((t, ti) => `<div class="turn"><div class="turnhead"><span>Turn ${ti+1}</span>
       <span>${t.latency_s} s · ${t.tokens.toLocaleString()} tokens · ${t.model_calls} model call${t.model_calls!==1?"s":""}${t.items.some(i=>i.kind==="tool")?"":" · no tools"}</span></div>
       ${t.items.map((it, ii) => itemHTML(it, ti, ii)).join("")}</div>`).join("");
-  $("#convo").innerHTML = `<div class="legend"><span style="--c:var(--user)">user</span><span style="--c:var(--think)">agent thinking (user does not see)</span><span style="--c:var(--tool)">tool call → result</span><span style="--c:var(--reply)">reply to user</span></div>
-    <details class="sys"><summary>System prompt · version ${esc(c.prompt_version)}</summary><pre>${esc(c.system_prompt)}</pre></details>${turns}`;
+  $("#convo").innerHTML = `<details class="sys"><summary>System prompt · version ${esc(c.prompt_version)}</summary><pre>${esc(c.system_prompt)}</pre></details>${turns}`;
   applyHighlights(); renderContext(); renderFooter();
   requestAnimationFrame(placeMargin);
 }
@@ -320,7 +331,10 @@ function renderContext(){
     ["policy topic", d.policy_topic && esc(d.policy_topic)], ["refund qty", d.refund_quantity]])}
     <p style="margin:8px 0 0;font-size:13px"><b style="color:var(--muted);font-weight:500">Brief:</b> ${esc(sc.brief)}</p></div>`;
   const rec = [];
-  if (ctx.user) rec.push(["caller", `user ${ctx.user.id} · ${esc(ctx.user.name)} · ${esc(ctx.user.role)}${ctx.user.store ? `<small>owns store ${storeTxt(ctx.user.store)}</small>` : ""}`]);
+  // The caller is in the header. Only the store's policy settings are kept here: the system prompt does not have them.
+  if (ctx.user?.store) { const s = ctx.user.store, o = [];
+    if (s.return_window_override) o.push(`return window ${s.return_window_override} days`); if (s.restocking_fee_opt_in) o.push("restocking fee opt-in");
+    rec.push(["caller's store", o.length ? o.join(" · ") : "no overrides (platform defaults)"]); }
   if (ctx.order) { const o = ctx.order; rec.push(["order", `${o.id} · status <b>${esc(o.status)}</b><small>owner user ${o.owner_user_id}</small>`], ["store", storeTxt(o.store)],
       ["product", o.product ? `${o.product.id} · ${esc(o.product.title)}<small>product store ${o.product.store_id} · ${o.product.price}</small>` : "—"],
       ["amount", `${o.total} · qty ${o.quantity}`], ["ordered", o.ordered_at], ["shipped", o.shipped_at || "—"], ["delivered", o.delivered_at || "—"], ["refund eligible", String(o.refund_eligible)]); }

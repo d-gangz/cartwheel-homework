@@ -107,6 +107,17 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Q77 AGREED: batch 2 = user role dimension, 10 shopper / 10 merchant / 10 support.
 - Draft: notes/hw4/grouping-round1.md (revision 2): 9 candidate groups A-I.
 
+## Part B batch 2: selected (2026-12-15) -- student open codes next
+- Script: notes/hw4/select_batch2.py (seed 4102) -> sample_manifest.json entry "batch 2".
+- Dimension (Q77): user role. 10 uniform random per role from conversations not in batch 1
+  (pools: shopper 138, merchant 46, support 36); read order shuffled; 0 overlap with batch 1.
+- Mix: intents refund 12, order_status 9, account_change 3, product_search 2, policy 2, cancellation 1, dispute 1;
+  turns 1:21, 2:9; coverage 24 / challenge 6.
+- Review app header changed (student request): row 1 = scenario id, reviewed / not reviewed, and the system
+  prompt values (role, user id, store id); user and store names in gray italics = reviewer only, the agent does
+  not see them. Row 2 = turns/latency/tokens, model, prompt hash, group. Color legend removed. "Record at run
+  time" no longer repeats the caller; it keeps only the caller's store policy settings (overrides).
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -272,7 +283,8 @@ can come back; only the scope is strict, not the product match.
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
 - [x] Part B: batch 1 open coded by the student (30: 25 with notes / 29 notes, 5 no failure) 2026-12-15
-- [ ] Part B: grouping round 1 -- draft in notes/hw4/grouping-round1.md, student to decide
+- [x] Part B: grouping round 1 -- 9 candidate groups A-I (notes/hw4/grouping-round1.md)
+- [ ] Part B: batch 2 selected (30, by role); open coding pending
 - [ ] Part B: >=100 traces in 4 batches (15 random + 15 cluster; 30 by one dimension; 25 depth; 15 random)
 - [ ] Part C (optional): Raindrop Workshop -- student decides
 - [ ] Part D: 5-8 binary modes (definition, >=3 pos, >=3 close neg, boundary, evaluator type, SPEC source),
