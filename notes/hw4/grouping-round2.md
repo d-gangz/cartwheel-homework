@@ -1,4 +1,4 @@
-# HW4 grouping round 2 (after batch 2) -- DRAFT for the student to decide
+# HW4 grouping round 2 (after batch 2) -- revision 2, student decisions recorded
 
 Batch 2 = 30 conversations by user role (10 shopper / 10 merchant / 10 support).
 Student coding: 27 notes on 20 conversations, 10 "no failure observed"
@@ -25,20 +25,34 @@ Facts below were checked against the Langfuse traces, SPEC.md, facts.yaml and da
 Every A candidate in batch 2 (0025, 0030, 0039, 0120, 0122, 0126, 0243, 0244, plus 0159, 0161) states
 the product name in its thinking or reply, and no tool returned that name.
 
-## Candidate groups after batch 2 (proposed, student decides)
+## Student decisions (2026-12-15)
+- Q81 A: 0159 and 0161 go in A (same rule for every trace; a matching price is luck, not a check).
+- Q82 H: 0082 is reply_could_be_better (correct window, but no "stores may override").
+- Q83 no failure: 0163 (cancel allowed; the tool requires a reason).
+- Q84: I renamed `permission_denied_mishandled`; add 0230, 0231.
+- Q85 C: 0173 goes in answer_not_looked_up (split later if batch 3 finds more missed escalations).
+- Q86 H: 0097 is reply_could_be_better.
+- Student observation on G: escalation handoffs are thin, although the trace already holds the facts
+  (order id, store, dates, what the user wants). A rich handoff cuts the back and forth.
+  Check: 6 of the 60 reviewed conversations escalate (0174, 0175, 0205, 0215, 0230, 0244), and all 6
+  handoffs miss key facts (no order id in 0244, no account or new value in 0174/0175). G is the first
+  failure only in 0174, 0175, 0215; in the others an earlier failure came first. Part E labels every
+  mode on every trace, so G will also be counted there. The 250 conversations hold 19 escalations:
+  a good depth search for batch 3.
 
-| # | Group | Batch 1 | Batch 2 (proposed) | Total |
+## Candidate groups after round 2
+
+| # | Group | What to label | Traces | Total |
 |---|---|---|---|---|
-| A | order_guessed_without_product_name | 13 | 0025, 0030, 0039, 0120, 0122, 0126, 0243, 0244 (+0159, 0161 Q81) | 21 (23) |
-| B | store_override_missed | 0133, 0135 | (0082 Q82) | 2 (3) |
-| C | answer_not_looked_up | 0087, 0088 | 0173 (Q85) | 3 |
-| D | acts_before_verifying | 0061 (+0044) | -- | 1 |
-| E | product_search_dead_end | 0181, 0205, 0208 | 0141 | 4 |
-| F | damaged_record_mishandled | 0199, 0208 | 0195 | 3 |
-| G | weak_escalation_handoff | 0215 | 0174, 0175 | 3 |
-| H | reply_could_be_better | 0100, 0150 | (0163 Q83, 0082 Q82) | 2+ |
-| I | permission_error_reveals_existence -> permission_denied_mishandled? (Q84) | 0227 | 0230, 0231 | 3 |
-| ? | 0097 (duplicate titles, no store name) (Q86) | -- | 0097 | 1 |
+| A | order_guessed_without_product_name | Agent states which product an order is, but no tool returned the product name | b1: 0002, 0032, 0038, 0044, 0050, 0055, 0063, 0066, 0113, 0186, 0215, 0220, 0241; b2: 0025, 0030, 0039, 0120, 0122, 0126, 0159, 0161, 0243, 0244 | 23 |
+| B | store_override_missed | Agent gives the platform rule for a store that overrides it | 0133, 0135 | 2 |
+| C | answer_not_looked_up | Agent answers a policy question without looking up the policy that decides it | 0087, 0088, 0173 | 3 |
+| D | acts_before_verifying | Agent takes a write action before checking the facts it needs | 0061 (+0044) | 1 |
+| E | product_search_dead_end | Product search fails (empty query, store id, no filter-only search) and the agent gives up or guesses | 0141, 0181, 0205, 0208 | 4 |
+| F | damaged_record_mishandled | Agent uses a damaged record as true, does not flag or escalate it | 0195, 0199, 0208 | 3 |
+| G | weak_escalation_handoff | Escalation summary misses facts the trace already has | 0174, 0175, 0215 | 3 |
+| H | reply_could_be_better | Correct outcome, but the reply misses useful information | 0082, 0097, 0100, 0150 | 4 |
+| I | permission_denied_mishandled | After a permission error, the agent offers or takes actions on the out-of-scope order | 0227, 0230, 0231 | 3 |
 
-Pattern: A keeps growing (about 1 in 3 reviewed conversations). Root cause is one tool gap: order tools return
-ids without product names (and `find_order` / `list_my_orders` also without store names).
+No failure in batch 2: 0049, 0091, 0106, 0119, 0124, 0125, 0149, 0151, 0152, 0163, 0228.
+9 candidate groups; the final taxonomy needs 5-8 binary modes (Part D, after batch 3).
