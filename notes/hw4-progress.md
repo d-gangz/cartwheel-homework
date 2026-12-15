@@ -199,6 +199,13 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Next: Part D taxonomy. Merge or drop groups to reach 5-8 binary modes (D has 1 example; H is
   "correct but weak"; J is new), write patterns.json, compare with AgentDebug. Then batch 4.
 
+## Part D: merges decided, J search selected (2026-12-15)
+- B + C merged -> deciding_policy_not_checked (student proposal). D dropped (0061 -> J). H dropped.
+- Draft: 7 modes (see notes/hw4/grouping-round3.md). J has 2 open-coded positives (0061, 0219).
+- J search (Q109): 8 conversations in the app as "search J (8)". Student open codes, then accepts or
+  rejects each card. Then: names and definitions, patterns.json, AgentDebug comparison.
+- Order (Q106): Part D draft -> Part C (Workshop) -> batch 4 (15 random) -> Part E labels.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -381,6 +388,11 @@ several new modes appear in batch 4 do you review another batch.
 - Each batch 3 conversation has a suggestion card from a depth search. After you code the conversation,
   you click Accept (the mode is really present) or Reject. A card with no click stays "pending".
   The search is only a retrieval signal; the accept/reject record is the evidence that a human checked it.
+
+### Q: Why are we not doing Part C? Can it wait until the end?
+- Part C (Raindrop Workshop) is optional. Its job is to find failure modes that open coding missed.
+  If it runs after Part E and finds a new mode, every reviewed trace must be labeled again for that
+  mode. So the safe time is after the Part D draft and before batch 4 / Part E (decided in Q106).
 
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)

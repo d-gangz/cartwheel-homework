@@ -66,3 +66,18 @@ Part D needs 5-8 binary modes; merges and drops (D, H, J) are the next round.
   the policy that decides it, and the store's own page when the order's store has one".
 - Merged mode (working name): `deciding_policy_not_checked`. First failures: 0087 0088 0133 0135
   0172 0173 = 6; also present: 0187, 0213, 0214, 0219.
+
+## Part D decisions 2 (2026-12-15) -- Q106-Q109 all as recommended
+- Q106: do Part C (Raindrop Workshop, 5-10 runs) after the Part D draft and before batch 4 / Part E,
+  so a new mode it finds is still labeled in Part E without a second labeling pass.
+- Q107: drop D acts_before_verifying (1 example). 0061 did not take a write action: it gave generic
+  return steps with no order lookup, and the answer key expects refund_queued_for_human_approval.
+  0061 moves to J (with 0219).
+- Q108: drop H reply_could_be_better (all 4 passed the answer key; not binary). Keep 0082, 0097,
+  0100, 0150 as improvement ideas for the report; 0082 is "also present" for deciding_policy_not_checked.
+- Q109: Part D search for additional instances of J (notes/hw4/select_search_j.py, seed 4105):
+  filter hits 24 of 250, 18 unreviewed -> 8 random: 0239 0046 0058 0121 0059 0042 0217 0035.
+  Shown in the app as "search J (8)" with pending suggestion cards (sj-NNNN).
+- Draft taxonomy (7): order_guessed_without_names, deciding_policy_not_checked,
+  product_search_dead_end, damaged_record_mishandled, weak_escalation_handoff,
+  permission_denied_mishandled, allowed_action_not_taken (needs >= 3 confirmed positives).

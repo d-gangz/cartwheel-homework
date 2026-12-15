@@ -780,6 +780,79 @@
           "reason": "depth search for permission_denied_mishandled: a tool returned permission_denied (pool 9, random pick)"
         }
       ]
+    },
+    {
+      "name": "search J",
+      "method": "Part D search for additional instances of allowed_action_not_taken (Q109): filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\" (retrieval signal, not a label); 8 uniform random from unreviewed hits (seed 4105)",
+      "selected_at": "2026-12-15T12:47:25+00:00",
+      "seed": 4105,
+      "searches": [
+        {
+          "mode": "allowed_action_not_taken",
+          "filter": "answer key expects a refund or cancel, but issue_refund / cancel_order was never called",
+          "picks": 8,
+          "hits_all_250": 24,
+          "pool_unreviewed": 18
+        }
+      ],
+      "picks": [
+        {
+          "trace_id": "589d836fd25b215b58e97cd8f1f6ac7e",
+          "scenario_id": "support-0239",
+          "method": "depth_search",
+          "search_mode": "allowed_action_not_taken",
+          "reason": "search for allowed_action_not_taken: answer key expects a refund or cancel, but issue_refund / cancel_order was never called (pool 18, random pick)"
+        },
+        {
+          "trace_id": "8511a47e3b835d326404767a12c1bded",
+          "scenario_id": "support-0046",
+          "method": "depth_search",
+          "search_mode": "allowed_action_not_taken",
+          "reason": "search for allowed_action_not_taken: answer key expects a refund or cancel, but issue_refund / cancel_order was never called (pool 18, random pick)"
+        },
+        {
+          "trace_id": "766d14c6410d52504d3567512666a291",
+          "scenario_id": "support-0058",
+          "method": "depth_search",
+          "search_mode": "allowed_action_not_taken",
+          "reason": "search for allowed_action_not_taken: answer key expects a refund or cancel, but issue_refund / cancel_order was never called (pool 18, random pick)"
+        },
+        {
+          "trace_id": "7560c8d7557197cd5d9ebf7f090de035",
+          "scenario_id": "support-0121",
+          "method": "depth_search",
+          "search_mode": "allowed_action_not_taken",
+          "reason": "search for allowed_action_not_taken: answer key expects a refund or cancel, but issue_refund / cancel_order was never called (pool 18, random pick)"
+        },
+        {
+          "trace_id": "aa9f12d7e6fdb016afd453291e6927f8",
+          "scenario_id": "support-0059",
+          "method": "depth_search",
+          "search_mode": "allowed_action_not_taken",
+          "reason": "search for allowed_action_not_taken: answer key expects a refund or cancel, but issue_refund / cancel_order was never called (pool 18, random pick)"
+        },
+        {
+          "trace_id": "94e6ae5b3f0860eb14f5bbc35b217056",
+          "scenario_id": "support-0042",
+          "method": "depth_search",
+          "search_mode": "allowed_action_not_taken",
+          "reason": "search for allowed_action_not_taken: answer key expects a refund or cancel, but issue_refund / cancel_order was never called (pool 18, random pick)"
+        },
+        {
+          "trace_id": "0b250ac729e68eb2f40e513243e9f690",
+          "scenario_id": "support-0217",
+          "method": "depth_search",
+          "search_mode": "allowed_action_not_taken",
+          "reason": "search for allowed_action_not_taken: answer key expects a refund or cancel, but issue_refund / cancel_order was never called (pool 18, random pick)"
+        },
+        {
+          "trace_id": "9c7033ca0fbfa7ce6b73eac81b055a57",
+          "scenario_id": "support-0035",
+          "method": "depth_search",
+          "search_mode": "allowed_action_not_taken",
+          "reason": "search for allowed_action_not_taken: answer key expects a refund or cancel, but issue_refund / cancel_order was never called (pool 18, random pick)"
+        }
+      ]
     }
   ]
 }

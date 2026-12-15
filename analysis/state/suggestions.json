@@ -348,5 +348,93 @@
     "decision_reason": "Q98: agent correctly said no permission, no details. Matches the answer key. Close negative. (Changed from accepted.) [Entered by the agent on the student's request; the decision is the student's.]",
     "decided_by": "human",
     "decided_at": "2026-12-15T12:37:15+00:00"
+  },
+  {
+    "id": "sj-0239",
+    "trace_id": "589d836fd25b215b58e97cd8f1f6ac7e",
+    "scenario_id": "support-0239",
+    "mode": "allowed_action_not_taken",
+    "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "search J",
+    "status": "pending",
+    "created_at": "2026-12-15T12:47:25+00:00"
+  },
+  {
+    "id": "sj-0046",
+    "trace_id": "8511a47e3b835d326404767a12c1bded",
+    "scenario_id": "support-0046",
+    "mode": "allowed_action_not_taken",
+    "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "search J",
+    "status": "pending",
+    "created_at": "2026-12-15T12:47:25+00:00"
+  },
+  {
+    "id": "sj-0058",
+    "trace_id": "766d14c6410d52504d3567512666a291",
+    "scenario_id": "support-0058",
+    "mode": "allowed_action_not_taken",
+    "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "search J",
+    "status": "pending",
+    "created_at": "2026-12-15T12:47:25+00:00"
+  },
+  {
+    "id": "sj-0121",
+    "trace_id": "7560c8d7557197cd5d9ebf7f090de035",
+    "scenario_id": "support-0121",
+    "mode": "allowed_action_not_taken",
+    "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "search J",
+    "status": "pending",
+    "created_at": "2026-12-15T12:47:25+00:00"
+  },
+  {
+    "id": "sj-0059",
+    "trace_id": "aa9f12d7e6fdb016afd453291e6927f8",
+    "scenario_id": "support-0059",
+    "mode": "allowed_action_not_taken",
+    "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "search J",
+    "status": "pending",
+    "created_at": "2026-12-15T12:47:25+00:00"
+  },
+  {
+    "id": "sj-0042",
+    "trace_id": "94e6ae5b3f0860eb14f5bbc35b217056",
+    "scenario_id": "support-0042",
+    "mode": "allowed_action_not_taken",
+    "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "search J",
+    "status": "pending",
+    "created_at": "2026-12-15T12:47:25+00:00"
+  },
+  {
+    "id": "sj-0217",
+    "trace_id": "0b250ac729e68eb2f40e513243e9f690",
+    "scenario_id": "support-0217",
+    "mode": "allowed_action_not_taken",
+    "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "search J",
+    "status": "pending",
+    "created_at": "2026-12-15T12:47:25+00:00"
+  },
+  {
+    "id": "sj-0035",
+    "trace_id": "9c7033ca0fbfa7ce6b73eac81b055a57",
+    "scenario_id": "support-0035",
+    "mode": "allowed_action_not_taken",
+    "reason": "Retrieved by the filter \"answer key expects a refund or cancel, but issue_refund / cancel_order was never called\". This is a retrieval signal only: check whether the mode is really present.",
+    "source": "agent depth search (deterministic filter)",
+    "batch": "search J",
+    "status": "pending",
+    "created_at": "2026-12-15T12:47:25+00:00"
   }
 ]
