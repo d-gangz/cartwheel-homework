@@ -452,6 +452,14 @@ several new modes appear in batch 4 do you review another batch.
   refund never happened. Student decision (Q110-Q111): this counts as J. The reason is optional and already in the request,
   so the agent should just process the refund.
 
+### Q: What is "a boundary separating the mode from its nearest neighboring mode"?
+- The nearest mode = the mode easiest to confuse with this one. The boundary = a rule that tells a
+  reviewer which mode one behavior belongs to, so two reviewers (or a HW5 judge) label it the same.
+  A trace can still have two modes. Examples: G vs I (0234): if the escalation itself was wrong ->
+  I, not G. J vs policy mode (0219): stalled because of a wrong rule -> policy mode; knew it was
+  eligible and still did not act -> J. A vs F (0189): A = which order (identity); F = a broken
+  value inside the right record (null date, negative price).
+
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
