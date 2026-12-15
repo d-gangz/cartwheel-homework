@@ -459,6 +459,9 @@ several new modes appear in batch 4 do you review another batch.
   I, not G. J vs policy mode (0219): stalled because of a wrong rule -> policy mode; knew it was
   eligible and still did not act -> J. A vs F (0189): A = which order (identity); F = a broken
   value inside the right record (null date, negative price).
+- Student summary (confirmed): the boundary is a short "go here, not there" rule for overlapping
+  modes. It decides per behavior, not per trace: 0219 gets both the policy mode (wrong "30 days")
+  and J (stalled refund).
 
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
