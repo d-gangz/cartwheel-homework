@@ -69,7 +69,10 @@
   .scard textarea { width:100%; font:inherit; font-size:12px; margin-top:4px; }
   .card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:12px; }
   .card h3 { margin:0 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
-  .kv { display:grid; grid-template-columns: 118px 1fr; gap:2px 8px; font-size:13px; }
+  .kv { display:grid; grid-template-columns: 118px minmax(0, 1fr); gap:2px 8px; font-size:13px; }
+  /* Long values without spaces (facts JSON, ids) wrap inside the card, not past it. */
+  .kv > span, .card td, .card code { min-width:0; overflow-wrap:anywhere; }
+  .card { min-width:0; overflow-x:hidden; }
   .kv > b { font-weight:500; color:var(--muted); }
   .kv small { color:var(--muted); display:block; font-size:12px; }
   .ctx table { border-collapse:collapse; width:100%; font-size:12.5px; }
