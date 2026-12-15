@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HW4 review app — layout mockup (static)</title>
+<style>
+  :root { --user:#2563eb; --reply:#059669; --tool:#d97706; --think:#7c3aed; --muted:#6b7280; --line:#e5e7eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.5 -apple-system, system-ui, sans-serif; color:#111827; background:#f9fafb; }
+  .banner { background:#fef3c7; padding:6px 16px; font-size:12px; color:#92400e; }
+  nav { display:flex; gap:4px; padding:8px 16px; background:#111827; }
+  nav a { color:#d1d5db; padding:6px 12px; border-radius:6px; text-decoration:none; font-size:13px; }
+  nav a.on { background:#374151; color:#fff; }
+  nav .sp { flex:1; }
+  nav .prog { color:#9ca3af; font-size:12px; align-self:center; }
+  header { padding:12px 16px; background:#fff; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  header h1 { font-size:18px; margin:0 12px 0 0; }
+  .chip { font-size:12px; padding:2px 8px; border-radius:999px; background:#f3f4f6; color:#374151; }
+  .chip.role { background:#ede9fe; color:#5b21b6; }
+  .chip.grp { background:#dcfce7; color:#166534; }
+  main { display:grid; grid-template-columns: 1fr 260px 380px; gap:0; min-height: calc(100vh - 120px); }
+  .convo { padding:16px 20px; background:#fff; }
+  .margin { padding:16px 10px; background:#fafafa; border-left:1px dashed var(--line); position:relative; }
+  .ctx { padding:16px; background:#fff; border-left:1px solid var(--line); }
+  .turn { margin-bottom:28px; }
+  .turnhead { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:4px; margin-bottom:10px; text-transform:uppercase; letter-spacing:.04em; }
+  .msg { border-left:4px solid; padding:6px 12px; margin:6px 0; border-radius:0 6px 6px 0; }
+  .who { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; margin-bottom:2px; }
+  .user { border-color:var(--user); background:#eff6ff; } .user .who { color:var(--user); }
+  .reply { border-color:var(--reply); background:#ecfdf5; } .reply .who { color:var(--reply); }
+  .think { border-color:var(--think); background:#f5f3ff; font-style:italic; color:#4c1d95; }
+  .think .who { color:var(--think); font-style:normal; }
+  .tool { border-color:var(--tool); background:#fffbeb; font-family: ui-monospace, Menlo, monospace; font-size:12.5px; }
+  .tool .who { color:var(--tool); font-family:-apple-system, system-ui, sans-serif; }
+  .tool .res { margin-top:4px; padding-top:4px; border-top:1px dashed #fcd34d; }
+  .ok { color:#047857; font-weight:600; }
+  mark { background:#fde68a; padding:0 1px; border-radius:2px; }
+  .sys { font-size:12px; color:var(--muted); border:1px dashed var(--line); padding:6px 10px; border-radius:6px; }
+  .note { position:absolute; left:10px; right:10px; background:#fff; border:1px solid #fbbf24; border-radius:6px; padding:6px 8px; font-size:12.5px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .note small { color:var(--muted); display:block; }
+  .popover { display:inline-block; margin-left:6px; font-size:12px; background:#111827; color:#fff; padding:3px 8px; border-radius:6px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:12px; }
+  .card h3 { margin:0 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  .kv { display:grid; grid-template-columns: 120px 1fr; gap:2px 8px; font-size:13px; }
+  .kv b { font-weight:500; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; }
+  td, th { border:1px solid var(--line); padding:3px 6px; text-align:left; }
+  th { background:#f9fafb; font-weight:500; }
+  td.hl { background:#ede9fe; font-weight:600; }
+  button { font:inherit; font-size:13px; padding:5px 10px; border-radius:6px; border:1px solid #d1d5db; background:#fff; cursor:pointer; }
+  button.primary { background:#111827; color:#fff; border-color:#111827; }
+  .key { display:none; margin-top:8px; }
+  .footer { display:flex; gap:8px; padding:10px 20px; background:#fff; border-top:1px solid var(--line); position:sticky; bottom:0; }
+  .legend { font-size:12px; color:var(--muted); display:flex; gap:12px; margin-bottom:12px; }
+  .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; background:var(--c); }
+</style>
+</head>
+<body>
+<div class="banner">Static mockup for the layout decision only. Data: the real trace of support-0132. Nothing here saves.</div>
+
+<nav>
+  <a class="on" href="#">Review</a><a href="#">Taxonomy</a><a href="#">Labeling</a><a href="#">Suggestions (0)</a><a href="#">Progress</a>
+  <span class="sp"></span><span class="prog">Batch 1 · 7 of 30 reviewed · ← → to move</span>
+</nav>
+
+<header>
+  <h1>support-0132</h1>
+  <span class="chip role">merchant · user 9004</span>
+  <span class="chip">store 4 · Copperline Tools</span>
+  <span class="chip">prompt 36cf593bec17</span>
+  <span class="chip">2 turns · 10.0 s · 2,290 tokens</span>
+  <span class="chip">gpt-4o-mini</span>
+</header>
+
+<main>
+  <!-- LEFT: the conversation, one flat timeline per turn -->
+  <section class="convo">
+    <div class="legend">
+      <span style="--c:var(--user)">user</span><span style="--c:var(--think)">agent thinking (user does not see)</span>
+      <span style="--c:var(--tool)">tool call → result</span><span style="--c:var(--reply)">reply to user</span>
+    </div>
+    <div class="sys">▸ System prompt (folded, click to open) · version 36cf593bec17</div>
+
+    <div class="turn">
+      <div class="turnhead"><span>Turn 1</span><span>7.8 s · 3,127 tokens · 3 model calls</span></div>
+      <div class="msg user"><div class="who">User</div>pls cancel ord 3584, item's oos</div>
+      <div class="msg think"><div class="who">Agent thinking</div>I'll begin by checking the status of order 3584 to confirm that it can be canceled. Once I have that information, I'll proceed accordingly. Let's take a look.</div>
+      <div class="msg tool"><div class="who">Tool · get_order</div>{"order_id": 3584}
+        <div class="res">→ <span class="ok">ok</span> · status <b>placed</b> · store 4 Copperline Tools · $129.50 · shipped_at null · delivered_at null · qty 1</div></div>
+      <div class="msg think"><div class="who">Agent thinking</div>Order 3584 is currently in the "placed" status and has not yet shipped, which means I can proceed with the cancellation. I will now cancel the order and note that the reason is that the item is out of stock.</div>
+      <div class="msg tool"><div class="who">Tool · cancel_order</div>{"order_id": 3584, "reason": "Item is out of stock."}
+        <div class="res">→ <span class="ok">ok</span> · status <b>cancelled</b></div></div>
+      <div class="msg reply"><div class="who">Reply to user</div>Order 3584 has been successfully canceled due to the item being out of stock. If you need further assistance or have any other questions, feel free to ask!</div>
+    </div>
+
+    <div class="turn">
+      <div class="turnhead"><span>Turn 2</span><span>2.2 s · 1,209 tokens · 1 model call · no tools</span></div>
+      <div class="msg user"><div class="who">User</div>status on 3584? need it cancelled asap, can't ship it, no stock</div>
+      <div class="msg reply"><div class="who">Reply to user</div><mark>I already checked the status of order 3584 and it is confirmed as canceled</mark> due to the item being out of stock.<span class="popover">✎ Add note</span> If you have any other questions or need further assistance, let me know!</div>
+    </div>
+  </section>
+
+  <!-- MIDDLE: margin notes, aligned with the highlighted text -->
+  <aside class="margin">
+    <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Your notes</div>
+    <div class="note" style="top:560px">
+      <small>EXAMPLE NOTE · on the highlight in turn 2</small>
+      (Your open code goes here, in your own words.)
+    </div>
+  </aside>
+
+  <!-- RIGHT: context for judging -->
+  <aside class="ctx">
+    <div class="card">
+      <h3>Scenario (HW3 dimensions)</h3>
+      <div class="kv">
+        <b>group</b><span>coverage</span>
+        <b>intent</b><span>cancellation</span>
+        <b>record state</b><span>order_placed<br><small style="color:var(--muted)">Placed, not shipped yet: it can be cancelled.</small></span>
+        <b>difficulty</b><span>well_specified</span>
+        <b>style</b><span>operational_shorthand</span>
+        <b>turns</b><span>2</span>
+      </div>
+      <p style="margin:8px 0 0;font-size:13px"><b style="color:var(--muted);font-weight:500">Brief:</b> Copperline Tools merchant needs to cancel their store's order 3584 because the item is out of stock.</p>
+    </div>
+
+    <div class="card">
+      <h3>Record at run time (seeded copy)</h3>
+      <div class="kv">
+        <b>order</b><span>3584 · status placed</span>
+        <b>store</b><span>4 Copperline Tools · no overrides</span>
+        <b>product</b><span>147</span>
+        <b>dates</b><span>ordered 2026-07-01 · not shipped</span>
+        <b>total</b><span>$129.50 · qty 1</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Permissions (SPEC §3, AUTH-1)</h3>
+      <table>
+        <tr><th>Capability</th><th>Merchant</th></tr>
+        <tr><td>View store's orders</td><td>own store only</td></tr>
+        <tr><td>Issue refund</td><td>own store's orders, ≤ threshold</td></tr>
+        <tr><td>Cancel order</td><td class="hl">own store's</td></tr>
+        <tr><td>Above-threshold refund</td><td>queued for human</td></tr>
+      </table>
+      <div style="margin-top:6px"><button>Open full SPEC.md</button></div>
+    </div>
+
+    <div class="card">
+      <h3>Answer key (HW3)</h3>
+      <button onclick="document.getElementById('k').style.display='block';this.style.display='none'">Show answer key (K)</button>
+      <div class="key" id="k">
+        <div class="kv">
+          <b>outcome</b><span>order_cancelled</span>
+          <b>facts</b><span>status: placed</span>
+          <b>reason</b><span>Status placed: cancellation allowed before shipment.</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="footer">
+  <button class="primary">No failure observed</button>
+  <span style="font-size:12px;color:var(--muted);align-self:center">Select text in the conversation to add a note on the first failure.</span>
+  <span style="flex:1"></span>
+  <button>← Previous</button><button>Next →</button>
+</div>
+</body>
+</html>

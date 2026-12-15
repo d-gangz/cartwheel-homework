@@ -35,6 +35,25 @@ notes and makes every accept/reject decision. The agent builds tools, selects sa
 Traces to open (record what makes review slow or unreliable):
 support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 0233.
 
+## Part A step 2: student's notes on the standard Langfuse view (DONE)
+- Multi-turn conversations are split; must group by session.
+- Cartwheel attributes (role, user_id, prompt version, scenario_id) are hard to find (deep in metadata).
+- No context to judge correctness: no scenario dimensions, record, policies, or expected answer.
+- Graph view not useful; wrapper spans (session_message, Agent Workflow) are noise; only the
+  cartwheel-support.agent level matters. Show latency/tokens, the query, the reply, and the context.
+- Intermediate model text between tool calls must be visible, styled like thinking text.
+
+## Part A step 3: interface decisions (mockup: notes/hw4/mockup.html)
+- Q65: answer key hidden behind a "Show answer key" button (K); read first, then check. AGREED.
+- Q66: record at run time from a seeded DB copy (separate file, not committed). AGREED.
+- Q67: context panel shows only the role's permission rows (SPEC section 3) + button for full SPEC. AGREED.
+- Q68: one flat timeline per turn (user -> thinking -> tool call+result paired -> reply), no wrapper spans,
+  no graph, system prompt folded, latency/tokens in the turn header; thinking text in its own style. AGREED.
+- Q69: select text -> popover -> note in the margin beside it; "No failure observed" button. AGREED.
+- Q70: no map view; a role x intent coverage table in the Progress view instead. AGREED.
+- Record state shows its plain meaning under the code (e.g. "order_placed: Placed, not shipped yet: it can be cancelled."). AGREED.
+- Q71: live Langfuse at start (~10 s), export file as backup; scores to Langfuse + analysis/state. AGREED.
+
 ## Checklist
 - [ ] Part A: review app under analysis/review_app/ + analysis/report/interface_comparison.md
 - [ ] Part B: >=100 traces in 4 batches (15 random + 15 cluster; 30 by one dimension; 25 depth; 15 random)
