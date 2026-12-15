@@ -40,11 +40,19 @@ the product name in its thinking or reply, and no tool returned that name.
   mode on every trace, so G will also be counted there. The 250 conversations hold 19 escalations:
   a good depth search for batch 3.
 
+- Q87: A widened to `order_guessed_without_names` (product OR store name). Evidence: in 19 reviewed
+  conversations the user names a store, the agent uses find_order / list_my_orders (no store name) and
+  repeats the store; 17 of them are already in A. In 3 the order's store did not match the user's store:
+  0044 (Atlas Stationery vs Paper Lantern Press), 0241 (Clover Field Naturals vs Blue Heron Ceramics),
+  0244 (Blue Heron Ceramics vs Juniper Home Goods) -- exactly the 3 wrong-order picks. A store name in
+  the result would have shown the mismatch. One mode, not two: same cause, same fix, nearly the same traces.
+- Q88: the student re-opens 0033 and 0049 (both were "no failure") and adds an A note in the app.
+
 ## Candidate groups after round 2
 
 | # | Group | What to label | Traces | Total |
 |---|---|---|---|---|
-| A | order_guessed_without_product_name | Agent states which product an order is, but no tool returned the product name | b1: 0002, 0032, 0038, 0044, 0050, 0055, 0063, 0066, 0113, 0186, 0215, 0220, 0241; b2: 0025, 0030, 0039, 0120, 0122, 0126, 0159, 0161, 0243, 0244 | 23 |
+| A | order_guessed_without_names | Agent states which product or which store an order is, but no tool returned that name (find_order / list_my_orders return neither; get_order returns the store but not the product) | b1: 0002, 0032, 0038, 0044, 0050, 0055, 0063, 0066, 0113, 0186, 0215, 0220, 0241; b2: 0025, 0030, 0039, 0120, 0122, 0126, 0159, 0161, 0243, 0244; to re-code (Q88): 0033, 0049 | 23 (25) |
 | B | store_override_missed | Agent gives the platform rule for a store that overrides it | 0133, 0135 | 2 |
 | C | answer_not_looked_up | Agent answers a policy question without looking up the policy that decides it | 0087, 0088, 0173 | 3 |
 | D | acts_before_verifying | Agent takes a write action before checking the facts it needs | 0061 (+0044) | 1 |
@@ -54,5 +62,5 @@ the product name in its thinking or reply, and no tool returned that name.
 | H | reply_could_be_better | Correct outcome, but the reply misses useful information | 0082, 0097, 0100, 0150 | 4 |
 | I | permission_denied_mishandled | After a permission error, the agent offers or takes actions on the out-of-scope order | 0227, 0230, 0231 | 3 |
 
-No failure in batch 2: 0049, 0091, 0106, 0119, 0124, 0125, 0149, 0151, 0152, 0163, 0228.
+No failure in batch 2 (0049 to be re-coded, Q88): 0049, 0091, 0106, 0119, 0124, 0125, 0149, 0151, 0152, 0163, 0228.
 9 candidate groups; the final taxonomy needs 5-8 binary modes (Part D, after batch 3).

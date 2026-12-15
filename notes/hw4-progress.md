@@ -154,6 +154,9 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
   permission_denied_mishandled (+0230, 0231); Q85 0173 -> C; Q86 0097 -> H.
 - Student observation: escalation handoffs are thin. All 6 escalations in the 60 reviewed miss key facts;
   G is the first failure in 3. 19 escalations in the 250: depth search candidate for batch 3.
+- Q87: A widened to order_guessed_without_names (product or store name). The 3 wrong-order picks
+  (0044, 0241, 0244) all had a store mismatch that a store name would have shown.
+- Q88: student to re-code 0033 and 0049 (no failure -> A note) in the app.
 
 ## Learning Q&A (student's questions, kept for study)
 
@@ -334,6 +337,7 @@ orders[0].product_id, value 59, block_data = all 4 orders the tool returned.
 - [x] Part B: grouping round 1 -- 9 candidate groups A-I (notes/hw4/grouping-round1.md)
 - [x] Part B: batch 2 selected (30, by role) and open coded by the student
 - [x] Part B: grouping round 2 -- 9 candidate groups (notes/hw4/grouping-round2.md)
+- [ ] Part B: re-code 0033 and 0049 (student, Q88)
 - [ ] Part B: batch 3 -- 25 from depth searches
 - [ ] Part B: >=100 traces in 4 batches (15 random + 15 cluster; 30 by one dimension; 25 depth; 15 random)
 - [ ] Part C (optional): Raindrop Workshop -- student decides
