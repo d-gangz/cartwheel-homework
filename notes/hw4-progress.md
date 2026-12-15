@@ -480,6 +480,12 @@ several new modes appear in batch 4 do you review another batch.
   modes. It decides per behavior, not per trace: 0219 gets both the policy mode (wrong "30 days")
   and J (stalled refund).
 
+### Q: Is the AgentDebug comparison the course instructors' answer key?
+- No. AgentDebug (arXiv 2509.25370) is a published research taxonomy of general LLM agent failures,
+  grouped by the part of the agent that failed (memory, reflection, planning, action, system). It
+  knows nothing about Cartwheel. Use it as an outside checklist: find a possible omission (add a mode
+  only if our own traces and notes support it) or an unclear name. It is not a grade or a label source.
+
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
