@@ -99,7 +99,8 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
   product_id but no product name, so the agent assumes the top result is the product.
 - Kept as candidates: B store_override_missed, E product_search_dead_end, F damaged_record_mishandled,
   H reply_could_be_better, I permission_error_reveals_existence.
-- A renamed order_guessed_from_id_only (order tools give product_id only; agent guesses the order).
+- A renamed order_guessed_without_product_name (order tools give product_id only; agent guesses the order).
+- Q78 AGREED: A = order_guessed_without_product_name ("top result" does not fit 0002, 0032, 0113).
 - Q75 AGREED: C answer_not_looked_up stays separate from A.
 - Q76 AGREED: D acts_before_verifying kept as a candidate.
 - G weak_escalation_handoff RESTORED (0215 has it).

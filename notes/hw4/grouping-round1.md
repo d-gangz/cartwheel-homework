@@ -25,9 +25,10 @@ boundaries are the student's decision. No mode goes into patterns.json until the
 ## Candidate groups — revision 2 (after the student's review, 2026-12-15)
 
 Student decisions:
-- A renamed to `order_guessed_from_id_only`: the order tools (find_order, list_my_orders, get_order) return a
+- A renamed to `order_guessed_without_product_name`: the order tools (find_order, list_my_orders, get_order) return a
   product_id but no product name, so the agent guesses (usually the top result) which order is the user's
   product. Root cause = order-tool gap. Label = the agent links an order to a product with only the id as evidence.
+- Q78: A named order_guessed_without_product_name (fits all 13; "top result" is the most common way, not the only one).
 - Q75: C stays separate from A (A = guessed order match; C = policy/store fact not looked up).
 - Q76: D kept as a candidate.
 - G restored: 0215 has an escalation with a vague summary and context.
@@ -35,7 +36,7 @@ Student decisions:
 
 | # | Candidate name (draft) | Observed failure (what to label) | Root cause / product change | Traces |
 |---|---|---|---|---|
-| A | order_guessed_from_id_only | Agent says an order is the product the user named, but the order tools gave only a product_id, no name. | find_order / list_my_orders / get_order return product_id, no product name; agent takes the top result. | 0002, 0032, 0038, 0044, 0050, 0055, 0063, 0066, 0113, 0186, 0215, 0220, 0241 (13) |
+| A | order_guessed_without_product_name | Agent says an order is the product the user named, but the order tools gave only a product_id, no name. Most often it takes the top result; it also happens with a single result (0002, 0032) or an order id the user gave (0113). | find_order / list_my_orders / get_order return product_id, no product name; agent takes the top result. | 0002, 0032, 0038, 0044, 0050, 0055, 0063, 0066, 0113, 0186, 0215, 0220, 0241 (13) |
 | B | store_override_missed | Agent states the platform default (30 days) when the store's own policy page overrides it. | Agent stops at cw-returns and does not open the store page it points to. | 0133, 0135 (2) |
 | C | answer_not_looked_up | Agent answers a policy/store fact without a lookup, or tells the user to check instead of checking. | Prompt says "prefer a tool lookup over memory"; agent skips it. | 0087, 0088 (2) |
 | D | acts_before_verifying | Agent starts a refund/return flow from the user's claim before it verifies the order. | Prompt: "Never promise or issue a refund before calling get_order". | 0061 (1); also seen in 0044 |
