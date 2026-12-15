@@ -54,6 +54,7 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Record state shows its plain meaning under the code (e.g. "order_placed: Placed, not shipped yet: it can be cancelled."). AGREED.
 - Tool calls: Input and Result as key-value tables side by side, ok/error badge, null as a gray dash, key field (status) bold, "raw JSON" toggle. AGREED.
 - Notes sit in the margin level with their highlight (connector line); footer shows a note counter for the conversation; "No failure observed" is active only when the conversation has 0 notes. AGREED (student request).
+- Full-height page (100vh): header, nav and footer fixed; two scroll areas: left = conversation + notes (scroll together so notes stay level with highlights), right = context (scrolls on its own). AGREED.
 - Q71: live Langfuse at start (~10 s), export file as backup; scores to Langfuse + analysis/state. AGREED.
 
 ## Checklist
