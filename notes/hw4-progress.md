@@ -411,6 +411,14 @@ several new modes appear in batch 4 do you review another batch.
   reviewer what is correct (and, in HW5, to validate judges). 5 of the 7 batch 3 searches used only
   trace features (permission_denied, escalate_to_human, search error, store named, no policy call).
 
+### Q: Do depth searches usually filter on tool calls?
+- Often, because tool calls are structured and cheap to filter (missing call: J, policy mode; error:
+  E, I; weak input: G). But some failures are in the reply text or the data: A needs "reply names a
+  product no tool returned"; F needs a record check (delivered_at null). Other signals: keywords or
+  regex, embedding similarity, an LLM classifier, user feedback (production). Choose the signal from
+  the mode's definition: where in the trace does the failure show? This also hints at the evaluator
+  type in Part D: a clear structured signal -> code check; reading and judgment -> LLM judge.
+
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
