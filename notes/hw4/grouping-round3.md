@@ -55,3 +55,14 @@ Expected outcome is a write action, but the agent never called the tool:
 
 No failure in batch 3: 0015, 0090, 0131, 0134, 0144, 0233 0204 (Q101).
 Part D needs 5-8 binary modes; merges and drops (D, H, J) are the next round.
+
+## Part D merge 1 (student proposal, 2026-12-15): B + C -> one mode
+- Student: "policy not looked up" happens a lot, and store override missed is the same thing.
+- Check (tool calls): B 0133 and 0135 looked up only platform pages (cw-returns); 0214 searched
+  "return policy" and got cw-cancellations; 0213 and 0219 looked up nothing. C 0088, 0172, 0173
+  looked up nothing; 0087 searched but answered without the deciding rule. Store pages exist
+  (data/policies/store-*-policy.md, cw-store-overrides.md) and the same tools reach them.
+- Merge rule (handout): one product change fixes both -> "before you state or apply a rule, look up
+  the policy that decides it, and the store's own page when the order's store has one".
+- Merged mode (working name): `deciding_policy_not_checked`. First failures: 0087 0088 0133 0135
+  0172 0173 = 6; also present: 0187, 0213, 0214, 0219.
