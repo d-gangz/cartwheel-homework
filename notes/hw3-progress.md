@@ -54,7 +54,8 @@ Part E DONE (offline, local data only):
 - 3 traces checked (conversation, model gpt-4o-mini-2024-07-18, tool activity, cartwheel_scenario_id):
   support-0225 (challenge, 3 turns; find_order), support-0178 (challenge, damaged 8003; get_order),
   support-0132 (coverage merchant, 2 turns; get_order + cancel_order).
-STUDENT TODO: open these 3 traces yourself in Langfuse; record the video (5 min max).
+Student opened and reviewed the 3 traces in Langfuse. Video: skipped by the student's choice.
+HW3 COMPLETE. NEXT: HW4.
 Video item 2 asks for "one final scenario that you revised after review", but all 15 reviews were accept.
 Trace metadata: only cartwheel.scenario_id is on traces (course design). Do not add tuple/key to traces
 (instructor code; key would leak to HW5 judges). Filter by tuple in the scenario file, then open traces by ID.
