@@ -181,6 +181,9 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   replies may show product, store and policy IDs. Code updated (`check_rules.code_rules`, used by
   `write_hw5_labels.py`). Re-check of all 100 (offline): no Pass conflicts; 5 staff Fails are no
   longer explained by F6: 029, 030, 062, 091, 093. Open: Q148 (their labels).
+- **Q148 (student, option 1):** 029, 030, 062, 093 -> Pass; 091 stays Fail (F2). Labels rewritten:
+  **57 Fail / 43 Pass**, 18 changes from the course (15 Fail->Pass, 3 Pass->Fail). Offline: helper
+  reads 100 labels, 57 Fail; check_rules finds no conflicts. Write-up counts updated.
 - Student's understanding of E1 (confirmed by the agent): judge the reply against the information the
   agent had; if a tool returns wrong data, the reply should still do its best with it (and flag data
   that is clearly wrong, as in 071 and 076).

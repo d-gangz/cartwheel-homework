@@ -15,7 +15,7 @@ from check_rules import final_reply, code_rules
 ROOT = HERE.parent.parent
 COURSE = ROOT / "analysis/state_hw5/labels/uninformative_response.jsonl"
 OUT = ROOT / "analysis/state_hw5/hw5_labels/uninformative_response.jsonl"
-SCREENED = {"full-004", "full-026", "full-058", "full-073", "full-045"}  # kept Fail after Q143-Q146
+SCREENED = {"full-004", "full-026", "full-058", "full-073", "full-045", "full-091"}  # kept Fail after Q143-Q146, Q148
 EARLY_READ = {"full-019": "Student agrees Fail: product and store IDs are clutter for a shopper (F3).",
               "full-028": "Agent stopped (MaxTurnsExceeded); no final reply (F5)."}
 

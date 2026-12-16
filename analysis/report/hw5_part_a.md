@@ -76,24 +76,24 @@ check found.
 
 | | Count |
 |---|---:|
-| Fail | 61 |
-| Pass | 39 |
-| Changed from the course label | 14 (11 Fail→Pass, 3 Pass→Fail) |
+| Fail | 57 |
+| Pass | 43 |
+| Changed from the course label | 18 (15 Fail→Pass, 3 Pass→Fail) |
 
 How the labels were reviewed (the `review` field of each row):
 
 | Review | Count |
 |---|---:|
-| Read by the student, course label kept | 30 |
-| Changed by the student | 14 |
-| Screened by the agent, kept as Fail by the student | 5 |
-| Course label, and a code rule (F3/F5/F6) agrees | 37 |
+| Read by the student, course label kept | 29 |
+| Changed by the student | 18 |
+| Screened by the agent, kept as Fail by the student | 6 |
+| Course label, and a code rule (F3/F5/F6) agrees | 33 |
 | Course label, not re-checked | 14 |
 
 - The student read 33 conversations and wrote reasons for 31 of them (`notes/hw5/reading_notes.jsonl`).
 - A code check of all 100 for F3, F5 and F6 (`notes/hw5/check_rules.py`) finds no conflicts.
-- The 15 unread Fails that no code rule explains were screened by the agent, and the student
-  decided each one (`notes/hw5/screening_q143.md`).
+- The unread Fails that no code rule explains (15, then 5 more after F6 became shopper-only) were
+  screened by the agent, and the student decided each one (`notes/hw5/screening_q143.md`, Q148).
 
 Changes (full reasons in `notes/hw5/label_changes.jsonl`):
 
@@ -103,10 +103,11 @@ Changes (full reasons in `notes/hw5/label_changes.jsonl`):
 | full-040 | Fail | Pass | E1: the order was in no tool result |
 | full-027, 057, 063, 071, 076, 077, 099 | Fail | Pass | P1–P3; the course Fail seems outcome-based |
 | full-002, 031, 033 | Fail | Pass | P1; same shape as course Passes 052, 056, 025 |
+| full-029, 030, 062, 093 | Fail | Pass | P1; merchants may see policy IDs (Q147, Q148) |
 
 ## Limits
 
-- 51 labels are course labels that the student did not read. For 37 of them a code rule
+- 47 labels are course labels that the student did not read. For 33 of them a code rule
   confirms the Fail. The other 14 are all Passes: no code rule fires on them, but they were not
   re-checked against the judgment rules (F1, F2, F4).
 - One reviewer only (the student). There is no second annotator for agreement.
