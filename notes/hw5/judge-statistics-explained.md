@@ -353,6 +353,8 @@ No. In the reader's method, p_obs stays fixed. With 1,000 or more unlabeled trac
 | The **40 test pairs** | 40 × (your label, judge verdict), each 0 or 1 | Not the numbers TPR and TNR. The bootstrap must redraw the pairs, so it needs the raw pairs. |
 | The judge's verdicts on the **m unlabeled traces** | m numbers, each 0 or 1 (their average is p_obs) | |
 
+**Is "40" enough, without the pairs?** No. The draws are random, but they pick **from your real pairs**. Two test sets of 40 with different results give very different ranges (see C below). But you do not need the order of the pairs or which trace is which. The **4 confusion counts** hold all the information: TP 14, FN 2, FP 4, TN 20 rebuild the same 40 pairs.
+
 θ is **not** an input. θ is the output: once from the real data (the estimate), and once per draw (θ\*, 20,000 times, which gives the range).
 
 **Three things set the width of the range** (computed with the same made-up judge, p_obs = 50%):
