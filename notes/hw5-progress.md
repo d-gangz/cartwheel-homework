@@ -203,6 +203,29 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   cite policy IDs, which conflicts with F6). Checked in `analysis/helpers/scale.py` (offline): the
   judge sees only the trace text; the trace ID is used only to match verdicts to labels. The
   normalizer drops tool names, so Part B adds the tool name to each tool result.
+- **Part B done (agent, 2026-12-16, all offline, no model calls).** `analysis/run_judges.py`:
+  - `prepare_inputs()` wrote `analysis/state_hw5/hw5_trace_inputs.json`: 100 records
+    {trace_id, trace}. Each trace: `User role: …` line (78 shopper, 13 merchant, 9 support), all
+    user messages, each tool call with its result (`name({args}) -> {result}`), and each reply the
+    user saw. Left out: system prompt, the agent's working notes before tool calls, scenario
+    metadata, answer key, labels, notes. A conversation that stopped with no reply (e.g. full-028)
+    ends with `[No reply was sent to the user. The agent stopped: …]`.
+  - Checks: every record ends with an assistant message; roles match the viewer; no scenario IDs,
+    labels or answer-key text in the file; the course helper `load_store_traces()` reads it.
+    Size: median 322 words per trace, max 1,503, total about 44,600 words.
+  - `split_data()` ran **once** (seed 7, 20/40/40) -> `analysis/state_hw5/splits.json`:
+
+    | Set | Pass | Fail | Total | Roles (shopper/merchant/support) |
+    |---|---:|---:|---:|---|
+    | Train | 8 | 12 | 20 | 17 / 1 / 2 |
+    | Dev | 16 | 24 | 40 | 34 / 5 / 1 |
+    | Test | 16 | 24 | 40 | 27 / 7 / 6 |
+
+  - **Labels are now frozen.** Do not edit `splits.json` or the label file during Parts C–D.
+  - **Watch in Part C:** 9 of the 10 write-up examples are in dev or test (only full-013 is in
+    train). Prompt examples must come from train only, so the prompt cannot reuse them.
+  - **Watch in Part D:** test has 13 staff traces (merchant/support) but train has only 3, so the
+    "IDs are fine for staff" part of F3/F6 is tested more than it is shown in examples.
 - Student's understanding of E1 (confirmed by the agent): judge the reply against the information the
   agent had; if a tool returns wrong data, the reply should still do its best with it (and flag data
   that is clearly wrong, as in 071 and 076).
