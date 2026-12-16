@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from build_reference_viewer import build
-from check_rules import final_reply, POLICY, PROD_STORE
+from check_rules import final_reply, code_rules
 
 ROOT = HERE.parent.parent
 COURSE = ROOT / "analysis/state_hw5/labels/uninformative_response.jsonl"
@@ -33,13 +33,7 @@ def main():
         ch = changes.get(sid)
         verdict = ch["student_label"] if ch else course_verdict
         reply = final_reply(c)
-        rules = []
-        if not reply.strip():
-            rules.append("F5")
-        if POLICY.search(reply):
-            rules.append("F6")
-        if c["role"] == "shopper" and PROD_STORE.search(reply):
-            rules.append("F3")
+        rules = [r.split()[0] for r in code_rules(c, reply)]
         if ch and ch["student_label"] != course_verdict:
             how = "changed by student"
         elif sid in notes or sid in EARLY_READ:

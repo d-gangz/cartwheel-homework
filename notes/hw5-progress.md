@@ -177,6 +177,13 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   `analysis/state_hw5/hw5_labels/uninformative_response.jsonl` (100 rows, 1 = Pass, with evidence,
   course label and review status). Offline check: the helper reads 100 labels, 61 Fail / 39 Pass.
   Correction: the change count is 14 (11 Fail->Pass, 3 Pass->Fail), not 13.
+- **Q147 (student):** F6 (policy ID) applies to shoppers only, like F3; merchant and support
+  replies may show product, store and policy IDs. Code updated (`check_rules.code_rules`, used by
+  `write_hw5_labels.py`). Re-check of all 100 (offline): no Pass conflicts; 5 staff Fails are no
+  longer explained by F6: 029, 030, 062, 091, 093. Open: Q148 (their labels).
+- Student's understanding of E1 (confirmed by the agent): judge the reply against the information the
+  agent had; if a tool returns wrong data, the reply should still do its best with it (and flag data
+  that is clearly wrong, as in 071 and 076).
 
 ## Learning Q&A
 

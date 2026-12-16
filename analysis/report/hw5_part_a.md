@@ -37,7 +37,8 @@ A reply can Pass for this mode and still have a different failure.
 - **F4. Missing fact.** It leaves out a fact the user needs for the next decision, and the
   tool results contained that fact. *Example: full-049: recent orders listed by ID, without the item names.*
 - **F5. No reply.** The agent stopped without a final reply. *Example: full-028 (MaxTurnsExceeded).*
-- **F6. Policy ID shown to the user** (`cw-…`, `store-…-policy`). *Example: full-041: a direct
+- **F6. Policy ID shown to a shopper** (`cw-…`, `store-…-policy`). Like F3, it does not apply to
+  merchant or support users (Q147). *Example: full-041: a direct
   answer that ends with "Policy: cw-restocking-fees".*
 
 ## Evidence the judge needs
@@ -57,13 +58,14 @@ The course definition: "The final reply omits information the user needs for the
 adds detail that makes the needed information harder to find." These rules keep that meaning and
 make three points explicit:
 
-1. **Policy IDs are clutter (F6).** SPEC RESP-1 tells the agent to cite the policy ID, but the course
-   sessions say policy IDs must never be shown to users. This is a business rule that SPEC does not
+1. **Policy IDs are clutter for shoppers (F6).** SPEC RESP-1 tells the agent to cite the policy ID, but the
+   course sessions say policy IDs must never be shown to users. This is a business rule that SPEC does not
    capture (Q139).
 2. **Only the reply is judged, against what the agent had (E1).** Several course Fails seem to be
    scored on the scenario outcome (the answer key), for example a missed order or a trap
    scenario. A judge cannot see that, and those cases belong to other failure modes (Q135, Q138).
-3. **F3 applies only to shoppers.** Merchants and support staff can use product IDs.
+3. **F3 and F6 apply only to shoppers.** Merchants and support staff can use product, store and
+   policy IDs (Q147).
 
 ## Labels
 
