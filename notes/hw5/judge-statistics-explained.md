@@ -480,13 +480,37 @@ Wilson cannot help here. Wilson works for **one** count (k of n), and θ is a fr
 
 #### The idea
 
-Make many "other test sets that we could have had" **from the one test set we have**, and see how much θ moves across them. Do it by **drawing at random, with replacement**:
+Make many "other data sets that we could have had" **from the data we have**, calculate θ on each, and see how much θ moves.
 
-- **At random:** each draw picks any of the 40 pairs, with equal chance.
-- **With replacement:** a picked pair goes back, so it can be picked again.
-- Draw 40 times. The result is a new set of 40 pairs: some real pairs appear 2 or 3 times, some not at all. So the mix of agreements and disagreements is a little different each time, as with a real new test set.
+**Two words to keep apart:**
 
-There are **no model calls**. You only re-count results you already have.
+- **A pick** = take **one** item from a pool at random, write it down, and **put it back** (so it can be picked again).
+- **A round** = build **one complete new data set** from many picks, and calculate **one θ\***.
+
+**One round (the homework's way), with 40 test pairs and 1,000 new-trace verdicts:**
+
+```text
+ONE ROUND
+  Test pool (40 pairs):         pick, put back ... 40 picks
+                                → a new test set of 40 → count once → TPR*, TNR*
+  New-trace pool (1,000):       pick, put back ... 1,000 picks
+                                → a new set of 1,000 verdicts → count once → p_obs*
+  Formula:  θ* = (p_obs* + TNR* − 1) / (TPR* + TNR* − 1)      → ONE θ*
+
+REPEAT the round 20,000 times               → 20,000 θ* values
+SORT them, CUT the lowest 2.5% and the highest 2.5%
+The middle 95% that is left                 → θ's 95% range
+```
+
+- **Each round picks a full-size set from each pool:** 40 from the 40 pairs, and 1,000 from the 1,000 verdicts. The picked set has some items 2 or 3 times and some not at all, so its mix is a little different each round, as with a real new data set.
+- **The 20,000 is the number of rounds, not of picks.** In total: 20,000 × 40 = 800,000 picks from the test pool, and 20,000 × 1,000 = 20,000,000 picks from the new-trace pool.
+- **Count once per round.** The 40 picks only **build** the set. TPR\* and TNR\* are counted **once** from that set, not 40 times. The same applies to p_obs\*.
+- **Combine first, make the range last.** The three numbers of one round go into the formula **in that round**. Do not make separate ranges for TPR, TNR and p_obs and then combine them: the worst values almost never occur together, so combined ranges would be much too wide. Only θ gets a range, at the end.
+- **Sort and cut, do not average.** The bootstrap measures how much θ can **move**. The average of the θ\* values would only be close to θ again.
+- **θ itself does not come from the rounds.** θ comes from the formula, **once**, on the **real** data (0.471). The rounds give only the **range** around it.
+- **No model calls.** You only re-count results that you already have.
+
+Report both: **θ = 0.47, 95% range 0.30 – 0.66.**
 
 #### The inputs
 
@@ -497,9 +521,13 @@ There are **no model calls**. You only re-count results you already have.
 
 TPR, TNR, p_obs and θ are **calculated from** these. They are not inputs.
 
-The number "40" alone is **not** enough. The draws pick **from your real results**, so two test sets of 40 with different results give very different ranges (see "What narrows the range" below). But you do not need to know which trace is which: the 4 counts rebuild the same 40 pairs.
+The two inputs are different kinds of data. A **test pair** has your label **and** the judge's verdict. A **new-trace verdict** is **one** value only: what the judge said. There is no label, so it is not a pair. For input 2, the number of traces (m) alone is not enough: to redraw the verdicts, the tool must also know how many are Pass (k).
+
+The number "40" alone is **not** enough. The picks come **from your real results**, so two test sets of 40 with different results give very different ranges (see "What narrows the range" below). But you do not need to know which trace is which: the 4 counts rebuild the same 40 pairs.
 
 #### A small example you can check by hand (10 test pairs)
+
+To keep it short, this example does only the **test part** of each round. p_obs stays at 0.50 in every round (the reader's way, section 4.5). The last paragraph shows what the homework's extra redraw changes.
 
 | Pair # | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -512,36 +540,38 @@ On 1,000 new traces, the judge says 500 Pass, so **p_obs = 0.50**.
 **Step 1: the estimate, from the real pairs.**
 TPR = 3 / 4 = 0.75. TNR = 5 / 6 = 0.833. θ = (0.50 + 0.833 − 1) / (0.75 + 0.833 − 1) = 0.333 / 0.583 = **0.571**.
 
-**Step 2: one draw.** Pick 10 pair numbers at random, with replacement, and recompute. These are real draws from the code:
+**Step 2: one round.** Make 10 picks from the 10 pairs, with replacement, and count once. These are real rounds from the code:
 
-| Draw | Pair numbers picked | Pass labels in the draw | Fail labels in the draw | TPR\* | TNR\* | θ\* |
+| Round | Pair numbers picked | Pass labels in the round | Fail labels in the round | TPR\* | TNR\* | θ\* |
 |---|---|---|---|---|---|---|
 | 1 | 9, 1, 2, 3, 2, 9, 9, 6, 1, 1 | 1, 2, 3, 2, 1, 1 → 6, all right | 9, 9, 6, 9 → 4, all right | 6/6 = 1.00 | 4/4 = 1.00 | **0.50** |
 | 2 | 4, 5, 7, 5, 3, 2, 7, 8, 1, 2 | 4, 3, 2, 1, 2 → 5, one wrong (#4) | 5, 7, 5, 7, 8 → 5, all right | 4/5 = 0.80 | 5/5 = 1.00 | **0.625** |
 | 3 | 5, 4, 9, 6, 5, 5, 7, 6, 2, 8 | 4, 2 → 2, one wrong (#4) | 5, 9, 6, 5, 5, 7, 6, 8 → 8, all right | 1/2 = 0.50 | 8/8 = 1.00 | **1.00** |
 | 4 | 8, 10, 8, 3, 4, 7, 7, 7, 9, 3 | 3, 4, 3 → 3, one wrong (#4) | 8, 10, 8, 7, 7, 7, 9 → 7, one wrong (#10) | 2/3 = 0.67 | 6/7 = 0.857 | **0.68** |
 
-How to read draw 2: pair #4 (a Pass that the judge called Fail) was picked once, and pair #10 (a Fail that the judge called Pass) was not picked. So in this draw the judge looks perfect on Fails and a little weak on Passes. θ\* = (0.50 + 1.00 − 1) / (0.80 + 1.00 − 1) = 0.50 / 0.80 = 0.625.
+How to read round 2: pair #4 (a Pass that the judge called Fail) was picked once, and pair #10 (a Fail that the judge called Pass) was not picked. So in this round the judge looks perfect on Fails and a little weak on Passes. θ\* = (0.50 + 1.00 − 1) / (0.80 + 1.00 − 1) = 0.50 / 0.80 = 0.625.
 
-**Step 3: repeat** step 2 many times (usually 20,000). Each draw gives one θ\*.
+**Step 3: repeat** step 2 many times (usually 20,000). Each round gives one θ\*.
 
 **Step 4: the range.** Sort all the θ\* values. Cut off the lowest 2.5% and the highest 2.5%. What is left is the **95% range**.
 
-With only 10 pairs, the range is **0.00 to 1.00**, which is useless. Draw 3 shows why: by chance it had only 2 Pass labels, so θ\* jumped to 1.00. **This is what the bootstrap is designed to show: too little test data gives a range so wide that it tells you nothing.**
+With only 10 pairs, the range is **0.00 to 1.00**, which is useless. Round 3 shows why: by chance it had only 2 Pass labels, so θ\* jumped to 1.00. **This is what the bootstrap is designed to show: too little test data gives a range so wide that it tells you nothing.**
+
+**The homework's extra redraw, in round 2.** The homework tool also makes 1,000 picks from the 1,000 new-trace verdicts. Say this round picks 512 Pass, so p_obs\* = 0.512 instead of 0.50. Then θ\* = (0.512 + 1.00 − 1) / (0.80 + 1.00 − 1) = 0.512 / 0.80 = **0.64**, instead of 0.625.
 
 #### At our real size (40 test pairs)
 
 Inputs: TP 14, FN 2, FP 4, TN 20 (made up), p_obs = 0.50. Estimate: θ = **0.471**. How the 20,000 θ\* values spread:
 
 ```text
-θ* value     how many of the 20,000 draws
+θ* value     how many of the 20,000 rounds
 0.15–0.20       36
 0.20–0.25      103
 0.25–0.30      355  ##
 0.30–0.35      920  ######
 0.35–0.40    2,443  ################
 0.40–0.45    4,309  ############################
-0.45–0.50    4,949  ################################   <- most draws are near 0.47
+0.45–0.50    4,949  ################################   <- most rounds are near 0.47
 0.50–0.55    3,578  #######################
 0.55–0.60    1,972  #############
 0.60–0.65      760  #####
@@ -551,7 +581,23 @@ Inputs: TP 14, FN 2, FP 4, TN 20 (made up), p_obs = 0.50. Estimate: θ = **0.471
 0.80–0.85       30
 ```
 
-Cut off the lowest 500 and the highest 500 draws. **Result: θ ≈ 0.47, 95% range 0.30 – 0.66.** The computer does the 20,000 draws in about 0.1 seconds.
+Cut off the lowest 500 and the highest 500 rounds. **Result: θ ≈ 0.47, 95% range 0.30 – 0.66.** The computer does the 20,000 rounds in about 0.1 seconds.
+
+#### The settings: how many rounds?
+
+The bootstrap is **not a formula**. It is a **repeated simulation**, and these are its settings. You do not need to set them in HW5: the defaults are used.
+
+| Setting | What it is | Homework `corrected_prevalence` | `judgy` |
+|---|---|---|---|
+| **Number of rounds** | How many times the round is repeated | `bootstrap_iterations=20000` | `bootstrap_iterations=20000` |
+| **Size of each set** | Picks per pool in one round | **Not a choice:** always the size of the pool (40 and 1,000) | The same (test pairs only) |
+| **Confidence level** | Which middle part of the θ\* values you keep | `confidence=0.95` | `confidence_level=0.95` |
+| **Seed** | The start point of the random numbers | `seed=7`: the same inputs always give the same range | **None:** the range can change a little each run |
+
+- **More rounds make the range more stable, not narrower.** With few rounds (for example 100), the range changes a little each run, by luck. With 20,000 it is almost the same every time.
+- **The width comes from the data**, not from the number of rounds: the number of test pairs, the judge's TPR and TNR, and the number of new traces (next part).
+- **Wilson vs. bootstrap:** Wilson is a formula for **one** rate (k of n). θ mixes three noisy numbers, so it needs the simulation.
+- **From the `judgy` code** (`src/judgy/core.py`, github.com/ai-evals-course/judgy): a round is skipped if its new test set has no Pass labels or no Fail labels, or if TPR\* + TNR\* − 1 ≤ 0. With 16 Pass and 24 Fail, this almost never happens.
 
 #### What narrows the range
 
@@ -589,6 +635,13 @@ Same made-up judge, p_obs = 0.50:
 |---|---|---|
 | 25 of 50 Pass | 0.50 | 0.37 – 0.63 |
 | 500 of 1,000 Pass | 0.50 | 0.47 – 0.53 |
+
+**Why the test pairs cause most of the width.** In one round, both pools get about the same **share** of repeats (about 36% of the items are not picked, and about 27% are picked 2 or more times). The difference is the **effect** of one extra pick:
+
+- **Pool of 40 test pairs:** one more pick of "a Pass that the judge called Fail" moves TPR\* by about **6 points** (1 of 16 Pass labels).
+- **Pool of 1,000 verdicts:** one more Pass verdict moves p_obs\* by only **0.1 point**.
+
+So TPR\* and TNR\* jump a lot from round to round, and p_obs\* hardly moves.
 
 The reader's way ignores this second noise. That is fine with many new traces: at about 1,000, the p_obs noise is already much smaller than the noise from the 40 test pairs, and both ways give almost the same range. With few new traces, the reader's range is **too narrow**, and the homework's range is more honest. "About 1,000" is a practical point for our test size, not a rule: any number of new traces works, but fewer gives a wider range.
 
