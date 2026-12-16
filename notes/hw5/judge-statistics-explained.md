@@ -344,6 +344,46 @@ No. In the reader's method, p_obs stays fixed. With 1,000 or more unlabeled trac
 
 ---
 
+### 3.7 What the bootstrap needs, and what makes its range narrow
+
+**Inputs (exactly):**
+
+| Input | What it is | Not this |
+|---|---|---|
+| The **40 test pairs** | 40 × (your label, judge verdict), each 0 or 1 | Not the numbers TPR and TNR. The bootstrap must redraw the pairs, so it needs the raw pairs. |
+| The judge's verdicts on the **m unlabeled traces** | m numbers, each 0 or 1 (their average is p_obs) | |
+
+θ is **not** an input. θ is the output: once from the real data (the estimate), and once per draw (θ\*, 20,000 times, which gives the range).
+
+**Three things set the width of the range** (computed with the same made-up judge, p_obs = 50%):
+
+| What changes | Values | 95% range for θ | Width |
+|---|---|---|---|
+| **A. Number of test pairs** (m = 1,000) | 40 | 0.29 – 0.66 | 0.37 |
+| | 80 | 0.35 – 0.60 | 0.25 |
+| | 160 | 0.38 – 0.56 | 0.18 |
+| | 400 | 0.41 – 0.54 | 0.13 |
+| **B. Number of unlabeled traces** (40 test pairs) | 50 | 0.20 – 0.75 | 0.55 |
+| | 200 | 0.27 – 0.68 | 0.42 |
+| | 1,000 | 0.29 – 0.66 | 0.37 |
+| | 10,000 | 0.30 – 0.66 | 0.36 |
+| **C. Judge quality** (40 test pairs, m = 1,000) | TPR 0.75, TNR 0.83 | 0.35 – 0.95 | 0.60 |
+| | TPR 0.875, TNR 0.83 | 0.29 – 0.66 | 0.37 |
+| | TPR 1.00, TNR 0.83 | 0.25 – 0.49 | 0.24 |
+| | TPR 0.875, TNR 1.00 | 0.49 – 0.73 | 0.25 |
+
+**What this shows:**
+
+- **A. More test pairs is the main lever.** 40 → 400 pairs shrinks the width from 0.37 to 0.13.
+- **B. More unlabeled traces helps only up to about 1,000.** After that, the 40 test pairs are the limit; 10,000 traces give almost the same range as 1,000.
+- **C. A better judge also narrows it,** a higher TPR most of all (the reader's lesson in section 5).
+
+**A difference between the reader and the course code:**
+
+- The reader's algorithm keeps p_obs fixed and redraws only the test pairs.
+- The course function `corrected_prevalence` (`analysis/helpers/reporting.py`) redraws **both** the test pairs and the unlabeled verdicts. That is why B matters a little.
+- The course function also reports the **failure** rate (1 − θ), not the pass rate. The method is the same.
+
 ## 4. Summary: each step with its inputs and outputs
 
 | Step | Inputs | Formula / method | Output | Model calls? |
