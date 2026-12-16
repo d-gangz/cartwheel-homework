@@ -172,6 +172,11 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   the scenario outcome (answer key), which the reply-only definition (Q138, E1) does not judge.
 - Helper format checked (offline): `_load_labels` reads `<state>/hw5_labels/<mode>.jsonl` if it
   exists, with 1 = Pass, and flips it internally. Not written yet.
+- **Part A write-up and label file (2026-12-16, draft for the student's review):**
+  `analysis/report/hw5_part_a.md`; labels written by `notes/hw5/write_hw5_labels.py` to
+  `analysis/state_hw5/hw5_labels/uninformative_response.jsonl` (100 rows, 1 = Pass, with evidence,
+  course label and review status). Offline check: the helper reads 100 labels, 61 Fail / 39 Pass.
+  Correction: the change count is 14 (11 Fail->Pass, 3 Pass->Fail), not 13.
 
 ## Learning Q&A
 
