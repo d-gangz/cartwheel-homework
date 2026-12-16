@@ -303,88 +303,144 @@ So a judge with these error rates **would** show 50% when the truth is 47%. The 
 
 ### 3.5 Step D: the bootstrap range for θ
 
-**The problem:** θ = 47.1% used TPR and TNR from only 40 test pairs. Section 2.3 showed that these are noisy. So θ is noisy too. How much?
+#### 3.5.1 The problem it solves
 
-**Why not Wilson:** Wilson works for **one** count (k of n). θ is a fraction built from **three** noisy numbers. No direct formula gives its range, so we **simulate** it.
+θ = 47% came from TPR and TNR, and those came from only **40 test pairs**. If you had labeled a **different** 40 test traces, the judge would have scored a bit differently, and θ would be a bit different. You only have **one** test set, so you cannot see how much θ would move.
 
-**Inputs:** the **40 saved test pairs** (your label, the judge's verdict) and p_obs.
+**The bootstrap's idea:** make many "other test sets that we could have had" **from the one test set that we have**, and see how much θ moves across them.
 
-**The method** (reader Algorithm 1; course code `corrected_prevalence`):
+How do you make another test set from the one you have? **Draw from it at random, with replacement**:
 
-1. Take the 40 test pairs. Each pair is just two 0/1 numbers, for example (1, 1) or (0, 1).
-2. Draw **40 pairs at random, with replacement**, from those 40. Some pairs come twice, and some do not come at all. This is "a test set we could have had".
-3. From this drawn set, compute TPR\*, TNR\*, then θ\* with the same p_obs.
-4. Do steps 2–3 **20,000 times**.
-5. Sort the 20,000 θ\* values. The value at 2.5% and the value at 97.5% are the **95% range**.
+- "At random": each draw picks any of the 40 pairs, with equal chance.
+- "With replacement": a picked pair goes back into the pool, so it can be picked again.
+- Draw 40 times. The result is a new set of 40 pairs. Some real pairs appear 2 or 3 times, and some do not appear at all. So the mix of agreements and disagreements is a little different each time, as with a real new test set.
 
-**Three real draws from the example:**
+There are **no model calls**. You only re-count pairs that you already have.
 
-| Draw | Pass / Fail drawn | TPR\* | TNR\* | θ\* |
-|---|---|---|---|---|
-| 1 | 16 / 24 | 0.94 | 0.83 | 0.43 |
-| 2 | 15 / 25 | 0.87 | 0.80 | 0.45 |
-| 3 | 12 / 28 | 0.92 | 0.96 | 0.53 |
-| … | … | … | … | … |
-| 20,000 draws | | | | **2.5%: 0.30, 97.5%: 0.66** |
+#### 3.5.2 The inputs
 
-**Result:** "About **47%** of the agent's replies pass, 95% range **30% to 66%**."
+| # | Input | Where it comes from | Example |
+|---|---|---|---|
+| 1 | **The test pairs**: for each test trace, (your label, the judge's verdict) | The one test run in Part D | 40 pairs |
+| 2 | **The judge's verdicts on the unlabeled traces** | Running the frozen judge on new traces | 1,000 verdicts, 500 of them Pass |
 
-**With a test set 4× bigger** (160 pairs, same rates), the range shrinks to **39% to 55%**. More labels give a tighter answer.
+That is all. TPR, TNR, p_obs and θ are **calculated from** these inputs. They are not inputs themselves.
 
-### 3.6 Your questions about the bootstrap
+You do not need to know which trace is which. For input 1, the 4 confusion counts are enough (for example TP 14, FN 2, FP 4, TN 20), because they rebuild the same 40 pairs. For input 2, the two numbers m and k are enough.
 
-**"Do we always need to keep the 40 test cases?"**
-Yes, but only the **40 pairs of 0/1 numbers**, not the traces. The course code saves the judge's test verdicts in the judge record (`analysis/state_hw5/judges/`), and your labels are in the label file.
+#### 3.5.3 A small example you can check by hand (10 test pairs)
 
-**"Do we rerun the judge on the 40 test cases 20,000 times?"**
-**No.** The judge runs on the test set **once** (Part D). The bootstrap only **re-counts** the saved 0/1 pairs. There are no model calls, and it is just arithmetic. 20,000 draws took **0.13 seconds** in our example.
+To make it easy to follow, use only **10** test pairs. 1 = Pass, 0 = Fail.
 
-**"Does the bootstrap also redo the unlabeled traces?"**
-No. In the reader's method, p_obs stays fixed. With 1,000 or more unlabeled traces, p_obs has little noise. The main uncertainty comes from the small test set, so that is what the bootstrap resamples.
+| Pair # | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Your label | Pass | Pass | Pass | Pass | Fail | Fail | Fail | Fail | Fail | Fail |
+| Judge | Pass | Pass | Pass | **Fail** | Fail | Fail | Fail | Fail | Fail | **Pass** |
+| Agree? | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 
----
+And on 1,000 unlabeled traces, the judge says 500 Pass, so **p_obs = 0.50**.
 
-### 3.7 What the bootstrap needs, and what makes its range narrow
+**Step 1: the estimate, from the real pairs**
 
-**Inputs (exactly):**
+- TPR = 3 of 4 Pass right = 0.75
+- TNR = 5 of 6 Fail right = 0.833
+- θ = (0.50 + 0.833 − 1) / (0.75 + 0.833 − 1) = 0.333 / 0.583 = **0.571**
 
-| Input | What it is | Not this |
-|---|---|---|
-| The **40 test pairs** | 40 × (your label, judge verdict), each 0 or 1 | Not the numbers TPR and TNR. The bootstrap must redraw the pairs, so it needs the raw pairs. |
-| The judge's verdicts on the **m unlabeled traces** | m numbers, each 0 or 1 (their average is p_obs) | |
+**Step 2: one bootstrap draw.** Pick 10 pair numbers at random, with replacement. These are real draws from the code:
 
-**Is "40" enough, without the pairs?** No. The draws are random, but they pick **from your real pairs**. Two test sets of 40 with different results give very different ranges (see C below). But you do not need the order of the pairs or which trace is which. The **4 confusion counts** hold all the information: TP 14, FN 2, FP 4, TN 20 rebuild the same 40 pairs.
+| Draw | Pair numbers picked | Pass labels in the draw | Fail labels in the draw | TPR\* | TNR\* | θ\* |
+|---|---|---|---|---|---|---|
+| 1 | 9, 1, 2, 3, 2, 9, 9, 6, 1, 1 | 1, 2, 3, 2, 1, 1 → 6, all right | 9, 9, 6, 9 → 4, all right | 6/6 = 1.00 | 4/4 = 1.00 | **0.50** |
+| 2 | 4, 5, 7, 5, 3, 2, 7, 8, 1, 2 | 4, 3, 2, 1, 2 → 5, one wrong (#4) | 5, 7, 5, 7, 8 → 5, all right | 4/5 = 0.80 | 5/5 = 1.00 | **0.625** |
+| 3 | 5, 4, 9, 6, 5, 5, 7, 6, 2, 8 | 4, 2 → 2, one wrong (#4) | 5, 9, 6, 5, 5, 7, 6, 8 → 8, all right | 1/2 = 0.50 | 8/8 = 1.00 | **1.00** |
+| 4 | 8, 10, 8, 3, 4, 7, 7, 7, 9, 3 | 3, 4, 3 → 3, one wrong (#4) | 8, 10, 8, 7, 7, 7, 9 → 7, one wrong (#10) | 2/3 = 0.67 | 6/7 = 0.857 | **0.68** |
 
-θ is **not** an input. θ is the output: once from the real data (the estimate), and once per draw (θ\*, 20,000 times, which gives the range).
+How to read draw 2: pair #4 (a Pass that the judge called Fail) was picked once, and pair #10 (a Fail that the judge called Pass) was not picked. So in this draw the judge looks perfect on Fails (TNR\* = 1.00) and a little weak on Passes (TPR\* = 0.80). θ\* = (0.50 + 1.00 − 1) / (0.80 + 1.00 − 1) = 0.50 / 0.80 = 0.625.
 
-**Three things set the width of the range** (computed with the same made-up judge, p_obs = 50%):
+**Step 3: repeat** step 2 many times (20,000 is the usual number). Each draw gives one θ\*.
+
+**Step 4: the range.** Sort all the θ\* values. The value 2.5% from the bottom is the low end. The value 2.5% from the top is the high end. The middle 95% of the θ\* values is the **95% range**.
+
+With only 10 pairs, the range is **0.00 to 1.00**: completely useless. Draw 3 shows why: by chance it had only 2 Pass labels, so TPR\* jumped to 0.50 and θ\* to 1.00. With so few pairs, each draw can look very different. **This is exactly what the bootstrap is designed to show: too little test data gives a range so wide that it tells you nothing.**
+
+#### 3.5.4 The same method at our real size (40 test pairs)
+
+Inputs: TP 14, FN 2, FP 4, TN 20 (made up), and p_obs = 0.50.
+
+- Estimate: θ = **0.471** (section 3.4).
+- 20,000 draws of 40 pairs each. How the θ\* values spread:
+
+```text
+θ* value     how many of the 20,000 draws
+0.15–0.20       36
+0.20–0.25      103
+0.25–0.30      355  ##
+0.30–0.35      920  ######
+0.35–0.40    2,443  ################
+0.40–0.45    4,309  ############################
+0.45–0.50    4,949  ################################   <- most draws are near 0.47
+0.50–0.55    3,578  #######################
+0.55–0.60    1,972  #############
+0.60–0.65      760  #####
+0.65–0.70      283  #
+0.70–0.75      142
+0.75–0.80       64
+0.80–0.85       30
+```
+
+- Cut off the lowest 2.5% (500 draws) and the highest 2.5% (500 draws). What is left runs from **0.30 to 0.66**.
+- **Result: θ ≈ 0.47, 95% range 0.30 – 0.66.**
+
+The computer does all 20,000 draws in about 0.1 seconds.
+
+#### 3.5.5 What makes the range narrower
+
+Computed with the same made-up judge, p_obs = 0.50:
 
 | What changes | Values | 95% range for θ | Width |
 |---|---|---|---|
-| **A. Number of test pairs** (m = 1,000) | 40 | 0.29 – 0.66 | 0.37 |
+| **A. Number of test pairs** (1,000 unlabeled) | 10 | 0.00 – 1.00 | 1.00 |
+| | 40 | 0.29 – 0.66 | 0.37 |
 | | 80 | 0.35 – 0.60 | 0.25 |
 | | 160 | 0.38 – 0.56 | 0.18 |
 | | 400 | 0.41 – 0.54 | 0.13 |
-| **B. Number of unlabeled traces** (40 test pairs) | 50 | 0.20 – 0.75 | 0.55 |
-| | 200 | 0.27 – 0.68 | 0.42 |
-| | 1,000 | 0.29 – 0.66 | 0.37 |
-| | 10,000 | 0.30 – 0.66 | 0.36 |
-| **C. Judge quality** (40 test pairs, m = 1,000) | TPR 0.75, TNR 0.83 | 0.35 – 0.95 | 0.60 |
+| **B. Judge quality** (40 test pairs) | TPR 0.75, TNR 0.83 | 0.35 – 0.95 | 0.60 |
 | | TPR 0.875, TNR 0.83 | 0.29 – 0.66 | 0.37 |
 | | TPR 1.00, TNR 0.83 | 0.25 – 0.49 | 0.24 |
 | | TPR 0.875, TNR 1.00 | 0.49 – 0.73 | 0.25 |
+| **C. Number of unlabeled traces** (40 test pairs) | 50 | 0.20 – 0.75 | 0.55 |
+| | 1,000 | 0.29 – 0.66 | 0.37 |
+| | 10,000 | 0.30 – 0.66 | 0.36 |
 
-**What this shows:**
+- **A is the main lever:** more test pairs.
+- **B:** a better judge, a higher TPR most of all.
+- **C:** have at least about 1,000 unlabeled traces. After that, more does not help.
 
-- **A. More test pairs is the main lever.** 40 → 400 pairs shrinks the width from 0.37 to 0.13.
-- **B. More unlabeled traces helps only up to about 1,000.** After that, the 40 test pairs are the limit; 10,000 traces give almost the same range as 1,000.
-- **C. A better judge also narrows it,** a higher TPR most of all (the reader's lesson in section 5).
+#### 3.5.6 The tools that do this for you
 
-**A difference between the reader and the course code:**
+You never write the 20,000-draw loop by hand. Three tools do the same calculation:
 
-- The reader's algorithm keeps p_obs fixed and redraws only the test pairs.
-- The course function `corrected_prevalence` (`analysis/helpers/reporting.py`) redraws **both** the test pairs and the unlabeled verdicts. That is why B matters a little.
-- The course function also reports the **failure** rate (1 − θ), not the pass rate. The method is the same.
+| Tool | What you give it | What it gives back |
+|---|---|---|
+| **Course helper** `corrected_prevalence(judge_id)` in `analysis/helpers/reporting.py`. This is the one for this repo. | Only the **judge ID**. It reads the saved test pairs and the saved unlabeled verdicts itself. | Raw rate, **corrected failure rate** (1 − θ), the range, the test TPR and TNR, the sizes, and a warning if TPR + TNR is too close to 1 |
+| **`judgy`** library: `estimate_success_rate(test_labels, test_preds, unlabeled_preds)` | Three lists of 0/1 (1 = Pass) | θ, low end, high end |
+| The script in the **validate-evaluator skill**, step 8: `bootstrap_ci(test_human, test_eval, p_obs)` | The test labels, the test verdicts, and p_obs | Low end, high end |
+
+**Before the course helper can run, it needs two things:**
+
+1. A **frozen** judge with a scored test split (Part D).
+2. The frozen judge's verdicts on the unlabeled traces, from `run_judge(judge_id, split="store")`.
+
+**Two small differences between the tools:**
+
+- The reader and the skill keep p_obs fixed. The course helper also redraws the unlabeled verdicts in each draw, so the number of unlabeled traces (C above) has a small effect there.
+- The course helper reports the **failure** rate. The reader, the skill and `judgy` report the **pass** rate. The failure rate is 1 − the pass rate.
+
+#### 3.5.7 Short answers to your earlier questions
+
+- **"Do we keep the 40 test cases?"** Keep the 40 **pairs of results** (or just the 4 counts), not the traces. The course code saves them.
+- **"Do we rerun the judge 20,000 times?"** No. The judge runs on test **once**. The bootstrap only re-counts the saved results.
+- **"Is 40 enough, without the pairs?"** No. Two test sets of 40 with different results give different ranges (B above). The draws are random, but they pick from **your** real results.
 
 ## 4. Summary: each step with its inputs and outputs
 
