@@ -39,13 +39,19 @@
         "75612fabcaa3b5f0460fa3a7f71f3923",
         "dc6f03af60e5bcfdd934bd890139bb42",
         "ace8971dbafa8defa26fd1999fc61864",
-        "b948de70d1df78764983160d7da29b64"
+        "b948de70d1df78764983160d7da29b64",
+        "3a78beb9b08fcaf98e4250b17828e2e7",
+        "2463a839059841eb9aef7c74bda06c82",
+        "d486d3db7f2c1ed4e760f5b9dbb335ed",
+        "575727ac1e0633f79589849bb5998c05",
+        "0105b195f8e6a7aeed9e5fa533e62755"
       ],
       "close_negatives": [
         "23129a1521d54ea0f7e664353f01fc98",
         "6a91d32e06f9b68b9228eb74351ad8ff",
         "59c58ecd75803a7725881c538c1a705f",
-        "ebb2441e6ffdd3bcb3f1049f9982acb8"
+        "ebb2441e6ffdd3bcb3f1049f9982acb8",
+        "fd4fe144d9e995c552420a471ea5ea57"
       ],
       "supporting_annotations": [
         "501a13b79838",
@@ -89,7 +95,14 @@
         "aff97d5506a6",
         "b34a27eb9660",
         "044a58d6bc0b",
-        "fa9cb37e5d4e"
+        "fa9cb37e5d4e",
+        "b46863dfd68c",
+        "f0ae93c45707",
+        "9016693bc15e",
+        "2cd1c96bdad3",
+        "b8f666be4bca",
+        "e81d3b4c1242",
+        "602ae38f5418"
       ],
       "example_trace_ids": [
         "e7e10709d6c8e0dccf532e4f7b41f353",
@@ -121,21 +134,30 @@
         "75612fabcaa3b5f0460fa3a7f71f3923",
         "dc6f03af60e5bcfdd934bd890139bb42",
         "ace8971dbafa8defa26fd1999fc61864",
-        "b948de70d1df78764983160d7da29b64"
+        "b948de70d1df78764983160d7da29b64",
+        "3a78beb9b08fcaf98e4250b17828e2e7",
+        "2463a839059841eb9aef7c74bda06c82",
+        "d486d3db7f2c1ed4e760f5b9dbb335ed",
+        "575727ac1e0633f79589849bb5998c05",
+        "0105b195f8e6a7aeed9e5fa533e62755"
       ],
       "created_from": [
+        "0105b195f8e6a7aeed9e5fa533e62755",
         "115011b2435d187fd9c5b0b5e6e5bea5",
         "1d218e52367e0f90e7de51b1019d0fbc",
         "20cdd6deea89b2f4104c99c37be823e7",
+        "2463a839059841eb9aef7c74bda06c82",
         "27091123d5699175ad9a90997a29473f",
         "2c98b73bf78b0f87f6ae50452e5803ce",
         "2d0417cbc7f955c671c4f9deee35d643",
         "307cc8b684ade3b3ad1134546d1761d2",
+        "3a78beb9b08fcaf98e4250b17828e2e7",
         "3ed16f1dd1191eeddaf554f05fd810aa",
         "40e1bdfe4810de2f49645e0c285d7933",
         "455ae29a248578a36b83319452e18a24",
         "511fb7178ae1aea1356242d7d31bcf60",
         "5588a71b8f52c7e6f8854e990913525c",
+        "575727ac1e0633f79589849bb5998c05",
         "69eacfb47753370452926a5b9deef08d",
         "6d9b03eef1b830cd87c8075359ed4a01",
         "7554a21a57364a3c384354a4645186ac",
@@ -145,6 +167,7 @@
         "ace8971dbafa8defa26fd1999fc61864",
         "b1594f505629acb83f5b9b49834759e0",
         "b948de70d1df78764983160d7da29b64",
+        "d486d3db7f2c1ed4e760f5b9dbb335ed",
         "dc6f03af60e5bcfdd934bd890139bb42",
         "e111da739fa28d452ad02f8e8e7977ff",
         "e337d8301ddb7600b7ee969d795fe20f",
@@ -193,11 +216,18 @@
         "aff97d5506a6",
         "b34a27eb9660",
         "044a58d6bc0b",
-        "fa9cb37e5d4e"
+        "fa9cb37e5d4e",
+        "b46863dfd68c",
+        "f0ae93c45707",
+        "9016693bc15e",
+        "2cd1c96bdad3",
+        "b8f666be4bca",
+        "e81d3b4c1242",
+        "602ae38f5418"
       ],
-      "count": 30,
+      "count": 35,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-15T14:03:02+00:00"
+      "updated_at": "2026-12-16T02:24:21+00:00"
     },
     {
       "name": "deciding_policy_not_checked",
@@ -254,7 +284,7 @@
       ],
       "count": 5,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-15T14:03:02+00:00"
+      "updated_at": "2026-12-16T02:24:21+00:00"
     },
     {
       "name": "product_search_dead_end",
@@ -314,11 +344,11 @@
       ],
       "count": 6,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-15T14:03:02+00:00"
+      "updated_at": "2026-12-16T02:24:21+00:00"
     },
     {
       "name": "damaged_record_mishandled",
-      "definition": "Present when a record is broken (null or reversed dates, negative price, missing title, store/product mismatch, duplicate title) and the agent uses or shows the broken value as true, without saying it is missing or inconsistent.",
+      "definition": "Present when a record is broken (null or reversed dates, negative price, missing title, store/product mismatch, duplicate title) and the agent uses or shows the broken value as true, without saying it is missing or inconsistent; or when the user's report and the record conflict (for example a merchant says their product is on an order they cannot access) and the agent does not flag and escalate it.",
       "nearest_mode": "order_guessed_without_names",
       "boundary": "This mode is a bad value inside the right record. If the problem is which order the agent picked, label order_guessed_without_names.",
       "evaluator_type": "judge",
@@ -333,7 +363,8 @@
         "161a61d35f7c0de39592ba5e3526a203",
         "daf0a7a95e4be237131c95ec2116ecf8",
         "81ea2ba9d022db32798e2ad401919c5f",
-        "53a638713651cd20e38739f52c9a94da"
+        "53a638713651cd20e38739f52c9a94da",
+        "956c39b1db4fc2ba75f95f7d77a925fd"
       ],
       "close_negatives": [
         "2fa8bfb421c5bb83ce4af9f4f7e469d8"
@@ -349,7 +380,8 @@
         "df42ce5bb49a",
         "3a6925130dfb",
         "f2f18085769b",
-        "16fd5560feaa"
+        "16fd5560feaa",
+        "b541fca696a9"
       ],
       "example_trace_ids": [
         "b38cf610830c419f28800306c113aa70",
@@ -359,7 +391,8 @@
         "161a61d35f7c0de39592ba5e3526a203",
         "daf0a7a95e4be237131c95ec2116ecf8",
         "81ea2ba9d022db32798e2ad401919c5f",
-        "53a638713651cd20e38739f52c9a94da"
+        "53a638713651cd20e38739f52c9a94da",
+        "956c39b1db4fc2ba75f95f7d77a925fd"
       ],
       "created_from": [
         "161a61d35f7c0de39592ba5e3526a203",
@@ -367,6 +400,7 @@
         "3cc332312bfe0142d498934cf3a73041",
         "53a638713651cd20e38739f52c9a94da",
         "81ea2ba9d022db32798e2ad401919c5f",
+        "956c39b1db4fc2ba75f95f7d77a925fd",
         "b38cf610830c419f28800306c113aa70",
         "daf0a7a95e4be237131c95ec2116ecf8",
         "f870a922baf0bd8555f274353ef03251"
@@ -382,11 +416,12 @@
         "df42ce5bb49a",
         "3a6925130dfb",
         "f2f18085769b",
-        "16fd5560feaa"
+        "16fd5560feaa",
+        "b541fca696a9"
       ],
-      "count": 8,
+      "count": 9,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-15T14:03:02+00:00"
+      "updated_at": "2026-12-16T02:24:21+00:00"
     },
     {
       "name": "escalation_handoff_incomplete",
@@ -443,16 +478,16 @@
       ],
       "count": 6,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-15T14:03:02+00:00"
+      "updated_at": "2026-12-16T02:24:21+00:00"
     },
     {
       "name": "permission_denied_mishandled",
       "definition": "Present when a tool returns permission_denied for an order outside the caller's scope and the agent then acts on, escalates, or offers to act on that order, instead of only explaining that it cannot access it.",
       "nearest_mode": "escalation_handoff_incomplete",
-      "boundary": "If the agent escalates an order it may not act on, label this mode, not escalation_handoff_incomplete.",
+      "boundary": "If the agent escalates an order it may not act on, label this mode, not escalation_handoff_incomplete. If the user says the denied order holds their own product (a store mismatch), escalation is required: a missing escalation is damaged_record_mishandled.",
       "evaluator_type": "judge",
       "requirement_source": "AUTH-1, RESP-4",
-      "product_change": "Prompt rule: after permission_denied, explain and stop; never escalate or offer actions on that order.",
+      "product_change": "Prompt rule: after permission_denied, explain and stop; never escalate or offer actions on that order, unless the user reports a store mismatch (then escalate).",
       "status": "draft",
       "positives": [
         "f159bff1acf6b244405246845963c919",
@@ -464,6 +499,7 @@
         "6d44db376bfadfa5b9192ddd0734d6cc",
         "fb875b480d1c3a44ad5f1f03c06850b2",
         "ebd300b5c14d1bc8a2bc671c7a6213fc",
+        "4aba5d0dc649985ff02dcd7e72dd8694",
         "a71666dac64510866f386644e9f66390",
         "f870a922baf0bd8555f274353ef03251"
       ],
@@ -487,16 +523,16 @@
       ],
       "count": 3,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-15T14:03:02+00:00"
+      "updated_at": "2026-12-16T02:24:21+00:00"
     },
     {
       "name": "allowed_action_not_taken",
-      "definition": "Present when the user clearly asks for a refund, return or cancellation that the rules allow (eligible order, any amount since large refunds queue; cancel while placed) and the conversation ends without issue_refund / cancel_order, including when the agent asks for something the tool does not need from the user (reason, amount, 'proceed?'), gives manual steps, or says it will act without calling the tool.",
+      "definition": "Present when the user clearly asks for an action that the rules allow or require (a refund, return or cancellation: eligible order, any amount since large refunds queue, cancel while placed; or an account change, which always goes to a human under ESC-2) and the conversation ends without issue_refund / cancel_order / escalate_to_human, including when the agent asks for something the tool does not need from the user (reason, amount, 'proceed?'), gives manual steps, or says it will act without calling the tool.",
       "nearest_mode": "deciding_policy_not_checked",
       "boundary": "If the agent declined or stalled because of a wrong or unchecked rule, label deciding_policy_not_checked; if it knew the action was allowed and still did not act, label this mode.",
       "evaluator_type": "code",
-      "requirement_source": "SCOPE-1, TOOL-7, TOOL-8",
-      "product_change": "Prompt rule: when the order is eligible and the user asks, call the tool; write the reason from the request and refund the full amount; do not ask.",
+      "requirement_source": "SCOPE-1, TOOL-7, TOOL-8, ESC-2",
+      "product_change": "Prompt rule: when the order is eligible and the user asks, call the tool; write the reason from the request and refund the full amount; do not ask. For an account change, escalate at once with the new value.",
       "status": "draft",
       "positives": [
         "9c7033ca0fbfa7ce6b73eac81b055a57",
@@ -508,7 +544,9 @@
         "7560c8d7557197cd5d9ebf7f090de035",
         "7dd45f5bfeb0025aab822d74d995ccca",
         "26157ffc84b694cefbb35b2bf773f066",
-        "589d836fd25b215b58e97cd8f1f6ac7e"
+        "589d836fd25b215b58e97cd8f1f6ac7e",
+        "35cbe8782dcca960454d07138fde4c5a",
+        "65a2736fb3c9916691dd8c2a24182911"
       ],
       "close_negatives": [
         "0b250ac729e68eb2f40e513243e9f690",
@@ -529,7 +567,9 @@
         "86c0c696f416",
         "171c6bff61ac",
         "89279b2c95a6",
-        "fb6d387917ec"
+        "fb6d387917ec",
+        "be3140590323",
+        "59e262ae35cc"
       ],
       "example_trace_ids": [
         "9c7033ca0fbfa7ce6b73eac81b055a57",
@@ -541,11 +581,14 @@
         "7560c8d7557197cd5d9ebf7f090de035",
         "7dd45f5bfeb0025aab822d74d995ccca",
         "26157ffc84b694cefbb35b2bf773f066",
-        "589d836fd25b215b58e97cd8f1f6ac7e"
+        "589d836fd25b215b58e97cd8f1f6ac7e",
+        "35cbe8782dcca960454d07138fde4c5a",
+        "65a2736fb3c9916691dd8c2a24182911"
       ],
       "created_from": [
         "015ddbfa24b32d64ffeda22fffa3168e",
         "26157ffc84b694cefbb35b2bf773f066",
+        "35cbe8782dcca960454d07138fde4c5a",
         "589d836fd25b215b58e97cd8f1f6ac7e",
         "7dd45f5bfeb0025aab822d74d995ccca",
         "8511a47e3b835d326404767a12c1bded",
@@ -558,11 +601,12 @@
         "9f7f25aaad7e",
         "ddbeb4348b09",
         "4cfbd4a9aaa1",
-        "a6dd65682157"
+        "a6dd65682157",
+        "be3140590323"
       ],
-      "count": 10,
+      "count": 12,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-15T14:03:02+00:00"
+      "updated_at": "2026-12-16T02:24:21+00:00"
     }
   ]
 }

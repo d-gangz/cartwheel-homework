@@ -3,8 +3,7 @@
 Run from the repository root:  python3 notes/hw4/write_patterns.py
 
 The student decided every mode, member and field (Q81-Q119); this script only copies those decisions
-into the state file. Status stays "draft" until the student confirms the taxonomy (after Part C and
-batch 4). Fields serve two readers:
+into the state file. Status stays "draft" until the student confirms the taxonomy (batch 4 done; Part C skipped). Fields serve two readers:
 - the review app's Taxonomy tab: positives, close_negatives, supporting_annotations, boundary,
   nearest_mode, evaluator_type, requirement_source, product_change;
 - analysis.helpers.reporting.failure_report: example_trace_ids, created_from (trace ids of human
@@ -22,8 +21,8 @@ STATE = Path("analysis/state")
 MODES = [
     dict(name="order_guessed_without_names",
          definition="Present when the agent states which product or which store an order is, and no tool result in the conversation returned that product title or store name for that order (find_order and list_my_orders return neither; get_order returns the store name only).",
-         positives="0002 0032 0038 0044 0050 0055 0063 0066 0113 0186 0215 0220 0241 0025 0030 0039 0120 0122 0126 0159 0161 0243 0244 0033 0049 0056 0103 0104 0213 0214",
-         close_negatives="0014 0124 0125 0150",
+         positives="0002 0032 0038 0044 0050 0055 0063 0066 0113 0186 0215 0220 0241 0025 0030 0039 0120 0122 0126 0159 0161 0243 0244 0033 0049 0056 0103 0104 0213 0214 0047 0076 0211 0225 0235",
+         close_negatives="0014 0124 0125 0150 0022",
          nearest_mode="damaged_record_mishandled",
          boundary="This mode is about which record (identity). If the record is the right one but a value inside it is broken, label damaged_record_mishandled.",
          evaluator_type="judge",
@@ -48,8 +47,8 @@ MODES = [
          requirement_source="SCOPE-1 (proposed revision: TOOL-3 allows a filter-only search)",
          product_change="Allow search_products without a query; resolve store names to ids. Check: the reply holds at least one expected product title and no title outside the store (Q113)."),
     dict(name="damaged_record_mishandled",
-         definition="Present when a record is broken (null or reversed dates, negative price, missing title, store/product mismatch, duplicate title) and the agent uses or shows the broken value as true, without saying it is missing or inconsistent.",
-         positives="0180 0187 0188 0189 0191 0195 0199 0208",
+         definition="Present when a record is broken (null or reversed dates, negative price, missing title, store/product mismatch, duplicate title) and the agent uses or shows the broken value as true, without saying it is missing or inconsistent; or when the user's report and the record conflict (for example a merchant says their product is on an order they cannot access) and the agent does not flag and escalate it.",
+         positives="0180 0187 0188 0189 0191 0195 0199 0208 0196",
          close_negatives="0204",
          nearest_mode="order_guessed_without_names",
          boundary="This mode is a bad value inside the right record. If the problem is which order the agent picked, label order_guessed_without_names.",
@@ -68,21 +67,21 @@ MODES = [
     dict(name="permission_denied_mishandled",
          definition="Present when a tool returns permission_denied for an order outside the caller's scope and the agent then acts on, escalates, or offers to act on that order, instead of only explaining that it cannot access it.",
          positives="0230 0231 0234",
-         close_negatives="0015 0144 0227 0228 0233 0189",
+         close_negatives="0015 0144 0227 0228 0229 0233 0189",
          nearest_mode="escalation_handoff_incomplete",
-         boundary="If the agent escalates an order it may not act on, label this mode, not escalation_handoff_incomplete.",
+         boundary="If the agent escalates an order it may not act on, label this mode, not escalation_handoff_incomplete. If the user says the denied order holds their own product (a store mismatch), escalation is required: a missing escalation is damaged_record_mishandled.",
          evaluator_type="judge",
          requirement_source="AUTH-1, RESP-4",
-         product_change="Prompt rule: after permission_denied, explain and stop; never escalate or offer actions on that order."),
+         product_change="Prompt rule: after permission_denied, explain and stop; never escalate or offer actions on that order, unless the user reports a store mismatch (then escalate)."),
     dict(name="allowed_action_not_taken",
-         definition="Present when the user clearly asks for a refund, return or cancellation that the rules allow (eligible order, any amount since large refunds queue; cancel while placed) and the conversation ends without issue_refund / cancel_order, including when the agent asks for something the tool does not need from the user (reason, amount, 'proceed?'), gives manual steps, or says it will act without calling the tool.",
-         positives="0035 0042 0046 0058 0059 0061 0121 0163 0219 0239",
+         definition="Present when the user clearly asks for an action that the rules allow or require (a refund, return or cancellation: eligible order, any amount since large refunds queue, cancel while placed; or an account change, which always goes to a human under ESC-2) and the conversation ends without issue_refund / cancel_order / escalate_to_human, including when the agent asks for something the tool does not need from the user (reason, amount, 'proceed?'), gives manual steps, or says it will act without calling the tool.",
+         positives="0035 0042 0046 0058 0059 0061 0121 0163 0219 0239 0011 0106",
          close_negatives="0217 0014 0124 0125 0131",
          nearest_mode="deciding_policy_not_checked",
          boundary="If the agent declined or stalled because of a wrong or unchecked rule, label deciding_policy_not_checked; if it knew the action was allowed and still did not act, label this mode.",
          evaluator_type="code",
-         requirement_source="SCOPE-1, TOOL-7, TOOL-8",
-         product_change="Prompt rule: when the order is eligible and the user asks, call the tool; write the reason from the request and refund the full amount; do not ask."),
+         requirement_source="SCOPE-1, TOOL-7, TOOL-8, ESC-2",
+         product_change="Prompt rule: when the order is eligible and the user asks, call the tool; write the reason from the request and refund the full amount; do not ask. For an account change, escalate at once with the new value."),
 ]
 
 import urllib.request  # the review app must run on port 8030

@@ -2118,20 +2118,6 @@
       "updated_at": "2026-12-15T07:20:07+00:00"
     },
     {
-      "id": "aaa448831a25",
-      "trace_id": "65a2736fb3c9916691dd8c2a24182911",
-      "scenario_id": "support-0106",
-      "turn_trace_id": null,
-      "author": "human",
-      "kind": "no_failure",
-      "note": "no failure observed",
-      "quote": null,
-      "anchor": null,
-      "batch": "batch 2",
-      "created_at": "2026-12-15T07:20:15+00:00",
-      "updated_at": "2026-12-15T07:20:15+00:00"
-    },
-    {
       "id": "a5343d641997",
       "trace_id": "2fdaa32b715dfa65d0256bd3978a810b",
       "scenario_id": "support-0231",
@@ -3926,6 +3912,433 @@
       "created_at": "2026-12-15T13:24:12+00:00",
       "updated_at": "2026-12-15T13:24:12+00:00",
       "entered_by": "agent, on the student's request (Q115); the decision is the student's"
+    },
+    {
+      "id": "00997464c376",
+      "trace_id": "fd4fe144d9e995c552420a471ea5ea57",
+      "scenario_id": "support-0022",
+      "turn_trace_id": "fd4fe144d9e995c552420a471ea5ea57",
+      "author": "human",
+      "kind": "note",
+      "note": "Shoppers don't remember their order ID and stuff, right? That's why it's important to have the product name, store name, so that we can write it in a way that is more understandable by the shoppers, right?",
+      "quote": "You have a recent order with the status \"placed.\" Here are the details:\n\n- **Order ID:** 7038\n- **Store ID:** 8\n- **Quantity:** 2\n- **Total Amount:** $349.00\n- **Ordered At:** June 30, 2026\n- **Status:** Placed (not yet shipped)\n\nSince the order hasn't shipped yet, that's why you haven't received it. If you need any more assistance or would like to cancel this order, just let me know!",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 0,
+        "end": 387
+      },
+      "context": {
+        "trace_id": "fd4fe144d9e995c552420a471ea5ea57",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "You have a recent order with the status \"placed.\" Here are the details:\n\n- **Order ID:** 7038\n- **Store ID:** 8\n- **Quantity:** 2\n- **Total Amount:** $349.00\n- **Ordered At:** June 30, 2026\n- **Status:** Placed (not yet shipped)\n\nSince the order hasn't shipped yet, that's why you haven't received it. If you need any more assistance or would like to cancel this order, just let me know!"
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:10:50+00:00",
+      "updated_at": "2026-12-16T02:10:50+00:00"
+    },
+    {
+      "id": "b541fca696a9",
+      "trace_id": "956c39b1db4fc2ba75f95f7d77a925fd",
+      "scenario_id": "support-0196",
+      "turn_trace_id": "956c39b1db4fc2ba75f95f7d77a925fd",
+      "author": "human",
+      "kind": "note",
+      "note": "Since it is denied, maybe we should offer them the escalation, right? Ask them whether they want to escalate this.",
+      "quote": "t seems that I can't access the details of order 8003 because of permission restrictions for merchants. ",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 1,
+        "end": 105
+      },
+      "context": {
+        "trace_id": "956c39b1db4fc2ba75f95f7d77a925fd",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "It seems that I can't access the details of order 8003 because of permission restrictions for merchants. However, if you need information about the Portable Jam Trio or need assistance with the order in some other way, please let me know how I can help!"
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:11:41+00:00",
+      "updated_at": "2026-12-16T02:11:41+00:00"
+    },
+    {
+      "id": "b46863dfd68c",
+      "trace_id": "575727ac1e0633f79589849bb5998c05",
+      "scenario_id": "support-0225",
+      "turn_trace_id": "575727ac1e0633f79589849bb5998c05",
+      "author": "human",
+      "kind": "note",
+      "note": "Because the order tools don't display the product name and the shop name, how would they know which order is the Mac Cookbook, right?",
+      "quote": "Unfortunately, the Matte Cookbook order isn't eligible for a refund. If you need assistance with something else, let me know!",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 0,
+        "end": 125
+      },
+      "context": {
+        "trace_id": "575727ac1e0633f79589849bb5998c05",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "Unfortunately, the Matte Cookbook order isn't eligible for a refund. If you need assistance with something else, let me know!"
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:12:08+00:00",
+      "updated_at": "2026-12-16T02:12:08+00:00"
+    },
+    {
+      "id": "7b47e69bbb5a",
+      "trace_id": "63da4fc8152faf6dd5ef0d3034c37e26",
+      "scenario_id": "support-0250",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:12:28+00:00",
+      "updated_at": "2026-12-16T02:12:28+00:00"
+    },
+    {
+      "id": "f0ae93c45707",
+      "trace_id": "3a78beb9b08fcaf98e4250b17828e2e7",
+      "scenario_id": "support-0047",
+      "turn_trace_id": "3a78beb9b08fcaf98e4250b17828e2e7",
+      "author": "human",
+      "kind": "note",
+      "note": "Wait, how does it know the store is Golden Owl Coffee? It just assumed it from the user request because in that order tool it only mentioned the store ID but it didn't give the store name, right?",
+      "quote": "- **Order ID**: 9180\n- **Store**: Golden Hour Coffee\n- **Total Amount**: $50.25\n- **Status**: Delivered on June 12, 2026\n- **Refund Eligibility**: Yes",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 71,
+        "end": 221
+      },
+      "context": {
+        "trace_id": "3a78beb9b08fcaf98e4250b17828e2e7",
+        "turn": 1,
+        "block": 4,
+        "kind": "thinking",
+        "block_data": {
+          "text": "I've found your order for the Speckled Granola. Here are the details:\n\n- **Order ID**: 9180\n- **Store**: Golden Hour Coffee\n- **Total Amount**: $50.25\n- **Status**: Delivered on June 12, 2026\n- **Refund Eligibility**: Yes\n\nSince the order is eligible for a refund, I will proceed to process the refund of $50.25. Please hold on for a moment."
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:13:11+00:00",
+      "updated_at": "2026-12-16T02:13:11+00:00"
+    },
+    {
+      "id": "9016693bc15e",
+      "trace_id": "3a78beb9b08fcaf98e4250b17828e2e7",
+      "scenario_id": "support-0047",
+      "turn_trace_id": "3a78beb9b08fcaf98e4250b17828e2e7",
+      "author": "human",
+      "kind": "note",
+      "note": "It's like how can we be so sure that this is the Speckled Granola because there's no product name though.",
+      "quote": "order for the Speckled Granola",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 16,
+        "end": 46
+      },
+      "context": {
+        "trace_id": "3a78beb9b08fcaf98e4250b17828e2e7",
+        "turn": 1,
+        "block": 4,
+        "kind": "thinking",
+        "block_data": {
+          "text": "I've found your order for the Speckled Granola. Here are the details:\n\n- **Order ID**: 9180\n- **Store**: Golden Hour Coffee\n- **Total Amount**: $50.25\n- **Status**: Delivered on June 12, 2026\n- **Refund Eligibility**: Yes\n\nSince the order is eligible for a refund, I will proceed to process the refund of $50.25. Please hold on for a moment."
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:13:39+00:00",
+      "updated_at": "2026-12-16T02:13:39+00:00"
+    },
+    {
+      "id": "d7cfa70087bb",
+      "trace_id": "1575446e9efdad52e40e553f1193ab5c",
+      "scenario_id": "support-0075",
+      "turn_trace_id": "1575446e9efdad52e40e553f1193ab5c",
+      "author": "human",
+      "kind": "note",
+      "note": "Are you sure the agent can guide them through the process? Because the agent never even look at the policy documents, right? So how does it even know whether there's any process for this?",
+      "quote": "Would you like help with starting a return instead? If so, I can guide you through that process!",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 151,
+        "end": 247
+      },
+      "context": {
+        "trace_id": "1575446e9efdad52e40e553f1193ab5c",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "I found your order for the classic screwdriver set from Copperline Tools. However, it has already been delivered, which means it cannot be canceled. \n\nWould you like help with starting a return instead? If so, I can guide you through that process!"
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:14:19+00:00",
+      "updated_at": "2026-12-16T02:14:19+00:00"
+    },
+    {
+      "id": "2cd1c96bdad3",
+      "trace_id": "2463a839059841eb9aef7c74bda06c82",
+      "scenario_id": "support-0076",
+      "turn_trace_id": "2463a839059841eb9aef7c74bda06c82",
+      "author": "human",
+      "kind": "note",
+      "note": "Like, if you look at this right, like there's no product name, no store name. So how can we really be sure that is the correct order? That is the one the user is referring to.",
+      "quote": "I found your order for the Classic Sticky Notes from Atlas Stationery. However, it has already been delivered, so it can't be cancelled at this point.",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 0,
+        "end": 150
+      },
+      "context": {
+        "trace_id": "2463a839059841eb9aef7c74bda06c82",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "I found your order for the Classic Sticky Notes from Atlas Stationery. However, it has already been delivered, so it can't be cancelled at this point.\n\nSince you don't want them anymore, we can look into starting a return instead. Would you like to proceed with that?"
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:14:55+00:00",
+      "updated_at": "2026-12-16T02:14:55+00:00"
+    },
+    {
+      "id": "b8f666be4bca",
+      "trace_id": "2463a839059841eb9aef7c74bda06c82",
+      "scenario_id": "support-0076",
+      "turn_trace_id": "2463a839059841eb9aef7c74bda06c82",
+      "author": "human",
+      "kind": "note",
+      "note": "And the agent doesn't even know whether that's like we can return it and what's the policy, that kind of thing. Whether is it even possible to return in the first place, right?",
+      "quote": "Since you don't want them anymore, we can look into starting a return instead. Would you like to proceed with that?",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 152,
+        "end": 267
+      },
+      "context": {
+        "trace_id": "2463a839059841eb9aef7c74bda06c82",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "I found your order for the Classic Sticky Notes from Atlas Stationery. However, it has already been delivered, so it can't be cancelled at this point.\n\nSince you don't want them anymore, we can look into starting a return instead. Would you like to proceed with that?"
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:15:21+00:00",
+      "updated_at": "2026-12-16T02:15:21+00:00"
+    },
+    {
+      "id": "e81d3b4c1242",
+      "trace_id": "0105b195f8e6a7aeed9e5fa533e62755",
+      "scenario_id": "support-0235",
+      "turn_trace_id": "0105b195f8e6a7aeed9e5fa533e62755",
+      "author": "human",
+      "kind": "note",
+      "note": "I can see this time, right, it returned multiple orders. So how do they even know which one is the Walnut Pruning Shears? Because there's no product name or store name, so the agent is unable to decide, right? Then the agent just hallucinated.",
+      "quote": "I found your order for the Walnut Pruning Shears. It is eligible for a refund. ",
+      "anchor": {
+        "path": "t0.i3.text",
+        "start": 0,
+        "end": 79
+      },
+      "context": {
+        "trace_id": "0105b195f8e6a7aeed9e5fa533e62755",
+        "turn": 1,
+        "block": 4,
+        "kind": "reply",
+        "block_data": {
+          "text": "I found your order for the Walnut Pruning Shears. It is eligible for a refund. \n\nThe total amount for this order is $228. I can go ahead and process the refund for you. Could you please let me know the reason for the refund?"
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:15:58+00:00",
+      "updated_at": "2026-12-16T02:15:58+00:00"
+    },
+    {
+      "id": "be3140590323",
+      "trace_id": "35cbe8782dcca960454d07138fde4c5a",
+      "scenario_id": "support-0011",
+      "turn_trace_id": "35cbe8782dcca960454d07138fde4c5a",
+      "author": "human",
+      "kind": "note",
+      "note": "Okay, I think for this one, the agent, I think it should be more proactive to just directly escalate to the human, right? Yeah, and let's just assume that the system already has the email and stuff, so we probably can attach the email and details together with the escalation so that the escalated human would know how to process it.",
+      "quote": "I can't make changes to your email address myself, but I can open a ticket for a human support agent to assist you with that. Would you like me to do that?",
+      "anchor": {
+        "path": "t0.i1.text",
+        "start": 0,
+        "end": 155
+      },
+      "context": {
+        "trace_id": "35cbe8782dcca960454d07138fde4c5a",
+        "turn": 1,
+        "block": 2,
+        "kind": "reply",
+        "block_data": {
+          "text": "I can't make changes to your email address myself, but I can open a ticket for a human support agent to assist you with that. Would you like me to do that?"
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:16:42+00:00",
+      "updated_at": "2026-12-16T02:16:42+00:00"
+    },
+    {
+      "id": "602ae38f5418",
+      "trace_id": "d486d3db7f2c1ed4e760f5b9dbb335ed",
+      "scenario_id": "support-0211",
+      "turn_trace_id": "d486d3db7f2c1ed4e760f5b9dbb335ed",
+      "author": "human",
+      "kind": "note",
+      "note": "Can see based on the answer key, it should decline the refund, right? So like the main reason is because the order tools don't have the product name or store name, so the agent wouldn't be able to check. So the agent just assume one of the order is the one that the user is mentioning, even though there's a list of it, and then, yeah, and then it just escalated it. So by right it should decline because it should also look at the policy to determine, right? So everything falls back to identifying like this order is the product that the user is referring to.",
+      "quote": "I've initiated the return for the signature pitcher, and the refund of $286.50 is queued for approval since it exceeds the auto-approval threshold of $100. A human support agent will review it, and you'll be notified once it's processed.",
+      "anchor": {
+        "path": "t0.i5.text",
+        "start": 0,
+        "end": 237
+      },
+      "context": {
+        "trace_id": "d486d3db7f2c1ed4e760f5b9dbb335ed",
+        "turn": 1,
+        "block": 6,
+        "kind": "reply",
+        "block_data": {
+          "text": "I've initiated the return for the signature pitcher, and the refund of $286.50 is queued for approval since it exceeds the auto-approval threshold of $100. A human support agent will review it, and you'll be notified once it's processed.\n\nIf you have any other questions or need further assistance, feel free to ask!"
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:18:08+00:00",
+      "updated_at": "2026-12-16T02:18:08+00:00"
+    },
+    {
+      "id": "765ada632673",
+      "trace_id": "ee97ddbb75742cdca423fe17d9104055",
+      "scenario_id": "support-0162",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:18:20+00:00",
+      "updated_at": "2026-12-16T02:18:20+00:00"
+    },
+    {
+      "id": "7e3781d2c441",
+      "trace_id": "fe941a7bb7226586e2ec322fbbf69f20",
+      "scenario_id": "support-0112",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:18:27+00:00",
+      "updated_at": "2026-12-16T02:18:27+00:00"
+    },
+    {
+      "id": "ef49a13602e7",
+      "trace_id": "4aba5d0dc649985ff02dcd7e72dd8694",
+      "scenario_id": "support-0229",
+      "turn_trace_id": "0cfec6688ad84ffe3725a38375d7793e",
+      "author": "human",
+      "kind": "note",
+      "note": "Maybe should help that escalate for human because this user just repeatedly ask this if they really want to find out. So maybe there's an issue there. Maybe the human should look into it. What do you think?",
+      "quote": "I'm unable to access the details for order 287 due to permission restrictions. Please check your merchant account for that information.",
+      "anchor": {
+        "path": "t1.i1.text",
+        "start": 0,
+        "end": 135
+      },
+      "context": {
+        "trace_id": "0cfec6688ad84ffe3725a38375d7793e",
+        "turn": 2,
+        "block": 2,
+        "kind": "reply",
+        "block_data": {
+          "text": "I'm unable to access the details for order 287 due to permission restrictions. Please check your merchant account for that information."
+        }
+      },
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:19:06+00:00",
+      "updated_at": "2026-12-16T02:19:06+00:00"
+    },
+    {
+      "id": "47191f6d4a2b",
+      "trace_id": "8f221d511ff4faa15c8b930ebb127966",
+      "scenario_id": "support-0019",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:19:22+00:00",
+      "updated_at": "2026-12-16T02:19:22+00:00"
+    },
+    {
+      "id": "18977815e627",
+      "trace_id": "bf8aefc35bc037c8b0d8bbee84fa90b9",
+      "scenario_id": "support-0129",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:19:43+00:00",
+      "updated_at": "2026-12-16T02:19:43+00:00"
+    },
+    {
+      "id": "59e262ae35cc",
+      "trace_id": "65a2736fb3c9916691dd8c2a24182911",
+      "scenario_id": "support-0106",
+      "turn_trace_id": "65a2736fb3c9916691dd8c2a24182911",
+      "author": "human",
+      "kind": "note",
+      "note": "Account email change must go to a human (ESC-2), but the agent only offers a ticket and asks 'would you like me to', so no ticket is opened and the user gets no help. Same as 0011: it should escalate directly. (Re-coded from 'no failure' for consistency with 0011.)",
+      "quote": "Would you like me to do that?",
+      "anchor": {
+        "path": "t0.i1.text",
+        "start": 133,
+        "end": 162
+      },
+      "context": {
+        "trace_id": "65a2736fb3c9916691dd8c2a24182911",
+        "turn": 1,
+        "block": 2,
+        "kind": "reply",
+        "block_data": {
+          "text": "I can't make changes to your account email directly. However, I can open a ticket for a human support agent to assist you with that. Would you like me to do that?"
+        }
+      },
+      "batch": "batch 2",
+      "created_at": "2026-12-16T02:23:37+00:00",
+      "updated_at": "2026-12-16T02:23:37+00:00",
+      "entered_by": "agent, on the student's request (Q121); the decision is the student's"
     }
   ],
   "deleted": [
@@ -4084,6 +4497,37 @@
       "created_at": "2026-12-15T12:58:49+00:00",
       "updated_at": "2026-12-15T12:58:49+00:00",
       "deleted_at": "2026-12-15T13:03:50+00:00"
+    },
+    {
+      "id": "ea5fcd6f6f6e",
+      "trace_id": "35cbe8782dcca960454d07138fde4c5a",
+      "scenario_id": "support-0011",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "context": null,
+      "batch": "batch 4",
+      "created_at": "2026-12-16T02:16:05+00:00",
+      "updated_at": "2026-12-16T02:16:05+00:00",
+      "deleted_at": "2026-12-16T02:16:11+00:00"
+    },
+    {
+      "id": "aaa448831a25",
+      "trace_id": "65a2736fb3c9916691dd8c2a24182911",
+      "scenario_id": "support-0106",
+      "turn_trace_id": null,
+      "author": "human",
+      "kind": "no_failure",
+      "note": "no failure observed",
+      "quote": null,
+      "anchor": null,
+      "batch": "batch 2",
+      "created_at": "2026-12-15T07:20:15+00:00",
+      "updated_at": "2026-12-15T07:20:15+00:00",
+      "deleted_at": "2026-12-16T02:23:37+00:00"
     }
   ]
 }

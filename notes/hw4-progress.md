@@ -253,6 +253,18 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
   previously unseen consequential mode (review summary). Several new modes -> review another batch.
 - Reviewed after batch 4: 108 of 250.
 
+## Batch 4 open coded and decided; taxonomy stable (2026-12-16) -- confirm modes, then Part E
+- Student open coded the 15 (10 notes, 5 no failure). Agent mapping + Q120-Q125 decisions in
+  notes/hw4/batch4-review.md.
+- Result: 1 of 15 previously unseen consequential failure (0196), absorbed into
+  damaged_record_mishandled (definition broadened); mode 6 boundary updated. 0011 broadened
+  allowed_action_not_taken to required actions (ESC-2); 0106 re-coded (agent-entered note
+  59e262ae35cc on the student's request; the old no_failure is in the `deleted` log).
+- Taxonomy draft 4 + patterns.json regenerated: mode 1 35 pos, mode 4 9, mode 6 3 (7 close neg),
+  mode 7 12. Backup: /tmp/hw4_backup/annotations.before-q121.json.
+- Checks (offline): HW4 tests 18 passed, 3 skipped.
+- Reviewed in total: 108 of 250. Next: the student confirms the 7 modes -> status "confirmed" -> Part E.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -525,6 +537,13 @@ several new modes appear in batch 4 do you review another batch.
 - Web check (vendor pages, launch news; no independent tests): the main feature is the
   "self-healing eval loop" (trace -> eval -> fix -> re-run). That is HW5/HW8 work, not HW4 discovery.
 - Student decision: skip Part C for HW4; keep Workshop in mind for HW8.
+
+### Q: Why do batch 4 again? Is it still open coding? (2026-12-16)
+- Yes, open coding on 15 new random conversations. Batch 3 and search J were picked with filters for
+  known modes, so the sample leaned toward known failures. A random batch tests whether new kinds of
+  failure still appear (a "test set" for the taxonomy). Open coding first, so a new failure can show;
+  labeling with the 7 modes would only find known ones. The report states "N of the final 15 showed a
+  previously unseen consequential mode"; several -> review another batch.
 
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
