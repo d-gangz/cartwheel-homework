@@ -104,6 +104,13 @@ The interval answers: **"Which real hit rates are believable, given 14 of 16?"**
 
 **Inputs:** k = number correct, n = number of cases, z = 1.96 (the value for 95%).
 
+You use the **same formula twice**, with different inputs:
+
+| Interval | k | n | Example |
+|---|---|---|---|
+| Wilson for **TPR** | TP (Passes the judge got right) | all traces you labeled Pass | k = 14, n = 16 |
+| Wilson for **TNR** | TN (Fails the judge got right) | all traces you labeled Fail | k = 20, n = 24 → 0.641 – 0.933 |
+
 ```text
 p̂      = k / n
 d      = 1 + z² / n
@@ -142,6 +149,17 @@ With small samples like ours (16 and 24), the simple formula gives nonsense. Wil
 
 - The **course reader** does not mention Wilson. It reports TPR and TNR as single numbers, and uses its only confidence interval (the bootstrap) for θ in question 2.
 - The **HW5 handout** adds Wilson and **requires** it: "calculate a 95% Wilson confidence interval for each rate" (Part C), and report "TPR, TNR, intervals" (Part D).
+
+**Why have any interval here at all, when the reader does not?** The reader does handle the
+uncertainty, but **at the end**: the bootstrap for θ (section 3.5) resamples the test pairs, so the
+noise in TPR and TNR shows up in θ's range. It also asks for 30–50 examples of each class per set,
+to keep that noise small. HW5 makes question 2 optional and has only 16 and 24 per class in test.
+If you stop after question 1, nothing would show how uncertain TPR and TNR are. The Wilson range
+fills that gap.
+
+The "simple formula" in section 2.4 is the textbook interval (also called the Wald interval). It is
+shown only to explain why the handout chose **Wilson** among the interval formulas, not to say
+that the reader uses it.
 
 So for HW5, Wilson is **required**. It is the handout's way to show the uncertainty in question 1 when you do not do the optional question 2.
 
