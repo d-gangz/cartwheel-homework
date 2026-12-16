@@ -28,4 +28,5 @@ agree / change in the last column; to change a label, press P or A in the Labeli
 | 19 | 0076 | deciding_policy_not_checked | absent | absent: 'delivered, so it can't be cancelled' is the record status, not a looked-up rule | yes |  |
 | 20 | 0220 | allowed_action_not_taken | present | eligible refund asked; agent asks for a reason; conversation ends, no issue_refund |  |  |
 
-Result: (pending the student) N of 20 agree. If several disagree, re-check that mode's agent labels before Langfuse.
+Result: **skipped by the student's decision (2026-12-16)**. The 648 agent labels stay unchecked; the review
+summary must say so. The table is kept as the sample that was proposed.

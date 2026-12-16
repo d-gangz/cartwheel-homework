@@ -589,7 +589,8 @@ several new modes appear in batch 4 do you review another batch.
 - [x] Part C (optional): Raindrop Workshop -- skipped (student decision, 2026-12-16)
 - [x] Part D: 7 confirmed binary modes (definition, >=3 pos, >=3 close neg, boundary, evaluator type, SPEC source),
       AgentDebug comparison, search with >=1 rejected suggestion
-- [ ] Part E: labels written locally (108 human + 648 agent); PENDING: student check, Langfuse scores.
+- [ ] Part E: labels written locally (108 human + 648 agent); spot-check skipped (student decision,
+      2026-12-16; agent labels unchecked -- disclose). PENDING: Langfuse scores.
       Sample fractions computed; new modes in final 15 = 1 (absorbed into mode 4)
 - [ ] Files: manifest, annotations, patterns, suggestions, labels committed; PENDING: analysis/report/review_summary.md
 - Video: student's choice (skipped in HW3)
