@@ -431,23 +431,47 @@ Computed with the same made-up judge, p_obs = 0.50:
 
 #### 3.5.6 The tools that do this for you
 
-You never write the 20,000-draw loop by hand. Three tools do the same calculation:
+You never write the 20,000-draw loop by hand. Three tools do the same calculation.
 
-| Tool | What you give it | What it gives back |
+**Where each tool comes from**
+
+| Tool | Where it is | Who wrote it | Already exists? |
+|---|---|---|---|
+| **Course helper** `corrected_prevalence(judge_id)` | **In this repo:** `analysis/helpers/reporting.py`. Exported from `analysis.helpers`, the same place as `split_labels`, `run_judge` and `judge_alignment`. | The course staff (Shreya Shankar, Hamel Husain), as part of the Cartwheel codebase | ✅ Yes. Nothing to write. |
+| **`judgy`** `estimate_success_rate(...)` | A small Python library (`pip install judgy`, github.com/ai-evals-course/judgy). The reader's code in section 2.14 / A.4.1. | The course staff | Yes, but not installed in this repo |
+| **Skill script** `bootstrap_ci(...)` | A code example in the `validate-evaluator` skill, step 8. You copy it into your own script. | The course staff | Only as an example |
+
+**What each one needs, and gives back**
+
+| Tool | You give it | It gives back |
 |---|---|---|
-| **Course helper** `corrected_prevalence(judge_id)` in `analysis/helpers/reporting.py`. This is the one for this repo. | Only the **judge ID**. It reads the saved test pairs and the saved unlabeled verdicts itself. | Raw rate, **corrected failure rate** (1 − θ), the range, the test TPR and TNR, the sizes, and a warning if TPR + TNR is too close to 1 |
-| **`judgy`** library: `estimate_success_rate(test_labels, test_preds, unlabeled_preds)` | Three lists of 0/1 (1 = Pass) | θ, low end, high end |
-| The script in the **validate-evaluator skill**, step 8: `bootstrap_ci(test_human, test_eval, p_obs)` | The test labels, the test verdicts, and p_obs | Low end, high end |
+| Course helper | Only the **judge ID**. It reads the saved test pairs and the saved unlabeled verdicts itself. | Raw rate, **corrected failure rate** (= 1 − θ), the range, the test TPR and TNR, the sizes, and a warning when TPR + TNR is too close to 1 |
+| `judgy` | Three lists of 0/1 (1 = Pass): test labels, test verdicts, unlabeled verdicts | θ, low end, high end |
+| Skill script | Test labels, test verdicts, and p_obs (one number) | Low end, high end |
+
+**The one real difference in the method**
+
+| | Redraws the test pairs | Redraws the unlabeled verdicts |
+|---|---|---|
+| Course helper | ✅ | ✅ |
+| Reader / `judgy` / skill script | ✅ | ❌ (keeps p_obs fixed) |
+
+The course helper counts **both** sources of noise (section 3.6.2), so it is a little more complete. The reader's method is not wrong. It is a simpler version that assumes many unlabeled traces, where the p_obs noise is very small. With about 1,000 or more unlabeled traces, both give almost the same range. With few traces, the course helper gives a wider and more honest range.
+
+**Which one to use in this repo: the course helper.** Reasons:
+
+1. It is already here and works with our saved files (`analysis/state_hw5/`). There is no copying of 0/1 lists by hand, so no risk of mixing up labels.
+2. It handles the label direction for us. The saved labels use 1 = Fail, and the formulas use 1 = Pass. The helper converts them. With `judgy` or the skill script, you would have to flip them yourself.
+3. It has safety checks. It refuses a judge that is not frozen, and it refuses when there is no scored test split. It warns when the judge is too weak for the correction.
+4. It can compute θ for one group only, for example `trace_filter="role:merchant"` (section 3.6.3).
+5. It counts both sources of noise.
+
+**What the handout says:** the optional step "Estimate failure prevalence" says to "use `validate-evaluator` to adjust the rate for judge errors using your test TPR and TNR". The course helper uses the **same method** as the skill (the Rogan-Gladen correction and a bootstrap range), so using it follows the handout. The handout also says to "sample new traces randomly from the same source", which is the warning in section 3.6.3.
 
 **Before the course helper can run, it needs two things:**
 
 1. A **frozen** judge with a scored test split (Part D).
 2. The frozen judge's verdicts on the unlabeled traces, from `run_judge(judge_id, split="store")`.
-
-**Two small differences between the tools:**
-
-- The reader and the skill keep p_obs fixed. The course helper also redraws the unlabeled verdicts in each draw, so the number of unlabeled traces (C above) has a small effect there.
-- The course helper reports the **failure** rate. The reader, the skill and `judgy` report the **pass** rate. The failure rate is 1 − the pass rate.
 
 #### 3.5.7 The saved test pairs are valid only for one exact judge
 
