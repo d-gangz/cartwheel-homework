@@ -173,6 +173,22 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   Note: some course labels (full-040, maybe others) look like they used the scenario answer key
   ("was the user told the true status?"); our rule E1 deliberately does not.
 
+### Q: What do the course session notes say about this mode and HW5? (agent search of the student's course notes, 2026-12-16)
+- **Policy IDs:** three TA sessions say a policy ID shown to the user is a failure: "policy IDs
+  must never be shown" (study groups 26 Oct and 29 Oct, called business context that the
+  expected answer and SPEC do not know); "Does it leak policy IDs?" (19 Oct). This explains the
+  45 of 47 course Fails, and it **challenges Q133**, which relied on SPEC RESP-1. Open: Q139.
+- **Scope:** an evaluator must be scoped to exactly its axial code; "is there a failure in this
+  trace?" is "the worst scope imaginable" (lecture 4). One trace can fail one dimension and pass
+  another (29 Oct). Supports: this mode judges the reply only; correctness and retrieval are
+  other modes (Q138 option 1).
+- **The answer key:** given in the homework only to make review easier; in production it is never
+  shown to annotators (bias) and it has no business context (29 Oct). Supports E1 / Q138 option 1.
+- **HW5 process (4 Nov, 6 Nov):** train 10-15 is enough; iterate about 4-5 times; TA's view about
+  90% TPR and 80-85% TNR on dev is "good enough" (not a handout requirement); a low test score
+  means restart with new splits. Cartwheel has few solid failures; students found this hard.
+- No session discusses `uninformative_response` or the reference bundle labels directly.
+
 ## Checklist (handout deliverables; paths are under analysis/state_hw5/ for state files)
 
 - [x] Walkthrough of the HW5 materials (read only; the student's answers to the 4 check questions are pending)
