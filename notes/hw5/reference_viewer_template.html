@@ -30,6 +30,7 @@
   .user { background: #ddf4ff; border-left: 3px solid #0969da; }
   .thinking { background: #fff; color: #57606a; font-style: italic; border-left: 3px solid #d0d7de; font-size: 13px; }
   .reply { background: #fff; border: 1px solid #d0d7de; border-left: 3px solid #1f2328; }
+  .stopped { background: #ffebe9; border-left: 3px solid #cf222e; color: #82071e; }
   .reply.final { box-shadow: 0 0 0 2px #fff8c5; }
   .lbl { font-size: 11px; font-weight: 600; color: #57606a; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; font-style: normal; }
   details.tool { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; margin: 8px 0; padding: 6px 12px; font-size: 13px; }
@@ -115,7 +116,7 @@ function renderConv() {
         if (it.kind === "tool") return `<details class="tool" open><summary><b>${esc(it.name)}</b> <span class="${it.ok === false ? "err" : "ok"}">${it.ok === false ? "error" : it.ok ? "ok" : ""}</span> <span class="meta">input ${esc(JSON.stringify(it.input)).slice(0, 90)}</span></summary><div class="lbl">Input</div><pre>${json(it.input)}</pre><div class="lbl">Result</div><pre>${json(it.output)}</pre></details>`;
         const final = it.kind === "reply" && ti === lastTurn;
         return `<div class="item ${it.kind}${final ? " final" : ""}"><div class="lbl">${it.kind === "user" ? "User" : it.kind === "thinking" ? "Model text between tool calls" : final ? "Final reply (this is what the mode judges)" : "Reply"}</div>${esc(it.text)}</div>`;
-      }).join("")}</div>`).join("")}
+      }).join("")}${t.stopped ? `<div class="item stopped"><div class="lbl">Agent stopped: no reply to the user</div>${esc(t.stopped)}</div>` : ""}</div>`).join("")}
     <details class="box"${showLabel(c) ? " open" : ""}><summary><b>Scenario answer key</b> (what the scenario expected)</summary><pre>${json(c.expected)}</pre></details>
     <details class="box"><summary><b>System prompt</b></summary><pre style="white-space:pre-wrap">${esc(c.system_prompt)}</pre></details>`;
   el.scrollTop = 0;

@@ -28,6 +28,21 @@ OUT = Path(__file__).with_name("reference_viewer.html")
 TEMPLATE = Path(__file__).with_name("reference_viewer_template.html")
 
 
+def _mark_stopped(trace: dict, turn: dict, errors: dict[str, str]) -> dict:
+    """If the user got no reply (empty trace output), say so and show the error.
+
+    `_turn` treats the last model text as the reply; with no trace output
+    that text was only a plan, so relabel it as model text. The course
+    normalizer drops error fields, so `errors` comes from the raw export.
+    """
+    if not trace.get("output"):
+        for item in turn["items"]:
+            if item["kind"] == "reply":
+                item["kind"] = "thinking"
+        turn["stopped"] = errors.get(trace["trace_id"], "no output")
+    return turn
+
+
 def build() -> dict:
     mode = json.loads(PATTERNS.read_text())["modes"][0]
     labels: dict[str, int] = {}
@@ -36,7 +51,14 @@ def build() -> dict:
         if not row.get("superseded_by"):
             labels[row["trace_id"]] = int(row["label"])  # HW4 convention: 1 = failure present
     scenarios = {s["id"]: s for s in map(json.loads, SCENARIOS.read_text().splitlines())}
-    traces = [normalize_trace(t) for t in json.loads(TRACES.read_text())["traces"]]
+    raw_traces = json.loads(TRACES.read_text())["traces"]
+    errors = {}
+    for t in raw_traces:
+        msgs = [o.get("statusMessage") for o in t.get("observations", [])
+                if o.get("level") == "ERROR" and o.get("statusMessage")]
+        if msgs:
+            errors[t["id"]] = msgs[-1]
+    traces = [normalize_trace(t) for t in raw_traces]
 
     groups: dict[str, list[dict]] = defaultdict(list)
     for t in traces:
@@ -62,7 +84,7 @@ def build() -> dict:
                 "group": sc.get("scenario_group"),
                 "expected": sc.get("expected"),
                 "system_prompt": _system_prompt(first["observations"]),
-                "turns": [_turn(t) for t in group],
+                "turns": [_mark_stopped(t, _turn(t), errors) for t in group],
                 # HW5 convention: Pass = failure absent (raw 0), Fail = failure present (raw 1).
                 "verdict": None if raw is None else ("Fail" if raw == 1 else "Pass"),
                 "example": "positive" if first["trace_id"] in positives

@@ -66,6 +66,10 @@ Helper note: when `hw5_labels/<mode>.jsonl` exists, the helpers read it and flip
 - Change (student request): tool calls (input + result) and the scenario answer key are open by
   default; only the system prompt is folded. In "Guess first" mode the answer key stays folded
   until the label is revealed, so it does not give the answer away.
+- Fix (2026-12-16, found by the student on full-028): the viewer took the agent's last planning
+  text as the "final reply" when the agent stopped with an error. Now an empty trace output shows
+  a red "Agent stopped: no reply to the user" box with the error (read from the raw export,
+  because the course normalizer drops error fields), and no text is marked as the reply.
 - Suggested use (student): read 8-10 conversations in guess mode before Part A, and note where
   you disagree with the course; those cases show where the definition is unclear.
 
@@ -91,6 +95,12 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   check). Without such IDs: 50 Fail, 22 Pass, so this rule explains only a small part of the
   69 Fails. Order IDs are not counted (a shopper can use them). Candidate Part A rule: "for a
   shopper, internal product/store IDs are clutter".
+- **full-028** (merchant, "what's our store's return window?", course: Fail). The agent used all
+  12 model calls trying to work out which store "store ID 2" is (wrong policy pages, product
+  searches) and stopped with `MaxTurnsExceeded`; **the user got no reply** (trace output empty).
+  The scenario expected the Juniper Home Goods 14-day override. Fail is clear: nothing reached the
+  user. Only conversation of the 100 that stopped this way. Part A question: does "no reply at
+  all" belong to this mode, or is it a different failure (the judge sees an empty reply)?
 
 ## Learning Q&A
 
