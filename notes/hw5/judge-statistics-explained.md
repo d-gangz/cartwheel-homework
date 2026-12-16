@@ -1,0 +1,266 @@
+# How an LLM judge gives you a number you can trust
+
+A study note for HW5. Written by the agent, 2026-12-16, for the student.
+
+Sources:
+- Course reader `eval-read.pdf`: section 2.11 (splits), 2.12 (TPR/TNR), 2.13 (true success rate), and Appendix A.2–A.4.
+- HW5 handout `homework/module-2/hw5.md`, Parts C and D (Wilson intervals).
+- Course code `analysis/helpers/reporting.py` (`corrected_prevalence`).
+
+All numbers in the examples were computed with code. The judge results in the examples are **made up**, to show the method. Our real judge has not run yet.
+
+---
+
+## 0. The goal, in one sentence
+
+> **Estimate the agent's true pass rate on traces that nobody labeled, with an honest range.**
+
+You are right that this is the end output. But you cannot get it directly. The judge makes errors, so you must first measure the judge. That gives two questions, in this order:
+
+| # | Question | Number | Its range | Inputs |
+|---|---|---|---|---|
+| **1** | How good is the **judge**? | TPR, TNR | **Wilson** interval | Your labels + the judge's verdicts on the **same** traces (dev, then test) |
+| **2** | How good is the **agent**? | **θ** (theta), the corrected true pass rate | **Bootstrap** interval | The judge's verdicts on **unlabeled** traces + the 40 test pairs from question 1 |
+
+In HW5, question 1 is **required** (Parts C and D). Question 2 is **optional** (prevalence estimation).
+
+---
+
+## 1. The words
+
+| Word | Meaning | Example |
+|---|---|---|
+| **Label** (y) | **Your** verdict on one trace. The truth for our purposes. | full-022: Pass |
+| **Prediction** (ŷ) | **The judge's** verdict on the same trace | Judge says: Pass |
+| **Pair** | (label, prediction) for one trace | (Pass, Pass) |
+| **Positive** | Pass (in this course) | |
+| **Negative** | Fail | |
+
+**The four results of one pair**
+
+| | You said **Pass** | You said **Fail** |
+|---|---|---|
+| Judge says **Pass** | ✅ TP: agree | ❌ FP: the judge **missed a failure** |
+| Judge says **Fail** | ❌ FN: a **false alarm** | ✅ TN: agree |
+
+---
+
+## 2. Question 1: how good is the judge?
+
+### 2.1 TPR and TNR
+
+$$\text{TPR} = \frac{\text{TP}}{\text{TP} + \text{FN}} = \frac{\text{Passes the judge also called Pass}}{\text{all traces you called Pass}}$$
+
+$$\text{TNR} = \frac{\text{TN}}{\text{TN} + \text{FP}} = \frac{\text{Fails the judge also called Fail}}{\text{all traces you called Fail}}$$
+
+**A common error:** TPR is **not** "true pass rate". It is the judge's **hit rate on your Passes**. It describes the judge, not the agent.
+
+**Example (made up), on our test set of 16 Pass and 24 Fail:**
+
+| | You: Pass (16) | You: Fail (24) |
+|---|---|---|
+| Judge: Pass | **14** (TP) | 4 (FP) |
+| Judge: Fail | 2 (FN) | **20** (TN) |
+
+- TPR = 14 / 16 = **0.875**: the judge recognizes 87.5% of good replies.
+- TNR = 20 / 24 = **0.833**: the judge catches 83.3% of bad replies.
+
+**Why two numbers, not one "accuracy":** accuracy here = (14 + 20) / 40 = 85%. But a judge that **always** says Fail gets 24 / 40 = 60% with TNR = 1.0 and TPR = 0. One number hides which kind of error the judge makes. Section 3 shows that the two kinds of error push the agent's pass rate in **opposite** directions, so we need both.
+
+### 2.2 Why dev and test both give TPR and TNR
+
+| Set | Size | What you do | Why |
+|---|---|---|---|
+| Train | 20 | Take prompt examples from it | The judge may "see" these, so they cannot measure it |
+| Dev | 40 | Run each prompt version; read each disagreement; revise | Compare versions. But you **tuned** the prompt to these 40, so the dev score is a little too good |
+| Test | 40 | Run the **frozen** judge **once** | The judge never "trained" on these. This is the **honest** TPR and TNR |
+
+The test TPR and TNR are the ones you report, and the ones question 2 uses.
+
+### 2.3 Why a range (Wilson) and not only TPR
+
+**The problem:** 0.875 came from only 16 cases. Imagine that you label another 16 Pass replies. By chance, the judge may get 13 right (0.81) or 16 right (1.0). So 0.875 is **one noisy estimate** of the judge's real hit rate.
+
+The interval answers: **"Which real hit rates are believable, given 14 of 16?"**
+
+- If the range is **0.64 to 0.97**, the judge could really be weak (64%) or excellent (97%). You do not know yet.
+- With the same 87.5% from more cases, the range becomes narrow:
+
+| Result | TPR | 95% Wilson range | Width |
+|---|---|---|---|
+| 14 of 16 | 0.875 | 0.640 – 0.965 | 0.33 |
+| 70 of 80 | 0.875 | 0.785 – 0.931 | 0.15 |
+| 350 of 400 | 0.875 | 0.839 – 0.904 | 0.07 |
+
+**This is why the handout asks for it:** TPR alone says "87.5%". TPR + Wilson says "probably between 64% and 97%, because we checked only 16". Then the decision "can I trust this judge?" is honest. The handout's own example is TNR 16 / 20 = 0.80, with a range of about 0.58 to 0.92.
+
+### 2.4 The Wilson formula, step by step
+
+**Inputs:** k = number correct, n = number of cases, z = 1.96 (the value for 95%).
+
+$$\hat p = \frac{k}{n} \qquad
+d = 1 + \frac{z^2}{n} \qquad
+\text{center} = \frac{\hat p + \frac{z^2}{2n}}{d} \qquad
+\text{half} = \frac{z}{d}\sqrt{\frac{\hat p(1-\hat p)}{n} + \frac{z^2}{4n^2}}$$
+
+$$\text{range} = \text{center} \pm \text{half}$$
+
+**Worked by hand for 14 of 16:**
+
+| Step | Calculation | Value |
+|---|---|---|
+| p̂ | 14 / 16 | 0.875 |
+| z² | 1.96² | 3.8416 |
+| d | 1 + 3.8416 / 16 | 1.2401 |
+| center | (0.875 + 3.8416 / 32) / 1.2401 = (0.875 + 0.1200) / 1.2401 | **0.802** |
+| inside the root | 0.875 × 0.125 / 16 + 3.8416 / (4 × 256) = 0.00684 + 0.00375 | 0.01059 |
+| half | 1.96 / 1.2401 × √0.01059 = 1.5805 × 0.1029 | **0.163** |
+| range | 0.802 ± 0.163 | **0.640 – 0.965** |
+
+**What the formula does, in words:**
+- The `p̂(1−p̂)/n` part is the normal "noise" of a rate from n cases. A bigger n gives less noise.
+- The `z²/2n` and `z²/4n²` parts pull the center a little toward 0.5. They make the range sensible when n is small or the rate is near 0 or 1.
+
+**Why Wilson and not the simple formula** (p̂ ± 1.96 × √(p̂(1−p̂)/n)):
+
+| Result | Simple formula | Wilson |
+|---|---|---|
+| 14 of 16 | 0.713 – **1.037** (above 100%: impossible) | 0.640 – 0.965 |
+| 16 of 16 | **1.000 – 1.000** (says "certainly perfect" from 16 cases) | 0.806 – 1.000 |
+
+With small samples like ours (16 and 24), the simple formula gives nonsense. Wilson does not.
+
+### 2.5 Is Wilson optional? (the reader vs. the handout)
+
+- The **course reader** does not mention Wilson. It reports TPR and TNR as single numbers, and uses its only confidence interval (the bootstrap) for θ in question 2.
+- The **HW5 handout** adds Wilson and **requires** it: "calculate a 95% Wilson confidence interval for each rate" (Part C), and report "TPR, TNR, intervals" (Part D).
+
+So for HW5, Wilson is **required**. It is the handout's way to show the uncertainty in question 1 when you do not do the optional question 2.
+
+---
+
+## 3. Question 2: how good is the agent? (optional in HW5)
+
+### 3.1 θ (theta): what it is
+
+**θ = the share of the agent's replies that a human (you) would label Pass.** It is the agent's **true pass rate**. You cannot measure it directly unless you label every trace yourself.
+
+### 3.2 Step A: the raw rate
+
+**Inputs:** the frozen judge's verdicts on m new, **unlabeled** traces.
+
+$$p_{\text{obs}} = \frac{k}{m} = \frac{\text{traces the judge called Pass}}{\text{all new traces}}$$
+
+Example: m = 1,000 new traces; the judge calls k = 500 Pass, so p_obs = **0.50**.
+
+The cost: one judge call per new trace (1,000 calls). This is the only step that calls the model.
+
+### 3.3 Step B: why 50% is wrong
+
+The judge makes two kinds of error, and they push in **opposite** directions:
+
+- It calls some **real Passes** "Fail" (it misses 1 − TPR of them). This pushes p_obs **down**.
+- It calls some **real Fails** "Pass" (it lets through 1 − TNR of them). This pushes p_obs **up**.
+
+So the judge's 50% is a **mix** of real Passes it caught and real Fails it missed.
+
+### 3.4 Step C: the correction formula, and where it comes from
+
+**Write down what the judge does** if the true rate is θ:
+
+$$p_{\text{obs}} = \underbrace{\text{TPR}\cdot\theta}_{\text{real Passes it calls Pass}} + \underbrace{(1-\text{TNR})\cdot(1-\theta)}_{\text{real Fails it wrongly calls Pass}}$$
+
+**Solve for θ** (simple algebra):
+
+$$\theta = \frac{p_{\text{obs}} + \text{TNR} - 1}{\text{TPR} + \text{TNR} - 1}$$
+
+This is the **Rogan-Gladen correction** (reader equation 2.2). It runs the judge's error **backwards**: "which true rate would make this judge show 50%?"
+
+**Inputs:** p_obs (step A), TPR and TNR (**from test**, question 1).
+
+**Example:** p_obs = 0.50, TPR = 0.875, TNR = 0.833:
+
+$$\theta = \frac{0.50 + 0.833 - 1}{0.875 + 0.833 - 1} = \frac{0.333}{0.708} = \mathbf{0.471}$$
+
+**Check that it makes sense,** with 1,000 traces and θ = 47.1%:
+
+| | Real Pass: 471 | Real Fail: 529 | Total |
+|---|---|---|---|
+| Judge calls Pass | 471 × 0.875 = **412** | 529 × (1 − 0.833) = **88** | **500** (= 50%) ✅ |
+
+So a judge with these error rates **would** show 50% when the truth is 47%. The correction finds that truth.
+
+**More examples with the same judge:**
+
+| Judge says (p_obs) | 30% | 40% | 50% | 60% | 70% | 85% |
+|---|---|---|---|---|---|---|
+| Corrected θ | 18.8% | 32.9% | 47.1% | 61.2% | 75.3% | 96.5% |
+
+**When it fails:** if TPR + TNR − 1 ≈ 0 (for example TPR = TNR = 0.5), the judge is a coin toss and the bottom of the fraction is near 0. The code then refuses ("judge accuracy too low"). Results outside 0–1 are clipped to 0–1.
+
+### 3.5 Step D: the bootstrap range for θ
+
+**The problem:** θ = 47.1% used TPR and TNR from only 40 test pairs. Section 2.3 showed that these are noisy. So θ is noisy too. How much?
+
+**Why not Wilson:** Wilson works for **one** count (k of n). θ is a fraction built from **three** noisy numbers. No simple formula gives its range, so we **simulate** it.
+
+**Inputs:** the **40 saved test pairs** (your label, the judge's verdict) and p_obs.
+
+**The method** (reader Algorithm 1; course code `corrected_prevalence`):
+
+1. Take the 40 test pairs. Each pair is just two 0/1 numbers, for example (1, 1) or (0, 1).
+2. Draw **40 pairs at random, with replacement**, from those 40. Some pairs come twice, and some do not come at all. This is "a test set we could have had".
+3. From this drawn set, compute TPR\*, TNR\*, then θ\* with the same p_obs.
+4. Do steps 2–3 **20,000 times**.
+5. Sort the 20,000 θ\* values. The value at 2.5% and the value at 97.5% are the **95% range**.
+
+**Three real draws from the example:**
+
+| Draw | Pass / Fail drawn | TPR\* | TNR\* | θ\* |
+|---|---|---|---|---|
+| 1 | 16 / 24 | 0.94 | 0.83 | 0.43 |
+| 2 | 15 / 25 | 0.87 | 0.80 | 0.45 |
+| 3 | 12 / 28 | 0.92 | 0.96 | 0.53 |
+| … | … | … | … | … |
+| 20,000 draws | | | | **2.5%: 0.30, 97.5%: 0.66** |
+
+**Result:** "About **47%** of the agent's replies pass, 95% range **30% to 66%**."
+
+**With a test set 4× bigger** (160 pairs, same rates), the range shrinks to **39% to 55%**. More labels give a tighter answer.
+
+### 3.6 Your questions about the bootstrap
+
+**"Do we always need to keep the 40 test cases?"**
+Yes, but only the **40 pairs of 0/1 numbers**, not the traces. The course code saves the judge's test verdicts in the judge record (`analysis/state_hw5/judges/`), and your labels are in the label file.
+
+**"Do we rerun the judge on the 40 test cases 20,000 times?"**
+**No.** The judge runs on the test set **once** (Part D). The bootstrap only **re-counts** the saved 0/1 pairs. There are no model calls, and it is just arithmetic. 20,000 draws took **0.13 seconds** in our example.
+
+**"Does the bootstrap also redo the unlabeled traces?"**
+No. In the reader's method, p_obs stays fixed. With 1,000 or more unlabeled traces, p_obs has little noise. The main uncertainty comes from the small test set, so that is what the bootstrap resamples.
+
+---
+
+## 4. Summary: each step with its inputs and outputs
+
+| Step | Inputs | Formula / method | Output | Model calls? |
+|---|---|---|---|---|
+| 1. Label | 100 traces | You read them | 100 labels | No |
+| 2. Split | 100 labels | Stratified 20/40/40, seed 7 | train / dev / test | No |
+| 3. Dev runs | Prompt + 40 dev traces | Judge → 40 verdicts; TP/FN/FP/TN | TPR, TNR + **Wilson**, per version | **Yes** (40 per version) |
+| 4. Test run | Frozen prompt + 40 test traces | Same | **Honest** TPR, TNR + **Wilson** | **Yes** (40, once) |
+| 5. Raw rate *(optional)* | Frozen judge + m unlabeled traces | p_obs = k / m | p_obs | **Yes** (m) |
+| 6. Correct *(optional)* | p_obs + test TPR, TNR | θ = (p_obs + TNR − 1) / (TPR + TNR − 1) | θ | No |
+| 7. Bootstrap *(optional)* | 40 saved test pairs + p_obs | Resample 20,000 times; 2.5% / 97.5% | θ range | No |
+
+## 5. Three lessons from the reader (A.4)
+
+1. The correction removes the judge's bias, even when the judge has many errors.
+2. Judge errors mostly make the range **wider**. They do not move the corrected estimate.
+3. A **higher TPR** narrows the range the most. In θ's formula, a small TPR is in the bottom of the fraction, so small changes in it cause big changes in θ.
+
+## 6. What this means for our Part C and Part D
+
+- Part C: look at TPR **and** TNR on dev for each version, with their Wilson ranges. Do not look at accuracy.
+- With dev at 16 Pass / 24 Fail, any Wilson range is about ±0.15. A change from 0.81 to 0.88 between versions may be noise. Read the disagreements, not only the numbers.
+- Part D: report the test confusion counts, TPR, TNR, both Wilson ranges, and the class counts. Then decide whether you would use the judge.

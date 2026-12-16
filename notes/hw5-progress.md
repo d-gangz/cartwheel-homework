@@ -307,6 +307,11 @@ Source: course reader sections 2.11–2.13 and A.3–A.4 (`~/Downloads/eval-read
 - **Reader's takeaway:** the correction removes the bias; judge errors mostly make the interval
   wider; a higher TPR narrows it the most.
 - **In HW5:** Wilson is required (Parts C, D). theta + bootstrap is the optional prevalence step.
+- **Full study note:** [hw5/judge-statistics-explained.md](hw5/judge-statistics-explained.md):
+  formulas, inputs per step, Wilson by hand, where the correction formula comes from, how the
+  bootstrap resamples the 40 saved test pairs (no model calls, 0.13 s).
+- **Wilson is not in the course reader** (checked the full text); the HW5 handout adds it and
+  requires it ("calculate a 95% Wilson confidence interval for each rate").
 
 ## Checklist (handout deliverables; paths are under analysis/state_hw5/ for state files)
 
