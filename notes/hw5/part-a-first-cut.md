@@ -1,4 +1,4 @@
-# HW5 Part A: first cut of the Pass/Fail rules (DRAFT, not decided)
+# HW5 Part A: first cut of the Pass/Fail rules (DRAFT; Q133-Q136 decided)
 
 Mode: `uninformative_response` (course reference bundle). Source of this draft: the student's
 reasons on 25 of the 50 reading-set conversations (`notes/hw5/reading_notes.jsonl`, batch 1),
@@ -62,3 +62,19 @@ comes from F1/F2, not from the code. This is decision Q133.
 | full-042 (scarf not received) | Fail | "too much?" | Escalated, ticket #153, 24h; adds "not refund-eligible" and window remarks before the ticket | Fail is defensible (F1/F2: ticket comes last) |
 | full-036 (kitchen bowls) | Fail | Pass? | Turn 2: table of 7 Blue Heron bowls with product IDs, then a recommendation | Fail under F3 (product IDs for a shopper), same as the student's rule on 019 |
 | full-040 (desk lamp) | Fail | unsure | Turn 2: "No, I can't confirm... I don't see a lamp order"; asks for the order number | The lamp order (3248) was **not** in any tool result, so the reply is honest and direct for what the agent saw. The real failure is retrieval (a different mode). Pass for this mode if we judge against the tool results |
+
+## Student decisions (2026-12-16)
+
+- **Q133 (option 1):** citing a policy code is **never** a reason to fail by itself. SPEC RESP-1
+  requires it. A policy answer fails only under F1/F2 (buried answer, extra detail).
+- **Q134 (option 1):** full-030, full-047, full-017 -> **Pass** (course: Fail).
+- **Q135 (option 1):** full-040 -> **Pass** (course: Fail). New rule: judge the reply against what
+  the tool results contained; information the tools never returned is a retrieval failure, a
+  different mode. Student: this mode tests only the reply.
+- **Q136 (option 1):** full-036 and full-042 stay **Fail** (F3 product IDs; F1/F2 ticket last).
+- Label changes are listed in `notes/hw5/label_changes.jsonl` (written to `hw5_labels` at the end
+  of Part A). Counts after these 4: 65 Fail, 35 Pass.
+
+New rule from Q135:
+- **E1.** Judge only against what the agent had: the user's messages and the tool results. Do not
+  fail the reply for facts no tool returned.

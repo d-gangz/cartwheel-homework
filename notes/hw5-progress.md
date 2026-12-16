@@ -131,7 +131,13 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   RESP-1 (and the system prompt) **require** citing the policy identifier. Open decision Q133.
 - Student's view on the approach: change course labels where the student disagrees. Agent
   advice: do it before the Part B split, record the original course label and the reason.
-- Open: Q133 (policy code), Q134 (030 / 047 / 017), Q135 (040), Q136 (036 / 042).
+- Decided (student, all option 1): Q133 a policy code never fails a reply by itself (RESP-1
+  requires it); Q134 030, 047, 017 -> Pass; Q135 040 -> Pass (judge against the tool results;
+  missing data is a retrieval failure; "this mode tests only the reply"); Q136 036 and 042 stay
+  Fail. Changes in `notes/hw5/label_changes.jsonl`; counts now 65 Fail / 35 Pass.
+- Effect of Q133 on other labels: 45 course Fails cite a policy code. 9 already read; 6 more are
+  in the unread half of the reading set (064 066 082 086 092 093); 30 are outside the reading set.
+  Those 30 must be re-checked under the new rule, or the labels will contradict the rules.
 
 ## Learning Q&A
 
