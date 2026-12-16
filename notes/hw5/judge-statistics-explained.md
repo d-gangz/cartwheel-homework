@@ -282,6 +282,7 @@ Check them in this order. Cause 1 is the most common.
   2. Keep the prompt short and general.
   3. Use fewer revisions. Study group 4 Nov: about 4–5 at most.
   4. Then reshuffle the sets and tune again on the new dev (see "What to do").
+- **New test set?** **Yes, this cause needs one most.** You change the prompt because of a bad test result, so the old test is no longer a fair check. A reshuffle (the course) or a fully new test set (the stricter option in "What to do") is needed.
 
 ##### Cause 2: chance, from small sets
 
@@ -299,6 +300,7 @@ Check them in this order. Cause 1 is the most common.
   1. Do **not** change the prompt. Nothing is wrong with it.
   2. Add labels, so that the ranges become narrower and dev and test become more alike. Shreya (lecture 5): add labels to dev. Office hours 8 Nov: at least about 50 failures in the test set.
   3. In HW5, report the gap and the ranges as a limit.
+- **New test set?** **No.** The prompt does not change, so the old test is still a fair check. Keep it, and add new labels to it.
 
 The gap can also go the other way. In lecture 5, Shreya's judge had a **higher** TNR on test than on dev. That also concerned her, because dev and test should be similar. Her fix was the same: add more labels to dev.
 
@@ -313,6 +315,7 @@ The gap can also go the other way. In lecture 5, Shreya's judge had a **higher**
   2. Add labels for the kind of trace that is rare.
   3. Make sure that the test set has a good variety, because the test result decides whether the judge is used (study group 4 Nov).
   4. *Our idea, not the course:* also balance the roles in the split.
+- **New test set?** **Maybe.** A reshuffle usually fixes the mix. Label new traces only when one kind of trace is rare: label more of that kind, and split them at random across the sets.
 
 ##### Cause 4: the labels are not consistent
 
@@ -324,6 +327,7 @@ The gap can also go the other way. In lecture 5, Shreya's judge had a **higher**
   2. Recheck **all** the labels that the rule affects, in every set, by the same rule.
   3. Measure again.
   4. *Our advice, not the course:* log each change, and report the test score before and after, so that nobody thinks you tuned on test.
+- **New test set?** **No.** You fix the labels, not the prompt, and you measure the same test set again.
 
 #### What to do
 
@@ -333,7 +337,16 @@ The steps, in order:
 
 1. **Find the cause.** Check causes 1–4 above. Hamel: do not only reshuffle and repeat. "The definition of insanity" is to do the same thing and expect a different result.
 2. **Apply the fix for that cause.**
-3. **If you changed the prompt, start again with new data for the test.** Put the labeled traces at random into new train, dev and test sets, and tune again on the new dev. The old test traces were seen, so they cannot be the held-out set again. Then freeze and run the new test **once** (study groups 4 and 6 Nov; Hamel, 12 Nov).
+3. **If you changed the prompt, get a test set that the new prompt was not tuned against.** There are two ways:
+   - **Reshuffle (the course's way).** Put **all** the labeled traces, including the old test traces, into new train, dev and test sets at random. Tune again on the new dev. Then freeze and run the new test **once** (study groups 4 and 6 Nov; Hamel, 12 Nov).
+     - Cost: no new labels.
+     - Weak point: some old test traces, whose results you saw, can land in the new test set, so it is not fully "unseen". Hamel: a few looks is "maybe okay".
+   - **A new test set (stricter).** Move the old test traces into train and dev. Label **new** traces for the test set. Tune on dev, freeze, and run the new test **once**.
+     - Why it is cleaner: nobody has seen any trace of the new test set.
+     - Cost: new labels, at least as many as the old test set (ideally about 50 failures).
+     - Conditions: the new traces come from the same source, and you label them by the same rule.
+     - *Our idea, not the course.* No course note says it, but it agrees with Shreya's rule (office hours 8 Nov): you can add traces to the sets, but never put one trace in two sets.
+   - **Do not throw the old test traces away** in either way. They are good labeled data.
 
 Hamel on looking at test more than once: the academic rule is **once**. Looking a few times is "maybe okay", but if you look a lot, you are hill climbing on test.
 
@@ -351,7 +364,7 @@ The handout does not ask for a restart. Part D asks you to **report** the test r
 - the likely cause (1, 3 or 4), from the prompt and the trace mix;
 - what you would do next (the fix for that cause, and the steps above).
 
-Whether to restart with new sets in HW5 is **your decision**. It costs new labels or a new split, and more judge runs. The course says it is the right fix in real work.
+Whether to restart in HW5 (a reshuffle or a new test set) is **your decision**. It costs a new split or new labels, and more judge runs. The course says it is the right fix in real work.
 
 ---
 
