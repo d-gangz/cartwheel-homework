@@ -305,7 +305,20 @@ So a judge with these error rates **would** show 50% when the truth is 47%. The 
 
 #### 3.5.1 The problem it solves
 
-θ = 47% came from TPR and TNR, and those came from only **40 test pairs**. If you had labeled a **different** 40 test traces, the judge would have scored a bit differently, and θ would be a bit different. You only have **one** test set, so you cannot see how much θ would move.
+θ = 47% came from **two** sources (section 3.4):
+
+| Part of the formula | Value | Comes from | How sure is it? |
+|---|---|---|---|
+| p_obs | 0.50 | The judge on **1,000 unlabeled** traces | Quite sure: 1,000 is a lot |
+| TPR, TNR | 0.875, 0.833 | Your labels vs. the judge on only **40 test** pairs | **Not sure**: 40 is few (see the Wilson ranges in section 2.3) |
+
+```text
+θ = (p_obs + TNR − 1) / (TPR + TNR − 1) = (0.50 + 0.833 − 1) / (0.875 + 0.833 − 1) = 0.47
+       ↑        ↑            ↑      ↑
+  1,000 traces  └── 40 test pairs ──┘
+```
+
+So the **weak part** of θ is TPR and TNR. If you had labeled a **different** 40 test traces, the judge would have scored a bit differently there. TPR and TNR would be a bit different, so θ would be a bit different, **even with the same 50% on the 1,000 traces**. You have only **one** test set, so you cannot see how much θ would move.
 
 **The bootstrap's idea:** make many "other test sets that we could have had" **from the one test set that we have**, and see how much θ moves across them.
 
