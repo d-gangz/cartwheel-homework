@@ -241,7 +241,19 @@ After two revisions, you stop. If the rates are still low, you report them, the 
 
 ### 3.6 When dev is good but test is bad
 
-Sources: lecture 4 (Shreya), lecture 5 (Shreya, the "stilted or corny" judge), office hours 12 Nov (Hamel, the question from Ed), HW5 study groups 4 Nov and 6 Nov (TA Antaripa). Cohort 006 says the same (office hours 1 Oct; interview-prep session 2 Oct). The reader and the handout do not discuss this case.
+**Sources.** All paths are relative to the course notes folder `~/gang-personal/supa-brain/raw/courses/eval-course/`. The reader and the handout do not discuss this case.
+
+| Source | File | Where in the file |
+|---|---|---|
+| Lecture 4 (Shreya, Hamel): overfitting, "be nervous" about a perfect judge | `007-ai-evals-oct-2026/week-4/4. Error Analysis, Measuring with Evaluators.md` | Section 11, "Train, Dev, and Test Splits" |
+| Lecture 5 (Shreya): the "stilted or corny" judge; test TNR higher than dev | `007-ai-evals-oct-2026/week-5/5. CI CD for agents.md` | Section 9, "The dev/test gap" |
+| HW5 study group, 4 Nov (TA Antaripa): 90–95% on dev, 50–60% on test; restart with new splits; easy test traces | `007-ai-evals-oct-2026/week-5/Homework study group - 4 Nov.md` | Section 6 (overfitting); section 8, "Homework 5 Walkthrough" ("Pitfall: a low test score"); section 11, "Confidence Intervals" |
+| HW5 study group, 6 Nov (TA Antaripa): do not improve the prompt from test | `007-ai-evals-oct-2026/week-5/Homework study group - 6 Nov.md` | Section 8, "Freeze the Judge and Run It on the Test Set" |
+| Office hours, 8 Nov (Shreya): at least about 50 failures in the test set | `007-ai-evals-oct-2026/week-5/Office hours - 8 Nov.md` | Section 25, "When to Realign Judges, and How Large the Sets Must Be" |
+| Office hours, 12 Nov (Hamel, the question from Ed): "about 95%" overfit prompts; look at test only once; "the definition of insanity" | `007-ai-evals-oct-2026/week-6/Office hours - 12 Nov.md` | Section 7, "An LLM Judge That Passes on Dev but Fails on Test" |
+| Cohort 006, office hours 1 Oct (Shreya): small splits can still overfit | `006-ai-evals/7-1-oct-oh.md` | The question from Sachin P on prompt optimization |
+| Cohort 006, interview prep 2 Oct (Hamel): a dev/test gap is evidence to investigate | `006-ai-evals/2-oct-bonus-evals-interview-prep.md` | Section 5, "Designing experiments and interpreting trade-offs" |
+| Homework tools: `freeze_judge` is one-way; a new version locks test again | `analysis/helpers/guards.py` (in this repo) | The module docstring and `check_freeze_allowed` |
 
 #### What it means
 
