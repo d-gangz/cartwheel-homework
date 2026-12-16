@@ -54,3 +54,17 @@ Issues raised to the student:
    - Pass: 052, 056 (student read), 051, 085 (course), 071 (student, Q144).
    Under a strict "the first sentence answers the question" rule, the Pass group becomes Fail;
    under a lenient "a short reply with the answer easy to find" rule, 001 and 004 become Pass.
+
+# Skim of the 33 code-confirmed course Fails (agent, 2026-12-16, after Q150)
+
+Each match was read in context. 32 of 33 are real: a policy ID shown to a shopper (F6, 30 cases)
+or a product/store ID shown to a shopper (F3: 075, 087). Many also break F1/F2 (long replies,
+"I found your order:" openings, policy background), so their Fail is safe.
+
+- Strict but correct: **full-015** ("Up to 10 days (cw-shipping)", 5 words, the user asked for just
+  the number). The only fault is the policy ID; Fail under F6 (Q139).
+- **False match: full-074.** The F3 pattern matched "if you have a product ID, photo, size…": the
+  agent *asks* the shopper for an ID; it shows none. The reply: "Blue Heron Ceramics has multiple
+  listings named Heavy-Duty Vase", the 4 prices, and an offer to narrow it down. That fits P1/P2.
+  The course Fail is probably from the answer key (it expected stable identifiers). Open: Q151.
+  The F3 pattern is fixed: it now needs an ID value or an ID table column.

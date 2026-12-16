@@ -12,7 +12,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from build_reference_viewer import build
 
 POLICY = re.compile(r"\b(cw-[a-z0-9-]+|store-[a-z0-9-]+-policy)\b")
-PROD_STORE = re.compile(r"\b(product|store)\s*(id|ID|#)|\|\s*Product ID\s*\|", re.I)
+# An ID that is shown with a value ("Product ID: 552", "store ID 17") or as a table column.
+# Asking the user for an ID ("if you have a product ID") does not count.
+PROD_STORE = re.compile(r"\b(product|store)\s*(id|#)\W{0,4}\d|\|\s*(product|store) id\s*\|", re.I)
 
 def final_reply(c):
     r = [it["text"] for it in c["turns"][-1]["items"] if it["kind"] == "reply"]

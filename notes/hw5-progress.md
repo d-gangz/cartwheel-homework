@@ -192,6 +192,8 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   056, 085 -> Fail; 071 back to Fail. All Pass labels re-checked against this rule: none break it.
   Labels: **61 Fail / 39 Pass**, 22 changes (15 Fail->Pass, 7 Pass->Fail). Offline: helper reads
   100 labels; check_rules finds no conflicts. Write-up updated (F1, P1, counts, changes, limits).
+- Skim of the 33 code-confirmed course Fails (student asked): 32 correct; full-074 was a false
+  F3 match (the agent asked for a product ID; it showed none). F3 pattern fixed. Open: Q151 (074).
 - Student's understanding of E1 (confirmed by the agent): judge the reply against the information the
   agent had; if a tool returns wrong data, the reply should still do its best with it (and flag data
   that is clearly wrong, as in 071 and 076).
