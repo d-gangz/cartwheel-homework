@@ -107,6 +107,14 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   because "enough" depends on the meaning of the request. Open points: 69% Fail is strict (for
   example full-001, a tidy "shipped" answer, is a Fail); the SPEC link RESP-3 fits loosely.
 
+### Q: Did the course prepare an answer (a reference judge) for HW5?
+- A (checked by file names and handout text only; no patch content opened): yes, but **not for our
+  mode**. `homework/module-3/hw5-reference.patch` (an LFS pointer, not downloaded) is the HW5
+  reference for students who start HW6 without a judge. hw6.md says it judges
+  `unsupported_policy_claim` and uses Claude. The course demo judge files in
+  `analysis/state/judges/` are for that same mode. No file in the repo has a judge prompt for
+  `uninformative_response`. The student asked not to be told the content.
+
 ## Checklist (handout deliverables; paths are under analysis/state_hw5/ for state files)
 
 - [x] Walkthrough of the HW5 materials (read only; the student's answers to the 4 check questions are pending)
