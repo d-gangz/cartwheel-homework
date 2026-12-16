@@ -120,6 +120,19 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
 - Note: notes live in the browser's storage for this file. Use one browser, and copy the notes
   to chat when done (or in parts).
 
+## Reading batch 1 (25 notes) and first cut of the rules (2026-12-16)
+- The student wrote reasons for 25 of the 50 in the viewer. The app's browser pane blocks
+  browser storage, so the notes lived only in the open page: copied at once to
+  `notes/hw5/reading_notes.jsonl` (student text unchanged). Next batches: use "Copy my notes"
+  and paste in chat, or keep the same page open.
+- First cut: `notes/hw5/part-a-first-cut.md` (draft rules P1-P3, F1-F5, evidence, data checks,
+  agent view on the 6 questioned labels).
+- Finding: replies that cite a policy code are Fail 45 of 47 in the course labels, but SPEC
+  RESP-1 (and the system prompt) **require** citing the policy identifier. Open decision Q133.
+- Student's view on the approach: change course labels where the student disagrees. Agent
+  advice: do it before the Part B split, record the original course label and the reason.
+- Open: Q133 (policy code), Q134 (030 / 047 / 017), Q135 (040), Q136 (036 / 042).
+
 ## Learning Q&A
 
 ### Q: What does the reference bundle give us for HW5?
