@@ -267,12 +267,12 @@ Hamel's warning: if the judge agrees with you **perfectly** on dev, be nervous. 
 
 #### Why it happens (the causes to check, in this order)
 
-| # | Cause | How to see it |
-|---|---|---|
-| 1 | **The prompt is overfit.** Hamel: "about 95% of the time, the prompt is obviously overfit." | Read the prompt. Look for rules or words that fit only one or two dev traces, or odd text that an AI added during revisions. Too many revisions on a small dev set cause this. |
-| 2 | **Chance, from small sets.** With 16 and 24 per class, dev and test can differ by luck. Shreya said a gap with small samples "may not be statistically significant". | Compare the **Wilson ranges** of dev and test (example below). |
-| 3 | **Dev and test contain different kinds of trace.** The study group: test traces that are too easy (or too hard) give a misleading score. | Compare the mix of the two sets. *(Our data, not the course: our test has 7 merchant and 6 support traces; dev has 5 and 1. If the judge is weak on staff users, test shows it and dev does not.)* |
-| 4 | **The labels are not consistent.** If you labeled dev and test traces by slightly different rules, the judge cannot match both. | Read the test disagreements **after** the result is final, and check your labels. |
+| # | Cause | How to see it | How to fix |
+|---|---|---|---|
+| 1 | **The prompt is overfit.** Hamel: "about 95% of the time, the prompt is obviously overfit." | Read the prompt. Look for rules or words that fit only one or two dev traces, or odd text that an AI added during revisions. Too many revisions on a small dev set cause this. | Remove the over-specific rules and the odd text. Keep the prompt short and general, and use fewer revisions (study group 4 Nov: about 4–5 at most). Then reshuffle and tune again on the new dev (steps below). |
+| 2 | **Chance, from small sets.** With 16 and 24 per class, dev and test can differ by luck. Shreya said a gap with small samples "may not be statistically significant". | Compare the **Wilson ranges** of dev and test (example below). | Nothing is wrong with the prompt, so do not change it. Add labels to make the ranges narrower (Shreya, lecture 5: add labels to dev; office hours 8 Nov: at least about 50 failures in test). In HW5, report the gap and the ranges as a limit. |
+| 3 | **Dev and test contain different kinds of trace.** The study group: test traces that are too easy (or too hard) give a misleading score. | Compare the mix of the two sets. *(Our data, not the course: our test has 7 merchant and 6 support traces; dev has 5 and 1. If the judge is weak on staff users, test shows it and dev does not.)* | Reshuffle at random so that each set gets a fair mix, and add labels for the kind of trace that is rare. The test set must have a good variety, because it decides whether the judge is used (study group 4 Nov). *(Our idea, not the course: also balance the roles in the split.)* |
+| 4 | **The labels are not consistent.** If you labeled dev and test traces by slightly different rules, the judge cannot match both. | Read the test disagreements **after** the result is final, and check your labels. | Make the rule clearer, then recheck **all** the labels it affects, in every set, by the same rule. *(Our advice, not the course: log each change, and report the test score before and after, so that nobody thinks you tuned on test.)* Then measure again. |
 
 **Is the gap real? Use the Wilson ranges.**
 
@@ -288,12 +288,11 @@ The gap can also go the other way. In lecture 5, Shreya's judge had a **higher**
 
 **Do not** change the prompt to fix the mistakes you see on test. Then test is no longer a held-out set, and its score is no longer honest. Study group (6 Nov): you can take patterns from **dev** only; with the test result, "we can't do anything" to tune the prompt.
 
-The course's steps:
+The steps, in order:
 
-1. **Find the cause first.** Read the prompt (cause 1). Compare the ranges (cause 2) and the mix of traces (cause 3). Hamel: do not only reshuffle and repeat. "The definition of insanity" is to do the same thing and expect a different result.
-2. **Fix the cause.** For example, remove the over-specific rules, and make the prompt shorter and more general.
-3. **Start again with new data for the test.** Put the labeled traces at random into new train, dev and test sets, and tune again on the new dev. The old test traces were seen, so they cannot be the held-out set again. Then freeze and run the new test **once**.
-4. **If the sets are small, add labels.** More labels in dev make dev and test more alike, and make the ranges narrower. (Office hours 8 Nov: aim for at least about 50 failures in the test set.)
+1. **Find the cause.** Use the table above. Hamel: do not only reshuffle and repeat. "The definition of insanity" is to do the same thing and expect a different result.
+2. **Apply the fix for that cause** (the last column of the table).
+3. **If you changed the prompt, start again with new data for the test.** Put the labeled traces at random into new train, dev and test sets, and tune again on the new dev. The old test traces were seen, so they cannot be the held-out set again. Then freeze and run the new test **once** (study groups 4 and 6 Nov; Hamel, 12 Nov).
 
 Hamel on looking at test more than once: the academic rule is **once**. Looking a few times is "maybe okay", but if you look a lot, you are hill climbing on test.
 
@@ -309,7 +308,7 @@ The handout does not ask for a restart. Part D asks you to **report** the test r
 - the dev and test numbers side by side, with their Wilson ranges;
 - whether the gap is larger than the ranges explain (cause 2);
 - the likely cause (1, 3 or 4), from the prompt and the trace mix;
-- what you would do next (the four steps above).
+- what you would do next (the fix from the table, and the steps above).
 
 Whether to restart with new sets in HW5 is **your decision**. It costs new labels or a new split, and more judge runs. The course says it is the right fix in real work.
 
