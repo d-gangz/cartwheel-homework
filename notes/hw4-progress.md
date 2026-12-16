@@ -286,6 +286,19 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Report must disclose: 648 of 756 labels were agent labels checked on a 20-cell sample.
 - Checks (offline): /api/labels serves 7 modes x 108 labels.
 
+## Part E in Langfuse; reports drafted (2026-12-16) -- HW4 deliverables complete except the student's review
+- notes/hw4/push_label_scores.py wrote 756 Langfuse scores (deterministic score ids, so a re-run
+  updates instead of duplicating; comment = human Part D decision or "agent label, not checked").
+  Verified live: 108 scores per mode, present counts equal the local files (48/11/6/9/9/3/15).
+- Accidental key press in the Labeling tab (0002, deciding_policy_not_checked -> present) was undone:
+  label file restored from git, the one Langfuse score deleted.
+- Drafted analysis/report/interface_comparison.md and analysis/report/review_summary.md (the student
+  reviews both). Video: skipped by the student.
+- Checks (offline): tests/test_hw_holes.py 18 passed, 1 failed: test_m2_failure_report_matches_artifact_l_schema.
+  All 7 modes pass its schema checks; the failure is its last part, which needs the course demo mode
+  `unsupported_policy_claim` in patterns.json (it skipped while patterns.json was empty). Course demo
+  test vs real student state; test not changed.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -578,7 +591,7 @@ several new modes appear in batch 4 do you review another batch.
 
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
-- [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
+- [x] Part A: analysis/report/interface_comparison.md drafted (student review pending)
 - [x] Part B: batch 1 open coded by the student (30: 25 with notes / 29 notes, 5 no failure) 2026-12-15
 - [x] Part B: grouping round 1 -- 9 candidate groups A-I (notes/hw4/grouping-round1.md)
 - [x] Part B: batch 2 selected (30, by role) and open coded by the student
@@ -589,8 +602,8 @@ several new modes appear in batch 4 do you review another batch.
 - [x] Part C (optional): Raindrop Workshop -- skipped (student decision, 2026-12-16)
 - [x] Part D: 7 confirmed binary modes (definition, >=3 pos, >=3 close neg, boundary, evaluator type, SPEC source),
       AgentDebug comparison, search with >=1 rejected suggestion
-- [ ] Part E: labels written locally (108 human + 648 agent); spot-check skipped (student decision,
-      2026-12-16; agent labels unchecked -- disclose). PENDING: Langfuse scores.
+- [x] Part E: labels written locally (108 human + 648 agent); spot-check skipped (student decision,
+      2026-12-16; agent labels unchecked -- disclose). Langfuse: 756 scores written and verified.
       Sample fractions computed; new modes in final 15 = 1 (absorbed into mode 4)
-- [ ] Files: manifest, annotations, patterns, suggestions, labels committed; PENDING: analysis/report/review_summary.md
-- Video: student's choice (skipped in HW3)
+- [x] Files: manifest, annotations, patterns, suggestions, labels committed; analysis/report/review_summary.md drafted (student review pending)
+- Video: skipped by the student (HW4)
