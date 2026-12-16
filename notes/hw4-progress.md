@@ -273,6 +273,19 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - analysis/state/labels/unsupported_policy_claim.jsonl is a course fixture (from the starter
   commit), not part of HW4; leave it.
 
+## Part E labels written locally; spot-check pending (2026-12-16)
+- Q126: the student's Part D decisions pre-filled as labels (source "human", 108 cells).
+- Q127 (student chose option 3): the agent labeled the other 648 cells (source "agent", each with a
+  one-line basis; 7 flagged as uncertain). Script: notes/hw4/write_labels.py ->
+  analysis/state/labels/<mode>.jsonl. Not yet written to Langfuse (after the spot-check).
+- Sample fractions (108 reviewed): order_guessed_without_names 48 (44%), deciding_policy_not_checked
+  11 (10%), product_search_dead_end 6 (6%), damaged_record_mishandled 9 (8%),
+  escalation_handoff_incomplete 9 (8%), permission_denied_mishandled 3 (3%),
+  allowed_action_not_taken 15 (14%). Report them as sample fractions, not prevalence.
+- Spot-check: notes/hw4/label-spotcheck.md (20 cells: 7 flagged + 6 present + 7 absent, seed 4106).
+- Report must disclose: 648 of 756 labels were agent labels checked on a 20-cell sample.
+- Checks (offline): /api/labels serves 7 modes x 108 labels.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -552,6 +565,16 @@ several new modes appear in batch 4 do you review another batch.
   failure still appear (a "test set" for the taxonomy). Open coding first, so a new failure can show;
   labeling with the 7 modes would only find known ones. The report states "N of the final 15 showed a
   previously unseen consequential mode"; several -> review another batch.
+
+### Q: Can the agent label Part E? Can HW5 use the HW4 reference bundle instead? (2026-12-16)
+- Student chose agent labels with a 20-cell spot-check (Q127 option 3). The labels carry
+  source "agent" so the report and HW5 can tell them apart from the student's own decisions.
+- HW5 handout: build ONE judge for ONE mode; it needs >= 30 Pass and >= 30 Fail labels from
+  independent conversations, and says "label each candidate yourself". So for the chosen HW5 mode
+  the student re-checks the labels by hand (agent labels must not be the judge's ground truth, or an
+  LLM grades an LLM). HW5 uses 1 = Pass, 0 = Fail (opposite of HW4) in analysis/state/hw5_labels/.
+- Reference bundle (homework/module-2/hw4-reference.patch): the handout says to apply it only if
+  HW4 was not completed; with our own HW4 done, keep our work and do not apply the patch.
 
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
