@@ -6,6 +6,8 @@ Sources:
 - Course reader `eval-read.pdf`: section 2.11 (splits), 2.12 (TPR/TNR), 2.13 (true success rate), and Appendix A.2–A.4.
 - HW5 handout `homework/module-2/hw5.md`, Parts C and D (Wilson intervals).
 - Course code `analysis/helpers/reporting.py` (`corrected_prevalence`).
+- Course skill `validate-evaluator` (github.com/ai-evals-course/evals-skills): the 80% / 90% targets and the fix table.
+- TA notes, HW5 session 6 Nov (course notes folder).
 
 All numbers in the examples were computed with code. The judge results in the examples are **made up**, to show the method. Our real judge has not run yet.
 
@@ -164,6 +166,71 @@ So for HW5, Wilson is **required**. It is the handout's way to show the uncertai
 
 ---
 
+### 2.6 How to use the Wilson range: targets, decisions, and fixes
+
+**The targets come from the skill, not from the handout.**
+
+| Source | What it says |
+|---|---|
+| `validate-evaluator` skill | **Target:** TPR > 90% **and** TNR > 90% on dev. **Minimum acceptable:** both > 80%. |
+| TA, HW5 session (6 Nov) | About 90% TPR and 80–85% TNR is good enough (a guide, not a rule) |
+| HW5 handout | **No number.** "Explain whether you would use the judge based on the rates **and uncertainty**." |
+
+So in HW5 nobody grades you against 80% or 90%. You **decide** whether you would use the judge, and you must justify that decision with both the rate and its range.
+
+**What the range adds to the target.** Compare the TPR with the target, and use the range to say how sure you are:
+
+| Where the range sits (example target 80%) | Example | What you can say |
+|---|---|---|
+| The whole range is **above** the target | 0.86 – 1.00 | "Above 80%, and we are sure of it." |
+| The range **crosses** the target | 0.64 – 0.97 | "Probably above 80%, but our sample is too small to be sure." |
+| The whole range is **below** the target | 0.44 – 0.79 | "Below 80%, for sure. Fix the judge." |
+
+**An important fact for our sample sizes.** Each row is the best or near-best result possible with our test set:
+
+| Result | Rate | 95% Wilson range |
+|---|---|---|
+| 16 of 16 Pass right | 100% | 0.81 – 1.00 |
+| 15 of 16 | 94% | 0.72 – 0.99 |
+| 24 of 24 Fail right | 100% | 0.86 – 1.00 |
+| 22 of 24 | 92% | 0.74 – 0.98 |
+
+Even a **perfect** judge cannot show a lower edge above 90% with 16 Pass cases. The range tells you the honest truth: with this little data, you can show "probably good", not "proven above 90%". That is a limit of the sample, not of your judge. You write it in the report as a limit.
+
+**The three uses in practice**
+
+1. **Part C, comparing versions.** v0 has TPR 0.81 (0.57 – 0.93) and v1 has 0.88 (0.64 – 0.97). The ranges overlap almost fully, so the gain may be chance. Do not keep a revision only because of a small number change. Keep it because the **disagreements** you read show that it fixed a real problem.
+2. **Part D, the decision.** Report: "TPR 0.88 (0.64 – 0.97), TNR 0.83 (0.64 – 0.93), on 16 Pass and 24 Fail." Then: "Both rates are above the skill's 80% minimum, but the lower edges are near 64%. I would use the judge to track trends, and I would check by hand before any important decision." That is the kind of answer the handout asks for.
+3. **Planning more labels.** A wide range means that you need more labeled cases. More cases is the **only** way to make it narrower. A better prompt changes the rate, not the width.
+
+**What to do when the numbers are not good (the skill's table, plus the handout's three causes)**
+
+First read **every** disagreement, and decide which cause it has:
+
+| Cause | Fix |
+|---|---|
+| The judge is wrong | Change the prompt (clearer rule, better example from train) |
+| **Your label** is wrong | Correct the label (dev only), log it, recompute |
+| The rule is unclear | Make the definition clearer, then recheck the labels it affects |
+
+Then, if a rate stays low:
+
+| Problem | Fix (from the skill) |
+|---|---|
+| TPR and TNR both low | Use a more capable judge model |
+| One low, one acceptable | Read the disagreements of the low one only |
+| Both stop improving below target | Split the rule into smaller checks, one judge each |
+| Wrong on one type of input (for example staff users) | Add a targeted example from **train** |
+| Your labels seem inconsistent | Re-examine the labels; the rule may need work |
+
+| Problem with the **range** | Fix |
+|---|---|
+| The range is too wide to decide | Label more cases. Nothing else makes it narrower. In HW5 we cannot add more now, so we report it as a limit. |
+
+In HW5 you have at most **two** revisions. If the rates are still low after that, you do not keep going: you report the result, the likely cause, and what you would do next. That is an accepted result.
+
+---
+
 ## 3. Question 2: how good is the agent? (optional in HW5)
 
 ### 3.1 θ (theta): what it is
@@ -298,5 +365,6 @@ No. In the reader's method, p_obs stays fixed. With 1,000 or more unlabeled trac
 ## 6. What this means for our Part C and Part D
 
 - Part C: look at TPR **and** TNR on dev for each version, with their Wilson ranges. Do not look at accuracy.
-- With dev at 16 Pass / 24 Fail, any Wilson range is about ±0.15. A change from 0.81 to 0.88 between versions may be noise. Read the disagreements, not only the numbers.
+- With dev at 16 Pass / 24 Fail, any Wilson range is about ±0.15. A change from 0.81 to 0.88 between versions may be noise. Read the disagreements, not only the numbers (section 2.6).
+- Use the skill's 80% / 90% as a guide, not a pass mark. The handout has no number.
 - Part D: report the test confusion counts, TPR, TNR, both Wilson ranges, and the class counts. Then decide whether you would use the judge.
