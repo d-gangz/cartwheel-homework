@@ -474,6 +474,47 @@ This comes from the validate-evaluator skill: "Re-validate after changing the ju
 - **"Do we rerun the judge 20,000 times?"** No. The judge runs on test **once**. The bootstrap only re-counts the saved results.
 - **"Is 40 enough, without the pairs?"** No. Two test sets of 40 with different results give different ranges (B above). The draws are random, but they pick from **your** real results.
 
+### 3.6 Three things to know before you trust θ
+
+#### 3.6.1 A good judge makes θ more *certain*, not more *correct*
+
+The correction formula removes the judge's bias even when the judge is mediocre. A weaker judge does not push θ to a wrong value. It makes θ's range **wider**. The reader (A.4): judge errors "mainly inflate uncertainty", not shift the corrected estimate. So a better judge (from more test pairs and higher TPR and TNR) gives a **narrower** range around the right value.
+
+#### 3.6.2 How many unlabeled traces? Any number works, but few traces add noise
+
+p_obs is itself a rate measured on a sample, the same as TPR. So it has the same problem as in section 2.3: a small sample gives a noisy rate.
+
+| The judge says | p_obs | If you took another sample of the same size, p_obs would probably be between (95% Wilson) |
+|---|---|---|
+| 25 of 50 traces Pass | 0.50 | 0.37 – 0.63 |
+| 500 of 1,000 traces Pass | 0.50 | 0.47 – 0.53 |
+
+With 50 traces, p_obs itself could easily be 40% or 60%. That noise goes into θ, so θ's range gets wider (section 3.5.5, C: width 0.55 with 50 traces, 0.37 with 1,000).
+
+**Why "about 1,000":** θ has two sources of noise, p_obs (from the unlabeled traces) and TPR and TNR (from the 40 test pairs). At about 1,000 traces, the noise from p_obs is already much smaller than the noise from the 40 test pairs. More traces after that make almost no difference (10,000 traces: width 0.36, nearly the same as with 1,000). It is a practical point for **our** test size, not a rule. With a much bigger test set, more unlabeled traces would help a bit longer.
+
+Note: the reader's and the skill's bootstrap keep p_obs fixed, so their range does **not** show this noise. The course helper redraws the unlabeled verdicts too, so its range does.
+
+#### 3.6.3 ⚠️ The new traces must be like the test traces (the important one)
+
+The formula assumes that **the judge is as good on the new traces as it was on the test set**: the same TPR and TNR. That is true only if the new traces are the same kind of traffic.
+
+**When it breaks:** the traffic changes, but your test set does not. Examples:
+
+- Many more merchant or support users than in the test set (the judge's staff rule was tested on only 13 staff traces).
+- A new feature or a new kind of question that the test set did not have.
+- A new agent version whose replies have a new style (for example, a new format the judge reads in a different way).
+
+Then the judge's **real** TPR and TNR on the new traffic may be different. The bootstrap **cannot** see this, because it only redraws the **old** test pairs. The range will still look narrow, but it can be **narrow and wrong**.
+
+**What to do:**
+
+1. **Spot-check from time to time.** Label a small random sample of the new traces yourself (for example 20–30), and check that the judge still agrees with you at about the old TPR and TNR.
+2. **Check by group.** The course helper can compute θ for one group only (`trace_filter="role:merchant"`). If one group looks very different, check that group by hand.
+3. **If agreement drops, re-validate:** label new test cases from the new traffic and measure the judge again. The skill: re-validate "when production confidence intervals widen unexpectedly".
+
+**In one sentence:** θ's range covers the noise of a **small** test set, but not a test set that no longer **looks like** the traffic.
+
 ## 4. Summary: each step with its inputs and outputs
 
 | Step | Inputs | Formula / method | Output | Model calls? |
