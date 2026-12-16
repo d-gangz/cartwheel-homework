@@ -38,3 +38,19 @@ Agent proposals only. The student decides each label. Rules: F1-F6, P1-P3, E1 (`
 13 conversations have more than one turn. The course label file uses the first turn's trace ID as the
 conversation ID. Q138 judges the final reply, so the Part B input record must include the earlier turns
 and the final reply (the handout asks for "earlier turns needed to understand the reply").
+
+# Screening of the 14 unchecked course Passes (agent, 2026-12-16, after Q148)
+
+Clear Pass (11): 005 ("Yes." to a yes/no question), 038, 065, 067, 069, 078, 079, 088, 090, 095, 097.
+
+Issues raised to the student:
+
+1. **full-025 vs full-026 (Q149).** Both are a merchant asking for recent orders; both replies are a
+   20-row table (025: 9 columns, 423 words; 026: 7 columns, 339 words). 025 is Pass (course), 026 is
+   Fail (student, Q146). Same shape, opposite labels.
+2. **The "I found your order + field list + answer at the end" shape (Q150).** Labeled both ways,
+   by the course and by the student:
+   - Fail: 001 (student read), 004, 045, 058, 073 (student, Q146).
+   - Pass: 052, 056 (student read), 051, 085 (course), 071 (student, Q144).
+   Under a strict "the first sentence answers the question" rule, the Pass group becomes Fail;
+   under a lenient "a short reply with the answer easy to find" rule, 001 and 004 become Pass.
