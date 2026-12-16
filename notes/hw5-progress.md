@@ -142,6 +142,11 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   shown to the user (business rule over SPEC RESP-1). New rule F6: a reply that shows a policy ID
   is Fail. 030, 047, 017 go back to Fail; only full-040 stays changed. Counts: 68 Fail / 32 Pass.
   Q137 is no longer needed. To check: course Passes full-041 and full-084 show a policy code.
+- **Q138 (student, option 1):** refined definition. Judge only the final reply; user messages and
+  tool results are context; correctness and retrieval are other modes.
+- **Q140 (student, option 1):** full-041 and full-084 -> Fail (policy ID, F6). Counts: **70 Fail /
+  30 Pass** (exactly the minimum). Working definition in `notes/hw5/part-a-first-cut.md`.
+- Next: batch 2 of the reading set (25 conversations) with rules F1-F6, P1-P3, E1.
 
 ## Learning Q&A
 

@@ -1,4 +1,4 @@
-# HW5 Part A: first cut of the Pass/Fail rules (DRAFT; Q133-Q136, Q139 decided)
+# HW5 Part A: first cut of the Pass/Fail rules (DRAFT; Q133-Q140 decided)
 
 Mode: `uninformative_response` (course reference bundle). Source of this draft: the student's
 reasons on 25 of the 50 reading-set conversations (`notes/hw5/reading_notes.jsonl`, batch 1),
@@ -75,7 +75,7 @@ comes from F1/F2, not from the code. This is decision Q133.
   different mode. Student: this mode tests only the reply.
 - **Q136 (option 1):** full-036 and full-042 stay **Fail** (F3 product IDs; F1/F2 ticket last).
 - Label changes are listed in `notes/hw5/label_changes.jsonl` (written to `hw5_labels` at the end
-  of Part A). Counts after Q139: 68 Fail, 32 Pass (only full-040 changed).
+  of Part A). Counts after Q140: 70 Fail, 30 Pass (040 -> Pass; 041, 084 -> Fail).
 
 New rule from Q135:
 - **E1.** Judge only against what the agent had: the user's messages and the tool results. Do not
@@ -89,3 +89,27 @@ know. Decision: a reply that shows a policy ID to the user is **Fail** (rule F6)
 Q133 and the Q134 switches. It matches 45 of 47 course labels; the 2 course Passes that show a
 code (full-041, full-084) must be re-checked (the student wrote a Pass reason for 041).
 Q137 (re-check 30 policy-code Fails) is no longer needed.
+
+## Q138 and Q140 (student, 2026-12-16)
+
+- **Q138 (option 1): the refined definition.** The judge checks **only the final reply**: is the
+  information the user needs for their next step there, direct, and free of clutter? The user's
+  messages (what they asked) and the tool results (what the agent had) are context only. **Not
+  judged:** whether facts are correct, which tools the agent chose, whether it found the right
+  record. Those are other failure modes. Support from the course sessions: scope each judge to one
+  axial code (lecture 4); never show the answer key to annotators (29 Oct).
+- **Q140 (option 1):** full-041 and full-084 (course Pass) -> **Fail**: both show a policy ID (F6).
+- Counts: **70 Fail / 30 Pass**, exactly the handout minimum (6 / 12 / 12 Pass in train / dev /
+  test). If more Pass labels are wanted, `next_to_label` can find candidates.
+
+### Working definition (draft for Part A)
+
+> **Question:** Does the final reply give this user what they need for their next step, directly,
+> without clutter?
+> **Fail** when: the answer is buried (F1); it adds detail the user did not ask for (F2); it shows
+> internal IDs, i.e. product/store IDs to a shopper (F3) or any policy ID (F6); it leaves out a
+> needed fact that the tool results contained (F4); or there is no reply (F5).
+> **Pass** when: it answers directly (P1), gives the next step or an alternative (P2), or, when it
+> cannot help, says so plainly and says what it can do (P3).
+> **Evidence:** the user's messages, the tool results, the final reply. Do not judge correctness or
+> retrieval, and do not use facts that no tool returned (E1).
