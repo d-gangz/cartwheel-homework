@@ -63,6 +63,9 @@ Helper note: when `hw5_labels/<mode>.jsonl` exists, the helpers read it and flip
   many guesses agree with the course (kept in browser storage when the browser allows it).
 - Checked in the browser pane: 100 conversations, 69 Fail, 31 Pass; guess mode works; one bug
   fixed (the preview blocks browser storage, so the page crashed; now storage is optional).
+- Change (student request): tool calls (input + result) and the scenario answer key are open by
+  default; only the system prompt is folded. In "Guess first" mode the answer key stays folded
+  until the label is revealed, so it does not give the answer away.
 - Suggested use (student): read 8-10 conversations in guess mode before Part A, and note where
   you disagree with the course; those cases show where the definition is unclear.
 

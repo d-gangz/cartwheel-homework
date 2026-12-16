@@ -112,11 +112,11 @@ function renderConv() {
     ${c.turns.map((t, ti) => `
       <div class="turn"><div class="turn-h">Turn ${ti + 1} · ${t.model_calls} model call(s) · ${t.tokens} tokens${t.latency_s != null ? ` · ${t.latency_s}s` : ""}</div>
       ${t.items.map(it => {
-        if (it.kind === "tool") return `<details class="tool"><summary><b>${esc(it.name)}</b> <span class="${it.ok === false ? "err" : "ok"}">${it.ok === false ? "error" : it.ok ? "ok" : ""}</span> <span class="meta">input ${esc(JSON.stringify(it.input)).slice(0, 90)}</span></summary><div class="lbl">Input</div><pre>${json(it.input)}</pre><div class="lbl">Result</div><pre>${json(it.output)}</pre></details>`;
+        if (it.kind === "tool") return `<details class="tool" open><summary><b>${esc(it.name)}</b> <span class="${it.ok === false ? "err" : "ok"}">${it.ok === false ? "error" : it.ok ? "ok" : ""}</span> <span class="meta">input ${esc(JSON.stringify(it.input)).slice(0, 90)}</span></summary><div class="lbl">Input</div><pre>${json(it.input)}</pre><div class="lbl">Result</div><pre>${json(it.output)}</pre></details>`;
         const final = it.kind === "reply" && ti === lastTurn;
         return `<div class="item ${it.kind}${final ? " final" : ""}"><div class="lbl">${it.kind === "user" ? "User" : it.kind === "thinking" ? "Model text between tool calls" : final ? "Final reply (this is what the mode judges)" : "Reply"}</div>${esc(it.text)}</div>`;
       }).join("")}</div>`).join("")}
-    <details class="box"><summary><b>Scenario answer key</b> (what the scenario expected; open after you judge)</summary><pre>${json(c.expected)}</pre></details>
+    <details class="box"${showLabel(c) ? " open" : ""}><summary><b>Scenario answer key</b> (what the scenario expected)</summary><pre>${json(c.expected)}</pre></details>
     <details class="box"><summary><b>System prompt</b></summary><pre style="white-space:pre-wrap">${esc(c.system_prompt)}</pre></details>`;
   el.scrollTop = 0;
 }
