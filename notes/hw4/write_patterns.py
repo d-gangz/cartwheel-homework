@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 STATE = Path("analysis/state")
+STATUS = "confirmed"  # the student confirmed the 7 modes on 2026-12-16 after batch 4 (was "draft")
 
 MODES = [
     dict(name="order_guessed_without_names",
@@ -94,7 +95,7 @@ for m in MODES:
     neg = [convs[i] for i in m.pop("close_negatives").split()]
     notes = [a for a in anns if a["trace_id"] in pos and a["kind"] == "note"]
     student = [a for a in notes if not a.get("entered_by")]
-    out.append({**m, "status": "draft",
+    out.append({**m, "status": STATUS,
                 "positives": pos, "close_negatives": neg,
                 "supporting_annotations": [a["id"] for a in notes],
                 "example_trace_ids": pos,

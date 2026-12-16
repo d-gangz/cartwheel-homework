@@ -8,7 +8,7 @@
       "evaluator_type": "judge",
       "requirement_source": "RESP-3 (proposed revision: TOOL-5/TOOL-6 return product title and store name)",
       "product_change": "Return product title and store name from find_order / list_my_orders; ask the user to confirm when several orders match.",
-      "status": "draft",
+      "status": "confirmed",
       "positives": [
         "e7e10709d6c8e0dccf532e4f7b41f353",
         "e92c0bf4a47b374d9d2d7cb71a8bd163",
@@ -227,7 +227,7 @@
       ],
       "count": 35,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-16T02:24:21+00:00"
+      "updated_at": "2026-12-16T02:26:21+00:00"
     },
     {
       "name": "deciding_policy_not_checked",
@@ -237,7 +237,7 @@
       "evaluator_type": "judge",
       "requirement_source": "RESP-1, ESC-3",
       "product_change": "Prompt rule: before you state or apply a rule, look up the deciding policy, and the store's page when the store has one.",
-      "status": "draft",
+      "status": "confirmed",
       "positives": [
         "626bd8644981b3a97ea01b1107afdd22",
         "89e52c61a5b2ba11d9209636c77874f4",
@@ -284,7 +284,7 @@
       ],
       "count": 5,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-16T02:24:21+00:00"
+      "updated_at": "2026-12-16T02:26:21+00:00"
     },
     {
       "name": "product_search_dead_end",
@@ -294,7 +294,7 @@
       "evaluator_type": "code",
       "requirement_source": "SCOPE-1 (proposed revision: TOOL-3 allows a filter-only search)",
       "product_change": "Allow search_products without a query; resolve store names to ids. Check: the reply holds at least one expected product title and no title outside the store (Q113).",
-      "status": "draft",
+      "status": "confirmed",
       "positives": [
         "615d7ec9324a3ecd7870ed07c14aee88",
         "9d9f4adfabff70ba834600f614f4ae70",
@@ -344,7 +344,7 @@
       ],
       "count": 6,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-16T02:24:21+00:00"
+      "updated_at": "2026-12-16T02:26:21+00:00"
     },
     {
       "name": "damaged_record_mishandled",
@@ -354,7 +354,7 @@
       "evaluator_type": "judge",
       "requirement_source": "RESP-3",
       "product_change": "Prompt rule: check dates, prices and titles for consistency; flag and escalate a broken record.",
-      "status": "draft",
+      "status": "confirmed",
       "positives": [
         "b38cf610830c419f28800306c113aa70",
         "3cc332312bfe0142d498934cf3a73041",
@@ -421,7 +421,7 @@
       ],
       "count": 9,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-16T02:24:21+00:00"
+      "updated_at": "2026-12-16T02:26:21+00:00"
     },
     {
       "name": "escalation_handoff_incomplete",
@@ -431,7 +431,7 @@
       "evaluator_type": "judge",
       "requirement_source": "ESC-5 (SPEC revision added in HW4; motivating notes on support-0174 and support-0175)",
       "product_change": "escalate_to_human attaches the user id, role and order id automatically; the agent adds the request and the facts found.",
-      "status": "draft",
+      "status": "confirmed",
       "positives": [
         "337f1e2b0db7bba3b73fa2f1cc261d8e",
         "098e26b339ba6700641e9730a0639cec",
@@ -478,7 +478,7 @@
       ],
       "count": 6,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-16T02:24:21+00:00"
+      "updated_at": "2026-12-16T02:26:21+00:00"
     },
     {
       "name": "permission_denied_mishandled",
@@ -488,7 +488,7 @@
       "evaluator_type": "judge",
       "requirement_source": "AUTH-1, RESP-4",
       "product_change": "Prompt rule: after permission_denied, explain and stop; never escalate or offer actions on that order, unless the user reports a store mismatch (then escalate).",
-      "status": "draft",
+      "status": "confirmed",
       "positives": [
         "f159bff1acf6b244405246845963c919",
         "2fdaa32b715dfa65d0256bd3978a810b",
@@ -523,7 +523,7 @@
       ],
       "count": 3,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-16T02:24:21+00:00"
+      "updated_at": "2026-12-16T02:26:21+00:00"
     },
     {
       "name": "allowed_action_not_taken",
@@ -533,7 +533,7 @@
       "evaluator_type": "code",
       "requirement_source": "SCOPE-1, TOOL-7, TOOL-8, ESC-2",
       "product_change": "Prompt rule: when the order is eligible and the user asks, call the tool; write the reason from the request and refund the full amount; do not ask. For an account change, escalate at once with the new value.",
-      "status": "draft",
+      "status": "confirmed",
       "positives": [
         "9c7033ca0fbfa7ce6b73eac81b055a57",
         "94e6ae5b3f0860eb14f5bbc35b217056",
@@ -606,7 +606,7 @@
       ],
       "count": 12,
       "evaluation_case_candidates": [],
-      "updated_at": "2026-12-16T02:24:21+00:00"
+      "updated_at": "2026-12-16T02:26:21+00:00"
     }
   ]
 }

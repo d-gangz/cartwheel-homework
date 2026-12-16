@@ -265,6 +265,14 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
 - Checks (offline): HW4 tests 18 passed, 3 skipped.
 - Reviewed in total: 108 of 250. Next: the student confirms the 7 modes -> status "confirmed" -> Part E.
 
+## Taxonomy confirmed (2026-12-16) -- Part E next
+- The student confirmed the 7 modes. write_patterns.py STATUS = "confirmed"; patterns.json regenerated;
+  /api/patterns serves 7 confirmed modes, so the Labeling tab shows them.
+- Part E size: 108 reviewed conversations x 7 modes = 756 present/absent labels. Each save writes
+  analysis/state/labels/<mode>.jsonl and a Langfuse score named after the mode.
+- analysis/state/labels/unsupported_policy_claim.jsonl is a course fixture (from the starter
+  commit), not part of HW4; leave it.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
