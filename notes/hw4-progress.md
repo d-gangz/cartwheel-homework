@@ -584,12 +584,12 @@ several new modes appear in batch 4 do you review another batch.
 - [x] Part B: batch 2 selected (30, by role) and open coded by the student
 - [x] Part B: grouping round 2 -- 9 candidate groups (notes/hw4/grouping-round2.md)
 - [x] Part B: re-code 0033 and 0049 -- A notes entered by the agent on the student's request (marked `entered_by`); no_failure codes kept in the `deleted` log
-- [ ] Part B: batch 3 -- 25 from depth searches selected; open coding + suggestion decisions pending
-- [ ] Part B: >=100 traces in 4 batches (15 random + 15 cluster; 30 by one dimension; 25 depth; 15 random)
+- [x] Part B: batch 3 -- 25 from depth searches, open coded, 25 suggestions decided; search J (8) reviewed
+- [x] Part B: 108 traces (batch 1 30, batch 2 30, batch 3 25, search J 8, batch 4 15)
 - [x] Part C (optional): Raindrop Workshop -- skipped (student decision, 2026-12-16)
-- [ ] Part D: 5-8 binary modes (definition, >=3 pos, >=3 close neg, boundary, evaluator type, SPEC source),
+- [x] Part D: 7 confirmed binary modes (definition, >=3 pos, >=3 close neg, boundary, evaluator type, SPEC source),
       AgentDebug comparison, search with >=1 rejected suggestion
-- [ ] Part E: every mode x every reviewed trace; Langfuse scores + analysis/state/labels/; sample fractions;
-      new modes in final 15
-- [ ] Files: sample_manifest.json, annotations.json, patterns.json, suggestions.json, labels, review_summary.md
+- [ ] Part E: labels written locally (108 human + 648 agent); PENDING: student check, Langfuse scores.
+      Sample fractions computed; new modes in final 15 = 1 (absorbed into mode 4)
+- [ ] Files: manifest, annotations, patterns, suggestions, labels committed; PENDING: analysis/report/review_summary.md
 - Video: student's choice (skipped in HW3)
