@@ -80,6 +80,18 @@ Helper note: when `hw5_labels/<mode>.jsonl` exists, the helpers read it and flip
   requests): `gh workflow enable evals -R d-gangz/cartwheel-homework`. The one failing test must be
   handled then (for example a skip guard for the missing demo mode, Q132 option 1).
 
+## Label reading log (student reads the course labels in the viewer)
+Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
+
+- **full-019** (shopper, product search, course: Fail). First reading: looked like a Pass (all 3
+  matches with prices; says honestly "no coffee sampler"). Student's conclusion: **agree, Fail,
+  "too much"**: the reply shows Product ID and Store ID, which a shopper cannot use; answer the
+  user directly. Data check over the 100 course labels: shopper replies that show a product or
+  store ID are Fail 5 of 6 (Fail: 019, 036, 074, 075, 087; Pass: **020**, the one exception to
+  check). Without such IDs: 50 Fail, 22 Pass, so this rule explains only a small part of the
+  69 Fails. Order IDs are not counted (a shopper can use them). Candidate Part A rule: "for a
+  shopper, internal product/store IDs are clutter".
+
 ## Learning Q&A
 
 ### Q: What does the reference bundle give us for HW5?
