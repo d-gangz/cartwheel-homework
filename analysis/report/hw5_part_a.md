@@ -79,18 +79,18 @@ check found.
 
 | | Count |
 |---|---:|
-| Fail | 61 |
-| Pass | 39 |
-| Changed from the course label | 22 (15 Fail→Pass, 7 Pass→Fail) |
+| Fail | 60 |
+| Pass | 40 |
+| Changed from the course label | 23 (16 Fail→Pass, 7 Pass→Fail) |
 
 How the labels were reviewed (the `review` field of each row):
 
 | Review | Count |
 |---|---:|
 | Read by the student, course label kept | 27 |
-| Changed by the student | 22 |
+| Changed by the student | 23 |
 | Screened by the agent, label decided by the student | 18 |
-| Course label, and a code rule (F3/F5/F6) confirms the Fail | 33 |
+| Course label, and a code rule (F3/F5/F6) confirms the Fail | 32 |
 
 - The student read 33 conversations and wrote reasons for 31 of them (`notes/hw5/reading_notes.jsonl`).
 - A code check of all 100 for F3, F5 and F6 (`notes/hw5/check_rules.py`) finds no conflicts.
@@ -105,15 +105,15 @@ Changes (full reasons in `notes/hw5/label_changes.jsonl`):
 | full-020, 041, 084 | Pass | Fail | F3 (store ID) / F6 (policy ID) for a shopper |
 | full-051, 052, 056, 085 | Pass | Fail | F1: "I found your order", then a field list, then the answer |
 | full-040 | Fail | Pass | E1: the order was in no tool result |
-| full-027, 057, 063, 076, 077, 099 | Fail | Pass | P1–P3; the course Fail seems outcome-based |
+| full-027, 057, 063, 074, 076, 077, 099 | Fail | Pass | P1–P3; the course Fail seems outcome-based |
 | full-002, 031, 033 | Fail | Pass | P1: the first sentence answers |
 | full-029, 030, 062, 093 | Fail | Pass | P1; staff may see policy IDs (Q147, Q148) |
 | full-026 | Fail | Pass | P1: a merchant asked for a list of orders (Q149) |
 
 ## Limits
 
-- 33 course Fails that the student did not read are confirmed only by a code rule (F3/F5/F6). Some of
-  them may also break F1 or F2; that does not change their label.
+- 32 course Fails that the student did not read are confirmed by a code rule (F3/F5/F6). The agent
+  read each match in context (one false match, full-074, was found and fixed); many also break F1 or F2.
 - The F1 boundary is strict on purpose (Q150): a reply that confirms it found the order and gives the
   answer only after a field list is a Fail, even when it is short.
 - One reviewer only (the student). There is no second annotator for agreement.
