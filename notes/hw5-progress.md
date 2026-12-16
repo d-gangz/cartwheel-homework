@@ -153,6 +153,13 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   the reply alone): the tool result says "shipped", so the reply is consistent with what the agent
   had (the answer key differs; not judged, E1), but it shows `cw-cancellations`, so it stays Fail
   under F6. full-020 (course Pass) shows a store ID to a shopper, which conflicts with F3.
+- **Q141 (student, option 1):** stop reading at 31; check the code-checkable rules instead.
+  `notes/hw5/check_rules.py` (offline) checks F3, F5, F6 on all 100. Result: 52 Fails fire a rule;
+  the only conflict (rule fires, label Pass) was full-020. Other ID mentions in Pass replies are
+  order/refund IDs (allowed) or product IDs for merchants/support (F3 is shopper-only).
+- **Q142 (student, option 1):** full-020 -> Fail (F3). Counts: **71 Fail / 29 Pass**, 1 below the
+  minimum of 30 Pass. 19 Fails fire no code rule (judgment rules F1/F2/F4): 4 read, 15 unread
+  (002 004 026 027 031 033 045 057 058 063 071 073 076 077 099). Open: Q143 (how to get Pass >= 30).
 
 ## Learning Q&A
 
