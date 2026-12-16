@@ -102,6 +102,22 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   user. Only conversation of the 100 that stopped this way. Part A question: does "no reply at
   all" belong to this mode, or is it a different failure (the judge sees an empty reply)?
 
+## Reading set of 50 (2026-12-16, student request)
+- Student plan: read 50 course-labeled conversations (mix of Pass and Fail), explain each label;
+  then the agent extracts Part A Pass/Fail rules from those explanations (the bundle gives labels
+  without reasons; the rules are not written anywhere).
+- `notes/hw5/select_reading_set.py` (seed 5101) -> `notes/hw5/reading_set.json`: 25 Pass + 25 Fail,
+  spread over intents (round-robin), order shuffled; excludes full-019 and full-028 (already read).
+  Mix: Pass = order_status 5, product_search 5, out_of_scope 5, refund 5, cancellation 4,
+  policy_question 1; Fail = refund 5, policy_question 5, order_status 5, cancellation 4,
+  product_search 4, dispute 2.
+- Viewer: opens on "Reading set (50)", numbered #1-#50; a "My reason" box per conversation (saved
+  in the browser; a row with a note shows a pencil); "Copy my notes" copies all notes as text
+  (`full-xxx (course: Fail, my guess: ...): note`) to paste in chat. The right panel's
+  "In plain words" is now marked as Claude's summary, not from the course.
+- Note: notes live in the browser's storage for this file. Use one browser, and copy the notes
+  to chat when done (or in parts).
+
 ## Learning Q&A
 
 ### Q: What does the reference bundle give us for HW5?
@@ -129,7 +145,8 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
 
 - [x] Walkthrough of the HW5 materials (read only; the student's answers to the 4 check questions are pending)
 - [x] Reference viewer built (notes/hw5/reference_viewer.html)
-- [ ] Student reads 8-10 conversations in guess mode
+- [ ] Student reads the 50-conversation reading set and writes a reason for each
+- [ ] Extract Part A Pass/Fail rules from the student's reasons
 - [ ] Install skills: write-judge-prompt, validate-evaluator
 - [ ] Part A: failure definition for `uninformative_response` (question, Pass/Fail rules, evidence)
 - [ ] Labels: `hw5_labels/uninformative_response.jsonl` (1 = Pass, 0 = Fail)

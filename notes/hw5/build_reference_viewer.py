@@ -92,7 +92,9 @@ def build() -> dict:
             }
         )
     conversations.sort(key=lambda c: int(c["scenario_id"].split("-")[-1]) if c["scenario_id"].split("-")[-1].isdigit() else 0)
-    return {"mode": mode, "conversations": conversations}
+    reading = Path(__file__).with_name("reading_set.json")
+    reading_ids = json.loads(reading.read_text())["ids"] if reading.exists() else []
+    return {"mode": mode, "conversations": conversations, "reading_set": reading_ids}
 
 
 def main() -> None:

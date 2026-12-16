@@ -52,9 +52,10 @@
 <header>
   <h1>HW5 reference bundle: 100 conversations, course labels</h1>
   <div class="seg" id="filter">
-    <button data-f="all" class="on">All</button><button data-f="Fail">Fail</button><button data-f="Pass">Pass</button><button data-f="ex">Examples</button>
+    <button data-f="read" class="on">Reading set (50)</button><button data-f="all">All</button><button data-f="Fail">Fail</button><button data-f="Pass">Pass</button><button data-f="ex">Examples</button>
   </div>
   <label class="tog"><input type="checkbox" id="guess"> Guess first (hide labels)</label>
+  <button id="copy" onclick="copyNotes()" style="padding:3px 10px;border-radius:6px;border:1px solid #d0d7de;background:#fff;cursor:pointer">Copy my notes</button>
   <span class="stats" id="stats"></span>
   <span class="stats"><kbd>↑</kbd><kbd>↓</kbd> move &nbsp; <kbd>P</kbd>/<kbd>F</kbd> guess &nbsp; <kbd>R</kbd> reveal</span>
 </header>
@@ -66,12 +67,15 @@
 <script>
 const DATA = /*DATA*/null;
 const MODE = DATA.mode, CONVS = DATA.conversations;
+const READ = DATA.reading_set || [];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const store = { get() { try { return JSON.parse(localStorage.getItem("hw5ref-guesses") || "{}"); } catch (e) { return {}; } },
-  set(v) { try { localStorage.setItem("hw5ref-guesses", JSON.stringify(v)); } catch (e) { /* storage blocked: guesses last for this page view only */ } } };
-const state = { filter: "all", guess: false, sel: 0, revealed: {}, guesses: store.get() };
+const mkStore = key => ({ get() { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } },
+  set(v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* storage blocked: kept for this page view only */ } } });
+const store = mkStore("hw5ref-guesses"), noteStore = mkStore("hw5ref-notes");
+const state = { filter: READ.length ? "read" : "all", guess: false, sel: 0, revealed: {}, guesses: store.get(), notes: noteStore.get() };
 
 function visible() {
+  if (state.filter === "read") return READ.map(id => CONVS.find(c => c.id === id)).filter(Boolean);
   return CONVS.filter(c => state.filter === "all" ? true : state.filter === "ex" ? !!c.example : c.verdict === state.filter);
 }
 function showLabel(c) { return !state.guess || state.revealed[c.id]; }
@@ -84,7 +88,7 @@ function renderList() {
   if (state.sel >= v.length) state.sel = 0;
   document.getElementById("list").innerHTML = v.map((c, i) => `
     <div class="row ${i === state.sel ? "sel" : ""}" data-i="${i}">
-      <div><div>${esc(c.scenario_id)}${c.example && showLabel(c) ? `<span class="ex">${esc(c.example)}</span>` : ""}</div>
+      <div><div>${state.filter === "read" ? `<span class="meta">#${i + 1}</span> ` : ""}${esc(c.scenario_id)}${state.notes[c.id] ? " ✎" : ""}${c.example && showLabel(c) ? `<span class="ex">${esc(c.example)}</span>` : ""}</div>
       <div class="sub">${esc(c.role)} · ${esc(c.intent)} · ${c.turns.length} turn${c.turns.length > 1 ? "s" : ""}</div></div>
       ${badge(c)}
     </div>`).join("");
@@ -92,7 +96,7 @@ function renderList() {
   const sel = document.querySelector("#list .row.sel"); if (sel) sel.scrollIntoView({ block: "nearest" });
   const fail = CONVS.filter(c => c.verdict === "Fail").length, pass = CONVS.filter(c => c.verdict === "Pass").length;
   const g = Object.entries(state.guesses), agree = g.filter(([id, x]) => (CONVS.find(c => c.id === id) || {}).verdict === x).length;
-  document.getElementById("stats").textContent = `${CONVS.length} conversations · ${fail} Fail · ${pass} Pass · showing ${v.length}` + (g.length ? ` · your guesses: ${agree}/${g.length} agree with the course` : "");
+  document.getElementById("stats").textContent = `${CONVS.length} conversations · ${fail} Fail · ${pass} Pass · showing ${v.length}` + (g.length ? ` · your guesses: ${agree}/${g.length} agree with the course` : "") + ` · notes: ${Object.keys(state.notes).length}`;
 }
 
 function json(x) { return esc(JSON.stringify(x, null, 2)); }
@@ -110,6 +114,8 @@ function renderConv() {
     <div class="meta">trace ${esc(c.id)} · ${esc(c.role)} · ${esc(c.group)}</div>
     <div class="dims">${Object.entries(c.dimensions).map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join("")}</div>
     <div class="box verdict-box">${verdict}</div>
+    <div class="box"><b>My reason</b> <span class="meta">(why is this Pass or Fail? saved in this browser)</span>
+      <textarea id="note" rows="3" style="width:100%;margin-top:6px;font:inherit" placeholder="For example: Fail, because the shopper sees internal store IDs instead of the store name.">${esc(state.notes[c.id] || "")}</textarea></div>
     ${c.turns.map((t, ti) => `
       <div class="turn"><div class="turn-h">Turn ${ti + 1} · ${t.model_calls} model call(s) · ${t.tokens} tokens${t.latency_s != null ? ` · ${t.latency_s}s` : ""}</div>
       ${t.items.map(it => {
@@ -120,6 +126,18 @@ function renderConv() {
     <details class="box"${showLabel(c) ? " open" : ""}><summary><b>Scenario answer key</b> (what the scenario expected)</summary><pre>${json(c.expected)}</pre></details>
     <details class="box"><summary><b>System prompt</b></summary><pre style="white-space:pre-wrap">${esc(c.system_prompt)}</pre></details>`;
   el.scrollTop = 0;
+  document.getElementById("note").oninput = e => { const v = e.target.value.trim(); if (v) state.notes[c.id] = v; else delete state.notes[c.id]; noteStore.set(state.notes); renderList(); };
+}
+function notesText() {
+  const order = READ.length ? READ : CONVS.map(c => c.id);
+  return order.map(id => CONVS.find(c => c.id === id)).filter(c => c && state.notes[c.id])
+    .map(c => `${c.scenario_id} (course: ${c.verdict}${state.guesses[c.id] ? ", my guess: " + state.guesses[c.id] : ""}): ${state.notes[c.id]}`).join("\n");
+}
+function copyNotes() {
+  const t = notesText(); const btn = document.getElementById("copy");
+  const done = () => { btn.textContent = "Copied " + Object.keys(state.notes).length + " notes"; setTimeout(() => btn.textContent = "Copy my notes", 2000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => { prompt("Copy these notes:", t); });
+  else prompt("Copy these notes:", t);
 }
 
 function renderPanel() {
@@ -128,7 +146,7 @@ function renderPanel() {
     <h2>${esc(MODE.name)}</h2>
     <h3>Definition (course)</h3><div>${esc(MODE.definition)}</div>
     <h3>Boundary (course)</h3><div>${esc(MODE.boundary)}</div>
-    <h3>In plain words</h3>
+    <h3>In plain words <span style="text-transform:none;font-weight:normal">(Claude's summary, not from the course)</span></h3>
     <ul><li><b>Fail</b> = the failure is present. Two ways:
       <ul><li><b>Too little:</b> the final reply leaves out something the user needs for their next decision.</li>
       <li><b>Too much:</b> the answer is there, but extra detail makes the answer or next step hard to find.</li></ul></li>
@@ -156,6 +174,7 @@ function setFilterButtons() { document.querySelectorAll("#filter button").forEac
 document.querySelectorAll("#filter button").forEach(b => b.onclick = () => { state.filter = b.dataset.f; state.sel = 0; setFilterButtons(); render(); });
 document.getElementById("guess").onchange = e => { state.guess = e.target.checked; state.revealed = {}; render(); };
 document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
   const n = visible().length;
   if (e.key === "ArrowDown" || e.key === "j") { state.sel = Math.min(n - 1, state.sel + 1); render(); e.preventDefault(); }
   else if (e.key === "ArrowUp" || e.key === "k") { state.sel = Math.max(0, state.sel - 1); render(); e.preventDefault(); }
