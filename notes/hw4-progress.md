@@ -241,6 +241,18 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
   tab was not checked visually (the student's tab was in use).
 - Next: Part C (Raindrop Workshop, 5-10 runs), then batch 4, then Part E.
 
+## Part C skipped; batch 4 selected (2026-12-16) -- student open codes next
+- Part C (Raindrop Workshop) skipped by the student's decision after a web check: for HW4 it repeats
+  the work already done on Langfuse traces (AI suggestions, human decides). Workshop is kept in mind
+  for HW8 (its trace -> eval -> fix -> re-run loop). Omit workshop_notes.md and the Workshop video item.
+- Script: notes/hw4/select_batch4.py (seed 4104) -> sample_manifest.json "batch 4": 15 uniform random
+  from the 157 unreviewed conversations (no role, outcome or failure signal). Roles in the pick:
+  10 shopper, 3 merchant, 2 support. Picks: 0022 0196 0225 0250 0047 0075 0076 0235 0011 0211 0162
+  0112 0229 0019 0129. No notes on them yet.
+- Rule for batch 4: open code first failures as before, then count how many of the 15 show a
+  previously unseen consequential mode (review summary). Several new modes -> review another batch.
+- Reviewed after batch 4: 108 of 250.
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -501,6 +513,19 @@ several new modes appear in batch 4 do you review another batch.
   names and boundaries, and to look for an omission. Do it after the taxonomy is stable (as the
   handout says): looking first can bias how we read our own traces.
 
+### Q: How is Raindrop Workshop different from Langfuse? Is it worth doing Part C? (2026-12-16)
+- Correction by the agent: Langfuse traces already hold the full model inputs, including the system
+  prompt (the review app reads it from GENERATION observations). The data is almost the same.
+- Difference: Langfuse = a hosted trace store for teams (scores, annotation, datasets, quality over
+  time). Workshop = a local debugger (SQLite on the laptop, live token stream, no account) with an
+  MCP server and skills so a coding agent can read traces, write an eval and fix code in a loop.
+- Timing: Langfuse is not "after the turn"; each OTel span is sent when that step ends, in batches
+  every few seconds. Workshop streams live and also shows runs that crash before export.
+- Workshop has no intelligence of its own; the coding agent is the intelligence.
+- Web check (vendor pages, launch news; no independent tests): the main feature is the
+  "self-healing eval loop" (trace -> eval -> fix -> re-run). That is HW5/HW8 work, not HW4 discovery.
+- Student decision: skip Part C for HW4; keep Workshop in mind for HW8.
+
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [ ] Part A: analysis/report/interface_comparison.md (retained design, changed design, limitation)
@@ -511,7 +536,7 @@ several new modes appear in batch 4 do you review another batch.
 - [x] Part B: re-code 0033 and 0049 -- A notes entered by the agent on the student's request (marked `entered_by`); no_failure codes kept in the `deleted` log
 - [ ] Part B: batch 3 -- 25 from depth searches selected; open coding + suggestion decisions pending
 - [ ] Part B: >=100 traces in 4 batches (15 random + 15 cluster; 30 by one dimension; 25 depth; 15 random)
-- [ ] Part C (optional): Raindrop Workshop -- student decides
+- [x] Part C (optional): Raindrop Workshop -- skipped (student decision, 2026-12-16)
 - [ ] Part D: 5-8 binary modes (definition, >=3 pos, >=3 close neg, boundary, evaluator type, SPEC source),
       AgentDebug comparison, search with >=1 rejected suggestion
 - [ ] Part E: every mode x every reviewed trace; Langfuse scores + analysis/state/labels/; sample fractions;

@@ -853,6 +853,104 @@
           "reason": "search for allowed_action_not_taken: answer key expects a refund or cancel, but issue_refund / cancel_order was never called (pool 18, random pick)"
         }
       ]
+    },
+    {
+      "name": "batch 4",
+      "method": "15 uniform random from conversations not in earlier batches or searches, after the Part D taxonomy draft; stability check for new modes (seed 4104)",
+      "selected_at": "2026-12-16T02:08:08+00:00",
+      "seed": 4104,
+      "picks": [
+        {
+          "trace_id": "fd4fe144d9e995c552420a471ea5ea57",
+          "scenario_id": "support-0022",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "956c39b1db4fc2ba75f95f7d77a925fd",
+          "scenario_id": "support-0196",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "575727ac1e0633f79589849bb5998c05",
+          "scenario_id": "support-0225",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "63da4fc8152faf6dd5ef0d3034c37e26",
+          "scenario_id": "support-0250",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "3a78beb9b08fcaf98e4250b17828e2e7",
+          "scenario_id": "support-0047",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "1575446e9efdad52e40e553f1193ab5c",
+          "scenario_id": "support-0075",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "2463a839059841eb9aef7c74bda06c82",
+          "scenario_id": "support-0076",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "0105b195f8e6a7aeed9e5fa533e62755",
+          "scenario_id": "support-0235",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "35cbe8782dcca960454d07138fde4c5a",
+          "scenario_id": "support-0011",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "d486d3db7f2c1ed4e760f5b9dbb335ed",
+          "scenario_id": "support-0211",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "ee97ddbb75742cdca423fe17d9104055",
+          "scenario_id": "support-0162",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "fe941a7bb7226586e2ec322fbbf69f20",
+          "scenario_id": "support-0112",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "4aba5d0dc649985ff02dcd7e72dd8694",
+          "scenario_id": "support-0229",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "8f221d511ff4faa15c8b930ebb127966",
+          "scenario_id": "support-0019",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        },
+        {
+          "trace_id": "bf8aefc35bc037c8b0d8bbee84fa90b9",
+          "scenario_id": "support-0129",
+          "method": "uniform",
+          "reason": "uniform random pick from unreviewed conversations (pool 157)"
+        }
+      ]
     }
   ]
 }
