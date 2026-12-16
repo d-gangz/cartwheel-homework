@@ -48,11 +48,44 @@ is reversed: **69 Fail (failure present), 31 Pass**. HW5 uses 1 = Pass, so in HW
 Helper note: when `hw5_labels/<mode>.jsonl` exists, the helpers read it and flip it back to
 1 = failure internally (`analysis/helpers/tools.py` line ~108).
 
+## Reference viewer (2026-12-16)
+- Student request: an HTML page to read the 100 reference conversations with their course labels,
+  with the failure mode details as a fixed side column.
+- `notes/hw5/build_reference_viewer.py` (reads only) + `reference_viewer_template.html` ->
+  `notes/hw5/reference_viewer.html` (self-contained; open in a browser). Rebuild:
+  `uv run python notes/hw5/build_reference_viewer.py`.
+- Reuses the HW4 review app's trace parsing (`_turn`, `_system_prompt`, imported; app not changed).
+- Layout: left = list with Pass/Fail badge (filters All / Fail / Pass / Examples); middle = the
+  conversation (user, model text, tool calls with input and result, final reply highlighted),
+  scenario answer key and system prompt folded; right = fixed panel: course definition and
+  boundary, plain-words Pass/Fail, label convention, SPEC source, course examples, 4 questions.
+- "Guess first" mode hides the labels; P/F records a guess, R reveals; the header counts how
+  many guesses agree with the course (kept in browser storage when the browser allows it).
+- Checked in the browser pane: 100 conversations, 69 Fail, 31 Pass; guess mode works; one bug
+  fixed (the preview blocks browser storage, so the page crashed; now storage is optional).
+- Suggested use (student): read 8-10 conversations in guess mode before Part A, and note where
+  you disagree with the course; those cases show where the definition is unclear.
+
 ## Learning Q&A
+
+### Q: What does the reference bundle give us for HW5?
+- A: The HW3 and HW4 results, ready: 100 conversations (one per scenario), one chosen failure mode
+  (`uninformative_response`), and 100 course labels (69 Fail, 31 Pass). No traces need to be
+  generated. Still our work: exact Pass/Fail rules (Part A), judge input and split (B), the
+  prompt and its revisions (C), the frozen test and the use decision (D).
+
+### Q: What is `uninformative_response`?
+- A: Does the final reply give what the user needs for the next decision, without burying it in
+  extra detail? Fail = too little (needed fact missing) or too much (answer hard to find). Judged
+  against what this user asked for ("just yes or no" -> "Yes." is a Pass). An LLM judge is needed
+  because "enough" depends on the meaning of the request. Open points: 69% Fail is strict (for
+  example full-001, a tidy "shipped" answer, is a Fail); the SPEC link RESP-3 fits loosely.
 
 ## Checklist (handout deliverables; paths are under analysis/state_hw5/ for state files)
 
-- [ ] Walkthrough of the HW5 materials (read only)
+- [x] Walkthrough of the HW5 materials (read only; the student's answers to the 4 check questions are pending)
+- [x] Reference viewer built (notes/hw5/reference_viewer.html)
+- [ ] Student reads 8-10 conversations in guess mode
 - [ ] Install skills: write-judge-prompt, validate-evaluator
 - [ ] Part A: failure definition for `uninformative_response` (question, Pass/Fail rules, evidence)
 - [ ] Labels: `hw5_labels/uninformative_response.jsonl` (1 = Pass, 0 = Fail)
