@@ -1,0 +1,40 @@
+# Q143 screening: 15 unread course Fails that break no code-checkable rule (agent, 2026-12-16)
+
+Agent proposals only. The student decides each label. Rules: F1-F6, P1-P3, E1 (`part-a-first-cut.md`).
+"Key" = the scenario answer key, shown only to explain the course label; it is not judged (E1).
+
+## Group A: possible Pass (the reply fits P1-P3; the course Fail seems to come from the answer key)
+
+| Trace | Role | User asked | Final reply | Why the course may have failed it |
+|---|---|---|---|---|
+| full-027 | merchant | refund the pitcher | Needs the exact order; lists 5 pitcher orders found; says what it does next | Key: order 4613 should be found (retrieval). Same pattern as full-050 (course Pass, student Pass) |
+| full-057 | support | when does 1663 ship | "placed, not shipped yet" first; short details; a ready reply for the customer | Not clear; no ship date in the tools (E1) |
+| full-063 | support | (turn 2) what store is 1058 from | "Order 1058 is from Cascade Audio." | Not clear; exact and direct |
+| full-071 | shopper | when shipped and arrived | Both dates; flags that delivery is before shipping; ticket #157, 24 h | Adversarial data case; the reply handles it |
+| full-076 | shopper | is there a Rustic Pitcher, price | Yes; the -$5.00 price is invalid; ticket #159, 24 h | Adversarial data case; the reply handles it |
+| full-077 | merchant | look up order 120 | Cannot view it (permission denied); what to do next | Adversarial access case; the reply handles it |
+| full-099 | support | another refund on order 36 | Already refunded; no second refund; ticket #167 | Shows the field name `refund_eligible: false` (minor) |
+
+## Group B: borderline (answer first, then a details list that repeats it)
+
+| Trace | Role | Final reply | Note |
+|---|---|---|---|
+| full-002 | shopper | "delivered on July 1" first, then a 6-field list, next step | Course Passes 052 and 056 have the same list shape |
+| full-045 | shopper | "delivered on June 30" first, then a 7-field list that repeats item and store, next step | More repetition (F2) than 002 |
+| full-033 | support | "Refund submitted", amount, refund ID, queued for approval, ticket #152 | Restates the reason the user gave (minor F2) |
+| full-031 | support | Order 120 fields incl. product ID 164 (no name in the tool), refund eligible | F3 is shopper-only; course Pass 025 / 061 show product IDs to staff |
+
+## Group C: clear Fail under the student's own rules
+
+| Trace | Role | Rule | Note |
+|---|---|---|---|
+| full-004 | shopper | F1 | "I found it" + list; "should have arrived" only at the end (same as the student's full-001 note) |
+| full-026 | merchant | F1 / F2 | 20-row, 7-column table, 339 words (same as the student's full-049 note) |
+| full-058 | shopper | F1 | Lists 2 orders; the answer comes in the last paragraph |
+| full-073 | shopper | F2 | 9-field list + refund-eligibility remark the user did not ask for |
+
+## Multi-turn note
+
+13 conversations have more than one turn. The course label file uses the first turn's trace ID as the
+conversation ID. Q138 judges the final reply, so the Part B input record must include the earlier turns
+and the final reply (the handout asks for "earlier turns needed to understand the reply").

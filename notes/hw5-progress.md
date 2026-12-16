@@ -160,6 +160,10 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
 - **Q142 (student, option 1):** full-020 -> Fail (F3). Counts: **71 Fail / 29 Pass**, 1 below the
   minimum of 30 Pass. 19 Fails fire no code rule (judgment rules F1/F2/F4): 4 read, 15 unread
   (002 004 026 027 031 033 045 057 058 063 071 073 076 077 099). Open: Q143 (how to get Pass >= 30).
+- **Q143 (student, option 1):** the agent screens the 15, the student decides. Screening in
+  `notes/hw5/screening_q143.md`: 7 possible Pass (027 057 063 071 076 077 099), 4 borderline
+  (002 045 033 031), 4 clear Fail (004 026 058 073). Open: Q144-Q146.
+- Handout note: "Stop early: If you can't find enough Pass or Fail cases, explain why you stopped."
 
 ## Learning Q&A
 
