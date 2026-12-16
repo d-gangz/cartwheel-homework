@@ -48,7 +48,7 @@ Question 1 must come first. You cannot correct the judge's errors until you know
 | TPR, TNR | `judge_alignment(judge_id, split="dev")` | Same formulas | Same |
 | Range for TPR, TNR | **Wilson**, returned by the same `judge_alignment` | **None** | ⚠️ Homework only (section 3.4) |
 | When to stop revising | **At most 2 revisions, no required number** | Until TPR and TNR > 90% (skill: minimum 80%) | ⚠️ Different rule (section 3.5) |
-| Test | `freeze_judge(judge_id)`, then `run_judge(..., split="test")` and `judge_alignment(..., split="test")`. The code refuses a test run before freezing. | Run once on test | Tool adds a lock |
+| Test | `freeze_judge(judge_id)`, then `run_judge(..., split="test")` and `judge_alignment(..., split="test")`. The code refuses a test run before freezing. If test is much worse than dev, see section 3.6. | Run once on test | Tool adds a lock |
 | Raw rate on new traces | `run_judge(judge_id, split="store")` | Run the judge on new traces | Tool only |
 | Correct the rate → θ | `corrected_prevalence(judge_id)`. Reports the **failure** rate (1 − θ). | Same formula. Reports the **pass** rate θ. | Same formula, opposite direction |
 | Range for θ | **Bootstrap** in the same `corrected_prevalence`. Redraws the test pairs **and** the new-trace verdicts. | **Bootstrap** that redraws **only** the test pairs | ⚠️ Different method (section 4.5) |
@@ -238,6 +238,68 @@ If a rate stays low (the skill's table):
 | The range is too wide to decide | Label more cases. In HW5 we cannot add more now, so report it as a limit. |
 
 After two revisions, you stop. If the rates are still low, you report them, the likely cause, and what you would do next. That is an accepted result.
+
+### 3.6 When dev is good but test is bad
+
+Sources: lecture 4 (Shreya), lecture 5 (Shreya, the "stilted or corny" judge), office hours 12 Nov (Hamel, the question from Ed), HW5 study groups 4 Nov and 6 Nov (TA Antaripa). Cohort 006 says the same (office hours 1 Oct; interview-prep session 2 Oct). The reader and the handout do not discuss this case.
+
+#### What it means
+
+The test set is there to find this problem. A good judge gets **about the same** TPR and TNR on dev and on test. A large drop on test is a strong sign of **overfitting**: the prompt learned the details of the 40 dev cases, not the rule.
+
+> "Overfitting is not hill climbing. Hill climbing means just improving on a metric. Overfitting means you improved so much that the improvement doesn't translate to other samples." (Shreya, lecture 4)
+
+Example from the study group: TPR and TNR are 90–95% on dev, and only 50–60% on test.
+
+Hamel's warning: if the judge agrees with you **perfectly** on dev, be nervous. You probably overfit.
+
+#### Why it happens (the causes to check, in this order)
+
+| # | Cause | How to see it |
+|---|---|---|
+| 1 | **The prompt is overfit.** Hamel: "about 95% of the time, the prompt is obviously overfit." | Read the prompt. Look for rules or words that fit only one or two dev traces, or odd text that an AI added during revisions. Too many revisions on a small dev set cause this. |
+| 2 | **Chance, from small sets.** With 16 and 24 per class, dev and test can differ by luck. Shreya said a gap with small samples "may not be statistically significant". | Compare the **Wilson ranges** of dev and test (example below). |
+| 3 | **Dev and test contain different kinds of trace.** The study group: test traces that are too easy (or too hard) give a misleading score. | Compare the mix of the two sets. *(Our data, not the course: our test has 7 merchant and 6 support traces; dev has 5 and 1. If the judge is weak on staff users, test shows it and dev does not.)* |
+| 4 | **The labels are not consistent.** If you labeled dev and test traces by slightly different rules, the judge cannot match both. | Read the test disagreements **after** the result is final, and check your labels. |
+
+**Is the gap real? Use the Wilson ranges.**
+
+| Dev | Test | Ranges overlap? | Reading |
+|---|---|---|---|
+| TPR 15/16 (0.72 – 0.99) | TPR 11/16 (0.44 – 0.86) | Yes, a lot | Could be chance. Still check cause 1. |
+| TPR 16/16 (0.81 – 1.00) | TPR 8/16 (0.28 – 0.72) | No | A real drop. Overfitting is likely. |
+| TNR 23/24 (0.80 – 0.99) | TNR 14/24 (0.39 – 0.76) | No | A real drop. |
+
+The gap can also go the other way. In lecture 5, Shreya's judge had a **higher** TNR on test than on dev. That also concerned her, because dev and test should be similar. Her fix was to add more labels to dev.
+
+#### What to do
+
+**Do not** change the prompt to fix the mistakes you see on test. Then test is no longer a held-out set, and its score is no longer honest. Study group (6 Nov): you can take patterns from **dev** only; with the test result, "we can't do anything" to tune the prompt.
+
+The course's steps:
+
+1. **Find the cause first.** Read the prompt (cause 1). Compare the ranges (cause 2) and the mix of traces (cause 3). Hamel: do not only reshuffle and repeat. "The definition of insanity" is to do the same thing and expect a different result.
+2. **Fix the cause.** For example, remove the over-specific rules, and make the prompt shorter and more general.
+3. **Start again with new data for the test.** Put the labeled traces at random into new train, dev and test sets, and tune again on the new dev. The old test traces were seen, so they cannot be the held-out set again. Then freeze and run the new test **once**.
+4. **If the sets are small, add labels.** More labels in dev make dev and test more alike, and make the ranges narrower. (Office hours 8 Nov: aim for at least about 50 failures in the test set.)
+
+Hamel on looking at test more than once: the academic rule is **once**. Looking a few times is "maybe okay", but if you look a lot, you are hill climbing on test.
+
+**How the homework tools handle this:**
+
+- `freeze_judge` is **one-way**. You cannot change a frozen version. To change the prompt, you register a **new version** (for example `uninformative_response-v3`), which locks test again until you freeze it.
+- The frozen version's test result stays saved. It is the honest score of that version.
+
+#### What this means for HW5
+
+The handout does not ask for a restart. Part D asks you to **report** the test result and **explain whether you would use the judge**. So in HW5 a bad test score is a valid result, if you report it honestly:
+
+- the dev and test numbers side by side, with their Wilson ranges;
+- whether the gap is larger than the ranges explain (cause 2);
+- the likely cause (1, 3 or 4), from the prompt and the trace mix;
+- what you would do next (the four steps above).
+
+Whether to restart with new sets in HW5 is **your decision**. It costs new labels or a new split, and more judge runs. The course says it is the right fix in real work.
 
 ---
 
@@ -524,5 +586,5 @@ Then the judge's real TPR and TNR on the new traffic may be different. The boots
 ## 6. What this means for our Part C and Part D
 
 - **Part C:** for each version, look at TPR **and** TNR on dev with their Wilson ranges, not accuracy. With 16 Pass and 24 Fail, a change such as 0.81 → 0.88 may be noise, so decide from the disagreements you read. Use the skill's 80% / 90% as a guide, not a pass mark. At most two revisions.
-- **Part D:** freeze, run test once, and report the confusion counts, TPR, TNR, both Wilson ranges, and the class counts. Then decide whether you would use the judge, from the rates **and** their ranges.
+- **Part D:** freeze, run test once, and report the confusion counts, TPR, TNR, both Wilson ranges, and the class counts. Then decide whether you would use the judge, from the rates **and** their ranges. Compare test with dev: if test is much worse, follow section 3.6, and do not tune the prompt on the test mistakes.
 - **Optional, after Part D:** θ and its range with `corrected_prevalence`, on new traces from the same source.

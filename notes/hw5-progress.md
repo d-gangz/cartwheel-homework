@@ -313,6 +313,24 @@ Source: course reader sections 2.11–2.13 and A.3–A.4 (`~/Downloads/eval-read
 - **Wilson is not in the course reader** (checked the full text); the HW5 handout adds it and
   requires it ("calculate a 95% Wilson confidence interval for each rate").
 
+### Q: What if the judge is good on dev but bad on test? (2026-12-16)
+
+Sources: course notes, cohort 007 (lecture 4; lecture 5; office hours 12 Nov, Hamel; HW5 study
+groups 4 and 6 Nov) and cohort 006 (office hours 1 Oct; interview prep 2 Oct). The reader and the
+handout do not discuss it.
+
+- A large drop from dev to test = **overfitting**: the prompt learned the 40 dev cases, not the
+  rule. Hamel: about 95% of the time the prompt is "obviously overfit".
+- Check the causes: (1) an over-specific prompt; (2) chance, so compare the dev and test Wilson
+  ranges; (3) dev and test have a different mix of traces; (4) inconsistent labels.
+- **Never tune the prompt on the test mistakes.** Find the cause, fix it, reshuffle into new
+  train/dev/test sets, tune again on the new dev, freeze, and run the new test once. Add labels
+  if the sets are small. Do not only reshuffle and repeat.
+- Tools: a frozen version cannot change; a fix is a new version, which locks test again.
+- HW5: the handout asks only to report the result and explain whether you would use the judge.
+  Whether to restart is the student's decision.
+- Details: section 3.6 of [hw5/judge-statistics-explained.md](hw5/judge-statistics-explained.md).
+
 ## Checklist (handout deliverables; paths are under analysis/state_hw5/ for state files)
 
 - [x] Walkthrough of the HW5 materials (read only; the student's answers to the 4 check questions are pending)
