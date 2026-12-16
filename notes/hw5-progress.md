@@ -162,6 +162,17 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   `analysis/state/judges/` are for that same mode. No file in the repo has a judge prompt for
   `uninformative_response`. The student asked not to be told the content.
 
+### Q: Does `uninformative_response` judge only the reply, or the whole trace (right tools + correct reply)?
+- A: The **final reply** is what is judged. The course definition and boundary speak only about
+  "the final reply" and "what this user asked for". The rest of the trace is **evidence**, not the
+  thing judged: the user's messages (what they asked, how much detail) and the tool results (what
+  information the agent had). Not judged here: whether the agent chose the right tools, searched
+  well, or stated facts correctly; those are other failure modes (retrieval, unsupported claim).
+  Edge case that **is** this mode: the tools returned the needed fact but the reply leaves it out
+  or buries it (F4/F1). Not this mode: the tools never returned it (E1, Q135, full-040).
+  Note: some course labels (full-040, maybe others) look like they used the scenario answer key
+  ("was the user told the true status?"); our rule E1 deliberately does not.
+
 ## Checklist (handout deliverables; paths are under analysis/state_hw5/ for state files)
 
 - [x] Walkthrough of the HW5 materials (read only; the student's answers to the 4 check questions are pending)
