@@ -279,6 +279,10 @@ Check them in this order. Cause 1 is the most common.
   - A **perfect** score on dev is also a warning sign (Hamel, lecture 4).
 - **How to fix:** two parts. First fix the prompt, then get a fair test for the fixed prompt.
 
+  ⚠️ **The order matters: Part 1 before Part 2.** Hamel (office hours 12 Nov) first recommends a reshuffle, then warns: **do not only reshuffle and repeat.** He called that "the definition of insanity": doing the same thing and expecting a different result.
+  - ❌ **Insanity:** the test is bad → reshuffle → tune the same way → the test is bad again → reshuffle again... The prompt keeps the same weakness, so every new split shows the same problem.
+  - ✅ **What he recommends:** the test is bad → read the prompt and find the cause → fix it → **then** reshuffle (or use a new test set) and test once.
+
   **Part 1: fix the prompt.**
   1. Remove the over-specific rules and the odd text.
   2. Keep the prompt short and general.
@@ -363,7 +367,7 @@ The gap can also go the other way. In lecture 5, Shreya's judge had a **higher**
 
 The steps, in order:
 
-1. **Find the cause.** Check causes 1–4 above. Hamel: do not only reshuffle and repeat. "The definition of insanity" is to do the same thing and expect a different result.
+1. **Find the cause.** Check causes 1–4 above. Do not reshuffle before you find and fix the cause (Hamel's "definition of insanity", cause 1).
 2. **Apply the fix for that cause.**
 3. **If you changed the prompt (cause 1), get a fair test for it:** Way A (reshuffle) or Way B (a new test set), in cause 1.
 
