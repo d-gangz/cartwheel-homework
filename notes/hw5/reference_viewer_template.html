@@ -75,7 +75,7 @@ const store = mkStore("hw5ref-guesses"), noteStore = mkStore("hw5ref-notes");
 const state = { filter: READ.length ? "read" : "all", guess: false, sel: 0, revealed: {}, guesses: store.get(), notes: noteStore.get() };
 
 function visible() {
-  if (state.filter === "read") return READ.map(id => CONVS.find(c => c.id === id)).filter(Boolean);
+  if (state.filter === "read") return CONVS.filter(c => READ.includes(c.id));  // ascending scenario order
   return CONVS.filter(c => state.filter === "all" ? true : state.filter === "ex" ? !!c.example : c.verdict === state.filter);
 }
 function showLabel(c) { return !state.guess || state.revealed[c.id]; }
@@ -129,8 +129,7 @@ function renderConv() {
   document.getElementById("note").oninput = e => { const v = e.target.value.trim(); if (v) state.notes[c.id] = v; else delete state.notes[c.id]; noteStore.set(state.notes); renderList(); };
 }
 function notesText() {
-  const order = READ.length ? READ : CONVS.map(c => c.id);
-  return order.map(id => CONVS.find(c => c.id === id)).filter(c => c && state.notes[c.id])
+  return CONVS.filter(c => state.notes[c.id])
     .map(c => `${c.scenario_id} (course: ${c.verdict}${state.guesses[c.id] ? ", my guess: " + state.guesses[c.id] : ""}): ${state.notes[c.id]}`).join("\n");
 }
 function copyNotes() {

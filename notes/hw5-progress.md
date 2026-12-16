@@ -111,7 +111,7 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   Mix: Pass = order_status 5, product_search 5, out_of_scope 5, refund 5, cancellation 4,
   policy_question 1; Fail = refund 5, policy_question 5, order_status 5, cancellation 4,
   product_search 4, dispute 2.
-- Viewer: opens on "Reading set (50)", numbered #1-#50; a "My reason" box per conversation (saved
+- Viewer: opens on "Reading set (50)", numbered #1-#50 in ascending scenario order (student request; the shuffled order in reading_set.json is not used for display); a "My reason" box per conversation (saved
   in the browser; a row with a note shows a pencil); "Copy my notes" copies all notes as text
   (`full-xxx (course: Fail, my guess: ...): note`) to paste in chat. The right panel's
   "In plain words" is now marked as Claude's summary, not from the course.
