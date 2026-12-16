@@ -265,24 +265,65 @@ Example from the study group: TPR and TNR are 90–95% on dev, and only 50–60%
 
 Hamel's warning: if the judge agrees with you **perfectly** on dev, be nervous. You probably overfit.
 
-#### Why it happens (the causes to check, in this order)
+#### Why it happens: four causes
 
-| # | Cause | How to see it | How to fix |
-|---|---|---|---|
-| 1 | **The prompt is overfit.** Hamel: "about 95% of the time, the prompt is obviously overfit." | Read the prompt. Look for rules or words that fit only one or two dev traces, or odd text that an AI added during revisions. Too many revisions on a small dev set cause this. | Remove the over-specific rules and the odd text. Keep the prompt short and general, and use fewer revisions (study group 4 Nov: about 4–5 at most). Then reshuffle and tune again on the new dev (steps below). |
-| 2 | **Chance, from small sets.** With 16 and 24 per class, dev and test can differ by luck. Shreya said a gap with small samples "may not be statistically significant". | Compare the **Wilson ranges** of dev and test (example below). | Nothing is wrong with the prompt, so do not change it. Add labels to make the ranges narrower (Shreya, lecture 5: add labels to dev; office hours 8 Nov: at least about 50 failures in test). In HW5, report the gap and the ranges as a limit. |
-| 3 | **Dev and test contain different kinds of trace.** The study group: test traces that are too easy (or too hard) give a misleading score. | Compare the mix of the two sets. *(Our data, not the course: our test has 7 merchant and 6 support traces; dev has 5 and 1. If the judge is weak on staff users, test shows it and dev does not.)* | Reshuffle at random so that each set gets a fair mix, and add labels for the kind of trace that is rare. The test set must have a good variety, because it decides whether the judge is used (study group 4 Nov). *(Our idea, not the course: also balance the roles in the split.)* |
-| 4 | **The labels are not consistent.** If you labeled dev and test traces by slightly different rules, the judge cannot match both. | Read the test disagreements **after** the result is final, and check your labels. | Make the rule clearer, then recheck **all** the labels it affects, in every set, by the same rule. *(Our advice, not the course: log each change, and report the test score before and after, so that nobody thinks you tuned on test.)* Then measure again. |
+Check them in this order. Cause 1 is the most common.
 
-**Is the gap real? Use the Wilson ranges.**
+##### Cause 1: the prompt is overfit
 
-| Dev | Test | Ranges overlap? | Reading |
-|---|---|---|---|
-| TPR 15/16 (0.72 – 0.99) | TPR 11/16 (0.44 – 0.86) | Yes, a lot | Could be chance. Still check cause 1. |
-| TPR 16/16 (0.81 – 1.00) | TPR 8/16 (0.28 – 0.72) | No | A real drop. Overfitting is likely. |
-| TNR 23/24 (0.80 – 0.99) | TNR 14/24 (0.39 – 0.76) | No | A real drop. |
+- **What it is:** the prompt has rules that fit the dev cases, not the general rule. Hamel: "about 95% of the time, the prompt is obviously overfit."
+- **Why it happens:** too many revisions on a small dev set. Each revision adds a detail for one or two disagreements. After many revisions, the prompt "memorizes" dev. This is worse when an AI rewrites the prompt without control.
+- **How to see it:** read the prompt.
+  - Look for rules or words that fit only one or two dev traces.
+  - Look for odd text that an AI added during the revisions. Hamel's example was "an additional amendment".
+  - A **perfect** score on dev is also a warning sign (Hamel, lecture 4).
+- **How to fix:**
+  1. Remove the over-specific rules and the odd text.
+  2. Keep the prompt short and general.
+  3. Use fewer revisions. Study group 4 Nov: about 4–5 at most.
+  4. Then reshuffle the sets and tune again on the new dev (see "What to do").
 
-The gap can also go the other way. In lecture 5, Shreya's judge had a **higher** TNR on test than on dev. That also concerned her, because dev and test should be similar. Her fix was to add more labels to dev.
+##### Cause 2: chance, from small sets
+
+- **What it is:** the judge is fine, but by luck the test cases were harder (or easier) for it than the dev cases.
+- **Why it happens:** with only 16 Pass and 24 Fail per set, one or two cases change a rate by 6–12 points. Shreya said a gap with small samples "may not be statistically significant".
+- **How to see it:** compare the **Wilson ranges** of dev and test. If they overlap a lot, the gap can be chance.
+
+  | Dev | Test | Ranges overlap? | Reading |
+  |---|---|---|---|
+  | TPR 15/16 (0.72 – 0.99) | TPR 11/16 (0.44 – 0.86) | Yes, a lot | Could be chance. Still check cause 1. |
+  | TPR 16/16 (0.81 – 1.00) | TPR 8/16 (0.28 – 0.72) | No | A real drop. Overfitting is likely. |
+  | TNR 23/24 (0.80 – 0.99) | TNR 14/24 (0.39 – 0.76) | No | A real drop. |
+
+- **How to fix:**
+  1. Do **not** change the prompt. Nothing is wrong with it.
+  2. Add labels, so that the ranges become narrower and dev and test become more alike. Shreya (lecture 5): add labels to dev. Office hours 8 Nov: at least about 50 failures in the test set.
+  3. In HW5, report the gap and the ranges as a limit.
+
+The gap can also go the other way. In lecture 5, Shreya's judge had a **higher** TNR on test than on dev. That also concerned her, because dev and test should be similar. Her fix was the same: add more labels to dev.
+
+##### Cause 3: dev and test contain different kinds of trace
+
+- **What it is:** the two sets do not have the same mix, so the judge is tested on traces that it was not tuned for.
+- **Why it happens:** the split is random by label only, and small sets can get an uneven mix by chance. The study group (4 Nov) also warns about test traces that are too easy (or too hard): they give a misleading score.
+- **How to see it:** compare the mix of the two sets, for example by user role or by type of question.
+  - *Our data, not the course:* our test has 7 merchant and 6 support traces; dev has only 5 and 1. If the judge is weak on staff users, test shows it and dev does not.
+- **How to fix:**
+  1. Reshuffle at random, so that each set gets a fair mix.
+  2. Add labels for the kind of trace that is rare.
+  3. Make sure that the test set has a good variety, because the test result decides whether the judge is used (study group 4 Nov).
+  4. *Our idea, not the course:* also balance the roles in the split.
+
+##### Cause 4: the labels are not consistent
+
+- **What it is:** you labeled the dev traces and the test traces by slightly different rules.
+- **Why it happens:** the rule is not clear enough, or it changed while you labeled. The judge then cannot match both sets.
+- **How to see it:** read the test disagreements **after** the result is final, and check your labels against the rule.
+- **How to fix:**
+  1. Make the rule clearer.
+  2. Recheck **all** the labels that the rule affects, in every set, by the same rule.
+  3. Measure again.
+  4. *Our advice, not the course:* log each change, and report the test score before and after, so that nobody thinks you tuned on test.
 
 #### What to do
 
@@ -290,8 +331,8 @@ The gap can also go the other way. In lecture 5, Shreya's judge had a **higher**
 
 The steps, in order:
 
-1. **Find the cause.** Use the table above. Hamel: do not only reshuffle and repeat. "The definition of insanity" is to do the same thing and expect a different result.
-2. **Apply the fix for that cause** (the last column of the table).
+1. **Find the cause.** Check causes 1–4 above. Hamel: do not only reshuffle and repeat. "The definition of insanity" is to do the same thing and expect a different result.
+2. **Apply the fix for that cause.**
 3. **If you changed the prompt, start again with new data for the test.** Put the labeled traces at random into new train, dev and test sets, and tune again on the new dev. The old test traces were seen, so they cannot be the held-out set again. Then freeze and run the new test **once** (study groups 4 and 6 Nov; Hamel, 12 Nov).
 
 Hamel on looking at test more than once: the academic rule is **once**. Looking a few times is "maybe okay", but if you look a lot, you are hill climbing on test.
@@ -308,7 +349,7 @@ The handout does not ask for a restart. Part D asks you to **report** the test r
 - the dev and test numbers side by side, with their Wilson ranges;
 - whether the gap is larger than the ranges explain (cause 2);
 - the likely cause (1, 3 or 4), from the prompt and the trace mix;
-- what you would do next (the fix from the table, and the steps above).
+- what you would do next (the fix for that cause, and the steps above).
 
 Whether to restart with new sets in HW5 is **your decision**. It costs new labels or a new split, and more judge runs. The course says it is the right fix in real work.
 
