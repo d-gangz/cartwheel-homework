@@ -49,9 +49,15 @@ In HW5, question 1 is **required** (Parts C and D). Question 2 is **optional** (
 
 ### 2.1 TPR and TNR
 
-$$\text{TPR} = \frac{\text{TP}}{\text{TP} + \text{FN}} = \frac{\text{Passes the judge also called Pass}}{\text{all traces you called Pass}}$$
+```text
+TPR = TP / (TP + FN)
+    = Passes the judge also called Pass / all traces you called Pass
+```
 
-$$\text{TNR} = \frac{\text{TN}}{\text{TN} + \text{FP}} = \frac{\text{Fails the judge also called Fail}}{\text{all traces you called Fail}}$$
+```text
+TNR = TN / (TN + FP)
+    = Fails the judge also called Fail / all traces you called Fail
+```
 
 **A common error:** TPR is **not** "true pass rate". It is the judge's **hit rate on your Passes**. It describes the judge, not the agent.
 
@@ -98,12 +104,14 @@ The interval answers: **"Which real hit rates are believable, given 14 of 16?"**
 
 **Inputs:** k = number correct, n = number of cases, z = 1.96 (the value for 95%).
 
-$$\hat p = \frac{k}{n} \qquad
-d = 1 + \frac{z^2}{n} \qquad
-\text{center} = \frac{\hat p + \frac{z^2}{2n}}{d} \qquad
-\text{half} = \frac{z}{d}\sqrt{\frac{\hat p(1-\hat p)}{n} + \frac{z^2}{4n^2}}$$
+```text
+p̂      = k / n
+d      = 1 + z² / n
+center = (p̂ + z² / (2n)) / d
+half   = (z / d) × √( p̂(1 − p̂) / n  +  z² / (4n²) )
 
-$$\text{range} = \text{center} \pm \text{half}$$
+range  = center − half  to  center + half
+```
 
 **Worked by hand for 14 of 16:**
 
@@ -149,7 +157,9 @@ So for HW5, Wilson is **required**. It is the handout's way to show the uncertai
 
 **Inputs:** the frozen judge's verdicts on m new, **unlabeled** traces.
 
-$$p_{\text{obs}} = \frac{k}{m} = \frac{\text{traces the judge called Pass}}{\text{all new traces}}$$
+```text
+p_obs = k / m = traces the judge called Pass / all new traces
+```
 
 Example: m = 1,000 new traces; the judge calls k = 500 Pass, so p_obs = **0.50**.
 
@@ -168,11 +178,18 @@ So the judge's 50% is a **mix** of real Passes it caught and real Fails it misse
 
 **Write down what the judge does** if the true rate is θ:
 
-$$p_{\text{obs}} = \underbrace{\text{TPR}\cdot\theta}_{\text{real Passes it calls Pass}} + \underbrace{(1-\text{TNR})\cdot(1-\theta)}_{\text{real Fails it wrongly calls Pass}}$$
+```text
+p_obs  =  TPR × θ          +  (1 − TNR) × (1 − θ)
+          ↑                    ↑
+          real Passes it      real Fails it wrongly
+          calls Pass          calls Pass
+```
 
 **Solve for θ** (simple algebra):
 
-$$\theta = \frac{p_{\text{obs}} + \text{TNR} - 1}{\text{TPR} + \text{TNR} - 1}$$
+```text
+θ = (p_obs + TNR − 1) / (TPR + TNR − 1)
+```
 
 This is the **Rogan-Gladen correction** (reader equation 2.2). It runs the judge's error **backwards**: "which true rate would make this judge show 50%?"
 
@@ -180,7 +197,9 @@ This is the **Rogan-Gladen correction** (reader equation 2.2). It runs the judge
 
 **Example:** p_obs = 0.50, TPR = 0.875, TNR = 0.833:
 
-$$\theta = \frac{0.50 + 0.833 - 1}{0.875 + 0.833 - 1} = \frac{0.333}{0.708} = \mathbf{0.471}$$
+```text
+θ = (0.50 + 0.833 − 1) / (0.875 + 0.833 − 1) = 0.333 / 0.708 = 0.471
+```
 
 **Check that it makes sense,** with 1,000 traces and θ = 47.1%:
 
