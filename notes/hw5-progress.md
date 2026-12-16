@@ -69,6 +69,17 @@ Helper note: when `hw5_labels/<mode>.jsonl` exists, the helpers read it and flip
 - Suggested use (student): read 8-10 conversations in guess mode before Part A, and note where
   you disagree with the course; those cases show where the definition is unclear.
 
+## GitHub workflow `evals` turned off (2026-12-16, Q132, student decision)
+- Every push to main since 027b7c9 failed one course test (`test_m2_failure_report_matches_artifact_l_schema`)
+  and sent an email. Cause: the test copies analysis/state/ and, after its schema checks (the 7 HW4
+  modes pass them), looks for the course demo mode `unsupported_policy_claim`, which a completed HW4
+  `patterns.json` does not contain. 84 other tests passed.
+- Student chose to turn the workflow off for now: `gh workflow disable evals -R d-gangz/cartwheel-homework`
+  (state: disabled_manually). Tests are not changed. Local check: `uv run pytest tests/test_hw_holes.py -q`.
+- Turn it on again for **HW6** (its "Harbor evaluations" job is completed in HW6 and runs on pull
+  requests): `gh workflow enable evals -R d-gangz/cartwheel-homework`. The one failing test must be
+  handled then (for example a skip guard for the missing demo mode, Q132 option 1).
+
 ## Learning Q&A
 
 ### Q: What does the reference bundle give us for HW5?
