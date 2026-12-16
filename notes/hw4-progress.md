@@ -299,6 +299,10 @@ support-0083, 0099, 0132 (2 turns), 0147, 0178, 0188 (2 turns), 0225 (3 turns), 
   `unsupported_policy_claim` in patterns.json (it skipped while patterns.json was empty). Course demo
   test vs real student state; test not changed.
 
+## HW4 complete (2026-12-16)
+- The student reviewed and accepted interface_comparison.md (revised with the student's points) and
+  review_summary.md. Video skipped. Next: HW5 (one LLM judge; see homework/module-2/hw5.md).
+
 ## Learning Q&A (student's questions, kept for study)
 
 **Q: Why does the handout name the error-discovery skill and not build-review-interface?**
@@ -591,7 +595,7 @@ several new modes appear in batch 4 do you review another batch.
 
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
-- [x] Part A: analysis/report/interface_comparison.md drafted (student review pending)
+- [x] Part A: analysis/report/interface_comparison.md reviewed by the student
 - [x] Part B: batch 1 open coded by the student (30: 25 with notes / 29 notes, 5 no failure) 2026-12-15
 - [x] Part B: grouping round 1 -- 9 candidate groups A-I (notes/hw4/grouping-round1.md)
 - [x] Part B: batch 2 selected (30, by role) and open coded by the student
@@ -605,5 +609,5 @@ several new modes appear in batch 4 do you review another batch.
 - [x] Part E: labels written locally (108 human + 648 agent); spot-check skipped (student decision,
       2026-12-16; agent labels unchecked -- disclose). Langfuse: 756 scores written and verified.
       Sample fractions computed; new modes in final 15 = 1 (absorbed into mode 4)
-- [x] Files: manifest, annotations, patterns, suggestions, labels committed; analysis/report/review_summary.md drafted (student review pending)
+- [x] Files: manifest, annotations, patterns, suggestions, labels committed; analysis/report/review_summary.md reviewed by the student
 - Video: skipped by the student (HW4)
