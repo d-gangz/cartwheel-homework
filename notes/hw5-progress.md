@@ -280,6 +280,34 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   means restart with new splits. Cartwheel has few solid failures; students found this hard.
 - No session discusses `uninformative_response` or the reference bundle labels directly.
 
+### Q: After the split, how do TPR/TNR, Wilson and bootstrap fit together? (2026-12-16)
+
+Source: course reader sections 2.11–2.13 and A.3–A.4 (`~/Downloads/eval-read.pdf`, pages 67–74, 149–156).
+
+- **Two questions, in order.** (1) How good is the judge? -> TPR, TNR (+ Wilson). (2) How good is
+  the agent on traces nobody labeled? -> corrected success rate theta (+ bootstrap).
+- **TPR is not "true pass rate".** TPR = of the replies *you* labeled Pass, the share the judge also
+  calls Pass. TNR = of the replies you labeled Fail, the share the judge also calls Fail. They
+  measure the judge, not the agent.
+- **Train** -> prompt examples. **Dev** -> TPR/TNR for each prompt version (compare versions, read
+  disagreements). **Test** -> one honest TPR/TNR for the frozen judge (the reader: "an unbiased
+  estimate").
+- **Wilson** = range for one rate from one count (e.g. 14 of 16). A formula. Used on dev and test.
+- **Using the judge:** run on m unlabeled traces, k say Pass -> p_obs = k/m. This is biased because
+  the judge misses some Passes (pushes p_obs down) and passes some Fails (pushes p_obs up).
+  Correct it: theta = (p_obs + TNR - 1) / (TPR + TNR - 1). Invalid if TPR + TNR - 1 is about 0
+  (judge no better than chance).
+- **Bootstrap** = range for theta. TPR/TNR came from only 40 test cases, so they are uncertain.
+  Repeat 20,000 times: draw 40 (label, judge) pairs from test *with replacement*, recompute
+  TPR*, TNR*, theta*. The middle 95% of the theta* values is the interval.
+- **Worked example (made-up judge results, our test size 16 Pass / 24 Fail):** the judge gets 14/16
+  Pass and 20/24 Fail -> TPR 0.875 (Wilson 0.64–0.97), TNR 0.833 (0.64–0.93). On new traces it
+  says 50% Pass -> theta = 0.333/0.708 = 47%; bootstrap 95% = 30%–66%. A wide range, because the
+  test set is small.
+- **Reader's takeaway:** the correction removes the bias; judge errors mostly make the interval
+  wider; a higher TPR narrows it the most.
+- **In HW5:** Wilson is required (Parts C, D). theta + bootstrap is the optional prevalence step.
+
 ## Checklist (handout deliverables; paths are under analysis/state_hw5/ for state files)
 
 - [x] Walkthrough of the HW5 materials (read only; the student's answers to the 4 check questions are pending)
