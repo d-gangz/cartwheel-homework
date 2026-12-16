@@ -164,6 +164,14 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   `notes/hw5/screening_q143.md`: 7 possible Pass (027 057 063 071 076 077 099), 4 borderline
   (002 045 033 031), 4 clear Fail (004 026 058 073). Open: Q144-Q146.
 - Handout note: "Stop early: If you can't find enough Pass or Fail cases, explain why you stopped."
+- **Q144-Q146 (student, all option 1):** Group A 027 057 063 071 076 077 099 -> Pass; Group B
+  002 033 031 -> Pass, 045 stays Fail; Group C 004 026 058 073 stay Fail. 13 changes from the course
+  in `notes/hw5/label_changes.jsonl` (plus 3 reverted). Counts: **61 Fail / 39 Pass**.
+  `check_rules.py`: no conflicts left.
+- Finding for the report: many course Fails follow no reply-quality rule; several look scored on
+  the scenario outcome (answer key), which the reply-only definition (Q138, E1) does not judge.
+- Helper format checked (offline): `_load_labels` reads `<state>/hw5_labels/<mode>.jsonl` if it
+  exists, with 1 = Pass, and flips it internally. Not written yet.
 
 ## Learning Q&A
 
