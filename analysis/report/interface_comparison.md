@@ -11,8 +11,12 @@ Observed on support-0083, 0099, 0132, 0147, 0178, 0188, 0225 and 0233 before the
 - Cartwheel makes one trace per user turn, and the Langfuse session field is empty, so a multi-turn
   conversation is split into separate traces. A follow-up turn appears without the tool calls from
   the earlier turn.
-- The Cartwheel attributes (role, user id, prompt version, scenario id) are deep in the metadata.
-- There is no context to judge correctness: no scenario, no order record, no policy, no answer key.
+- The context needed to judge a reply is hard to see. The values injected into the system prompt
+  (role, user id, store) and the Cartwheel attributes (prompt version, scenario id) are deep in the
+  metadata, and the answer key, the order record and the deciding policy are not in the trace at all.
+  So I could not tell whether a reply was correct without leaving Langfuse.
+- I could not highlight the exact words in a reply or tool result and attach a note to them. A
+  trace-level comment cannot say *which* claim or *which* field is wrong.
 - Wrapper spans (session_message, Agent Workflow) and the graph view add noise. Only the agent
   level matters: the query, the model text between tool calls, the tool calls and the reply.
 
@@ -26,6 +30,9 @@ hypotheses, not labels: in batch 3 I accepted 13 and rejected 12 of 25 suggestio
 a suggestion until I save my own open code for that conversation, so the suggestion cannot steer my
 first reading.
 
+A custom interface fixes these: it groups the turns, shows the context beside the conversation,
+and lets me highlight any text and write the note beside it.
+
 ## One design changed after inspecting the traces
 
 **One conversation, one flat timeline, with notes anchored to a named field.** The reference shows
@@ -38,13 +45,17 @@ one trace at a time with its span tree. After seeing the traces, I changed this 
    section 3), the order record at run time, and the answer key behind a "Show answer key" button,
    so I read first and check after. Values the agent never saw are shown in gray italics, so I do
    not judge the agent on facts it did not have.
-3. A note is anchored to a field path such as `t0.i2.out:orders[0].product_id`, not a row number,
-   and it saves the whole block (tool input and full output). The main failure mode,
-   `order_guessed_without_names`, is only visible when you see that `find_order` returned several
-   orders with ids but no product titles; a quote like "526" is useless without that block. Row
-   numbers also broke because Langfuse and the export file order the keys differently, so the same
-   row number pointed to different cells. All 56 notes saved before this change were upgraded, and
-   each quote was checked against its field.
+3. A note carries its context, not only its position. In the first version, a highlight saved only
+   the quote and its position in the page (a row number in a table). When the coding agent later
+   read my notes to group them, that was not enough: it could not tell which trace, turn or tool
+   block a note came from, so it could not go back and read the evidence. A quote like "526" means
+   nothing alone. Now each note saves the trace id, turn and block number, the tool name, the field
+   path (for example `t0.i2.out:orders[0].product_id`) and the whole block (tool input and full
+   output). This mattered most for `order_guessed_without_names`, which is only visible when you see
+   that `find_order` returned several orders with ids but no product titles. Row numbers were also
+   unreliable: Langfuse and the export file order the keys differently, so the same row number
+   pointed to different cells. All 56 notes saved before this change were upgraded, and each quote
+   was checked against its field.
 
 ## One limitation that remains
 
