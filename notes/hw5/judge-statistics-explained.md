@@ -449,7 +449,26 @@ You never write the 20,000-draw loop by hand. Three tools do the same calculatio
 - The reader and the skill keep p_obs fixed. The course helper also redraws the unlabeled verdicts in each draw, so the number of unlabeled traces (C above) has a small effect there.
 - The course helper reports the **failure** rate. The reader, the skill and `judgy` report the **pass** rate. The failure rate is 1 − the pass rate.
 
-#### 3.5.7 Short answers to your earlier questions
+#### 3.5.7 The saved test pairs are valid only for one exact judge
+
+Each time you measure new traces, you reuse the **same** saved test pairs:
+
+1. Run the frozen judge on the new unlabeled traces → p_obs.
+2. p_obs + the saved test pairs → θ.
+3. Bootstrap the saved test pairs → θ's range.
+
+**The condition:** the saved pairs describe **one exact judge**, meaning one prompt **and** one model. If you change either, the old pairs no longer tell you how the judge behaves. You must run the new judge on the test set again, to get new pairs (and new TPR and TNR).
+
+| Change | Are the saved pairs still valid? |
+|---|---|
+| New unlabeled traces (next week, next release) | ✅ Yes. Reuse them. |
+| You edit the judge prompt, even a little | ❌ No. Run the test again. |
+| You switch the judge model | ❌ No. Run the test again. |
+| The provider silently updates the model behind the same name | ❌ No, and you may not notice. Use a pinned, dated model version. |
+
+This comes from the validate-evaluator skill: "Re-validate after changing the judge prompt, switching models, or when production confidence intervals widen unexpectedly", and pin exact model versions because providers update models without notice. The course code helps here: every judge version has its own ID (`<mode>-v<N>`) with its own saved test results, so the pairs always stay with the judge that produced them.
+
+#### 3.5.8 Short answers to your earlier questions
 
 - **"Do we keep the 40 test cases?"** Keep the 40 **pairs of results** (or just the 4 counts), not the traces. The course code saves them.
 - **"Do we rerun the judge 20,000 times?"** No. The judge runs on test **once**. The bootstrap only re-counts the saved results.
