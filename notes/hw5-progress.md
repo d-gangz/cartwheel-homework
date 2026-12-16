@@ -147,6 +147,12 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
 - **Q140 (student, option 1):** full-041 and full-084 -> Fail (policy ID, F6). Counts: **70 Fail /
   30 Pass** (exactly the minimum). Working definition in `notes/hw5/part-a-first-cut.md`.
 - Next: batch 2 of the reading set (25 conversations) with rules F1-F6, P1-P3, E1.
+- Batch 2 (partial): 6 more notes (050, 052, 054, 056, 061, 064), total 31, saved to
+  `notes/hw5/reading_notes.jsonl`. "Copy my notes" fails in the app pane (clipboard blocked); the
+  agent read the notes from the open page. No new rule came from the 6. full-064 (student: Pass on
+  the reply alone): the tool result says "shipped", so the reply is consistent with what the agent
+  had (the answer key differs; not judged, E1), but it shows `cw-cancellations`, so it stays Fail
+  under F6. full-020 (course Pass) shows a store ID to a shopper, which conflicts with F3.
 
 ## Learning Q&A
 
