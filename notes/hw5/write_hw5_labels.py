@@ -15,7 +15,11 @@ from check_rules import final_reply, code_rules
 ROOT = HERE.parent.parent
 COURSE = ROOT / "analysis/state_hw5/labels/uninformative_response.jsonl"
 OUT = ROOT / "analysis/state_hw5/hw5_labels/uninformative_response.jsonl"
-SCREENED = {"full-004", "full-026", "full-058", "full-073", "full-045", "full-091"}  # kept Fail after Q143-Q146, Q148
+SCREENED = {"full-004", "full-026", "full-058", "full-073", "full-045", "full-091",  # Q143-Q148
+            "full-071",  # Q150: back to the course Fail
+            # the 12 unchecked course Passes screened after Q148 (kept Pass; 025 by Q149)
+            "full-005", "full-025", "full-038", "full-065", "full-067", "full-069",
+            "full-078", "full-079", "full-088", "full-090", "full-095", "full-097"}
 EARLY_READ = {"full-019": "Student agrees Fail: product and store IDs are clutter for a shopper (F3).",
               "full-028": "Agent stopped (MaxTurnsExceeded); no final reply (F5)."}
 
@@ -39,7 +43,7 @@ def main():
         elif sid in notes or sid in EARLY_READ:
             how = "read by student"
         elif sid in SCREENED:
-            how = "screened by agent, kept by student"
+            how = "screened by agent, label kept by student"
         elif rules:
             how = "course label, code rule agrees"
         else:

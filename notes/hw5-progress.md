@@ -187,6 +187,11 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
 - Screening of the 14 unchecked course Passes (student asked: raise issues): 11 clear Pass; two
   consistency issues raised: Q149 (025 vs 026 merchant order tables), Q150 (the "found your
   order + field list" shape is labeled both ways). See `notes/hw5/screening_q143.md`.
+- **Q149 (student, option 2):** 025 and 026 both Pass (a merchant asked for a list of orders).
+- **Q150 (student, option 1): strict F1.** The first sentence must answer the question. 051, 052,
+  056, 085 -> Fail; 071 back to Fail. All Pass labels re-checked against this rule: none break it.
+  Labels: **61 Fail / 39 Pass**, 22 changes (15 Fail->Pass, 7 Pass->Fail). Offline: helper reads
+  100 labels; check_rules finds no conflicts. Write-up updated (F1, P1, counts, changes, limits).
 - Student's understanding of E1 (confirmed by the agent): judge the reply against the information the
   agent had; if a tool returns wrong data, the reply should still do its best with it (and flag data
   that is clearly wrong, as in 071 and 076).
