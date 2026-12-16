@@ -136,14 +136,17 @@ range  = center − half  to  center + half
 - The `p̂(1−p̂)/n` part is the normal "noise" of a rate from n cases. A bigger n gives less noise.
 - The `z²/2n` and `z²/4n²` parts pull the center a little toward 0.5. They make the range sensible when n is small or the rate is near 0 or 1.
 
-**Why Wilson and not the simple formula** (p̂ ± 1.96 × √(p̂(1−p̂)/n)):
+**What "95%" means**
 
-| Result | Simple formula | Wilson |
-|---|---|---|
-| 14 of 16 | 0.713 – **1.037** (above 100%: impossible) | 0.640 – 0.965 |
-| 16 of 16 | **1.000 – 1.000** (says "certainly perfect" from 16 cases) | 0.806 – 1.000 |
+"A 95% Wilson confidence interval" means: the Wilson method, set to a **95% confidence level**.
 
-With small samples like ours (16 and 24), the simple formula gives nonsense. Wilson does not.
+- **It is not a target.** It does not mean that TPR or TNR must be 95%, or that the range must reach 95%.
+- **It is a setting of the method.** It decides how wide the range is. In the formula, 95% is the
+  number z = 1.96.
+- **What it promises:** if you repeated the whole check many times, with new labeled cases each
+  time, about 95 of every 100 ranges would contain the judge's real hit rate.
+- **A higher level gives a wider range.** For 14 of 16, a 99% range would be wider than
+  0.64 – 0.97, because it must be "more sure". 95% is the usual choice, and the handout asks for it.
 
 ### 2.5 Is Wilson optional? (the reader vs. the handout)
 
@@ -156,10 +159,6 @@ noise in TPR and TNR shows up in θ's range. It also asks for 30–50 examples o
 to keep that noise small. HW5 makes question 2 optional and has only 16 and 24 per class in test.
 If you stop after question 1, nothing would show how uncertain TPR and TNR are. The Wilson range
 fills that gap.
-
-The "simple formula" in section 2.4 is the textbook interval (also called the Wald interval). It is
-shown only to explain why the handout chose **Wilson** among the interval formulas, not to say
-that the reader uses it.
 
 So for HW5, Wilson is **required**. It is the handout's way to show the uncertainty in question 1 when you do not do the optional question 2.
 
@@ -239,7 +238,7 @@ So a judge with these error rates **would** show 50% when the truth is 47%. The 
 
 **The problem:** θ = 47.1% used TPR and TNR from only 40 test pairs. Section 2.3 showed that these are noisy. So θ is noisy too. How much?
 
-**Why not Wilson:** Wilson works for **one** count (k of n). θ is a fraction built from **three** noisy numbers. No simple formula gives its range, so we **simulate** it.
+**Why not Wilson:** Wilson works for **one** count (k of n). θ is a fraction built from **three** noisy numbers. No direct formula gives its range, so we **simulate** it.
 
 **Inputs:** the **40 saved test pairs** (your label, the judge's verdict) and p_obs.
 
