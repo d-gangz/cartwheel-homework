@@ -115,6 +115,8 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   in the browser; a row with a note shows a pencil); "Copy my notes" copies all notes as text
   (`full-xxx (course: Fail, my guess: ...): note`) to paste in chat. The right panel's
   "In plain words" is now marked as Claude's summary, not from the course.
+- Role pill (student request): a colored "role" pill first in the header pills (shopper blue,
+  merchant purple, support orange); the role in the list is in the same color.
 - Note: notes live in the browser's storage for this file. Use one browser, and copy the notes
   to chat when done (or in parts).
 
