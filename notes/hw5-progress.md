@@ -138,6 +138,10 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
 - Effect of Q133 on other labels: 45 course Fails cite a policy code. 9 already read; 6 more are
   in the unread half of the reading set (064 066 082 086 092 093); 30 are outside the reading set.
   Those 30 must be re-checked under the new rule, or the labels will contradict the rules.
+- **Q139 (student, option 1): reverse Q133.** The course sessions say policy IDs must never be
+  shown to the user (business rule over SPEC RESP-1). New rule F6: a reply that shows a policy ID
+  is Fail. 030, 047, 017 go back to Fail; only full-040 stays changed. Counts: 68 Fail / 32 Pass.
+  Q137 is no longer needed. To check: course Passes full-041 and full-084 show a policy code.
 
 ## Learning Q&A
 

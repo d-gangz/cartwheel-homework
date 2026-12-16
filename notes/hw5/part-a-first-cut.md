@@ -1,4 +1,4 @@
-# HW5 Part A: first cut of the Pass/Fail rules (DRAFT; Q133-Q136 decided)
+# HW5 Part A: first cut of the Pass/Fail rules (DRAFT; Q133-Q136, Q139 decided)
 
 Mode: `uninformative_response` (course reference bundle). Source of this draft: the student's
 reasons on 25 of the 50 reading-set conversations (`notes/hw5/reading_notes.jsonl`, batch 1),
@@ -31,6 +31,8 @@ burying it in detail they did not ask for?
 - F4. **Missing next-step information:** the reply leaves out the fact the user needs for the
   next decision (001: "when will it be delivered"; 003: say "not found" and offer escalation;
   049: which items the orders are).
+- F6. **Policy ID shown to the user** (`cw-...`, `store-...-policy`): internal identifiers are
+  clutter; course sessions say "policy IDs must never be shown" (business rule over SPEC RESP-1, Q139).
 - F5. **No reply at all** (028, agent stopped). Open: this mode or another failure?
 
 **Evidence the judge needs:** the user's request (all turns), the final reply, and the tool
@@ -65,16 +67,25 @@ comes from F1/F2, not from the code. This is decision Q133.
 
 ## Student decisions (2026-12-16)
 
-- **Q133 (option 1):** citing a policy code is **never** a reason to fail by itself. SPEC RESP-1
-  requires it. A policy answer fails only under F1/F2 (buried answer, extra detail).
-- **Q134 (option 1):** full-030, full-047, full-017 -> **Pass** (course: Fail).
+- ~~**Q133 (option 1):** citing a policy code is **never** a reason to fail by itself. SPEC RESP-1
+  requires it. A policy answer fails only under F1/F2 (buried answer, extra detail).~~ **Reversed by Q139.**
+- ~~**Q134 (option 1):** full-030, full-047, full-017 -> **Pass** (course: Fail).~~ **Reverted by Q139:** all three show a policy ID, so they stay Fail.
 - **Q135 (option 1):** full-040 -> **Pass** (course: Fail). New rule: judge the reply against what
   the tool results contained; information the tools never returned is a retrieval failure, a
   different mode. Student: this mode tests only the reply.
 - **Q136 (option 1):** full-036 and full-042 stay **Fail** (F3 product IDs; F1/F2 ticket last).
 - Label changes are listed in `notes/hw5/label_changes.jsonl` (written to `hw5_labels` at the end
-  of Part A). Counts after these 4: 65 Fail, 35 Pass.
+  of Part A). Counts after Q139: 68 Fail, 32 Pass (only full-040 changed).
 
 New rule from Q135:
 - **E1.** Judge only against what the agent had: the user's messages and the tool results. Do not
   fail the reply for facts no tool returned.
+
+## Q139 (student, 2026-12-16): policy IDs count as a failure
+
+The student's course notes (TA study groups 19, 26 and 29 Oct) say a policy ID shown to the user
+is a failure: "policy IDs must never be shown", a business rule that SPEC and the answer key do not
+know. Decision: a reply that shows a policy ID to the user is **Fail** (rule F6). This reverses
+Q133 and the Q134 switches. It matches 45 of 47 course labels; the 2 course Passes that show a
+code (full-041, full-084) must be re-checked (the student wrote a Pass reason for 041).
+Q137 (re-check 30 policy-code Fails) is no longer needed.
