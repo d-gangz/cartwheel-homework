@@ -197,6 +197,12 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
 - **Q151 (student, option 1):** full-074 -> Pass. Final labels: **60 Fail / 40 Pass**, 23 changes
   from the course (16 Fail->Pass, 7 Pass->Fail). Every label is read, changed, screened, or confirmed
   by a code rule read in context. Write-up updated. Part A ready to freeze.
+- **Part B design (Q152, student, option 1):** each judge input starts with one line
+  `system: User role: <shopper|merchant|support>` (the role is part of the agent's own context, so
+  it is not leakage; F3/F6 need it). The full agent system prompt is left out (it tells the agent to
+  cite policy IDs, which conflicts with F6). Checked in `analysis/helpers/scale.py` (offline): the
+  judge sees only the trace text; the trace ID is used only to match verdicts to labels. The
+  normalizer drops tool names, so Part B adds the tool name to each tool result.
 - Student's understanding of E1 (confirmed by the agent): judge the reply against the information the
   agent had; if a tool returns wrong data, the reply should still do its best with it (and flag data
   that is clearly wrong, as in 071 and 076).
