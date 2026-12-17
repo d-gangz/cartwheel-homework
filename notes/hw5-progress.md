@@ -369,6 +369,21 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   all 42 Passes (F1 with the "Yes" rule, P2 unfinished request without a next step, P3, the F4
   addition from 076, staff exemption for IDs). The Passes gave no new candidate; the candidate list
   stays 070, 045, 001, 004, 052, 003, 076, 091.
+- **Q165-Q170 decided (student, 2026-12-17, all recommendations):** 070 stays Fail (F6); 045, 003
+  (dev) and 001, 004, 052, 091 (test) -> Pass; 076 (dev) -> Fail with a new F4 addition (a shopper
+  gets only an internal problem report and a ticket, nothing usable). Written to
+  `label_changes.jsonl` and `hw5_labels`: **47 Pass / 53 Fail**. No train label changed, so the v1
+  examples stay valid. Dev now 19 Pass / 21 Fail.
+- **Recomputed on the new labels (offline, cached predictions, no model calls):**
+
+  | Version | TP | FN | FP | TN | TPR (95% Wilson) | TNR (95% Wilson) | Agreement | Disagreements |
+  |---|---:|---:|---:|---:|---|---|---:|---:|
+  | v0 | 4 | 15 | 10 | 11 | 0.21 (0.09 - 0.43) | 0.52 (0.32 - 0.72) | 0.38 | 25 |
+  | v1 | 13 | 6 | 1 | 20 | 0.68 (0.46 - 0.85) | 0.95 (0.77 - 0.99) | 0.83 | 7 |
+
+  v1 disagreements: 029 (F6 applied to a merchant), 051 (order ID called internal), 065 (done-action
+  fields called F2), 093 (requested comparison called F2), 031 (support record called not direct),
+  003 ("could not find" called not direct), 070 (bold cw-refunds missed). Review pages rebuilt.
 
 ## Learning Q&A
 

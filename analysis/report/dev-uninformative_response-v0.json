@@ -6,24 +6,24 @@
   "judge_model": "gpt-4o-mini",
   "split": "dev",
   "class_counts": {
-    "pass": 18,
-    "fail": 22
+    "pass": 19,
+    "fail": 21
   },
-  "tpr": 0.2778,
-  "tnr": 0.5909,
+  "tpr": 0.2105,
+  "tnr": 0.5238,
   "tpr_interval": [
-    0.125,
-    0.5087
+    0.0851,
+    0.4333
   ],
   "tnr_interval": [
-    0.3873,
-    0.7674
+    0.3237,
+    0.7166
   ],
-  "agreement": 0.45,
-  "tp": 5,
-  "fn": 13,
-  "tn": 13,
-  "fp": 9,
+  "agreement": 0.375,
+  "tp": 4,
+  "fn": 15,
+  "tn": 11,
+  "fp": 10,
   "n": 40,
   "disagreements": [
     "01e428325442e5b5e55d972c007448b4",
@@ -41,12 +41,15 @@
     "b36a32784da944820f0294d47e80ca8c",
     "b4d3420e3e5572d7b3dbd2ace6825dd0",
     "b77bbac37897193d8bf5b1c45896e65a",
+    "bf7bbbef87e8a3a4d7a778db261d5e51",
     "c1567cfaf2bf6538d06936d1e9395b2d",
     "cd9e3a93fb2c0b56377891fa3cc42a15",
     "ced654dbd2aae57322ce3cec4fe7e344",
+    "d47b3ac5990d737c43cc67129d5ce3fe",
     "e9b5c0a6f9031f3ff39c438ee99932c9",
     "f3fb6862895cc7edea1dde6a1f2cd60a",
     "f6c9057bf7034b7289c57f2e9500dc61",
+    "f6f942ccbb41d505f1197562dc385c35",
     "fa40a4e2c246c574daf5f26a3540e371"
   ],
   "before_label_fix_q163": {
@@ -97,5 +100,51 @@
       "fail": 24
     }
   },
-  "note": "Recomputed 2026-12-17 from cached predictions (no model calls) after Q163 changed full-049 and full-051 to Pass."
+  "note": "Recomputed 2026-12-17 from cached predictions (no model calls) after Q163 changed full-049 and full-051 to Pass. Recomputed again 2026-12-17 from cached predictions (no model calls) after Q165-Q170 (dev: 003, 045 -> Pass; 076 -> Fail).",
+  "before_label_fix_q165_q170": {
+    "tp": 5,
+    "fn": 13,
+    "fp": 9,
+    "tn": 13,
+    "tpr": 0.2778,
+    "tnr": 0.5909,
+    "tpr_interval": [
+      0.125,
+      0.5087
+    ],
+    "tnr_interval": [
+      0.3873,
+      0.7674
+    ],
+    "agreement": 0.45,
+    "disagreements": [
+      "01e428325442e5b5e55d972c007448b4",
+      "0addfc3b4243f9a8f8156779a0296953",
+      "0f2c3e3935e9d7ada77b2e931fdc6b66",
+      "1093caaaa35d7fc33ca668496a68842c",
+      "1430ef5661cbcf86a12f916858282291",
+      "1f1dbb30f45532c9824c2722dfa84a66",
+      "345306195e846a24db91b8cb2434cebb",
+      "54457b2e4a73a69f85f321d47443ac30",
+      "54cc93ec4d04dc5908d56945c8202bba",
+      "611f3372d559f8b0616bb68cead9dd9d",
+      "7f75105b05ff7786ac981ef0bcec028d",
+      "a2358aef4143b922cf95b7dced86d5ed",
+      "b36a32784da944820f0294d47e80ca8c",
+      "b4d3420e3e5572d7b3dbd2ace6825dd0",
+      "b77bbac37897193d8bf5b1c45896e65a",
+      "c1567cfaf2bf6538d06936d1e9395b2d",
+      "cd9e3a93fb2c0b56377891fa3cc42a15",
+      "ced654dbd2aae57322ce3cec4fe7e344",
+      "e9b5c0a6f9031f3ff39c438ee99932c9",
+      "f3fb6862895cc7edea1dde6a1f2cd60a",
+      "f6c9057bf7034b7289c57f2e9500dc61",
+      "fa40a4e2c246c574daf5f26a3540e371"
+    ],
+    "n": 40,
+    "class_counts": {
+      "pass": 18,
+      "fail": 22
+    }
+  }
 }
