@@ -662,6 +662,39 @@ The reader's way ignores this second noise. That is fine with many new traces: a
 
 **Does this still follow the handout?** Yes. The handout's optional step says to "use `validate-evaluator` to adjust the rate for judge errors using your test TPR and TNR". The homework helper uses the same method (the Rogan-Gladen correction plus a bootstrap range).
 
+#### The seed: why the helper has one and `judgy` does not
+
+**What a seed is.** The bootstrap needs random picks. A computer makes "random" numbers with a fixed rule that starts from a number. That number is the **seed**.
+
+- **Same seed → same picks.** The 20,000 rounds are the same, so the range is the same each time you run it.
+- **No seed →** the start number changes on each run. The picks change, so the range changes a little.
+
+**Why one has a seed and the other does not.** It is a design choice, not a difference in the statistics.
+
+- The homework helper is made for a course, where results must be **repeatable**. You must recalculate your numbers on camera, and they must match your report. So it uses `seed=7`.
+- `judgy` is a small general library. It uses NumPy's shared random generator and has no seed setting. You can still make it repeatable: call `np.random.seed(7)` one time before you call `estimate_success_rate`.
+
+**Which is better?**
+
+- **For the accuracy of the range: neither.** With 20,000 rounds, two runs without a seed usually differ only in the third decimal place (for example 0.512 vs. 0.514). The seed does not make the range more correct.
+- **For your work: the seed is better.**
+  1. The same inputs always give the same numbers, so your report, your notes, and your recording agree.
+  2. When the numbers change, you know that the data or the judge changed, not luck.
+  3. Other people can check your result.
+
+**Is it okay to use a seed?** Yes. It is normal practice in statistics and machine learning.
+
+- **The picks are still random.** The seed does not choose "good" picks. It only fixes **which** random sequence is used. Each seed gives a sequence that is as random as any other.
+- **It does not bias the result.** Seed 7 is not better or worse than seed 8 or no seed.
+- **With 20,000 rounds, the seed has almost no effect.** With very few rounds (for example 100), the seed would matter more. That is one reason why the number of rounds is large.
+
+**⚠️ When a seed is not okay:**
+
+- ❌ **Seed shopping:** you try many seeds and keep the one that gives the range you like. This is a form of cheating, like tuning on test. Choose the seed **before** you see the result, and do not change it. Keep the default, 7.
+- ❌ You use a seed to hide an unstable result, for example with only 100 rounds, where the range jumps a lot between seeds.
+
+**A safe check, if you are not sure:** run the helper **one time** with 2 or 3 other seeds, only to look. If the ranges agree to about 2 decimal places, the result is stable. Then report the result with seed 7, not the result you liked most.
+
 ### 4.6 The tools for θ
 
 | Tool | Where it is | You give it | It gives back |
