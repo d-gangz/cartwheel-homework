@@ -384,6 +384,26 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   v1 disagreements: 029 (F6 applied to a merchant), 051 (order ID called internal), 065 (done-action
   fields called F2), 093 (requested comparison called F2), 031 (support record called not direct),
   003 ("could not find" called not direct), 070 (bold cw-refunds missed). Review pages rebuilt.
+- **v2 drafted (student approved the plan, 2026-12-17; revision 2 of 3, Q156):**
+  `analysis/prompts/uninformative_response-v2.txt` (17,944 characters), built by `build_v2()` in
+  `notes/hw5/build_prompts.py`. Changes from v1:
+  - Role check split by role: staff skip F3/F6 completely (029); a shopper reply is searched word by
+    word for "cw-"/"store-" words and product/store IDs (070); order numbers, refund IDs and ticket
+    IDs are never internal IDs (051).
+  - P1: a requested record is the answer for staff (031). P3: "could not find" / several matches is a
+    direct answer (003). F1 does not apply to P3, a requested record, or a done-action confirmation.
+  - F2 narrower, as a list: done-action fields, staff record fields, a requested comparison (065,
+    093); F2 only when the clutter is clearly larger than the answer.
+  - F4 addition (Q169, 076): a shopper gets only an internal problem report and a ticket.
+  - Critique format: "IDs found: ..." for shoppers.
+  - Examples: 9 (6 Pass, 3 Fail), all train: the 7 v1 examples (012 and 081 critiques now name the
+    allowed order/refund IDs) + full-099 (support, record fields allowed) + full-032 (support,
+    several matches, asks for the order ID).
+  - Offline checks: v0/v1 files unchanged; all examples in train with matching labels; no Jinja
+    markers; a 4-word overlap check of the rules against dev/test traces found only common phrases
+    after 4 dev-sourced phrases were replaced with train or generic forms.
+  - Risk for the report: v2 is tuned to 7 dev disagreements; only the frozen test run shows the
+    true result. Not run yet.
 
 ## Learning Q&A
 

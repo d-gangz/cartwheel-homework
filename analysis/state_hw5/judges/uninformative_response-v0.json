@@ -24,6 +24,14 @@
       "dev_tnr": 0.5909,
       "label_flips": 0,
       "ts": "2026-12-17T02:39:44.540867+00:00"
+    },
+    {
+      "version": 0,
+      "change_note": "",
+      "dev_tpr": 0.2105,
+      "dev_tnr": 0.5238,
+      "label_flips": 0,
+      "ts": "2026-12-17T03:01:50.617513+00:00"
     }
   ],
   "predictions": {
