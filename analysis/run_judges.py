@@ -10,6 +10,9 @@ course helpers read, unless you set them yourself:
 Part B:
     uv run python -m analysis.run_judges prepare   # write the judge inputs
     uv run python -m analysis.run_judges split     # split the labels (run once)
+
+Part C (calls the judge model; paid):
+    uv run python -m analysis.run_judges dev analysis/prompts/uninformative_response-v0.txt
 """
 from __future__ import annotations
 
@@ -25,7 +28,9 @@ INPUTS = STATE / "hw5_trace_inputs.json"
 os.environ.setdefault("CARTWHEEL_ANALYSIS_STATE", str(STATE))
 os.environ.setdefault("CARTWHEEL_JUDGE_TRACE_SOURCE", str(INPUTS))
 
-from analysis.helpers import split_labels  # noqa: E402
+from analysis.helpers import judge_alignment, register_judge, run_judge, split_labels  # noqa: E402
+from analysis.helpers import _state  # noqa: E402
+from analysis.helpers.tools import _prompt_hash  # noqa: E402
 from analysis.helpers.normalization import normalize_trace  # noqa: E402
 from analysis.review_app.data import _turn  # noqa: E402
 
@@ -120,6 +125,59 @@ def split_data(mode: str = MODE) -> dict[str, list[str]]:
     )
 
 
+JUDGE_MODEL = "gpt-4o-mini"  # handout: the same model for development and test
+REPORT = REPO / "analysis/report"
+
+
+def _existing_judge_id(mode: str, prompt_text: str, model: str) -> str | None:
+    """The judge ID already registered for this exact prompt and model, if any.
+
+    A rerun after an interruption must reuse that ID (handout: do not call
+    register_judge again), so the cached predictions are kept and nothing is paid twice.
+    """
+    history = _state.read_json(_state.state_path("judges", f"_history_{mode}.json"),
+                               default={"versions": []})
+    wanted = _prompt_hash(prompt_text, model)
+    for version in history["versions"]:
+        if version["prompt_hash"] == wanted:
+            return version["judge_id"]
+    return None
+
+
+def run_development(mode: str, prompt_path: str | Path) -> dict:
+    """Register the prompt (once), run it on the dev traces, and save the dev metrics.
+
+    Calls the live judge model (one call per dev trace not yet cached).
+    Writes analysis/report/dev-<judge_id>.json and returns the metrics.
+    """
+    from dotenv import load_dotenv
+    load_dotenv(REPO / ".env")  # OPENAI_API_KEY stays in .env; never printed
+
+    prompt_path = Path(prompt_path)
+    prompt_text = prompt_path.read_text(encoding="utf-8")
+    judge_id = _existing_judge_id(mode, prompt_text, JUDGE_MODEL)
+    if judge_id is None:
+        judge_id = register_judge(mode=mode, prompt_text=prompt_text,
+                                  judge_model=JUDGE_MODEL)["judge_id"]
+    run_judge(judge_id, split="dev", batch_size=10)
+    development = judge_alignment(judge_id, split="dev")
+
+    report = {
+        "judge_id": judge_id,
+        "mode": mode,
+        "prompt_path": str(prompt_path.resolve().relative_to(REPO)),
+        "prompt_hash": _prompt_hash(prompt_text, JUDGE_MODEL),
+        "judge_model": JUDGE_MODEL,
+        "split": "dev",
+        "class_counts": {"pass": development["tp"] + development["fn"],
+                         "fail": development["tn"] + development["fp"]},
+        **development,
+    }
+    REPORT.mkdir(parents=True, exist_ok=True)
+    (REPORT / f"dev-{judge_id}.json").write_text(json.dumps(report, indent=2) + "\n")
+    return report
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "prepare":
@@ -128,5 +186,10 @@ if __name__ == "__main__":
     elif cmd == "split":
         splits = split_data()
         print({k: len(v) for k, v in splits.items()})
+    elif cmd == "dev":
+        # uv run python -m analysis.run_judges dev analysis/prompts/uninformative_response-v0.txt
+        r = run_development(MODE, sys.argv[2])
+        print(f"{r['judge_id']}: TPR {r['tpr']} {r['tpr_interval']}, TNR {r['tnr']} {r['tnr_interval']}, "
+              f"{len(r['disagreements'])} disagreements -> analysis/report/dev-{r['judge_id']}.json")
     else:
         print(__doc__)

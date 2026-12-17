@@ -230,6 +230,22 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   agent had; if a tool returns wrong data, the reply should still do its best with it (and flag data
   that is clearly wrong, as in 071 and 076).
 
+- **Part C start (agent, 2026-12-17, offline, no model calls).**
+  - Q153 (student, option 2): five train examples: full-024 (clear Pass), full-012 (clear Fail),
+    full-015 (borderline Fail, F6 only), full-013 (borderline Fail, F2 + F6), full-099
+    (borderline Pass, support). Q154 (student, option 1): full trace text, exactly as the judge
+    receives it. Q155 (student, option 1): the agent drafts the critiques; the student reviews them.
+  - Watch: all 12 train Fails show a policy ID (F6); train has no Fail for F1/F2/F4 alone, so the
+    critiques name the F1/F2 reasons explicitly.
+  - Draft `analysis/prompts/uninformative_response-v0.txt` (15,612 characters), built by
+    `notes/hw5/build_prompt_v0.py` (checks: every example is in train, its label matches, and the
+    prompt has no Jinja markers). **Pending: the student's review of the prompt and critiques.**
+  - `run_development(mode, prompt_path)` in `analysis/run_judges.py`: reuses the judge ID of an
+    identical prompt (no second `register_judge` after an interruption), runs dev with
+    `batch_size=10`, writes `analysis/report/dev-<judge_id>.json`. Offline test on a temporary state
+    copy with a fake classifier: 4 batches of 10, 16 Pass / 24 Fail, a rerun reused v0 with no calls.
+  - Not run live yet. Before the run: show the model (gpt-4o-mini) and the count (40 dev traces).
+
 ## Learning Q&A
 
 ### Q: What does the reference bundle give us for HW5?
