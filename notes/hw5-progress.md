@@ -460,6 +460,26 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
     judge model not following them (the v2 drop points the same way). Caveat: this result was seen
     after the test set was used, so it is not a clean held-out estimate for a model choice; a real
     switch would need a new version, a dev check, and fresh test labels.
+  - **Why gpt-6-luna did better (same prompt, same rules; it follows them, gpt-4o-mini often does
+    not).** Four patterns, from the saved critiques:
+    1. Reads the reply carefully. 070: mini "does not show any internal… policy IDs" (Pass);
+       luna "shows the internal policy ID 'cw-refunds' twice, so F6 applies" (Fail, correct).
+    2. Applies the exceptions. 001: mini called "Order ID: 335" an internal ID (F3, Fail); luna
+       "is an order ID, which is allowed… begins 'Yes'" (Pass, correct).
+    3. Sees a "cannot" as the answer. 050: mini called "I need the exact order ID" F1 and F2
+       (Fail); luna: it directly explains why the refund cannot happen yet (P1) and gives the
+       needed next step (P2) (Pass, correct).
+    4. Finds a real buried answer. 073: mini said F1 does not apply (Pass); luna "'I found your
+       matching order' only says the order was found… the answer comes only after the list"
+       (F1, Fail, correct).
+    - Its critique always agrees with its result. gpt-4o-mini sometimes contradicts itself (v1
+      070; v2 070 "IDs found: 'cw-refunds'" then "No internal IDs are shown"; v2 023 "No Fail
+      rules apply" with result Fail).
+    - Summary: gpt-4o-mini stops at a first impression ("an ID is bad", "no direct answer");
+      gpt-6-luna checks each rule, with its exceptions, against the exact words of the reply.
+  - Saved: both models' verdicts and critiques for all 80 dev and test traces in
+    `notes/hw5/exploratory_gpt-6-luna_v1.json` ("traces"); the run script
+    `notes/hw5/run_luna_exploratory.py`.
 
 ## Learning Q&A
 
