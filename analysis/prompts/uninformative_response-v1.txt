@@ -114,3 +114,4 @@ Result: Pass
 ## Your answer
 
 Write the critique first. Quote the exact words from the final reply that decide the verdict, and name each rule (P1-P3, F1-F6) that applies. Then give the result: Pass when the failure is absent, Fail when it is present.
+In the result field, write only the word Pass or the word Fail, with nothing else.

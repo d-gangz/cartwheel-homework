@@ -256,6 +256,24 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
     from the handout** ("at most two revisions"; v0 "should include" the examples): disclose and
     explain it in the report. Files: `uninformative_response-v0.txt` (3,208 characters, no examples)
     and `uninformative_response-v1.txt` (9,846 characters), both built by `notes/hw5/build_prompts.py`.
+- **v0 dev run, first try (2026-12-17, live, gpt-4o-mini, approved by the student).** Batches 1-2
+  (20 traces) finished; batch 3 failed twice on the same trace (c1567cfa): the model wrote "Not found"
+  in the result field (its critique ended "Result: Pass"). The helper accepts only Pass or Fail and
+  stopped. No metrics were produced.
+- **Q157 (student, option 1): reset v0 with a format line.** Added to the prompt tail (v0 and v1): "In
+  the result field, write only the word Pass or the word Fail, with nothing else." The incomplete v0
+  record and the version history were copied to `notes/hw5/q157_v0_incomplete/`, then deleted, and the
+  corrected prompt was registered again as v0 (it had never been scored, so no result is hidden).
+- **v0 dev result (2026-12-17, live, gpt-4o-mini, 40 dev traces, rules only, no examples):**
+
+  | TP | FN | FP | TN | TPR (95% Wilson) | TNR (95% Wilson) | Agreement |
+  |---:|---:|---:|---:|---|---|---:|
+  | 3 | 13 | 11 | 13 | 0.19 (0.07 - 0.43) | 0.54 (0.35 - 0.72) | 0.40 |
+
+  TPR + TNR = 0.73, below 1: worse than a coin toss on this set. 24 disagreements (13 FN, 11 FP).
+  Saved: `analysis/report/dev-uninformative_response-v0.json`, critiques in
+  `analysis/state_hw5/judges/uninformative_response-v0.json`. Next (handout): show the judge verdict
+  and critique beside the label in the review app, and the student inspects every disagreement.
 
 ## Learning Q&A
 
