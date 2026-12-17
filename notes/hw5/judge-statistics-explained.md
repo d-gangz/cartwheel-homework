@@ -775,3 +775,106 @@ Then the judge's real TPR and TNR on the new traffic may be different. The boots
 - **Part C:** for each version, look at TPR **and** TNR on dev with their Wilson ranges, not accuracy. With 16 Pass and 24 Fail, a change such as 0.81 → 0.88 may be noise, so decide from the disagreements you read. Use the skill's 80% / 90% as a guide, not a pass mark. At most two revisions.
 - **Part D:** freeze, run test once, and report the confusion counts, TPR, TNR, both Wilson ranges, and the class counts. Then decide whether you would use the judge, from the rates **and** their ranges. Compare test with dev: if test is much worse, follow section 3.6, and do not tune the prompt on the test mistakes.
 - **Optional, after Part D:** θ and its range with `corrected_prevalence`, on new traces from the same source.
+
+---
+
+## 7. Self-test
+
+Answer each question in your own words first, then open the model answer. The traps are the points that are easy to get wrong.
+
+**The rounds:** 1. The big picture and the sets · 2. TPR and TNR by hand · 3. Wilson · 4. The correction formula · 5. The bootstrap · 6. Conditions and tools
+
+### Round 1: The big picture and the sets
+
+**1.1 What are the two questions? Which one must come first, and why?**
+
+<details><summary>Model answer</summary>
+
+1. How good is the **judge**? (TPR and TNR, with Wilson ranges.)
+2. How good is the **agent**? (θ, the true pass rate, with a bootstrap range.)
+
+Question 1 comes first because question 2 **uses its numbers**. The correction formula needs TPR and TNR, so you cannot calculate θ before you know how large the judge's errors are.
+
+</details>
+
+**1.2 Give the steps from labels to the agent's pass rate, in order.**
+
+<details><summary>Model answer</summary>
+
+Label → stratified split (train / dev / test) → write the prompt with examples from train → run on dev, **read the disagreements**, revise (HW5: at most 2 revisions) → **freeze** → run on test **once** and report TPR, TNR and Wilson ranges → run the frozen judge on new traces → p_obs → correct with the **test** TPR and TNR → θ → bootstrap → θ's range.
+
+**Trap:** test is **reported, not passed**. You report the test numbers if they are good or bad. If they are bad, see section 3.6.
+
+</details>
+
+**1.3 Give the job of each set. Why is it wrong to take the prompt examples from dev?**
+
+<details><summary>Model answer</summary>
+
+- **Train:** a source of examples that you copy into the prompt. Nothing is trained; the model does not learn from these traces.
+- **Dev:** compare prompt versions, read the disagreements, and revise.
+- **Test:** the honest score, one run, on a frozen judge.
+
+Examples from dev cause **leakage**: the judge sees that dev trace **with its answer** in the prompt, so it gets it right for free, and the dev score is too good. It is also a form of overfitting to dev.
+
+</details>
+
+**1.4 The split is "stratified". What does that mean, and why does it matter for TPR and TNR?**
+
+<details><summary>Model answer</summary>
+
+Each set gets the **same share of Pass and Fail** as the whole pool. Our 100 labels are 40 Pass and 60 Fail, so each set is 40% Pass: train 8 / 12, dev 16 / 24, test 16 / 24.
+
+- **Trap:** it is stratified by **label only**. It does **not** balance categories such as user role. That is why dev and test can still have a different mix (section 3.6, cause 3).
+- **Why it matters:** TPR uses **only** the Pass traces, and TNR uses **only** the Fail traces. If test got only 3 Pass traces by chance, one trace would move TPR by 33 points, and the Wilson range for 3 of 3 is 0.44 – 1.00, which tells you almost nothing. With 0 Pass traces, TPR cannot be calculated.
+
+</details>
+
+**1.5 On dev, you find that your label is wrong. What do you do? What changes if it is a test trace?**
+
+<details><summary>Model answer</summary>
+
+**Dev:** correct the label, log the change and the reason, check whether the rule was unclear, check other traces with the same problem in **all** sets, then recompute.
+
+**Test:** you can correct a real label error, but:
+
+- Do **not** change the prompt.
+- You do **not** rerun the judge. The verdicts do not change. You only **recompute** TPR and TNR.
+- Log it, and report the score **before and after**.
+
+**Trap:** you found the error because the judge **disagreed** with you. If you recheck only the disagreements, each fix can only move the score **up**, and the test score becomes too good. Recheck by the **rule**, also where the judge agreed, or at least recheck the full group of traces that the rule affects.
+
+</details>
+
+**1.6 Why do we freeze the judge before the test run? What does the code do without a freeze?**
+
+<details><summary>Model answer</summary>
+
+The test number must belong to **one exact prompt** that you did not change after you saw test. Without a freeze, you could look at test, change the prompt, and look again. That is tuning on test, and the score is no longer honest.
+
+The code **refuses**: `run_judge(..., split="test")` raises a guard error if the version is not frozen. The freeze is one-way. To change the prompt, you register a **new version**, and it cannot run on test until you freeze it.
+
+</details>
+
+**1.7 Dev TPR 0.94, TNR 0.96. Test TPR 0.56, TNR 0.62. (a) The most likely cause? (b) What do you check first? (c) What must you not do?**
+
+<details><summary>Model answer</summary>
+
+- **(a)** Cause 1, an **overfit prompt**. Hamel: "about 95% of the time." Both rates fell by about 35 points after almost perfect dev scores. A different mix (cause 3) usually hurts one group or one rate, not both by this much.
+- **(b)** First rule out chance (cause 2): compare the Wilson ranges. For example, dev 15 / 16 gives 0.72 – 0.99 and test 9 / 16 gives 0.33 – 0.77. They do not overlap, so the drop is real. Then **read the prompt** for rules that fit only one or two dev traces, or odd text that an AI added.
+- **(c)** Do **not** change the prompt from the test mistakes. And do **not** only reshuffle and repeat (Hamel's "definition of insanity"): fix the cause first, then use Way A or Way B (section 3.6).
+
+</details>
+
+**1.8 HW5 has no pass mark. How do you decide whether to use the judge?**
+
+<details><summary>Model answer</summary>
+
+The handout: decide "based on the rates **and uncertainty**".
+
+1. **The test TPR and TNR** (the rates).
+2. **Their Wilson ranges** (the uncertainty). Look most at the **lower bound**, the worst value that is still believable.
+
+Compare them with **what the judge will be used for**. Example: TNR 0.83, range 0.64 – 0.93, so the judge can miss up to 36% of the failures. To track trends, that is probably acceptable. To block a release automatically, it is probably not: check by hand before important decisions. The decision is your judgment, explained with the numbers.
+
+</details>
