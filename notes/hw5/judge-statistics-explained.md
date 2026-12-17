@@ -782,7 +782,7 @@ Then the judge's real TPR and TNR on the new traffic may be different. The boots
 
 Answer each question in your own words first, then open the model answer. The traps are the points that are easy to get wrong.
 
-**The rounds:** 1. The big picture and the sets · 2. TPR and TNR by hand · 3. Wilson · 4. The correction formula · 5. The bootstrap · 6. Conditions and tools
+**The rounds** (concepts only, no arithmetic; the tools calculate the numbers): 1. The big picture and the sets · 2. TPR and TNR · 3. Wilson · 4. The correction and the bootstrap · 5. Conditions and tools
 
 ### Round 1: The big picture and the sets
 
@@ -876,5 +876,93 @@ The handout: decide "based on the rates **and uncertainty**".
 2. **Their Wilson ranges** (the uncertainty). Look most at the **lower bound**, the worst value that is still believable.
 
 Compare them with **what the judge will be used for**. Example: TNR 0.83, range 0.64 – 0.93, so the judge can miss up to 36% of the failures. To track trends, that is probably acceptable. To block a release automatically, it is probably not: check by hand before important decisions. The decision is your judgment, explained with the numbers.
+
+</details>
+
+### Round 2: TPR and TNR
+
+**2.1 What does TPR measure, and what does TNR measure? Do they describe the judge or the agent?**
+
+<details><summary>Model answer</summary>
+
+- **TPR:** of all the traces **you** labeled Pass, the share that the judge **also** called Pass.
+- **TNR:** of all the traces **you** labeled Fail, the share that the judge **also** called Fail.
+
+They describe the **judge**, not the agent. **Trap:** TPR is not "the true pass rate". θ is the agent's true pass rate.
+
+</details>
+
+**2.2 The judge says Pass on a trace that you labeled Fail. (a) Which cell? (b) A missed failure or a false alarm? (c) Which rate does it lower?**
+
+<details><summary>Model answer</summary>
+
+- **(a) FP**, a false positive.
+- **(b)** A **missed failure**.
+- **(c)** It lowers **TNR**.
+
+**How to read the names:** the **second letter** (P or N) = what the **judge** said; the **first letter** (T or F) = was the judge **right**. The judge said Pass (P) and was wrong (F): **FP**.
+
+```text
+                  You: Pass                        You: Fail
+Judge: Pass        TP                               FP  ← missed failure (lowers TNR)
+Judge: Fail        FN  ← false alarm (lowers TPR)   TN
+```
+
+</details>
+
+**2.3 TPR = TP / (TP + FN). What does the bottom count: your Pass labels, or the judge's Pass verdicts? Why does it matter?**
+
+<details><summary>Model answer</summary>
+
+**All the traces that YOU labeled Pass.** TP = you Pass, judge Pass. FN = you Pass, judge Fail. Together: all your Pass labels (16 in our test set). In the same way, TNR divides by all **your** Fail labels (24).
+
+**Trap:** the judge's Pass verdicts are TP + FP. That is **precision**, a different measure that we do not use.
+
+Why it matters:
+
+1. Your labels are the truth. TPR asks how the judge treats the **real** Passes.
+2. The Wilson range for TPR uses n = your Pass count. The wrong n gives the wrong range.
+3. The correction formula needs exactly this TPR.
+
+</details>
+
+**2.4 Our saved labels use 1 = Fail, but "positive" means Pass. If you treat 1 as positive, what happens?**
+
+<details><summary>Model answer</summary>
+
+TPR and TNR **change places**: the number that you call "TPR" is really TNR. In the example, you would report TPR 0.833 and TNR 0.875 instead of 0.875 and 0.833, and θ would also be wrong. The homework helpers convert the direction for you. The risk is real only when you calculate by hand or read the raw files.
+
+</details>
+
+**2.5 Why is accuracy alone not enough? Give a useless judge with 60% accuracy on our test set (16 Pass, 24 Fail).**
+
+<details><summary>Model answer</summary>
+
+Accuracy = (TP + TN) / all traces. A judge that **always says Fail**:
+
+```text
+                  You: Pass (16)   You: Fail (24)
+Judge: Pass         0 (TP)           0 (FP)
+Judge: Fail        16 (FN)          24 (TN)
+
+Accuracy = (0 + 24) / 40 = 60%     looks "okay"
+TPR      = 0 / 16       = 0.00     it never recognizes a good reply
+TNR      = 24 / 24      = 1.00     it fails everything, so it "catches" every failure
+```
+
+Accuracy follows the **larger class** (we have more Fails), so it hides that the judge is useless. TPR and TNR show it at once. Also, TPR + TNR − 1 = 0, so the correction formula divides by 0 and θ cannot be calculated.
+
+</details>
+
+**2.6 Which error type pushes p_obs up, and which pushes it down? Why does that mean we need TPR and TNR separately?**
+
+<details><summary>Model answer</summary>
+
+- The judge calls **real Fails "Pass"** (missed failures, the 1 − TNR part) → p_obs goes **up**.
+- The judge calls **real Passes "Fail"** (false alarms, the 1 − TPR part) → p_obs goes **down**.
+
+The two errors push in **opposite** directions, so you must know the size of **each**. Two judges with the same 85% accuracy can push p_obs in opposite directions, and accuracy cannot show which. That is why the correction formula uses TPR and TNR separately.
+
+**Trap:** a TP is not an error. More TPs is the judge being right, not one of the two errors.
 
 </details>
