@@ -274,6 +274,10 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   Saved: `analysis/report/dev-uninformative_response-v0.json`, critiques in
   `analysis/state_hw5/judges/uninformative_response-v0.json`. Next (handout): show the judge verdict
   and critique beside the label in the review app, and the student inspects every disagreement.
+- **Q158 (student, option 1): no enum in the helper's output schema for now.** The format line already
+  gives valid verdicts (40 of 40), and v0 -> v1 must change only the examples. The course helper
+  (`analysis/helpers/scale.py`) uses `"result": "string"`; DocETL 0.3.0 supports `enum[Pass, Fail]`.
+  For the report: a production judge should enforce the verdict with a schema enum.
 
 ## Learning Q&A
 
