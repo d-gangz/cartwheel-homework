@@ -348,8 +348,8 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   | v0 (new labels) | 5 | 13 | 9 | 13 | 0.28 (0.13 - 0.51) | 0.59 (0.39 - 0.77) | 0.45 | 22 |
   | v1 | 12 | 6 | 2 | 20 | 0.67 (0.44 - 0.84) | 0.91 (0.72 - 0.97) | 0.80 | 8 |
 
-  v1 fixed 17 of the v0 disagreements and broke 3 (v0 agreed, v1 does not). The TNR ranges do not
-  overlap (0.39 - 0.77 vs. 0.72 - 0.97 overlap only a little); the TPR ranges overlap. v1 changes
+  v1 fixed 17 of the v0 disagreements and broke 3 (v0 agreed, v1 does not). The TNR ranges overlap
+  only a little (0.39 - 0.77 vs. 0.72 - 0.97); the TPR ranges overlap more (0.13 - 0.51 vs. 0.44 - 0.84). v1 changes
   rules and examples together (Q164), so the gain cannot be split between them.
   Remaining 8 disagreements (agent's first reading, for the student to inspect): 029 (merchant, F6
   applied although staff are exempt), 051 (order ID called an internal ID), 070 (bold cw-refunds
