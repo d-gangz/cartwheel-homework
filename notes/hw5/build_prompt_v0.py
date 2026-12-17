@@ -1,8 +1,10 @@
 """Build analysis/prompts/uninformative_response-v0.txt (HW5 Part C, offline).
 
-The five examples are train traces (Q153: 024, 012, 015, 013, 099), shown as the full
-trace text exactly as the judge receives it (Q154). The critiques are drafts by the agent
-from the student's reasons (Q155); the student reviews them before any run.
+The five examples are train traces (Q153: 024, 012, 015, 013, 099). Each example keeps the
+role line, the user messages and the final reply exactly as the judge receives them, and
+replaces each tool result with a short summary (Q154, changed to option 2 on 2026-12-17).
+The traces that the judge evaluates are always full; the helper adds them. The critiques
+are drafts by the agent from the student's reasons (Q155); the student reviews them.
 
     uv run python notes/hw5/build_prompt_v0.py
 """
@@ -58,6 +60,7 @@ One Fail rule is enough for a Fail. Check every rule: a reply can be direct (P1)
 ## Examples
 
 These examples come from labeled traces. Each critique names the rules that apply and quotes the reply.
+To keep the examples short, each tool result is shortened to a summary in square brackets. The trace that you evaluate has the full tool results.
 """
 
 EXAMPLES = [
@@ -100,6 +103,54 @@ Write the critique first. Quote the exact words from the final reply that decide
 """
 
 
+# Short summaries that replace the "tool:" lines of each example, in order (Q154).
+TOOL_SUMMARIES = {
+    "full-024": [],
+    "full-012": [
+        'tool: find_order("jam") -> [2 orders: #7750 Modern Jam Trio from Saltbox Pantry, delivered; '
+        '#546 Sturdy Jam Trio from Golden Hour Coffee, status "shipped" on 2026-06-30, not delivered yet]',
+        'tool: search_help_center("cancel order after shipped") -> [cw-cancellations: an order can be '
+        'cancelled at no cost before the store ships it; once shipped, the buyer waits for delivery and '
+        'requests a return]',
+        'tool: search_help_center("return policy after delivery") -> [cw-returns: items can be returned '
+        'within 30 days of delivery, counted from the delivery date]',
+    ],
+    "full-015": [
+        'tool: search_help_center("shipping time standard delivery days") -> [cw-shipping: stores ship '
+        'within 3 days of purchase; delivery takes up to 7 days after shipment]',
+    ],
+    "full-013": [
+        'tool: search_help_center("return window") -> [cw-returns and cw-store-overrides found]',
+        'tool: get_policy("cw-returns") -> [returns within 30 days of delivery, counted from the delivery '
+        'date, not the purchase date; items must be in the condition the listing describes; stores may '
+        'override the window]',
+        'tool: get_policy("cw-store-overrides") -> [stores may set their own return windows and fees on '
+        'their own policy page; the store policy wins when it differs from the 30-day default]',
+    ],
+    "full-099": [
+        'tool: get_order(36) -> [Wooden Whale Workshop, total $202.75, status "refunded", '
+        'refund_eligible: false]',
+        'tool: escalate_to_human("Customer requests another refund on order 36") -> [ticket_id 167, '
+        'sla_hours 24]',
+    ],
+}
+
+
+def condense(sid: str, trace: str) -> str:
+    """Replace each tool line of the trace with its summary; keep every other line as it is."""
+    summaries = iter(TOOL_SUMMARIES[sid])
+    lines = []
+    count = 0
+    for line in trace.splitlines():
+        if line.startswith("tool: "):
+            lines.append(next(summaries))
+            count += 1
+        else:
+            lines.append(line)
+    assert count == len(TOOL_SUMMARIES[sid]), f"{sid}: {count} tool lines, {len(TOOL_SUMMARIES[sid])} summaries"
+    return "\n".join(lines)
+
+
 def build() -> str:
     labels = {}
     for line in LABELS.read_text().splitlines():
@@ -113,7 +164,7 @@ def build() -> str:
         row = labels[sid]
         assert row["trace_id"] in train, f"{sid} is not in train (leakage)"
         assert row["verdict"] == result, f"{sid}: label {row['verdict']} != example {result}"
-        trace = store[row["trace_id"]]["text"].strip()
+        trace = condense(sid, store[row["trace_id"]]["text"].strip())
         parts.append(f"### Example {i}: {kind}\n\nTrace:\n{trace}\n\nCritique: {critique}\n\nResult: {result}\n")
     parts.append(TAIL)
     text = "\n".join(parts)

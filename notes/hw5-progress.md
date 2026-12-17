@@ -245,6 +245,11 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
     `batch_size=10`, writes `analysis/report/dev-<judge_id>.json`. Offline test on a temporary state
     copy with a fake classifier: 4 batches of 10, 16 Pass / 24 Fail, a rerun reused v0 with no calls.
   - Not run live yet. Before the run: show the model (gpt-4o-mini) and the count (40 dev traces).
+  - **Q154 changed (student, 2026-12-17): option 2.** In the prompt examples, each tool result is a
+    short summary in square brackets; the role line, user messages and final reply stay exact. The
+    traces that the judge evaluates stay full (the helper adds them). Prompt now 9,846 characters.
+  - Student asked to start without examples; not possible: the handout requires a clear Pass, a clear
+    Fail and a borderline example in v0, and adding them later would use one of the 2 revisions.
 
 ## Learning Q&A
 
