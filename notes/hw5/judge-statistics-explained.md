@@ -624,10 +624,25 @@ Same made-up judge, p_obs = 0.50:
 
 ### 4.5 ⚠️ The homework's bootstrap vs. the reader's
 
-| | Redraws the test pairs | Redraws the new-trace verdicts |
-|---|---|---|
-| **Homework:** `corrected_prevalence` | ✅ | ✅ |
-| **Reader:** Algorithm 1, `judgy`, the skill's `bootstrap_ci` | ✅ | ❌ (keeps p_obs fixed) |
+| | Redraws the test pairs | Redraws the new-trace verdicts | Reports | Seed |
+|---|---|---|---|---|
+| **Homework:** `corrected_prevalence` | ✅ | ✅ | The **failure** rate, 1 − θ, and its range | 7 (same range each run) |
+| **Reader:** Algorithm 1, `judgy`, the skill's `bootstrap_ci` | ✅ | ❌ (keeps p_obs fixed) | The **pass** rate, θ, and its range | None (`judgy`) |
+
+**Two differences. Do not mix them up:**
+
+1. **The difference you see: pass vs. failure.** `judgy` gives θ, the corrected **pass** rate. `corrected_prevalence` gives 1 − θ, the corrected **failure** rate, because in this repo label 1 means "the failure is present". The calculation is the same. Only the direction of the answer is different. To change one into the other, subtract from 1. For the range, also swap the two ends:
+
+   ```text
+   judgy:                 θ     = 0.60, range 0.50 – 0.70   (pass rate)
+   corrected_prevalence:  1 − θ = 0.40, range 0.30 – 0.50   (failure rate)
+                          low end  0.30 = 1 − 0.70 (θ's high end)
+                          high end 0.50 = 1 − 0.50 (θ's low end)
+   ```
+
+   The helper also gives `corrected_pass_rate` (= θ), if you want the pass side.
+
+2. **The difference in the method: what each round redraws.** This changes the **width** of the range. It is explained below.
 
 **Why the homework's way is a little better:** θ has **two** sources of noise, the test pairs **and** the sample of new traces. p_obs is itself a rate from a sample, so it is noisy too:
 
