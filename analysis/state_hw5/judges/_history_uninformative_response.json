@@ -7,6 +7,10 @@
     {
       "judge_id": "uninformative_response-v1",
       "prompt_hash": "5c2d1a96f65d"
+    },
+    {
+      "judge_id": "uninformative_response-v2",
+      "prompt_hash": "e00e1a53b97c"
     }
   ]
 }

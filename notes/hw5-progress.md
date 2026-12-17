@@ -403,7 +403,19 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
     markers; a 4-word overlap check of the rules against dev/test traces found only common phrases
     after 4 dev-sourced phrases were replaced with train or generic forms.
   - Risk for the report: v2 is tuned to 7 dev disagreements; only the frozen test run shows the
-    true result. Not run yet.
+    true result.
+- **v2 dev run (live, gpt-4o-mini, 40 dev, student approved "Yes, run v2", cost about $0.01):**
+  TP7 FN12 FP3 TN18, **TPR 0.37 (0.19 - 0.59), TNR 0.86 (0.65 - 0.95)**, agreement 0.63,
+  15 disagreements. **Worse than v1** (TPR 0.68, TNR 0.95, 7 disagreements).
+  - v2 fixed 2 (029, 051) and broke 10 (002, 022, 023, 026, 044, 045, 049, 074 false alarms; 020,
+    076 missed failures). Still wrong: 003, 031, 065, 070, 093.
+  - Cause 1: the "IDs found" step made the judge copy `store_id` / `product_id` values from the TOOL
+    RESULTS and blame the reply (002, 003, 045, 049, 065, 074). None of those replies shows them.
+  - Cause 2: on refusals (022, 023, 044) the critique and the result disagree (023: "No Fail rules
+    apply", result Fail). The longer prompt (17,944 characters) seems to confuse gpt-4o-mini.
+  - Cause 3: 070 lists "IDs found: 'cw-refunds'" and then says "No internal IDs are shown" (Pass).
+  - Lesson for the report: more rules and a search step did not help a small model; v1 stays the
+    best version so far. Review page: `notes/hw5/judge_review_uninformative_response-v2.html`.
 
 ## Learning Q&A
 
