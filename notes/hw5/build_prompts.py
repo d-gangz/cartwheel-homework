@@ -1,4 +1,7 @@
-"""Build analysis/prompts/uninformative_response-v0.txt (HW5 Part C, offline).
+"""Build the HW5 Part C judge prompts (offline).
+
+- v0: the rules only, no examples (Q156: a baseline, to measure what the examples add).
+- v1: v0 plus the five train examples with critiques.
 
 The five examples are train traces (Q153: 024, 012, 015, 013, 099). Each example keeps the
 role line, the user messages and the final reply exactly as the judge receives them, and
@@ -6,7 +9,7 @@ replaces each tool result with a short summary (Q154, changed to option 2 on 202
 The traces that the judge evaluates are always full; the helper adds them. The critiques
 are drafts by the agent from the student's reasons (Q155); the student reviews them.
 
-    uv run python notes/hw5/build_prompt_v0.py
+    uv run python notes/hw5/build_prompts.py
 """
 from __future__ import annotations
 
@@ -22,7 +25,7 @@ os.environ.setdefault("CARTWHEEL_JUDGE_TRACE_SOURCE", str(REPO / "analysis/state
 
 from analysis.helpers.scale import load_store_traces  # noqa: E402
 
-OUT = REPO / "analysis/prompts/uninformative_response-v0.txt"
+PROMPTS = REPO / "analysis/prompts"
 LABELS = REPO / "analysis/state_hw5/hw5_labels/uninformative_response.jsonl"
 SPLITS = REPO / "analysis/state_hw5/splits.json"
 
@@ -151,7 +154,7 @@ def condense(sid: str, trace: str) -> str:
     return "\n".join(lines)
 
 
-def build() -> str:
+def build(with_examples: bool) -> str:
     labels = {}
     for line in LABELS.read_text().splitlines():
         if line.strip():
@@ -159,6 +162,11 @@ def build() -> str:
             labels[row["scenario_id"]] = row
     train = set(json.loads(SPLITS.read_text())["uninformative_response"]["train"])
     store = {t["trace_id"]: t for t in load_store_traces()}
+    rules, examples_intro = HEAD.split("\n## Examples\n")
+    if not with_examples:
+        text = rules + "\n" + TAIL
+        assert "Example" not in text
+        return text
     parts = [HEAD]
     for i, (sid, kind, result, critique) in enumerate(EXAMPLES, 1):
         row = labels[sid]
@@ -174,7 +182,9 @@ def build() -> str:
 
 
 if __name__ == "__main__":
-    text = build()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(text, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(REPO)}: {len(text)} characters, {len(text.split())} words")
+    PROMPTS.mkdir(parents=True, exist_ok=True)
+    for version, with_examples in (("v0", False), ("v1", True)):
+        out = PROMPTS / f"uninformative_response-{version}.txt"
+        text = build(with_examples)
+        out.write_text(text, encoding="utf-8")
+        print(f"wrote {out.relative_to(REPO)}: {len(text)} characters, {len(text.split())} words")

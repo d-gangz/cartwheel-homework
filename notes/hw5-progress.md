@@ -250,6 +250,12 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
     traces that the judge evaluates stay full (the helper adds them). Prompt now 9,846 characters.
   - Student asked to start without examples; not possible: the handout requires a clear Pass, a clear
     Fail and a borderline example in v0, and adding them later would use one of the 2 revisions.
+  - **Q156 (student, 2026-12-17): v0 without examples; 3 revisions instead of the handout's 2.**
+    Reason (student): more learning; measure what the few-shot examples add. Plan: v0 = rules only
+    (baseline); v1 = v0 + the 5 examples; v2 and v3 = fixes from the dev disagreements. **Deviation
+    from the handout** ("at most two revisions"; v0 "should include" the examples): disclose and
+    explain it in the report. Files: `uninformative_response-v0.txt` (3,208 characters, no examples)
+    and `uninformative_response-v1.txt` (9,846 characters), both built by `notes/hw5/build_prompts.py`.
 
 ## Learning Q&A
 
@@ -366,7 +372,7 @@ handout do not discuss it.
 - [ ] Part C: `analysis/prompts/uninformative_response-v0.txt` (training examples only)
 - [ ] Part C: dev run (paid: show model + trace count, wait for approval) -> `analysis/report/dev-<judge_id>.json`
 - [ ] Part C: judge verdict + critique beside the human label in the review app; inspect every disagreement
-- [ ] Part C: at most two revisions; explain why we stopped
+- [ ] Part C: revisions (student decision Q156: up to 3, v0 = no-example baseline; disclose the deviation); explain why we stopped
 - [ ] Part D: freeze, test run (paid, approval) -> `analysis/report/test-<judge_id>.json`; no test predictions before freeze
 - [ ] Part D: decision: would the student use the judge (student's call)
 - [ ] Part E: commit all artifacts; keep HW4 files
