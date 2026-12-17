@@ -292,6 +292,12 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
 - **Layout change (student request):** the verdicts, critique, decision buttons and note box are now
   at the top of the right panel; the middle column shows only the trace, so it scrolls alone. The
   metrics and judge prompt are folded below them. Checked in the browser pane (no console errors).
+- **Stale evidence fixed (student approved, 2026-12-17).** full-017 and full-047 kept the Q134 reason
+  ("policy code required (Q133)") after Q139 reversed it and put them back to Fail. The reason text
+  in `notes/hw5/label_changes.jsonl` now says Q139 / F6 (policy IDs cw-disputes; cw-returns and
+  store-meridian-cycles-policy shown to a shopper). The label file was rebuilt: only these two
+  evidence texts changed; all 100 labels are the same (40 Pass / 60 Fail), so the v0 metrics do not
+  change. The other Q133/Q139 rows (030, 041, 084) were already correct.
 
 ## Learning Q&A
 
