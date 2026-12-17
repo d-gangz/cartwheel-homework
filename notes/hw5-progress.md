@@ -586,18 +586,18 @@ handout do not discuss it.
 
 - [x] Walkthrough of the HW5 materials (read only; the student's answers to the 4 check questions are pending)
 - [x] Reference viewer built (notes/hw5/reference_viewer.html)
-- [ ] Student reads the 50-conversation reading set and writes a reason for each
-- [ ] Extract Part A Pass/Fail rules from the student's reasons
-- [ ] Install skills: write-judge-prompt, validate-evaluator
-- [ ] Part A: failure definition for `uninformative_response` (question, Pass/Fail rules, evidence)
-- [ ] Labels: `hw5_labels/uninformative_response.jsonl` (1 = Pass, 0 = Fail)
-- [ ] Part B: `analysis/run_judges.py` `prepare_inputs()` -> `hw5_trace_inputs.json` (no labels or notes in the input)
-- [ ] Part B: `split_data()` 20/40/40, seed 7 -> `splits.json`; check class counts
-- [ ] Part C: `analysis/prompts/uninformative_response-v0.txt` (training examples only)
-- [ ] Part C: dev run (paid: show model + trace count, wait for approval) -> `analysis/report/dev-<judge_id>.json`
-- [ ] Part C: judge verdict + critique beside the human label in the review app; inspect every disagreement
-- [ ] Part C: revisions (student decision Q156: up to 3, v0 = no-example baseline; disclose the deviation); explain why we stopped
-- [ ] Part D: freeze, test run (paid, approval) -> `analysis/report/test-<judge_id>.json`; no test predictions before freeze
-- [ ] Part D: decision: would the student use the judge (student's call)
-- [ ] Part E: commit all artifacts; keep HW4 files
+- [x] Student reads the reading set (stopped at 31 by Q141; code check of F3/F5/F6 on all 100 instead)
+- [x] Extract Part A Pass/Fail rules from the student's reasons
+- [x] Skills: write-judge-prompt, validate-evaluator read from GitHub (not installed locally)
+- [x] Part A: failure definition for `uninformative_response` (question, Pass/Fail rules, evidence)
+- [x] Labels: `hw5_labels/uninformative_response.jsonl` (1 = Pass, 0 = Fail); final 47 Pass / 53 Fail
+- [x] Part B: `analysis/run_judges.py` `prepare_inputs()` -> `hw5_trace_inputs.json` (no labels or notes in the input)
+- [x] Part B: `split_data()` 20/40/40, seed 7 -> `splits.json`; check class counts
+- [x] Part C: `analysis/prompts/uninformative_response-v0.txt` (training examples only)
+- [x] Part C: dev run (paid: show model + trace count, wait for approval) -> `analysis/report/dev-<judge_id>.json`
+- [x] Part C: judge verdict + critique beside the human label in the review app; inspect every disagreement
+- [x] Part C: revisions v1 and v2 (2, within the handout limit; Q156 third not used); stopped by Q171 (v2 worse, v1 best)
+- [x] Part D: freeze, test run (paid, approval) -> `analysis/report/test-<judge_id>.json`; no test predictions before freeze
+- [x] Part D: decision: student would not use the gpt-4o-mini judge (TPR 0.60: 40% false alarms)
+- [x] Part E: commit all artifacts; keep HW4 files (state under analysis/state_hw5, Q130; disclose)
 - [ ] Video: student's choice
