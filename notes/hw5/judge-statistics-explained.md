@@ -420,6 +420,39 @@ share of judge Fails that are really Pass =
 
 So **when failures are rare, most of the judge's Fails are false alarms**, even though TPR and TNR did not change. Real traffic usually has fewer failures than a balanced test set, so this effect is often worse in real use.
 
+#### When TNR matters more, and when TPR matters more
+
+**The rule: favor the rate whose mistake costs you more.**
+
+- **A missed failure costs more** (harm to a user, money, privacy, safety) → **TNR matters more.** Accept some false alarms, because a person can check them.
+- **A false alarm costs more** (good work gets blocked, or people waste time and stop trusting the judge) → **TPR matters more.** Accept that a few failures get through.
+
+**TNR first (do not miss failures), Cartwheel examples:**
+
+| Judge | Why a miss is expensive |
+|---|---|
+| "The agent showed another shopper's order" (privacy) | One miss is a data leak. A false alarm only costs a quick check. |
+| "The agent approved a refund over $100 without human approval" | One miss costs real money and breaks policy. |
+| "The agent gave legal or medical advice" | One miss can harm a user or the company. |
+
+**TPR first (do not flag good replies), Cartwheel examples:**
+
+| Judge | Why a false alarm is expensive |
+|---|---|
+| A live guardrail that **blocks** a reply before the user sees it | Each false alarm blocks a good answer, so users get worse service. |
+| A release check that stops a deploy when the judge finds failures | False alarms stop good releases, and the team learns to ignore the check. |
+| A score in an optimization loop (as in HW8) | False alarms "punish" good behavior, so the optimizer changes the agent in the wrong direction. |
+| A rare failure (for example 1 in 100) with a small review team | Most flags are false alarms (see the formula above), and the reviewers waste their time. |
+
+**Both equally:**
+
+| Use | Why |
+|---|---|
+| Estimating the failure rate (θ, section 4) | The correction needs both rates (TPR + TNR − 1). |
+| Comparing two agent versions | An error of either kind can hide a real change or invent one. |
+
+**⚠️ Names in other sources.** This course makes **Pass** the positive class. Many teams and papers make **Fail** the positive class. Then "catch failures" (our TNR) is called **recall** or **sensitivity**, and "accept good replies" (our TPR) is called **specificity**. The names change; the rule stays the same.
+
 #### Step 1: name the use
 
 | Use | What goes wrong if the judge is weak | The rate that matters most |
@@ -461,6 +494,8 @@ Test: `uninformative_response-v1`, gpt-4o-mini, 20 Pass and 20 Fail.
 | Estimate the failure rate | **No.** TPR + TNR − 1 = 0.45, and at the low ends of the ranges only about 0.03, so the corrected rate would have a very wide range. |
 | Save review work | **No.** The false alarms remove most of the time saved. |
 
+**Which mistake costs more for this mode?** A missed `uninformative_response` failure is a cluttered or indirect reply. It annoys the user, but it causes no harm, no money loss and no privacy leak. So a miss is **cheap**, and the review time that false alarms waste is the larger cost. **For this mode, TPR matters more.**
+
 **Decision: do not use this judge.** TPR is the main reason: the false alarms remove the time saving. TNR is a second concern: its low end shows that the judge can also miss many failures.
 
 **What would change the decision:** a judge with both rates high **at the low end of the range**. The exploratory gpt-6-luna run (same prompt) gave test TPR 0.95 (0.76 – 0.99) and TNR 1.00 (0.84 – 1.00). Those low ends are good enough for a review queue. But we saw it after the test run, so it needs a new version, a dev check and fresh test labels first (`notes/hw5/exploratory_gpt-6-luna_v1.json`).
@@ -470,6 +505,7 @@ Test: `uninformative_response-v1`, gpt-4o-mini, 20 Pass and 20 Fail.
 | Question | Answer |
 |---|---|
 | Which rate is more important? | It depends on the use. Name the use first. |
+| How do I choose between TNR and TPR? | Favor the rate whose mistake costs more: a costly miss → TNR; a costly false alarm → TPR. |
 | How do I read a rate for a decision? | Look at the low end of its Wilson range. |
 | Which rate decides? | Usually the weaker one. |
 | Does the failure rate matter? | Yes. When failures are rare, more of the judge's Fails are false alarms. |
