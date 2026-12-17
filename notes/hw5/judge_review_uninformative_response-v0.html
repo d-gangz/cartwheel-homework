@@ -90,6 +90,7 @@ if (JUDGE) {
   document.getElementById("guess").parentElement.style.display = "none";
   document.getElementById("keys").innerHTML = "<kbd>↑</kbd><kbd>↓</kbd> move";
   document.title = "HW5 judge review: " + JUDGE.id;
+  document.querySelector("main").style.gridTemplateColumns = "290px 1fr 440px";
 }
 const state = { decisions: decStore.get(), filter: JUDGE ? "dis" : READ.length ? "read" : "all", guess: false, sel: 0, revealed: {}, guesses: store.get(), notes: noteStore.get() };
 
@@ -133,13 +134,14 @@ function renderConv() {
     ? `<b>Course label:</b> ${badge(c)} <span class="meta">${c.verdict === "Fail" ? "failure present (raw label 1)" : "failure absent (raw label 0)"}</span>${g ? ` · your guess: <span class="badge ${g}">${g}</span> ${g === c.verdict ? "✓ agree" : "✗ differ"}` : ""}`
     : `<b>Your guess first:</b> <button onclick="guess('Pass')">Pass (P)</button> <button onclick="guess('Fail')">Fail (F)</button> <button onclick="reveal()">Reveal (R)</button>${g ? ` you said <span class="badge ${g}">${g}</span>` : ""}`;
   const lastTurn = c.turns.length - 1;
+  const noteBox = `<div class="box"><b>${JUDGE ? "My note on this disagreement" : "My reason"}</b> <span class="meta">(saved in this browser)</span>
+      <textarea id="note" rows="3" style="width:100%;margin-top:6px;font:inherit" placeholder="${JUDGE ? "For example: judge wrong; it named F6 but did not apply it." : "For example: Fail, because the shopper sees internal store IDs instead of the store name."}">${esc(state.notes[c.id] || "")}</textarea></div>`;
+  if (JUDGE) { const top = document.getElementById("ptop"); top.innerHTML = `<div class="meta"><b>${esc(c.scenario_id)}</b> · ${esc(c.role)} · ${esc(c.intent)}</div>` + judgeBox(c) + noteBox; top.scrollTop = 0; }
   el.innerHTML = `
     <h2>${esc(c.scenario_id)} ${badge(c)}</h2>
     <div class="meta">trace ${esc(c.id)} · ${esc(c.role)} · ${esc(c.group)}</div>
     <div class="dims"><span class="role role-${esc(c.role)}">role: ${esc(c.role)}</span>${Object.entries(c.dimensions).map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join("")}</div>
-    ${JUDGE ? judgeBox(c) : `<div class="box verdict-box">${verdict}</div>`}
-    <div class="box"><b>${JUDGE ? "My note on this disagreement" : "My reason"}</b> <span class="meta">(why is this Pass or Fail? saved in this browser)</span>
-      <textarea id="note" rows="3" style="width:100%;margin-top:6px;font:inherit" placeholder="${JUDGE ? "For example: judge wrong; it named F6 but did not apply it." : "For example: Fail, because the shopper sees internal store IDs instead of the store name."}">${esc(state.notes[c.id] || "")}</textarea></div>
+    ${JUDGE ? "" : `<div class="box verdict-box">${verdict}</div>` + noteBox}
     ${c.turns.map((t, ti) => `
       <div class="turn"><div class="turn-h">Turn ${ti + 1} · ${t.model_calls} model call(s) · ${t.tokens} tokens${t.latency_s != null ? ` · ${t.latency_s}s` : ""}</div>
       ${t.items.map(it => {
@@ -180,12 +182,12 @@ function copyNotes() {
 
 function renderPanel() {
   if (JUDGE) { const m = JUDGE.metrics, f = x => x.toFixed(2);
-    document.getElementById("panel").innerHTML = `<h2>${esc(JUDGE.id)}</h2>
+    document.getElementById("panel").innerHTML = `<div id="ptop"></div><details class="box"><summary><b>${esc(JUDGE.id)}: metrics, words, judge prompt</b></summary><h2>${esc(JUDGE.id)}</h2>
       <h3>Dev result</h3><ul><li>TP ${m.tp} · FN ${m.fn} · FP ${m.fp} · TN ${m.tn}</li>
       <li>TPR ${f(m.tpr)} (${f(m.tpr_interval[0])} - ${f(m.tpr_interval[1])})</li><li>TNR ${f(m.tnr)} (${f(m.tnr_interval[0])} - ${f(m.tnr_interval[1])})</li></ul>
       <h3>Words</h3><ul><li><b>Missed failure (FP):</b> you said Fail, the judge said Pass.</li><li><b>False alarm (FN):</b> you said Pass, the judge said Fail.</li></ul>
       <h3>For each disagreement, decide</h3><ul><li><b>Judge wrong:</b> fix the prompt.</li><li><b>My label wrong:</b> fix the label, then recalculate.</li><li><b>Rule unclear:</b> make the rule clearer, recheck affected labels.</li></ul>
-      <h3>Judge prompt (what the judge saw)</h3><pre style="white-space:pre-wrap;font-size:12px">${esc(JUDGE.prompt)}</pre>`;
+      <h3>Judge prompt (what the judge saw)</h3><pre style="white-space:pre-wrap;font-size:12px">${esc(JUDGE.prompt)}</pre></details>`;
     return; }
   const ex = id => { const c = CONVS.find(x => x.id === id); return c ? `<li><a onclick="jump('${id}')">${esc(c.scenario_id)}</a> <span class="note">${esc(c.intent)}</span></li>` : ""; };
   document.getElementById("panel").innerHTML = `

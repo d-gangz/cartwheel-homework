@@ -289,6 +289,9 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   judge prompt. Checked in the browser pane: 24 disagreements (11 FP, 13 FN), same as the report.
   Why not the HW4 review app: it reads the HW4 Langfuse traces, and the HW5 labels are on the
   reference bundle traces, which this viewer already shows.
+- **Layout change (student request):** the verdicts, critique, decision buttons and note box are now
+  at the top of the right panel; the middle column shows only the trace, so it scrolls alone. The
+  metrics and judge prompt are folded below them. Checked in the browser pane (no console errors).
 
 ## Learning Q&A
 
