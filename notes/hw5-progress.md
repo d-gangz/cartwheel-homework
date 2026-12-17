@@ -442,6 +442,24 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   - 3 missed failures (my Fail, judge Pass): 073, 056, 085 (answer after a field list or
     restated record).
   - Positive class = Pass, so TNR is the rate at which the judge catches real failures (0.85).
+- **Student decision (2026-12-17): would not use the gpt-4o-mini judge.** Reason: TPR 0.60 means
+  40% of good replies are wrongly flagged as Fail (false alarms), so a person must check every Fail.
+- **Exploratory, not the submitted judge (student asked, "just try for fun"):** the same frozen v1
+  prompt with **gpt-6-luna**, on dev and test, in a temporary copy of the state (official files
+  unchanged). gpt-6-luna needs the Responses API with tool calls (LiteLLM id
+  `openai/responses/gpt-6-luna`). Reported cost about $0.08. `notes/hw5/exploratory_gpt-6-luna_v1.json`.
+
+  | Model | Dev TPR | Dev TNR | Test TPR (95% Wilson) | Test TNR (95% Wilson) | Test agreement |
+  |---|---|---|---|---|---:|
+  | gpt-4o-mini (official) | 0.68 | 0.95 | 0.60 (0.39 - 0.78) | 0.85 (0.64 - 0.95) | 0.73 |
+  | gpt-6-luna (exploratory) | 0.84 | 0.95 | 0.95 (0.76 - 0.99) | 1.00 (0.84 - 1.00) | 0.98 |
+
+  - Test: gpt-6-luna fixed all 10 gpt-4o-mini errors except 027 and broke none.
+  - Dev: fixed 003, 029, 031, 065, 070; broke 074, 076; 051 and 093 still wrong.
+  - Lesson for the report: the v1 rules were mostly right; most remaining errors came from the small
+    judge model not following them (the v2 drop points the same way). Caveat: this result was seen
+    after the test set was used, so it is not a clean held-out estimate for a model choice; a real
+    switch would need a new version, a dev check, and fresh test labels.
 
 ## Learning Q&A
 
