@@ -278,6 +278,17 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   gives valid verdicts (40 of 40), and v0 -> v1 must change only the examples. The course helper
   (`analysis/helpers/scale.py`) uses `"result": "string"`; DocETL 0.3.0 supports `enum[Pass, Fail]`.
   For the report: a production judge should enforce the verdict with a schema enum.
+- **Judge review page (2026-12-17, offline).** `notes/hw5/build_judge_review.py <judge_id>` ->
+  `notes/hw5/judge_review_<judge_id>.html` (self-contained; open it in a browser). It reuses the
+  reference viewer template (new judge mode; the reference viewer still builds the same 100
+  conversations). Dev traces only (40); test traces are not shown. For each trace: my label, the
+  judge verdict, the judge critique, my Part B evidence, the course label and the code rules fired.
+  Filters: Disagreements, Missed failures (FP), False alarms (FN), All dev, Not decided. For each
+  disagreement the student picks Judge wrong / My label wrong / Rule unclear / Not sure and can
+  write a note ("Copy my notes" exports them). The right panel shows the dev metrics and the full
+  judge prompt. Checked in the browser pane: 24 disagreements (11 FP, 13 FN), same as the report.
+  Why not the HW4 review app: it reads the HW4 Langfuse traces, and the HW5 labels are on the
+  reference bundle traces, which this viewer already shows.
 
 ## Learning Q&A
 

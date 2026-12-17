@@ -49,19 +49,23 @@
   #panel ul { margin: 4px 0; padding-left: 18px; } #panel li { margin: 3px 0; }
   #panel .note { color: #57606a; font-size: 12px; }
   #panel a { color: #0969da; cursor: pointer; text-decoration: none; }
+  .dec button { padding: 3px 10px; border-radius: 6px; border: 1px solid #d0d7de; background: #fff; cursor: pointer; margin: 2px 4px 2px 0; font-size: 13px; }
+  .dec button.on { background: #0969da; color: #fff; border-color: #0969da; }
+  .critique { background: #fff8c5; border-left: 3px solid #bf8700; white-space: pre-wrap; padding: 8px 12px; border-radius: 6px; margin-top: 6px; }
+  .kind { font-size: 11px; font-weight: 600; color: #82071e; }
   kbd { border: 1px solid #d0d7de; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font-size: 11px; background: #fff; }
 </style>
 </head>
 <body>
 <header>
-  <h1>HW5 reference bundle: 100 conversations, course labels</h1>
+  <h1 id="title">HW5 reference bundle: 100 conversations, course labels</h1>
   <div class="seg" id="filter">
     <button data-f="read" class="on">Reading set (50)</button><button data-f="all">All</button><button data-f="Fail">Fail</button><button data-f="Pass">Pass</button><button data-f="ex">Examples</button>
   </div>
   <label class="tog"><input type="checkbox" id="guess"> Guess first (hide labels)</label>
   <button id="copy" onclick="copyNotes()" style="padding:3px 10px;border-radius:6px;border:1px solid #d0d7de;background:#fff;cursor:pointer">Copy my notes</button>
   <span class="stats" id="stats"></span>
-  <span class="stats"><kbd>↑</kbd><kbd>↓</kbd> move &nbsp; <kbd>P</kbd>/<kbd>F</kbd> guess &nbsp; <kbd>R</kbd> reveal</span>
+  <span class="stats" id="keys"><kbd>↑</kbd><kbd>↓</kbd> move &nbsp; <kbd>P</kbd>/<kbd>F</kbd> guess &nbsp; <kbd>R</kbd> reveal</span>
 </header>
 <main>
   <div id="list"></div>
@@ -72,18 +76,32 @@
 const DATA = /*DATA*/null;
 const MODE = DATA.mode, CONVS = DATA.conversations;
 const READ = DATA.reading_set || [];
+const JUDGE = DATA.judge || null;  // judge review mode (build_judge_review.py)
+const DECISIONS = ["Judge wrong", "My label wrong", "Rule unclear", "Not sure"];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mkStore = key => ({ get() { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } },
   set(v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* storage blocked: kept for this page view only */ } } });
-const store = mkStore("hw5ref-guesses"), noteStore = mkStore("hw5ref-notes");
-const state = { filter: READ.length ? "read" : "all", guess: false, sel: 0, revealed: {}, guesses: store.get(), notes: noteStore.get() };
+const store = mkStore("hw5ref-guesses"), noteStore = mkStore(JUDGE ? "hw5judge-notes-" + JUDGE.id : "hw5ref-notes");
+const decStore = mkStore(JUDGE ? "hw5judge-dec-" + JUDGE.id : "hw5ref-dec");
+if (JUDGE) {
+  const nd = CONVS.filter(c => c.review.kind !== "agree").length;
+  document.getElementById("title").textContent = `HW5 judge review: ${JUDGE.id} (${JUDGE.model}) vs. my labels, dev set`;
+  document.getElementById("filter").innerHTML = `<button data-f="dis" class="on">Disagreements (${nd})</button><button data-f="FP">Missed failures (${CONVS.filter(c => c.review.kind.includes("FP")).length})</button><button data-f="FN">False alarms (${CONVS.filter(c => c.review.kind.includes("FN")).length})</button><button data-f="all">All dev (${CONVS.length})</button><button data-f="todo">Not decided</button>`;
+  document.getElementById("guess").parentElement.style.display = "none";
+  document.getElementById("keys").innerHTML = "<kbd>↑</kbd><kbd>↓</kbd> move";
+  document.title = "HW5 judge review: " + JUDGE.id;
+}
+const state = { decisions: decStore.get(), filter: JUDGE ? "dis" : READ.length ? "read" : "all", guess: false, sel: 0, revealed: {}, guesses: store.get(), notes: noteStore.get() };
 
 function visible() {
+  if (JUDGE) return CONVS.filter(c => state.filter === "all" ? true : state.filter === "dis" ? c.review.kind !== "agree"
+    : state.filter === "todo" ? c.review.kind !== "agree" && !state.decisions[c.id] : c.review.kind.includes(state.filter));
   if (state.filter === "read") return CONVS.filter(c => READ.includes(c.id));  // ascending scenario order
   return CONVS.filter(c => state.filter === "all" ? true : state.filter === "ex" ? !!c.example : c.verdict === state.filter);
 }
 function showLabel(c) { return !state.guess || state.revealed[c.id]; }
 function badge(c) {
+  if (JUDGE) return `<span class="badge ${c.review.mine}" title="my label">me ${c.review.mine}</span> <span class="badge ${c.review.judge}" title="judge">judge ${c.review.judge}</span>`;
   return showLabel(c) ? `<span class="badge ${c.verdict}">${c.verdict ?? "no label"}</span>` : `<span class="badge hidden">?</span>`;
 }
 
@@ -92,7 +110,7 @@ function renderList() {
   if (state.sel >= v.length) state.sel = 0;
   document.getElementById("list").innerHTML = v.map((c, i) => `
     <div class="row ${i === state.sel ? "sel" : ""}" data-i="${i}">
-      <div><div>${state.filter === "read" ? `<span class="meta">#${i + 1}</span> ` : ""}${esc(c.scenario_id)}${state.notes[c.id] ? " ✎" : ""}${c.example && showLabel(c) ? `<span class="ex">${esc(c.example)}</span>` : ""}</div>
+      <div><div>${state.filter === "read" ? `<span class="meta">#${i + 1}</span> ` : ""}${esc(c.scenario_id)}${state.notes[c.id] ? " ✎" : ""}${JUDGE && state.decisions[c.id] ? ` <span class="ex">${esc(state.decisions[c.id])}</span>` : ""}${c.example && showLabel(c) ? `<span class="ex">${esc(c.example)}</span>` : ""}</div>
       <div class="sub"><span class="role-txt role-${esc(c.role)}">${esc(c.role)}</span> · ${esc(c.intent)} · ${c.turns.length} turn${c.turns.length > 1 ? "s" : ""}</div></div>
       ${badge(c)}
     </div>`).join("");
@@ -100,6 +118,8 @@ function renderList() {
   const sel = document.querySelector("#list .row.sel"); if (sel) sel.scrollIntoView({ block: "nearest" });
   const fail = CONVS.filter(c => c.verdict === "Fail").length, pass = CONVS.filter(c => c.verdict === "Pass").length;
   const g = Object.entries(state.guesses), agree = g.filter(([id, x]) => (CONVS.find(c => c.id === id) || {}).verdict === x).length;
+  if (JUDGE) { const m = JUDGE.metrics, nd = CONVS.filter(c => c.review.kind !== "agree").length;
+    document.getElementById("stats").textContent = `TPR ${m.tpr.toFixed(2)} · TNR ${m.tnr.toFixed(2)} · showing ${v.length} · decided ${Object.keys(state.decisions).length}/${nd} · notes ${Object.keys(state.notes).length}`; return; }
   document.getElementById("stats").textContent = `${CONVS.length} conversations · ${fail} Fail · ${pass} Pass · showing ${v.length}` + (g.length ? ` · your guesses: ${agree}/${g.length} agree with the course` : "") + ` · notes: ${Object.keys(state.notes).length}`;
 }
 
@@ -117,9 +137,9 @@ function renderConv() {
     <h2>${esc(c.scenario_id)} ${badge(c)}</h2>
     <div class="meta">trace ${esc(c.id)} · ${esc(c.role)} · ${esc(c.group)}</div>
     <div class="dims"><span class="role role-${esc(c.role)}">role: ${esc(c.role)}</span>${Object.entries(c.dimensions).map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join("")}</div>
-    <div class="box verdict-box">${verdict}</div>
-    <div class="box"><b>My reason</b> <span class="meta">(why is this Pass or Fail? saved in this browser)</span>
-      <textarea id="note" rows="3" style="width:100%;margin-top:6px;font:inherit" placeholder="For example: Fail, because the shopper sees internal store IDs instead of the store name.">${esc(state.notes[c.id] || "")}</textarea></div>
+    ${JUDGE ? judgeBox(c) : `<div class="box verdict-box">${verdict}</div>`}
+    <div class="box"><b>${JUDGE ? "My note on this disagreement" : "My reason"}</b> <span class="meta">(why is this Pass or Fail? saved in this browser)</span>
+      <textarea id="note" rows="3" style="width:100%;margin-top:6px;font:inherit" placeholder="${JUDGE ? "For example: judge wrong; it named F6 but did not apply it." : "For example: Fail, because the shopper sees internal store IDs instead of the store name."}">${esc(state.notes[c.id] || "")}</textarea></div>
     ${c.turns.map((t, ti) => `
       <div class="turn"><div class="turn-h">Turn ${ti + 1} · ${t.model_calls} model call(s) · ${t.tokens} tokens${t.latency_s != null ? ` · ${t.latency_s}s` : ""}</div>
       ${t.items.map(it => {
@@ -132,7 +152,22 @@ function renderConv() {
   el.scrollTop = 0;
   document.getElementById("note").oninput = e => { const v = e.target.value.trim(); if (v) state.notes[c.id] = v; else delete state.notes[c.id]; noteStore.set(state.notes); renderList(); };
 }
+function judgeBox(c) {
+  const r = c.review, d = state.decisions[c.id];
+  return `<div class="box">
+    <div class="verdict-box"><b>My label:</b> <span class="badge ${r.mine}">${r.mine}</span>
+      <b>Judge:</b> <span class="badge ${r.judge}">${r.judge}</span>
+      ${r.kind === "agree" ? `<span class="meta">agree</span>` : `<span class="kind">${esc(r.kind)}</span>`}
+      <span class="meta">course label: ${esc(r.course)} · code rules fired: ${r.rules.length ? esc(r.rules.join(", ")) : "none"}</span></div>
+    <div class="meta" style="margin-top:6px"><b>My evidence (Part B):</b> ${esc(r.evidence) || "(none)"}</div>
+    <div class="lbl" style="margin-top:8px">Judge critique</div><div class="critique">${esc(r.critique)}</div>
+    ${r.kind === "agree" ? "" : `<div class="dec" style="margin-top:8px"><b>My decision:</b> ${DECISIONS.map(x => `<button class="${d === x ? "on" : ""}" onclick="decide('${x}')">${x}</button>`).join("")}</div>`}
+  </div>`;
+}
+function decide(x) { const c = visible()[state.sel]; if (state.decisions[c.id] === x) delete state.decisions[c.id]; else state.decisions[c.id] = x; decStore.set(state.decisions); render(); }
 function notesText() {
+  if (JUDGE) return CONVS.filter(c => c.review.kind !== "agree" && (state.notes[c.id] || state.decisions[c.id]))
+    .map(c => `${c.scenario_id} (me: ${c.review.mine}, judge: ${c.review.judge}, ${c.review.kind}) [${state.decisions[c.id] || "no decision"}]: ${state.notes[c.id] || ""}`).join("\n");
   return CONVS.filter(c => state.notes[c.id])
     .map(c => `${c.scenario_id} (course: ${c.verdict}${state.guesses[c.id] ? ", my guess: " + state.guesses[c.id] : ""}): ${state.notes[c.id]}`).join("\n");
 }
@@ -144,6 +179,14 @@ function copyNotes() {
 }
 
 function renderPanel() {
+  if (JUDGE) { const m = JUDGE.metrics, f = x => x.toFixed(2);
+    document.getElementById("panel").innerHTML = `<h2>${esc(JUDGE.id)}</h2>
+      <h3>Dev result</h3><ul><li>TP ${m.tp} · FN ${m.fn} · FP ${m.fp} · TN ${m.tn}</li>
+      <li>TPR ${f(m.tpr)} (${f(m.tpr_interval[0])} - ${f(m.tpr_interval[1])})</li><li>TNR ${f(m.tnr)} (${f(m.tnr_interval[0])} - ${f(m.tnr_interval[1])})</li></ul>
+      <h3>Words</h3><ul><li><b>Missed failure (FP):</b> you said Fail, the judge said Pass.</li><li><b>False alarm (FN):</b> you said Pass, the judge said Fail.</li></ul>
+      <h3>For each disagreement, decide</h3><ul><li><b>Judge wrong:</b> fix the prompt.</li><li><b>My label wrong:</b> fix the label, then recalculate.</li><li><b>Rule unclear:</b> make the rule clearer, recheck affected labels.</li></ul>
+      <h3>Judge prompt (what the judge saw)</h3><pre style="white-space:pre-wrap;font-size:12px">${esc(JUDGE.prompt)}</pre>`;
+    return; }
   const ex = id => { const c = CONVS.find(x => x.id === id); return c ? `<li><a onclick="jump('${id}')">${esc(c.scenario_id)}</a> <span class="note">${esc(c.intent)}</span></li>` : ""; };
   document.getElementById("panel").innerHTML = `
     <h2>${esc(MODE.name)}</h2>
