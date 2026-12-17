@@ -425,6 +425,23 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   test split, and writes `analysis/report/test-<judge_id>.json`. CLI:
   `uv run python -m analysis.run_judges test uninformative_response-v1`. Not run yet: v1 is not
   frozen. Test: 40 traces (20 Pass, 20 Fail).
+- **Part D done (live, gpt-4o-mini, student approved "Yes, freeze and test", cost about $0.01):**
+  v1 frozen at 2026-12-17T06:39:15Z, then run on the 40 test traces (20 Pass, 20 Fail).
+  `analysis/report/test-uninformative_response-v1.json`.
+
+  | Split | TP | FN | FP | TN | TPR (95% Wilson) | TNR (95% Wilson) | Agreement |
+  |---|---:|---:|---:|---:|---|---|---:|
+  | Dev (v1) | 13 | 6 | 1 | 20 | 0.68 (0.46 - 0.85) | 0.95 (0.77 - 0.99) | 0.83 |
+  | **Test (v1, frozen)** | 12 | 8 | 3 | 17 | **0.60 (0.39 - 0.78)** | **0.85 (0.64 - 0.95)** | 0.73 |
+
+  - Test is lower than dev, as expected after tuning on dev; the intervals overlap widely.
+  - 8 false alarms (my Pass, judge Fail): "cannot" / "need the order ID" replies called F1 (027, 050,
+    097, 018), an opening "Yep"/"Yes" not counted (004), the order ID called internal (001), a
+    support or merchant answer called not direct (062, 063). These are the same error types as in
+    the dev review (003, 031, 051), so the dev errors were real patterns, not noise.
+  - 3 missed failures (my Fail, judge Pass): 073, 056, 085 (answer after a field list or
+    restated record).
+  - Positive class = Pass, so TNR is the rate at which the judge catches real failures (0.85).
 
 ## Learning Q&A
 

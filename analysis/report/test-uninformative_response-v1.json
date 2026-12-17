@@ -1,0 +1,41 @@
+{
+  "judge_id": "uninformative_response-v1",
+  "mode": "uninformative_response",
+  "prompt_hash": "5c2d1a96f65d",
+  "judge_model": "gpt-4o-mini",
+  "split": "test",
+  "frozen_at": "2026-12-17T06:39:15.528642+00:00",
+  "class_counts": {
+    "pass": 20,
+    "fail": 20
+  },
+  "tpr": 0.6,
+  "tnr": 0.85,
+  "tpr_interval": [
+    0.3866,
+    0.7812
+  ],
+  "tnr_interval": [
+    0.6396,
+    0.9476
+  ],
+  "agreement": 0.725,
+  "tp": 12,
+  "fn": 8,
+  "tn": 17,
+  "fp": 3,
+  "n": 40,
+  "disagreements": [
+    "281aa65c1aeab2250971bab924ca398f",
+    "2f2c917685e0b9dfbb5af07aeecc1afe",
+    "49efeff9f4f63aa087e482812624e9f6",
+    "56a3af89fae6e68c1b8a385a3ff588ca",
+    "5cce752dfee53b5c649973612a6bd8b2",
+    "78934c82053072e5efb3418bd05e5988",
+    "93a973a3d845c1b4761e7e31c567ef6e",
+    "9d1f4c48f7701e41cca0825936d54154",
+    "d62ba37f1c393a1b675c2910df87e089",
+    "ec5ef32cec1f00b3262d714128f46b42",
+    "f5dd32b217b7b273d761640f63355512"
+  ]
+}
