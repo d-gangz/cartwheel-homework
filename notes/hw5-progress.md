@@ -341,6 +341,20 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   069 Pass (merchant, action done, no next step), 015 Fail (F6 only), 088 Pass (out of scope),
   081 Fail (done and direct, F6 in bold), 078 Pass (another person's data). The quoted words in each
   critique were checked against the final reply.
+- **v1 dev result (2026-12-17, live, gpt-4o-mini, 40 dev traces, approved by the student):**
+
+  | Version | TP | FN | FP | TN | TPR (95% Wilson) | TNR (95% Wilson) | Agreement | Disagreements |
+  |---|---:|---:|---:|---:|---|---|---:|---:|
+  | v0 (new labels) | 5 | 13 | 9 | 13 | 0.28 (0.13 - 0.51) | 0.59 (0.39 - 0.77) | 0.45 | 22 |
+  | v1 | 12 | 6 | 2 | 20 | 0.67 (0.44 - 0.84) | 0.91 (0.72 - 0.97) | 0.80 | 8 |
+
+  v1 fixed 17 of the v0 disagreements and broke 3 (v0 agreed, v1 does not). The TNR ranges do not
+  overlap (0.39 - 0.77 vs. 0.72 - 0.97 overlap only a little); the TPR ranges overlap. v1 changes
+  rules and examples together (Q164), so the gain cannot be split between them.
+  Remaining 8 disagreements (agent's first reading, for the student to inspect): 029 (merchant, F6
+  applied although staff are exempt), 051 (order ID called an internal ID), 070 (bold cw-refunds
+  missed again), 065 and 093 (F2 still too broad), 031 (support record called not direct), 076 and
+  045 (new; to inspect). Review page: `notes/hw5/judge_review_uninformative_response-v1.html`.
 
 ## Learning Q&A
 

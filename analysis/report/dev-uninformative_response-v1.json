@@ -1,0 +1,38 @@
+{
+  "judge_id": "uninformative_response-v1",
+  "mode": "uninformative_response",
+  "prompt_path": "analysis/prompts/uninformative_response-v1.txt",
+  "prompt_hash": "5c2d1a96f65d",
+  "judge_model": "gpt-4o-mini",
+  "split": "dev",
+  "class_counts": {
+    "pass": 18,
+    "fail": 22
+  },
+  "tpr": 0.6667,
+  "tnr": 0.9091,
+  "tpr_interval": [
+    0.4375,
+    0.8372
+  ],
+  "tnr_interval": [
+    0.7218,
+    0.9747
+  ],
+  "agreement": 0.8,
+  "tp": 12,
+  "fn": 6,
+  "tn": 20,
+  "fp": 2,
+  "n": 40,
+  "disagreements": [
+    "1f1dbb30f45532c9824c2722dfa84a66",
+    "33017693f6f8e7b73d69c2f9388a0ebe",
+    "54457b2e4a73a69f85f321d47443ac30",
+    "54cc93ec4d04dc5908d56945c8202bba",
+    "bf7bbbef87e8a3a4d7a778db261d5e51",
+    "ced654dbd2aae57322ce3cec4fe7e344",
+    "f6f942ccbb41d505f1197562dc385c35",
+    "fa40a4e2c246c574daf5f26a3540e371"
+  ]
+}

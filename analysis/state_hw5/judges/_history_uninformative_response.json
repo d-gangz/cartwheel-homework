@@ -3,6 +3,10 @@
     {
       "judge_id": "uninformative_response-v0",
       "prompt_hash": "d9b39c7301e2"
+    },
+    {
+      "judge_id": "uninformative_response-v1",
+      "prompt_hash": "5c2d1a96f65d"
     }
   ]
 }
