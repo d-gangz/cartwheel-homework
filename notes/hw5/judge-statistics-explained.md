@@ -1,6 +1,6 @@
 # How an LLM judge gives you a number you can trust
 
-A study note for HW5. Written by the agent for the student, 2026-12-16. Checked and updated 2026-12-17.
+A study note for HW5. Written by the agent for the student, 2026-12-16. Checked and updated 2026-12-17 (section 3.7 added after the test run).
 
 **Two names used in this note:**
 
@@ -9,7 +9,7 @@ A study note for HW5. Written by the agent for the student, 2026-12-16. Checked 
 
 The ideas are the same in both. Where the homework is different, this note says so with ⚠️.
 
-**About the numbers:** every number was computed with code. The judge results in the examples are **made up**, to show the method. Our real judge has not run yet.
+**About the numbers:** every number was computed with code. The judge results in the examples of sections 3.1 – 3.6 are **made up**, to show the method. Section 3.7 uses our **real** HW5 test result (frozen v1, gpt-4o-mini).
 
 ---
 
@@ -388,6 +388,91 @@ The handout does not ask for a restart. Part D asks you to **report** the test r
 - what you would do next (the fix for that cause, and the steps above).
 
 Whether to restart in HW5 (Way A or Way B) is **your decision**. It costs a new split or new labels, and more judge runs. The course says it is the right fix in real work.
+
+### 3.7 Is the judge good enough? Which rate matters for your use
+
+TPR and TNR do not give one "good or bad" answer. The answer depends on **what you will use the judge for**. This section shows how to read the two rates for a decision, with our real HW5 test result.
+
+#### What each rate tells you (Pass = positive class)
+
+| Rate | The question it answers | A low value costs you |
+|---|---|---|
+| **TNR** | Of the replies that **really fail**, how many does the judge catch? | **Missed failures:** bad replies get through unseen |
+| **TPR** | Of the replies that **are really good**, how many does the judge accept? | **False alarms:** good replies are flagged, and people waste time on checks |
+
+**Trap: "40% of good replies are flagged" is not "40% of the judge's Fails are wrong".** These are two different questions:
+
+- **TPR looks at your labels first.** "Of the 20 good replies, the judge called 8 Fail" → 1 − TPR = 40% false alarms.
+- **The other question looks at the judge's verdict first.** "Of the 25 replies that the judge called Fail, 8 were good" → 32% of its Fails are wrong.
+
+The second number **depends on how often the failure really happens** (the failure rate). The same judge gives:
+
+```text
+share of judge Fails that are really Pass =
+    (1 − failure rate) × (1 − TPR)
+  / [ (1 − failure rate) × (1 − TPR) + failure rate × TNR ]
+```
+
+| Real failure rate | Share of the judge's Fails that are really good replies |
+|---|---|
+| 53% (our labels) | about 29% |
+| 20% | about 65% |
+
+So **when failures are rare, most of the judge's Fails are false alarms**, even though TPR and TNR did not change. Real traffic usually has fewer failures than a balanced test set, so this effect is often worse in real use.
+
+#### Step 1: name the use
+
+| Use | What goes wrong if the judge is weak | The rate that matters most |
+|---|---|---|
+| **Find failures** (monitoring, alerts, a review queue) | A missed failure reaches users | **TNR** first. TPR next: too many false alarms make people stop reading the alerts. |
+| **Block or gate replies automatically** (no person checks) | Good replies are blocked, users get worse service | **TPR** (few false blocks) **and** TNR (few bad replies get through). Both must be high. |
+| **Estimate the failure rate** (θ, section 4) | The rate is biased and its range is wide | **Both equally.** The correction divides by TPR + TNR − 1 (section 4.3). One weak rate makes the estimate unstable. |
+| **Compare two agent versions** (did the change help?) | A real change looks like noise, or noise looks like a change | **Both**, and stable: the same judge on both versions. |
+| **Save review work** (a person checks only the judge's Fails) | People still must check many good replies | **TPR**: each false alarm is wasted review time. |
+
+#### Step 2: read the worst case, not only the middle
+
+Use the **low end of each Wilson range** (section 3.3). That is the worst value that the data still allows. If the judge is still useful at the low end, you can use it. If not, the middle number alone does not make it safe.
+
+#### Step 3: find the rate that limits the use
+
+For most uses, the **weaker** of the two rates decides. A judge with one good rate and one bad rate is only as useful as the bad rate allows.
+
+#### Step 4: write the decision
+
+Write: the use, the rate that decides, its value and range, and what a person must still do. For example: "For a review queue, TNR matters most. TNR is 0.85 (0.64 – 0.95), so the judge catches most failures. But TPR is 0.60 (0.39 – 0.78), so a person must check every Fail."
+
+#### Our HW5 judge, worked through
+
+Test: `uninformative_response-v1`, gpt-4o-mini, 20 Pass and 20 Fail.
+
+| | Judge: Pass | Judge: Fail |
+|---|---:|---:|
+| You: Pass (20) | 12 (TP) | 8 (FN, false alarm) |
+| You: Fail (20) | 3 (FP, missed failure) | 17 (TN) |
+
+- **TNR 0.85 (0.64 – 0.95):** fair. The judge catches most failures. At the low end it could miss about a third of them.
+- **TPR 0.60 (0.39 – 0.78):** weak. 40% of good replies are flagged as Fail, and the range allows anywhere from about 22% to 61%.
+
+| Use | Verdict for this judge |
+|---|---|
+| Find failures | **Not good enough alone.** It catches most failures, but each Fail must be checked, because about a third of its Fails are good replies (more when failures are rare). |
+| Block replies automatically | **No.** It would block 40% of good replies. |
+| Estimate the failure rate | **No.** TPR + TNR − 1 = 0.45, and at the low ends of the ranges only about 0.03, so the corrected rate would have a very wide range. |
+| Save review work | **No.** The false alarms remove most of the time saved. |
+
+**Decision: do not use this judge.** TPR is the main reason: the false alarms remove the time saving. TNR is a second concern: its low end shows that the judge can also miss many failures.
+
+**What would change the decision:** a judge with both rates high **at the low end of the range**. The exploratory gpt-6-luna run (same prompt) gave test TPR 0.95 (0.76 – 0.99) and TNR 1.00 (0.84 – 1.00). Those low ends are good enough for a review queue. But we saw it after the test run, so it needs a new version, a dev check and fresh test labels first (`notes/hw5/exploratory_gpt-6-luna_v1.json`).
+
+#### Summary
+
+| Question | Answer |
+|---|---|
+| Which rate is more important? | It depends on the use. Name the use first. |
+| How do I read a rate for a decision? | Look at the low end of its Wilson range. |
+| Which rate decides? | Usually the weaker one. |
+| Does the failure rate matter? | Yes. When failures are rare, more of the judge's Fails are false alarms. |
 
 ---
 
@@ -773,7 +858,7 @@ Then the judge's real TPR and TNR on the new traffic may be different. The boots
 ## 6. What this means for our Part C and Part D
 
 - **Part C:** for each version, look at TPR **and** TNR on dev with their Wilson ranges, not accuracy. With 16 Pass and 24 Fail, a change such as 0.81 → 0.88 may be noise, so decide from the disagreements you read. Use the skill's 80% / 90% as a guide, not a pass mark. At most two revisions.
-- **Part D:** freeze, run test once, and report the confusion counts, TPR, TNR, both Wilson ranges, and the class counts. Then decide whether you would use the judge, from the rates **and** their ranges. Compare test with dev: if test is much worse, follow section 3.6, and do not tune the prompt on the test mistakes.
+- **Part D:** freeze, run test once, and report the confusion counts, TPR, TNR, both Wilson ranges, and the class counts. Then decide whether you would use the judge, from the rates **and** their ranges. Section 3.7 shows how: name the use, read the low end of each range, and find the rate that limits the use. Compare test with dev: if test is much worse, follow section 3.6, and do not tune the prompt on the test mistakes.
 - **Optional, after Part D:** θ and its range with `corrected_prevalence`, on new traces from the same source.
 
 ---
