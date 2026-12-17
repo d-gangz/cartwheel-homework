@@ -40,6 +40,8 @@ def main():
         rules = [r.split()[0] for r in code_rules(c, reply)]
         if ch and ch["student_label"] != course_verdict:
             how = "changed by student"
+        elif ch:
+            how = "re-checked by student, course label kept"
         elif sid in notes or sid in EARLY_READ:
             how = "read by student"
         elif sid in SCREENED:

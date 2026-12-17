@@ -315,6 +315,32 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
     step") conflict with the "finished request needs no next step" view; 040's reply does offer a
     next step (and Q135 made it Pass); 051 -> Pass reads "Yes —" as a direct answer (Q150 strict F1).
     Open: Q159-Q164.
+- **Q159-Q164 decided (student, 2026-12-17, all recommendations except Q164):**
+  - Q159 (1): 036 and 075 stay Fail (F3: product IDs shown to a shopper).
+  - Q160 (1): 070 stays Fail (F6: "(cw-refunds)" shown two times).
+  - Q161 (1): 025 and 031 stay Pass (a finished request needs no next step).
+  - Q162 (1): 040 stays Pass (the reply asks for the order number; Q135).
+  - Q163 (1): 049 and 051 -> Pass (a list is the answer for any user; a first "Yes" answers).
+    Written to `label_changes.jsonl` and `hw5_labels` (42 Pass / 58 Fail). `write_hw5_labels.py`
+    now marks re-checked rows that keep the course label as "re-checked by student, course label kept".
+  - Q164 (2, student): v1 combines the rule changes and the new examples ("we already did the hard
+    work of annotation, fix all the issues we found"). Trade-off accepted: v0 -> v1 cannot show
+    which change helped. This replaces the Q156 plan "v1 = examples only".
+- **v0 recomputed on the new labels (offline, cached predictions, no model calls):** TP 5, FN 13,
+  FP 9, TN 13; TPR 0.28 (0.13 - 0.51), TNR 0.59 (0.39 - 0.77); agreement 0.45; 22 disagreements.
+  The old numbers are kept in the report under `before_label_fix_q163`.
+- **v1 drafted (offline, not run):** `analysis/prompts/uninformative_response-v1.txt`, 13,784
+  characters, built by `notes/hw5/build_prompts.py` (v0 text unchanged, checked byte for byte).
+  Rule changes: Fail only from F1-F6 (P1-P3 describe a good reply; the old "PASS when all are true"
+  made P2 a must); a check order that starts with the role and ID check; P1 counts a first
+  "Yes"/"No", lists for any user and "done" for actions; P2 needs a next step only for an unfinished
+  request; P3 makes a plain "cannot" the answer; F1 does not apply to P3; F2 lists what is NOT extra
+  detail; F4 excludes a missing next step on a finished request; F6 lists the ID forms (bold,
+  brackets, backticks, "Policy:"). The critique must start with the role check.
+  Examples (all train, labels checked): 024 Pass (cannot + needed next step), 012 Fail (F1, F2, F6),
+  069 Pass (merchant, action done, no next step), 015 Fail (F6 only), 088 Pass (out of scope),
+  081 Fail (done and direct, F6 in bold), 078 Pass (another person's data). The quoted words in each
+  critique were checked against the final reply.
 
 ## Learning Q&A
 
