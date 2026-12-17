@@ -1,6 +1,6 @@
 # How an LLM judge gives you a number you can trust
 
-A study note for HW5. Written by the agent for the student, 2026-12-16.
+A study note for HW5. Written by the agent for the student, 2026-12-16. Checked and updated 2026-12-17.
 
 **Two names used in this note:**
 
@@ -214,7 +214,7 @@ Even a **perfect** judge cannot show a range entirely above 90% with 16 Pass cas
 
 1. **Part C, comparing versions.** v0 has TPR 0.81 (0.57 – 0.93) and v1 has 0.88 (0.64 – 0.97). The ranges overlap almost fully, so the gain may be chance. Keep a revision because the **disagreements** you read show that it fixed a real problem, not only because the number went up.
 2. **Part D, the decision.** For example: "TPR 0.88 (0.64 – 0.97), TNR 0.83 (0.64 – 0.93), on 16 Pass and 24 Fail. Both are above the skill's 80% minimum, but the low edges are near 64%. I would use the judge to track trends, and check by hand before important decisions."
-3. **Planning more labels.** Only **more labeled cases** make a range narrower. A better prompt changes the rate, not the width.
+3. **Planning more labels.** Only **more labeled cases** make a Wilson range much narrower. A better prompt changes the rate; the width changes only a little.
 
 #### When the numbers are not good
 
@@ -293,7 +293,7 @@ Check them in this order. Cause 1 is the most common.
 
   **Way A: reshuffle (the course's way).** You use **the same labeled traces**. You do **not** label any new traces.
   1. Put all the labeled traces in one pool: the old train, dev **and** test traces together.
-  2. Split the pool again at random into new train, dev and test sets (for example 20 / 40 / 40). With the homework tool: run `split_labels` again with a **different seed**. It replaces the old split.
+  2. Split the pool again at random into new train, dev and test sets (for example 20 / 40 / 40). With the homework tool: run `split_labels` again with a **different seed**. It replaces the old split. Choose the new seed **once**, before you see any result (see "seed shopping", section 4.5).
   3. Choose the prompt examples again, from the **new** train set only.
   4. Register a **new judge version** and tune it on the **new** dev set.
   5. Freeze it, and run it **once** on the **new** test set.
@@ -461,7 +461,7 @@ A judge with these error rates **would** show 50% when the truth is 47%. The cor
 
 **When it fails:** if TPR + TNR − 1 is near 0 (for example TPR = TNR = 0.5), the judge is a coin toss and the bottom of the fraction is near 0. The tools then refuse or warn. Results outside 0–1 are clipped to 0–1.
 
-**Tool:** `corrected_prevalence(judge_id)` does this. It reports the **failure** rate, 1 − θ (for the example: 0.529).
+**Tool:** `corrected_prevalence(judge_id)` does this. It reports the **failure** rate, 1 − θ (for the example: 0.529). Section 4.5 explains the direction.
 
 ### 4.4 The bootstrap range for θ
 
@@ -510,7 +510,7 @@ The middle 95% that is left                 → θ's 95% range
 - **θ itself does not come from the rounds.** θ comes from the formula, **once**, on the **real** data (0.471). The rounds give only the **range** around it.
 - **No model calls.** You only re-count results that you already have.
 
-Report both: **θ = 0.47, 95% range 0.30 – 0.66.**
+Report both: **θ = 0.47, 95% range 0.29 – 0.66** (the example at our real size, below).
 
 #### The inputs
 
@@ -561,27 +561,26 @@ With only 10 pairs, the range is **0.00 to 1.00**, which is useless. Round 3 sho
 
 #### At our real size (40 test pairs)
 
-Inputs: TP 14, FN 2, FP 4, TN 20 (made up), p_obs = 0.50. Estimate: θ = **0.471**. How the 20,000 θ\* values spread:
+Inputs: TP 14, FN 2, FP 4, TN 20 (made up), and 500 Pass of 1,000 new traces (p_obs = 0.50). Estimate: θ = **0.471**. How the 20,000 θ\* values spread, with the homework's method (both pools redrawn, seed 7):
 
 ```text
 θ* value     how many of the 20,000 rounds
-0.15–0.20       36
-0.20–0.25      103
-0.25–0.30      355  ##
-0.30–0.35      920  ######
-0.35–0.40    2,443  ################
-0.40–0.45    4,309  ############################
-0.45–0.50    4,949  ################################   <- most rounds are near 0.47
-0.50–0.55    3,578  #######################
-0.55–0.60    1,972  #############
-0.60–0.65      760  #####
-0.65–0.70      283  #
-0.70–0.75      142
-0.75–0.80       64
-0.80–0.85       30
+0.00–0.20       81
+0.20–0.25      126  #
+0.25–0.30      367  ##
+0.30–0.35    1,028  #######
+0.35–0.40    2,359  ###############
+0.40–0.45    4,054  ##########################
+0.45–0.50    4,950  ################################   <- most rounds are near 0.47
+0.50–0.55    3,614  #######################
+0.55–0.60    1,962  #############
+0.60–0.65      849  #####
+0.65–0.70      328  ##
+0.70–0.75      163  #
+0.75–1.00      119
 ```
 
-Cut off the lowest 500 and the highest 500 rounds. **Result: θ ≈ 0.47, 95% range 0.30 – 0.66.** The computer does the 20,000 rounds in about 0.1 seconds.
+Cut off the lowest 500 and the highest 500 rounds. **Result: θ ≈ 0.47, 95% range 0.29 – 0.66.** The computer does the 20,000 rounds in less than a second.
 
 #### The settings: how many rounds?
 
@@ -592,24 +591,23 @@ The bootstrap is **not a formula**. It is a **repeated simulation**, and these a
 | **Number of rounds** | How many times the round is repeated | `bootstrap_iterations=20000` | `bootstrap_iterations=20000` |
 | **Size of each set** | Picks per pool in one round | **Not a choice:** always the size of the pool (40 and 1,000) | The same (test pairs only) |
 | **Confidence level** | Which middle part of the θ\* values you keep | `confidence=0.95` | `confidence_level=0.95` |
-| **Seed** | The start point of the random numbers | `seed=7`: the same inputs always give the same range | **None:** the range can change a little each run |
+| **Seed** | The start point of the random numbers | `seed=7`: the same inputs always give the same range | **None:** the range can change a little each run (section 4.5) |
 
 - **More rounds make the range more stable, not narrower.** With few rounds (for example 100), the range changes a little each run, by luck. With 20,000 it is almost the same every time.
 - **The width comes from the data**, not from the number of rounds: the number of test pairs, the judge's TPR and TNR, and the number of new traces (next part).
-- **Wilson vs. bootstrap:** Wilson is a formula for **one** rate (k of n). θ mixes three noisy numbers, so it needs the simulation.
-- **From the `judgy` code** (`src/judgy/core.py`, github.com/ai-evals-course/judgy): a round is skipped if its new test set has no Pass labels or no Fail labels, or if TPR\* + TNR\* − 1 ≤ 0. With 16 Pass and 24 Fail, this almost never happens.
+- **Rounds that are skipped:** a round is skipped if its new test set has no Pass labels or no Fail labels, because TPR\* or TNR\* cannot be counted. `judgy` (`src/judgy/core.py`) also skips a round when TPR\* + TNR\* − 1 ≤ 0. With 16 Pass and 24 Fail, this almost never happens.
 
 #### What narrows the range
 
-Same made-up judge, p_obs = 0.50:
+Same made-up judge, p_obs = 0.50, computed with the homework's method (seed 7):
 
 | What changes | Values | 95% range for θ | Width |
 |---|---|---|---|
-| **A. Number of test pairs** (1,000 new traces) | 10 | 0.00 – 1.00 | 1.00 |
+| **A. Number of test pairs** (1,000 new traces) | 10 (the hand example above) | 0.00 – 1.00 | 1.00 |
 | | 40 | 0.29 – 0.66 | 0.37 |
 | | 80 | 0.35 – 0.60 | 0.25 |
 | | 160 | 0.38 – 0.56 | 0.18 |
-| | 400 | 0.41 – 0.54 | 0.13 |
+| | 400 | 0.40 – 0.54 | 0.14 |
 | **B. Judge quality** (40 test pairs) | TPR 0.75, TNR 0.83 | 0.35 – 0.95 | 0.60 |
 | | TPR 0.875, TNR 0.83 | 0.29 – 0.66 | 0.37 |
 | | TPR 1.00, TNR 0.83 | 0.25 – 0.49 | 0.24 |
@@ -719,7 +717,7 @@ Each time you measure new traces, you reuse the **same** saved test pairs:
 
 1. Run the frozen judge on the new traces → p_obs.
 2. p_obs + the saved test pairs → θ.
-3. Bootstrap the saved test pairs → θ's range.
+3. Bootstrap the saved test pairs (in the homework, also the new-trace verdicts) → θ's range.
 
 The pairs describe **one exact judge**: one prompt **and** one model.
 
@@ -764,7 +762,7 @@ Then the judge's real TPR and TNR on the new traffic may be different. The boots
 | 4. Test run | `freeze_judge`, `run_judge(split="test")`, `judge_alignment` | Frozen prompt + 40 test traces | **Honest** TPR, TNR + Wilson; the saved test pairs | **Yes** (40, once) |
 | 5. Raw rate *(optional)* | `run_judge(split="store")` | Frozen judge + m new traces | p_obs | **Yes** (m) |
 | 6. Correct *(optional)* | `corrected_prevalence` | p_obs + test TPR, TNR | θ (reported as 1 − θ) | No |
-| 7. Bootstrap *(optional)* | `corrected_prevalence` | Saved test pairs + new-trace verdicts | θ's 95% range | No |
+| 7. Bootstrap *(optional)* | `corrected_prevalence` | Saved test pairs + new-trace verdicts | θ's 95% range (reported as the range of 1 − θ) | No |
 
 **Three lessons from the reader (A.4):**
 
