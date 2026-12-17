@@ -355,6 +355,15 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   applied although staff are exempt), 051 (order ID called an internal ID), 070 (bold cw-refunds
   missed again), 065 and 093 (F2 still too broad), 031 (support record called not direct), 076 and
   045 (new; to inspect). Review page: `notes/hw5/judge_review_uninformative_response-v1.html`.
+- **v1 disagreement review (student, 2026-12-17):** saved to `notes/hw5/v1_disagreement_review.jsonl`.
+  Judge wrong 5 (029, 031, 051, 065, 093); My label wrong 3 (045, 070, 076).
+- **Full label screen (agent, offline, all 100, by rule only; no judge output on train or test):**
+  no Pass has a code rule (F3/F5/F6). 11 Fails have no code rule (judgment Fails). Candidates that
+  conflict with the decided rules: 001, 004, 052 (test; open with "Yes"/"Yep" like 045 and 051,
+  Q163); 003 (dev; plain "could not find" plus a next step, like 040, Q135/P3); 091 (test; support,
+  course Fail, never read by the student). 070 Pass conflicts with F6 (third time, Q160). 076 -> Fail
+  needs a new rule; it is the only shopper Pass with a ticket as the only outcome besides 002.
+  Open: Q165-Q170.
 
 ## Learning Q&A
 
