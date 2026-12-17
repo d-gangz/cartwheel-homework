@@ -176,8 +176,14 @@ function notesText() {
 function copyNotes() {
   const t = notesText(); const btn = document.getElementById("copy");
   const done = () => { btn.textContent = "Copied " + Object.keys(state.notes).length + " notes"; setTimeout(() => btn.textContent = "Copy my notes", 2000); };
-  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => { prompt("Copy these notes:", t); });
-  else prompt("Copy these notes:", t);
+  const show = () => {  // the clipboard is blocked in some previews: show the text to select and copy
+    let box = document.getElementById("copybox");
+    if (!box) { box = document.createElement("div"); box.id = "copybox";
+      box.style.cssText = "position:fixed;inset:10% 15%;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:12px;z-index:9;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.2)";
+      box.innerHTML = '<div><b>Your notes</b> (select all and copy) <button onclick="this.closest(\'#copybox\').remove()">Close</button></div><textarea style="flex:1;font:12px ui-monospace,monospace"></textarea>';
+      document.body.appendChild(box); }
+    const ta = box.querySelector("textarea"); ta.value = t; ta.focus(); ta.select(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { done(); }, show); else show();
 }
 
 function renderPanel() {
