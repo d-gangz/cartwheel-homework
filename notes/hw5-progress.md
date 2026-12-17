@@ -298,6 +298,23 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   store-meridian-cycles-policy shown to a shopper). The label file was rebuilt: only these two
   evidence texts changed; all 100 labels are the same (40 Pass / 60 Fail), so the v0 metrics do not
   change. The other Q133/Q139 rows (030, 041, 084) were already correct.
+- **v0 disagreement review done (student, 2026-12-17).** The copy button failed (the preview blocks the
+  clipboard); the agent read the 24 decisions and notes from the open page and saved them to
+  `notes/hw5/v0_disagreement_review.jsonl`. Decisions: Judge wrong 14, My label wrong 8, Rule unclear 2.
+  The copy button now shows a text box when the clipboard is blocked.
+- **Patterns (agent analysis of the review, for the student to confirm):**
+  - Missed F6 (6 of the 14 "Judge wrong"): 017, 037, 046, 047, 048, 064, all shoppers with a policy ID.
+  - Next step treated as always required (8 "Judge wrong" + 2 "Rule unclear"): 022, 023, 029, 038,
+    044, 065, 067, 074, 093, 095. The prompt says "PASS when all of these are true", so P2 became a
+    must; the judge then labeled the missing next step as F2 or F4. Two refusals (022, 023, 095) were
+    also called F1, although a plain "cannot" is the answer (P3).
+  - F2 too broad: useful extras (an order ID, a comparison the user asked for, an offer to narrow
+    down) were called extra detail.
+  - Label conflicts to resolve before relabeling: 036, 075 -> Pass conflict with F3 (product IDs shown
+    to a shopper); 070 -> Pass conflicts with F6 (cw-refunds shown twice); 025, 031 -> Fail ("no next
+    step") conflict with the "finished request needs no next step" view; 040's reply does offer a
+    next step (and Q135 made it Pass); 051 -> Pass reads "Yes —" as a direct answer (Q150 strict F1).
+    Open: Q159-Q164.
 
 ## Learning Q&A
 
