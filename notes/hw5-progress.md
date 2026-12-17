@@ -364,6 +364,11 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   course Fail, never read by the student). 070 Pass conflicts with F6 (third time, Q160). 076 -> Fail
   needs a new rule; it is the only shopper Pass with a ticket as the only outcome besides 002.
   Open: Q165-Q170.
+- **Label screen completed (student asked for it, offline):** every rule change from round 1 (v0
+  review, Q159-Q164) and round 2 (v1 review) was applied to all 100 labels: the 11 judgment Fails and
+  all 42 Passes (F1 with the "Yes" rule, P2 unfinished request without a next step, P3, the F4
+  addition from 076, staff exemption for IDs). The Passes gave no new candidate; the candidate list
+  stays 070, 045, 001, 004, 052, 003, 076, 091.
 
 ## Learning Q&A
 
