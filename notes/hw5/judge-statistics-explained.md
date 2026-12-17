@@ -966,3 +966,103 @@ The two errors push in **opposite** directions, so you must know the size of **e
 **Trap:** a TP is not an error. More TPs is the judge being right, not one of the two errors.
 
 </details>
+
+### Round 3: Wilson
+
+**3.1 Dev TPR is 14 of 16 = 0.875, with a Wilson range of 0.64 – 0.97. In plain words, what does the range tell you?**
+
+<details><summary>Model answer</summary>
+
+"From only 14 of 16, the judge's real TPR could be weak (64%) or excellent (97%). 16 traces cannot tell which."
+
+- **The lower bound (0.64):** the worst believable case. The judge could call up to 36% of **good** replies "Fail".
+- **Trap:** a low TPR means **false alarms** (real Passes called Fail), not missed failures. Missed failures come from a low **TNR**. TPR goes with false alarms; TNR goes with missed failures.
+- **Do not forget the upper bound (0.97):** the range says "we do not know yet", not only "it could be bad".
+
+</details>
+
+**3.2 "95%" in "95% Wilson range": is it a target for TPR? If not, what is it, and what does it mean?**
+
+<details><summary>Model answer</summary>
+
+**It is not a target.** It is the **confidence level**, a setting of the method.
+
+**How to say it:** "I am 95% confident that the judge's **real** TPR is between 0.64 and 0.97." This is the normal way to say it, and you can use it in a report.
+
+**What is "in the range":** the judge's **real** TPR, the TPR that it would get on all possible Pass traces, not only our 16. It is fixed, but unknown. The range does **not** mean "95% of the verdicts are correct", and it does **not** mean "the next measured TPR will be in this range 95% of the time".
+
+**Why "95%": the method is a net.**
+
+```text
+Repeat the full check 100 times, each time with 16 NEW Pass traces:
+
+check  1:   |-------•-------|        catches the real TPR ✅
+check  2:      |------•------|       ✅
+check  3:                |----•----|  misses it ❌
+...
+check 100:   |-------•------|        ✅
+
+          ↑ the real TPR (fixed, unknown)
+
+About 95 of the 100 nets catch it. About 5 miss it.
+```
+
+- Each check gives a **different** range, because each set of 16 traces is a little different.
+- The **method** catches the real value about 95 times in 100. That is the "95%".
+- **Your one range** either contains the real TPR or it does not, and you cannot know which. You trust it because the method is right 95% of the time.
+
+**Changing the level:** 99% gives a wider net (it misses less, but it tells you less). 80% gives a narrower net (it misses more). 95% is the usual balance, and the handout asks for it.
+
+**Trap:** "cut 2.5% from each end" is how the **bootstrap** makes its range (section 4.4). **Wilson is a formula**: no rounds, no sorting, no cutting. The 95% goes into the formula as z = 1.96.
+
+</details>
+
+**3.3 You want a narrower range. Which helps: (a) a better prompt, or (b) more labeled traces? Why?**
+
+<details><summary>Model answer</summary>
+
+**(b) More labeled traces.** With few traces, one trace moves the rate a lot (1 of 16 = 6 points), so the rate is noisy and the range is wide. More traces give less noise.
+
+A better prompt changes the **rate**. The width changes only a little. To halve the width, you need about **4 times** as many traces (section 3.3: 16 → 0.33 wide, 80 → 0.15, 400 → 0.07).
+
+</details>
+
+**3.4 On dev, v0 has TPR 0.81 (0.57 – 0.93) and v1 has TPR 0.88 (0.64 – 0.97). Is v1 better? How do you decide whether to keep v1?**
+
+<details><summary>Model answer</summary>
+
+**The numbers do not show that v1 is better.**
+
+**Look at the overlap, not only the lower bounds.** Each range = all the values that are believable for that version. Draw both on one line:
+
+```text
+             0.5      0.6      0.7      0.8      0.9      1.0
+              |--------|--------|--------|--------|--------|
+v0  (13/16)          [0.57 ============•=============== 0.93]
+v1  (14/16)              [0.64 ===========•================ 0.97]
+                             ↑                          ↑
+                             └──── both believable ─────┘
+                                 (0.64 to 0.93)
+```
+
+- Every value from 0.64 to 0.93 is believable for **both** versions. Both could really be 0.80, and v1 only got one lucky trace.
+- The difference is **one trace** (13 vs. 14 of 16).
+- **Trap:** "v1 has a higher lower bound" only repeats "v1 has a higher rate". When the rate goes up by one trace, the **whole** range moves up a little, both ends. It does not show that the difference is real.
+
+**A rough rule:**
+
+| What you see | What you can say |
+|---|---|
+| The ranges overlap a lot (as here) | You cannot tell the difference. It can be chance. |
+| The ranges do not overlap | The difference is very probably real. |
+| A small overlap | Unclear. Look at the traces. |
+
+**How to decide: compare trace by trace.** Both versions ran on the **same** 40 dev traces. For example: v1 fixed 2 traces that v0 got wrong, and broke 1 that v0 got right → net +1, which matches 13 → 14. Then read those traces:
+
+1. Did v1 fix the **cause** that you found in v0 (it applies the rule correctly now)?
+2. Why did the broken trace break? Did v1 cause **new** disagreements?
+3. Did **TNR** stay the same or get better? A revision can raise TPR and lower TNR.
+
+Keep v1 if the traces show a real fix, not only because the number went up. **With 16 Pass and 24 Fail, the numbers alone cannot compare two versions. The disagreements decide.**
+
+</details>
