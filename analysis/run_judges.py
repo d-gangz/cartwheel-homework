@@ -13,6 +13,9 @@ Part B:
 
 Part C (calls the judge model; paid):
     uv run python -m analysis.run_judges dev analysis/prompts/uninformative_response-v0.txt
+
+Part D (freezes the judge, then calls the judge model on test; paid, one-way):
+    uv run python -m analysis.run_judges test uninformative_response-v1
 """
 from __future__ import annotations
 
@@ -178,6 +181,40 @@ def run_development(mode: str, prompt_path: str | Path) -> dict:
     return report
 
 
+def run_test(judge_id: str) -> dict:
+    """Part D: freeze the selected judge (once), run it on the test traces, and save the metrics.
+
+    Calls the live judge model (one call per test trace not yet cached). Freezing is one-way;
+    after an interruption, call run_test again: a frozen judge is not frozen again, and cached
+    test predictions are reused. Writes analysis/report/test-<judge_id>.json.
+    """
+    from dotenv import load_dotenv
+    load_dotenv(REPO / ".env")  # OPENAI_API_KEY stays in .env; never printed
+    from analysis.helpers import freeze_judge
+    from analysis.helpers import guards
+    from analysis.helpers.tools import _load_judge
+
+    judge = _load_judge(judge_id)
+    if not guards.is_frozen(judge):
+        judge = freeze_judge(judge_id)  # once, for the selected version
+    run_judge(judge_id, split="test", batch_size=10)
+    test = judge_alignment(judge_id, split="test")
+
+    report = {
+        "judge_id": judge_id,
+        "mode": judge.get("mode", MODE),
+        "prompt_hash": judge.get("prompt_hash"),
+        "judge_model": judge.get("judge_model", JUDGE_MODEL),
+        "split": "test",
+        "frozen_at": judge.get("frozen_at"),
+        "class_counts": {"pass": test["tp"] + test["fn"], "fail": test["tn"] + test["fp"]},
+        **test,
+    }
+    REPORT.mkdir(parents=True, exist_ok=True)
+    (REPORT / f"test-{judge_id}.json").write_text(json.dumps(report, indent=2) + "\n")
+    return report
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "prepare":
@@ -191,5 +228,11 @@ if __name__ == "__main__":
         r = run_development(MODE, sys.argv[2])
         print(f"{r['judge_id']}: TPR {r['tpr']} {r['tpr_interval']}, TNR {r['tnr']} {r['tnr_interval']}, "
               f"{len(r['disagreements'])} disagreements -> analysis/report/dev-{r['judge_id']}.json")
+    elif cmd == "test":
+        # uv run python -m analysis.run_judges test uninformative_response-v1
+        r = run_test(sys.argv[2])
+        print(f"{r['judge_id']} (frozen {r['frozen_at']}): TPR {r['tpr']} {r['tpr_interval']}, "
+              f"TNR {r['tnr']} {r['tnr_interval']}, class counts {r['class_counts']} "
+              f"-> analysis/report/test-{r['judge_id']}.json")
     else:
         print(__doc__)

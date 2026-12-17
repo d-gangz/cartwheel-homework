@@ -416,6 +416,15 @@ Purpose: inputs for the Part A Pass/Fail rules and for Part C disagreements.
   - Cause 3: 070 lists "IDs found: 'cw-refunds'" and then says "No internal IDs are shown" (Pass).
   - Lesson for the report: more rules and a search step did not help a small model; v1 stays the
     best version so far. Review page: `notes/hw5/judge_review_uninformative_response-v2.html`.
+- **Q171 (student, 2026-12-17): stop revising; v1 is the final judge.** Reasons: v1 is the best on
+  dev (TPR 0.68, TNR 0.95, 7 disagreements); v2 got worse; v1 and v2 are the two revisions that the
+  handout allows, so the Q156 third revision is not used. Each further change would fit a few dev
+  traces and make the dev result less trustworthy.
+- **Part D code ready (offline check only):** `run_test(judge_id)` in `analysis/run_judges.py`
+  freezes the judge once (skips the freeze when it is already frozen, for a resume), runs it on the
+  test split, and writes `analysis/report/test-<judge_id>.json`. CLI:
+  `uv run python -m analysis.run_judges test uninformative_response-v1`. Not run yet: v1 is not
+  frozen. Test: 40 traces (20 Pass, 20 Fail).
 
 ## Learning Q&A
 
