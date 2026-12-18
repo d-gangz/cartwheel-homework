@@ -29,6 +29,17 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   see below). Its judge is **optional** in HW6: use it only for a case about an unsupported policy
   claim from a real HW4 trace. That needs `ANTHROPIC_API_KEY`. HW7 requires a frozen judge, so
   the reference judge is the likely HW7 choice. **Pending: the student's go-ahead to apply.**
+- **Mode plan (2026-12-18, student decision): 15 cases, 5 + 5 + 5, modes kept separate.**
+  1. `allowed_action_not_taken`: 5 cases, code checks (sources: 15 HW4 traces, e.g. support-0038, 0002, 0220).
+  2. `deciding_policy_not_checked`: 5 cases, code checks only (e.g. `tool_called get_policy`,
+     `reply_contains` the store's own window) (sources: 11 HW4 traces, e.g. support-0088, 0135, 0133).
+  3. `unsupported_policy_claim`: 5 separate cases, reference judge only (sources: policy-related HW4
+     traces; use different situations from mode 2, not copies).
+  - Reason (student): if one case is graded by both mode 2 and mode 3, a run passes only if both
+    pass, so the failure rate goes up and a failure does not show which mode caused it. Separate
+    cases keep each mode's result and its regression/capability type clear.
+  - Cost: 240 agent runs (gpt-4o-mini), 75-90 `claude-opus-4-6` judge calls. Needs the reference
+    bundle and `ANTHROPIC_API_KEY`.
 
 ## Setup (2026-12-18): reference bundle inspected, not applied
 
