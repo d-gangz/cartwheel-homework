@@ -11,7 +11,7 @@ a point the course does not state.
 You choose the metric by **the question you ask**:
 
 - "How often does **failure mode X** happen across many different inputs?" → **corrected
-  prevalence**.[^r29][^r222]
+  prevalence**.[^r29],[^r222]
 - "How reliably does the agent handle **this specific task**?" → **pass@k / pass^k**.[^r32]
 
 They measure different things, so neither one replaces the other. Shreya calls them two levels:
@@ -27,7 +27,7 @@ judge metrics (TPR/TNR) and agent metrics (pass@k).[^oh1nov]
 | Judge error | Corrected with TPR/TNR (Rogan-Gladen + bootstrap) | Not corrected; code checks or a frozen judge with measured TPR/TNR |
 | Example | "About 12% of replies have an unsupported policy claim" | "e-001 passed 1 of 5 runs: pass@1 0.2, pass^5 0" |
 
-Sources for the table: prevalence column[^r29][^r222][^r34]; pass column[^r32][^r315][^l6n][^hw6].
+Sources for the table: prevalence column[^r29],[^r222],[^r34]; pass column[^r32],[^r315],[^l6n],[^hw6].
 
 - **pass@k needs repetition.** A production trace is a different input, run once, so n, c and
   k do not exist for it. *(Our reasoning)*
@@ -38,7 +38,7 @@ Sources for the table: prevalence column[^r29][^r222][^r34]; pass column[^r32][^
 
 ## 3. The two pass metrics
 
-With n runs and c passes:[^r32][^passk]
+With n runs and c passes:[^r32],[^passk]
 
 | Metric | Question | Formula | Use for |
 |---|---|---|---|
@@ -52,24 +52,24 @@ With n runs and c passes:[^r32][^passk]
 ## 4. The stage map
 
 The cycle: error analysis → measure → fix → PR → run all tasks → deploy → monitor → back to
-error analysis.[^l6t9][^r3intro]
+error analysis.[^l6t9],[^r3intro]
 
 | Stage | Homework | Data | Metric used to track it | Why | Sources |
 |---|---|---|---|---|---|
 | 1. Error analysis | HW4 | Traces a human reads | Counts per failure mode | Find **what** fails | [^r222] |
-| 2. Measure | HW5 | Many unlabeled traces, once each | Judge TPR/TNR → **corrected prevalence** | Know **how often** each mode happens | [^r29][^r222] |
-| 3. Build the test set | HW6 Part A | Cases from failures, n = 5 | Pass rate → regression or capability | Fix a set of the **same** inputs | [^hw6][^r314] |
-| 4. Improve | HW8/HW9 | Dev cases (optionally a fixed input set) | See section 5 | Prove that **a change** helped | [^r51][^hw8] |
-| 5. CI gate | HW6 Parts C/D | All cases, n = 5 per PR | Regression: any failed run blocks. Capability: report pass@k | Stop a change that **breaks** something | [^hw6][^l6t9][^r33] |
-| 6. Monitor | HW7 | A sample of production traces | Judges → **corrected failure rate over time**, plus latency, cost, tool calls | See **drift** and new failures | [^r34][^sg20nov] |
-| 7. Back to 1 | | A flagged trace, checked by a human | | It becomes a new case | [^r34][^l6t9] |
+| 2. Measure | HW5 | Many unlabeled traces, once each | Judge TPR/TNR → **corrected prevalence** | Know **how often** each mode happens | [^r29],[^r222] |
+| 3. Build the test set | HW6 Part A | Cases from failures, n = 5 | Pass rate → regression or capability | Fix a set of the **same** inputs | [^hw6],[^r314] |
+| 4. Improve | HW8/HW9 | Dev cases (optionally a fixed input set) | See section 5 | Prove that **a change** helped | [^r51],[^hw8] |
+| 5. CI gate | HW6 Parts C/D | All cases, n = 5 per PR | Regression: any failed run blocks. Capability: report pass@k | Stop a change that **breaks** something | [^hw6],[^l6t9],[^r33] |
+| 6. Monitor | HW7 | A sample of production traces | Judges → **corrected failure rate over time**, plus latency, cost, tool calls | See **drift** and new failures | [^r34],[^sg20nov] |
+| 7. Back to 1 | | A flagged trace, checked by a human | | It becomes a new case | [^r34],[^l6t9] |
 
 ## 5. The Improve stage uses both
 
 | Step in Improve | Metric | Sources |
 |---|---|---|
 | Choose what to fix | **Prevalence**: the highest-prevalence failure from the HW5 report that a dev case scores | [^hw8] |
-| Decide whether a change helped | **Dev-case pass metrics** (mean case score, `write_pass_5`, cost) | [^hw8][^r51][^r53] |
+| Decide whether a change helped | **Dev-case pass metrics** (mean case score, `write_pass_5`, cost) | [^hw8],[^r51],[^r53] |
 | | **or** corrected prevalence on the same fixed inputs | *(Our reasoning; asked on Discord)* |
 | Confirm after deploy | **Prevalence** through monitoring | [^r34] |
 
@@ -105,11 +105,11 @@ Example: e-011 gave 3/5 and then 1/5 in two n = 5 jobs. That spread is normal fo
 ## 7. Where the sources disagree
 
 1. **Can a capability case block CI?** Reader: yes, if its rate drops below the
-   baseline.[^r314][^r33] **HW6 handout: no.**[^hw6] For the homework, the handout wins.
+   baseline.[^r314],[^r33] **HW6 handout: no.**[^hw6] For the homework, the handout wins.
 2. **Runs per regression case in CI.** One reader sentence says once;[^r33] elsewhere the
    reader[^r32] and the handout[^hw6] say 5 trials. The homework uses 5.
 3. **LLM judges in CI.** TA: use only deterministic checks in CI.[^sg20nov] Reader and handout:
-   frozen judges with measured TPR/TNR are allowed.[^r315][^hw6] Higher rank: reader and
+   frozen judges with measured TPR/TNR are allowed.[^r315],[^hw6] Higher rank: reader and
    handout. Both support preferring code checks for blocking.
 4. **n = 5 vs n = 50.** Not a conflict: n = 5 decides, n = 50 measures (section 6).
 
