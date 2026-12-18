@@ -213,6 +213,52 @@ In HW4 (`analysis/state/patterns.json`) I tagged 2 modes `code` and 5 modes `jud
 - Plan options: 5 + 5 = 10 cases (judge inside mode 2), or 5 + 5 + 5 = 15 cases (separate judge
   cases). 15 cases = 240 agent runs and 75–90 `claude-opus-4-6` judge calls in total.
 
+### Q: What is Harbor, and why use it instead of our own script? (2026-12-18)
+Sources: Harbor docs (docs.harborframework.com: home, core concepts, tasks, error classification,
+run a job, Reward Kit), the HW6 handout, and the repo adapter `harbor_adapter/export.py`.
+
+- **What:** "a framework for running any agent with any model on any task in any sandbox in
+  parallel" (Harbor docs). Used for evaluation, optimization and trajectory analysis; benchmarks
+  such as Terminal-Bench and SWE-Bench Verified run on it.
+- **Core concepts:**
+
+| Concept | Meaning | In HW6 |
+|---|---|---|
+| Task | A folder: instruction, sandbox environment, verifier | One eval case (made by `scripts/export_harbor_tasks.py`) |
+| Agent | The program that does the task | Cartwheel via `harbor_adapter.agent:CartwheelAgent` |
+| Sandbox / environment | Isolated place where the task runs | A Docker container (Dockerfile from the adapter) |
+| Trial | One agent attempt at one task | One run of one case |
+| Job | A set of trials, run in parallel | For example `hw6-baseline-e-001` (5 trials) |
+| Verifier → reward | `tests/test.sh` writes the reward | Reward Kit runs the code checks + judges |
+
+- **What the adapter makes per case:** `task.toml`, `instruction.md`, `environment/Dockerfile`,
+  `tests/checks.py`, `tests/judge_<mode>.py` (one per judge), `tests/reward.toml`, `tests/test.sh`.
+  The runtime runs the case "in a freshly seeded world" (`harbor_adapter/runtime.py`).
+- **Reward rule in our tasks:** `reward.toml` uses `all-pass`: the run passes only if all checks
+  and all judges pass.
+- **Error handling (Harbor docs, error classification):** each error type says whether to retry,
+  grade, and whether the reward is valid. For example, a sandbox build failure is an
+  infrastructure error (not graded); an agent timeout is graded as the agent's result; invalid
+  rewards are left out of the mean. Retries are off by default.
+- **Why not our own script?**
+
+| Problem | Own simple script | Harbor |
+|---|---|---|
+| State leaks: the agent writes refunds/cancels to the database | Must reset the database by hand each run | Fresh container + freshly seeded world per trial |
+| Infrastructure error vs agent failure | Often counted as a fail by mistake | Classified separately; the handout says do not classify a case with an infra error |
+| Same environment locally and in CI | "Works on my Mac" problems | Same Docker image in both |
+| Grading code | Mixed into the run script | Separate, declared verifier (Reward Kit TOML), the same for every task |
+| Records | Design your own logging | Standard job folder; Part E reads the trial order from `result.json` |
+| Many attempts, in parallel | Write it yourself | `--n-attempts`, parallel trials built in |
+
+- **Honest view:** for a small read-only agent, a script is fine (the repo already has check code
+  in `replay/rollout.py`). Harbor matters when the agent changes state, when CI must be trusted,
+  and when cases grow. In HW6 it is **required** by the handout.
+- One line: a script answers "can I run it 5 times?"; Harbor answers "are the 5 runs independent,
+  repeatable and recorded the same way on my Mac and in CI?"
+- Docs pages on sandboxes, verifier and the results layout were not read; the isolation and
+  `result.json` details above come from the handout and the repo adapter.
+
 ### Q: What is git-lfs?
 - **Git Large File Storage.** The repo keeps a small **pointer** file (about 130 bytes); the real
   file is on the server, and `git-lfs` downloads it when needed.
