@@ -1,5 +1,7 @@
 # Notes
 
+**How we work on every homework:** [working-agreement.md](working-agreement.md). Read it first.
+
 One folder per homework. Start with the `hwN-progress.md` file in each folder: it holds the
 decisions, milestones, Learning Q&A and checklist. The other files are working notes and scripts.
 
