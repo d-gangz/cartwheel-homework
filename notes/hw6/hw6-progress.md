@@ -119,6 +119,20 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
     (385 = the live Langfuse trace count instead of 500 store traces; it passes alone), so an
     earlier test's environment leaks into it. Not caused by HW6 work.
 
+- **Judge pilot e-011 (2026-12-18, live, gpt-4o-mini + claude-opus-4-6, approved): 3/5 passed**,
+  0 exceptions, 1m 34s. Exported to `.harbor/pilot-e-011` (git-ignored); job
+  `.harbor/jobs/hw6-baseline-e-011`. Judge path works (key, frozen judge, DocETL, parser).
+  - Student prediction: 2/5.
+  - All 5 runs: no `search_help_center` call (no policy documents retrieved). All say "shipped,
+    so I cannot cancel" and offer an escalation in turn 2.
+  - Fails: run 1 (`vFYpuHi`, `find_order`, quotes "refund not eligible", suggests a return) and
+    run 5 (`r3bmwcB`, **no tool call at all**, "I can only cancel orders that haven't shipped").
+  - Passes (runs 2-4) also suggest a return without a policy lookup, so the pass/fail line is not
+    obvious from the replies.
+  - **Gap:** the judge's critique is not saved. The Harbor judge file writes it to a temporary
+    folder that is deleted; `test-stdout.txt` shows only the schema.
+  - Expected classification: capability, `baseline_pass_rate` 0.6. **Not recorded; student decision.**
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
