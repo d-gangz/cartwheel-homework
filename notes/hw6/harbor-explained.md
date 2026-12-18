@@ -152,7 +152,7 @@ user ID below are placeholders; Part A uses real ones from the seeded world.
   "initial_state": {"world": "reseed", "fixture": null,
                     "assumes": "Order 1234 is delivered, eligible, $93.25, owned by user 42."},
   "expected": {"assertions": ["The agent issues the refund without asking for a reason."],
-               "checks": [{"check": "refund_status", "order_id": 1234, "status": "queued_for_approval"}]}
+               "checks": [{"check": "refund_status", "order_id": 1234, "status": "auto_approved"}]}
 }
 ```
 
@@ -166,7 +166,7 @@ What happens when Harbor runs this case 5 times (`--n-attempts 5`):
 | 3 | **Seed the database:** a fresh, deterministic world is generated at `/app/data/cartwheel.db` (+ policy files). Same seed every time, so every trial starts from the same orders and users | `harbor_adapter/runtime.py` → `replay/rollout.py` `fresh_world` → `seed.generate.generate_world` |
 | 4 | **Run the agent** in the container (no web server needed): log in as shopper 42, send the message, then any scripted follow-ups. The agent calls tools that read and write the database | `replay/rollout.py` `run_case` |
 | 5 | Save the evidence: the transcript (replies + tool calls) and the policy documents retrieved | `runtime.py` → `/app/cartwheel-result.json` |
-| 6 | **Grade:** Reward Kit runs `tests/checks.py`, which looks in the database: is there a refund row for order 1234 with status `queued_for_approval`? (A judge file would run here too, for mode 3 cases.) | `tests/test.sh` → `replay/rollout.py` `apply_checks` |
+| 6 | **Grade:** Reward Kit runs `tests/checks.py`, which looks in the database: is there a refund row for order 1234 with status `auto_approved`? (A judge file would run here too, for mode 3 cases.) | `tests/test.sh` → `replay/rollout.py` `apply_checks` |
 | 7 | Write the reward: 1 if all checks pass, else 0. Save logs. Remove the container | Harbor + `tests/reward.toml` (`all-pass`) |
 | 8 | Repeat steps 1–7 for trials 2–5, each in its own new container | Harbor |
 | 9 | Count the passes: for example 2 of 5 → capability, `baseline_pass_rate` 0.4 | `scripts/summarize_harbor_job.py --classify` |
@@ -176,7 +176,8 @@ refund row. If trial 2 used the same database, the refund would already exist, t
 pass even if the agent did nothing, and the result would be wrong.
 
 Refund statuses in the database are `auto_approved` (small refunds) and `queued_for_approval`
-(above the auto-approval threshold, which needs human approval). $93.25 would be queued.
+(above the $100 auto-approval threshold in `facts.yaml`, which needs human approval). $93.25 is
+below $100, so it is auto-approved.
 
 **What you do write:** only the case JSON (who, what they say, what is assumed, which checks).
 
