@@ -608,6 +608,28 @@ handout do not discuss it.
 - **HW7** switches to 1 = failure: "failure sensitivity" = HW5 TNR; "pass specificity" = HW5 TPR.
 - My v1 test result: TPR 0.60 (8 of 20 good replies flagged), TNR 0.85 (3 of 20 failures missed).
 
+### Q: Why does the HW5 judge run through DocETL? Do we need it? (2026-12-18, asked during HW6)
+- **What DocETL is:** a large system for LLM pipelines over many documents (operators `map`,
+  `filter`, `reduce`, `resolve`, `split`/`gather`, joins; an optimizer; the DocWrangler UI).
+- **What HW5 uses:** only the `map` operator, through the Python API
+  (`analysis/helpers/scale.py`, `_run_docetl_map`). For each trace it fills the frozen judge
+  prompt + a fixed ending ("write a critique, then return Pass or Fail"), calls the model via
+  LiteLLM, and returns the declared fields `{critique, result}`.
+- **What DocETL does not do:** it does not make the traces (the agent does), and it does not
+  compute TPR/TNR. Course code parses `result` (a string: pass/passed → Pass, anything else →
+  Fail), turns it into 1/0, and compares it with the human labels (`_tpr_tnr` in
+  `analysis/helpers/reporting.py`).
+- **We do not need DocETL.** One LiteLLM call with structured output (a JSON schema for
+  `critique` and `result`) gives the same result. The course likely uses DocETL because it runs
+  one prompt over hundreds of traces with no loop code, and because the tool probably comes from
+  an instructor's research group (not confirmed).
+- **The one rule:** measure TPR/TNR with **the same wrapper** (prompt ending, output fields,
+  parser) that you use later. Choose a wrapper at the start → no extra work. Change it after
+  measuring → rerun it on the same human labels and use the new TPR/TNR.
+- Example: HW6 Harbor tests use the same DocETL `map` wrapper (`harbor_adapter/export.py`), so the
+  HW5 TPR 0.947 applies there. A script that asks for "PASS/FAIL" with no critique is a
+  different judge and must be measured again.
+
 ## Checklist (handout deliverables; paths are under analysis/state_hw5/ for state files)
 
 - [x] Walkthrough of the HW5 materials (read only; the student's answers to the 4 check questions are pending)

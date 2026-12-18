@@ -380,21 +380,10 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
   This is why 0088 needs a process check: the outcome alone cannot show the lookup.
 
 ### Q: Why does the judge run through DocETL if LiteLLM can already return structured output? (2026-12-18)
-- **Correct:** a plain LiteLLM call with a JSON schema could return `{critique, result}`.
-  DocETL is a large document-pipeline system; we use only its `map` operator. With one trace,
-  `map` reduces to "fill the prompt template, call the model via LiteLLM, get the declared fields".
-- `result` is a **string** ("Pass"/"Fail"). Course code parses it (anything else → Fail) and
-  turns it into 1/0. TPR/TNR are computed by course code (`analysis/helpers/reporting.py`),
-  not by DocETL. The agent, not DocETL, makes the traces.
-- Why keep DocETL: (1) HW5 measured TPR/TNR **through this exact wrapper** (prompt ending,
-  output schema, parser), and the handout says to preserve it; (2) in HW5 one `map` ran over
-  hundreds of traces without loop code.
-- Example: a new script that asks for "PASS/FAIL" with no critique is a different judge, so
-  TPR 0.947 would not strictly apply to it.
-- **The method does not need DocETL.** Any wrapper works (plain LiteLLM, an SDK, DocETL) if
-  you **measure TPR/TNR with the same wrapper you later use** in CI and monitoring. Choose it at
-  the start → no extra work. Change it after measuring → run the new wrapper on the same human
-  labels again (the labels are reused; only the judge calls are new) and use the new TPR/TNR.
+- Full answer in the HW5 notes: [hw5-progress.md](../hw5/hw5-progress.md), "Why does the HW5
+  judge run through DocETL?". Short version: we use only DocETL's `map`; plain LiteLLM with
+  structured output would do the same. The rule is to measure TPR/TNR with the same wrapper you
+  use later; HW6 Harbor tests use the HW5 wrapper, so TPR 0.947 applies.
 
 ## Checklist (handout deliverables)
 
