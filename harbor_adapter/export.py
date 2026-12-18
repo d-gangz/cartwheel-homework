@@ -306,7 +306,22 @@ def cartwheel_judge(workspace: Path) -> bool:
         rows = json.loads(output_path.read_text())
     if len(rows) != 1:
         raise ValueError("judge returned an unexpected number of results")
-    return _decode(rows[0]) == EXPECTED
+    verdict = _decode(rows[0])
+    # Harbor keeps the grader's stdout in verifier/test-stdout.txt. Print the
+    # critique so a failing run can be reviewed; the decision is unchanged.
+    print(
+        "CARTWHEEL_JUDGE "
+        + json.dumps(
+            {
+                "verdict": verdict,
+                "expected": EXPECTED,
+                "raw_result": rows[0].get("result"),
+                "critique": rows[0].get("critique"),
+            }
+        ),
+        flush=True,
+    )
+    return verdict == EXPECTED
 '''
     return (
         template.replace("__PROMPT__", repr(judge["prompt_text"]))

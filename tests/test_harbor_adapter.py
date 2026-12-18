@@ -82,6 +82,9 @@ def test_export_preserves_cartwheel_formats_and_builds_harbor_task(
     assert "--- Trace to evaluate ---" in rubric
     assert '"critique": "string", "result": "string"' in rubric
     assert "judge_trace_text" in rubric
+    # The critique is printed so Harbor keeps it in verifier/test-stdout.txt.
+    assert '"critique": rows[0].get("critique")' in rubric
+    assert "CARTWHEEL_JUDGE" in rubric
     assert (output / "e-101" / "tests" / "test.sh").stat().st_mode & 0o111
     assert "harbor-rewardkit==0.2.1" in (
         output / "e-101" / "tests" / "test.sh"

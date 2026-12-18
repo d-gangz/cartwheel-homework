@@ -133,6 +133,14 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
     folder that is deleted; `test-stdout.txt` shows only the schema.
   - Expected classification: capability, `baseline_pass_rate` 0.6. **Not recorded; student decision.**
 
+- **Judge critique saved (2026-12-18, student request, repository maintenance):** the judge template
+  in `harbor_adapter/export.py` now prints one line `CARTWHEEL_JUDGE {verdict, expected,
+  raw_result, critique}` before it returns. Harbor keeps it in `verifier/test-stdout.txt`. Prompt,
+  model, output fields and parser are unchanged, so the HW5 TPR/TNR still apply.
+  - Offline: `tests/test_harbor_adapter.py` 9 passed (new asserts); full suite 154 passed, the same
+    2 known failures. **Not yet seen in a live run** (the next judge run will show it).
+  - e-011's 5 runs were made before this change, so they have no critique.
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
