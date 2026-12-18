@@ -169,6 +169,10 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   - **Classifications not recorded; student decision.** With e-006 the set has the required
     regression + capability pair.
 
+- **Classifications recorded (2026-12-18, student decision):** e-006 regression; all others
+  capability with the table rates; **e-011 = 0.4 from all 10 runs** (first job 3/5, rerun 1/5).
+  Part A done: 15 cases, 3 failure modes, 1 regression + 14 capability.
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
