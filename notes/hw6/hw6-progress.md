@@ -64,8 +64,9 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
     0187 -> 0217 (0187 is a damaged record: the right behavior is "do not compute a deadline",
     a data-quality test, not a policy-read test); 0237 -> 0075 (0237's right behavior is "ask
     which of 2 orders", so a correct run makes no policy claim and the judge test is weak).
-  - Rule: no damaged-record (data-quality) scenarios in these cases; they test a different
-    behavior from the 3 modes.
+  - Rule (corrected): a case is usable only if a **validated evaluator** can grade its expected
+    behavior. Damaged records are valid cases in general; 0187 is out because "do not compute a
+    deadline" needs a judge, and `damaged_record_mishandled` has no accepted judge.
 
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
