@@ -55,6 +55,10 @@ one part, the student's go, then the next part.
 
 ## Notes
 
+- **Capture every learning.** When the student confirms an idea (after a check question or a
+  correction), add it to the **Learning Q&A** in `notes/hwN/hwN-progress.md` without waiting to
+  be asked: the question in the student's words, the corrected answer, and one concrete example.
+  The notes are the student's revision material.
 - **Chat first, doc second.** Iterate an explanation in chat; save it after the student confirms
   understanding.
 - Concept guides (for example `notes/hw6/harbor-explained.md`) follow the concept order, built
