@@ -258,6 +258,44 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
 - The course stores the reference patches with LFS, so `homework/module-3/hw5-reference.patch`
   was a 129-byte pointer until git-lfs fetched the real 3.3 KB patch.
 
+### Q: What goes into a case, and what decides pass? (2026-12-18)
+- From the old HW4 trace we take **only the request** (user, role, message, follow-ups). The
+  HW4 label is **not** part of the case.
+- The **expected behavior** is the answer key: what a **correct** agent does. It comes from the
+  rules (the scenario's `expected` field from HW3: eligibility function, `facts.yaml`, store
+  policies), checked again in a fresh world.
+- One run **passes** when every check (and the judge, if any) agrees that the agent did the
+  expected behavior. A case is always written as "pass = correct behavior".
+
+| | HW4 / HW5 label | HW6 case "expected" |
+|---|---|---|
+| About | One **old** trace | Every **new** run |
+| Says | "The failure **happened** here" | "This is what a **correct** agent does" |
+| Example (0038) | 1: asked for a reason, no refund | `issue_refund` called, status `auto_approved` |
+
+### Q: Which cases become regression and which capability? (2026-12-18)
+- **I do not choose the type. The 5 baseline runs decide:** 5/5 = regression, anything less =
+  capability.
+- The HW4 label is only a **hint**: the agent failed this situation once. One failure is one
+  observation, so the runs still decide.
+- Our 15 cases all come from HW4 **failures**, and the agent has not changed since HW4. So my
+  prediction: **most will be capability**. Example: a 50% pass rate gives 5/5 only 0.5^5 = 3%
+  of the time.
+- Lesson: cases from **observed failures** tend to be capability; regression cases protect what
+  the agent **already** does well. If none of the 15 is 5/5, add cases the agent usually passes
+  (the handout warns about this).
+- Good suite design covers both **common** cases (frequent, high impact; they usually become
+  regression) and **hard** cases (usually capability). In HW6 the selection criterion is
+  "observed failure", not "hard".
+
+### Q: Can any case be an eval case, for example a damaged record? (2026-12-18)
+- Yes in principle: pass/fail works for any case, and finding agent confusion is what evals are for.
+- The limit is the **evaluator**: a case is usable only if a **validated evaluator** can grade
+  its expected behavior. support-0187 ("do not compute a deadline") needs a judge, and
+  `damaged_record_mishandled` has no accepted judge, so it is out.
+- Judges are validated for **one narrow boundary** only. Code checks are exact but can still be
+  the wrong check (for example `reply_contains "45"` also matches "$45.00"), so review each one.
+
 ## Checklist (handout deliverables)
 
 - [ ] Prep: decide on the reference bundle (inspected; apply pending the student's go-ahead)
