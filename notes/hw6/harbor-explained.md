@@ -16,7 +16,7 @@ use it.
 Everything happens in two places:
 
 ```
-YOUR MAC (the host)                          DOCKER CONTAINER (a new one for every run)
+YOUR MAC or a CI machine (the host)                          DOCKER CONTAINER (a new one for every run)
 ───────────────────                          ──────────────────────────────────────────
 harbor run …            ─── commands ───►    /app/   ← the agent code (copied in by the Dockerfile)
 the agent adapter                            /tests/ ← the grader files
@@ -159,7 +159,39 @@ Claude adapter, and another job with `--include-task-name "policy-*"` and an Ope
 (The docs also say one job can combine several agents and models.) The most common use is the
 opposite: the **same tasks** with **different agents or models**, to compare them.
 
-## 9. Environment variables and secrets
+## 9. Where Harbor runs: your Mac and CI
+
+Harbor is a normal **command-line program**. It runs on **whatever computer you install it on**,
+and it starts the containers with **that computer's Docker**. So "local" means "local to the
+machine that runs Harbor". The "host" in section 2 is that machine.
+
+**In GitHub Actions (HW6 Part C):**
+1. You push to a pull request.
+2. GitHub starts a **temporary Linux virtual machine** (a "runner") on GitHub's servers.
+3. The workflow file (`.github/workflows/evals.yml`) tells that machine to: get the repo code,
+   install `harbor==0.23.0`, generate the task folders, run `harbor run … -e docker
+   --n-attempts 5` (the runner has Docker, so the containers start on that GitHub machine), run
+   the summary script, and upload the job folder as a workflow **artifact**.
+4. When the job ends, GitHub **deletes the machine**.
+
+| | On your Mac | In CI |
+|---|---|---|
+| Machine | Your Mac | A temporary GitHub Linux machine |
+| Docker | Docker Desktop | Docker on the runner |
+| Keys | `.env` | Repository **secrets** (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`) |
+| Model | `export CARTWHEEL_MODEL=…` | Repository **variable** `CARTWHEEL_MODEL` |
+| Results | `.harbor/jobs/` | Uploaded as a workflow artifact |
+
+- The command and the task folders are the same in both places. That is the "same environment
+  on the Mac and in CI" benefit of the Docker image.
+- The runner starts **empty** each time, with no Docker layer cache from your Mac, so CI builds
+  the image again on every run. Slower, but normal.
+- Cost: the API calls cost the same as locally. GitHub Actions minutes are free for public repos
+  and have a free monthly quota for private repos.
+- Harbor can also send containers to cloud sandboxes (for example Daytona or Modal). HW6 uses
+  Docker on the runner.
+
+## 10. Environment variables and secrets
 
 The agent and the grader get their environment variables **separately**:
 
@@ -181,7 +213,7 @@ The agent and the grader get their environment variables **separately**:
   shell access can read its environment. If the judge's key were there, a buggy or tricked agent
   could leak it, or even call the judge itself.
 
-## 10. When something goes wrong
+## 11. When something goes wrong
 
 Harbor classifies each error with three flags: retry or not, grade or not, and whether the
 reward is valid.
@@ -192,7 +224,7 @@ reward is valid.
 
 A simple script often counts an infrastructure error as an agent failure by mistake.
 
-## 11. What Harbor computes, and what it does not
+## 12. What Harbor computes, and what it does not
 
 - Harbor **runs the attempts** (`--n-attempts`) and **saves every reward**. That gives you, for
   each task, **n** (runs observed) and **c** (passes).
@@ -205,7 +237,7 @@ summary script    → counts n = 5, c = 3 per case
 your passk.py     → pass@k, pass^k, CI decision
 ```
 
-## 12. Why Harbor instead of our own script
+## 13. Why Harbor instead of our own script
 
 | Problem | Own simple script | Harbor |
 |---|---|---|
@@ -225,7 +257,7 @@ your passk.py     → pass@k, pass^k, CI decision
 - One line: a script answers "can I run it 5 times?"; Harbor answers "are the 5 runs independent,
   repeatable and recorded the same way on my Mac and in CI?"
 
-## 13. Harbor vs DocETL (why HW5 and HW7 do not use Harbor)
+## 14. Harbor vs DocETL (why HW5 and HW7 do not use Harbor)
 
 | | HW5 and HW7 | HW6 |
 |---|---|---|
@@ -239,7 +271,7 @@ new traces in a clean, repeatable world → Harbor.
 They also work together: in HW6 a judge-graded case runs the frozen HW5 judge through the **same
 DocETL prompt wrapper and Pass/Fail parser** inside the Harbor grader.
 
-## 14. Harbor in HW6: what the course wrote, and what I write
+## 15. Harbor in HW6: what the course wrote, and what I write
 
 The course already wrote every piece of Harbor code. **I write only the case JSON** in
 `eval_cases/cases.jsonl`.
