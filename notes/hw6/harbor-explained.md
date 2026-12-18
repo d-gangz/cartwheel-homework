@@ -1,128 +1,271 @@
 # Harbor explained (HW6)
 
-Sources: Harbor docs (docs.harborframework.com: home, core concepts, tasks overview, error
-classification, run a job, Reward Kit judge criteria and design), the HW6 handout
-(`homework/module-3/hw6.md`), and the repo adapter (`harbor_adapter/export.py`, `runtime.py`).
-Not read: the docs pages on sandboxes, verifier and the results layout.
+A concept guide to Harbor, written from the questions I asked while preparing HW6. Read it from
+top to bottom: each section builds on the one before it. Sources are at the end.
 
-## 1. What Harbor is
+## 1. Harbor in one paragraph
 
-Harbor is "a framework for running any agent with any model on any task in any sandbox in
-parallel" (Harbor docs). Teams use it for evaluation, optimization and trajectory analysis.
-Public benchmarks such as Terminal-Bench and SWE-Bench Verified run on it.
+Harbor is a tool that **runs an agent on test scenarios, many times, each time in a clean
+sandbox, and grades every run**. The Harbor docs call it "a framework for running any agent with
+any model on any task in any sandbox in parallel". It is the agent-eval version of a test runner
+(like pytest for normal code). Public benchmarks such as Terminal-Bench and SWE-Bench Verified
+use it.
 
-In HW6 the course supplies the adapters. **You do not write Harbor code.** You write eval cases;
-a script converts them into Harbor tasks; Harbor runs them.
+## 2. The big picture: two places and three roles
 
-## 2. Core concepts
+Everything happens in two places:
 
-| Concept | Meaning | In HW6 |
+```
+YOUR MAC (the host)                          DOCKER CONTAINER (a new one for every run)
+───────────────────                          ──────────────────────────────────────────
+harbor run …            ─── commands ───►    /app/   ← the agent code (copied in by the Dockerfile)
+the agent adapter                            /tests/ ← the grader files
+(Python, on the host)                        /logs/verifier/reward.txt ← the result
+```
+
+A container is like a **small, separate Linux computer** with its own files and folders.
+
+Three roles work together:
+
+| Role | Where it runs | Job |
 |---|---|---|
-| **Task** | A folder: an instruction, a sandbox environment, a verifier | One eval case |
-| **Agent** | The program that does the task | Cartwheel (`harbor_adapter.agent:CartwheelAgent`) |
-| **Sandbox / environment** | An isolated place where the task runs | A Docker container |
-| **Trial** | One agent attempt at one task | One run of one case |
-| **Job** | A set of trials, run in parallel | For example `hw6-baseline-e-001` = 1 case × 5 trials |
-| **Verifier → reward** | `tests/test.sh` checks the work and writes the reward | Reward Kit runs our code checks and judges → 1 (pass) or 0 (fail) |
-| **Dataset** | A set of tasks (often a benchmark) | Our `.harbor/tasks` folder |
+| **Harbor** (the boss) | Your Mac | Finds the tasks, starts the containers, calls the adapter, runs the grader, saves the results |
+| **Agent adapter** (the manager) | Your Mac | Called by Harbor once per run. Tells the container "start the agent now", with the model and the keys it needs |
+| **Agent code** (the worker) | Inside the container | Does the actual work: the LLM loop with tool calls, over one or many turns |
 
-## 3. What happens in one run (one trial)
+The **grader** is a script that belongs to the task. Harbor runs it inside the container after
+the agent finishes.
 
-```
-eval_cases/cases.jsonl
-   │  scripts/export_harbor_tasks.py  (one task folder per case)
-   ▼
-.harbor/tasks/<case-id>/            ← generated; never edit or commit
-   │  harbor run -e docker --n-attempts 5
-   ▼
-For each trial:
-  1. Start a fresh Docker container from the task's Dockerfile
-  2. Seed a fresh Cartwheel world (database) inside it
-  3. Run the agent (gpt-4o-mini) on the case's user message(s)
-  4. Run the verifier: code checks (+ judge calls, if any) → reward 1 or 0
-  5. Save the result and logs; stop and remove the container
-   ▼
-.harbor/jobs/<job-name>/            ← results; never commit
-   │  scripts/summarize_harbor_job.py --classify
-   ▼
-pass count, regression or capability
-```
+## 3. Words you need
 
-- **Locally:** `-e docker` uses Docker on your Mac. Each trial gets its own container, runs,
-  then the container is removed. Docker caches the built image, so the first build is slow
-  and later trials start faster.
-- **In CI:** the same command runs on the GitHub Actions runner, which has its own Docker. Same
-  Dockerfile, so the same environment.
-- **Other sandboxes:** Harbor can also run trials in cloud sandboxes (for example Daytona or
-  Modal) or through Harbor Hub. HW6 uses only Docker.
-
-## 4. What the adapter makes for each case
-
-| File | Purpose |
+| Word | Meaning |
 |---|---|
-| `task.toml` | Task settings |
-| `instruction.md` | The task instruction |
-| `environment/Dockerfile` | Python 3.12 + uv + the Cartwheel code |
-| `environment/cartwheel/case.json` | The case itself |
-| `tests/checks.py` | Runs the code checks (the 11 ready-made check types) |
-| `tests/judge_<mode>.py` | One file per judge (frozen prompt + model) |
-| `tests/reward.toml` | Reward rule: **`all-pass`**, so every check and judge must pass |
-| `tests/test.sh` | Runs Reward Kit on `/tests` |
+| **Task** | One folder = **one test scenario**. It holds the instruction, the environment and the grader |
+| **Trial** | One run of one task (one attempt) |
+| **Job** | One `harbor run`: all the trials it starts (tasks × attempts) |
+| **Image** | The template built from a task's Dockerfile |
+| **Container** | One running copy of an image. A new container for every trial |
+| **Reward** | The number the grader writes: 1 = pass, 0 = fail (other values are possible) |
+| **Dataset** | A set of tasks, for example a benchmark |
 
-## 5. Errors: agent failure vs infrastructure error
+## 4. Inside a task folder (one scenario)
 
-Harbor gives each error type three flags (docs, error classification): retry or not, grade or
-not, and whether the reward is valid.
+```
+order-status-55/              ← one task = one scenario
+├── instruction.md            ← the scenario text (for a support agent: the user's messages)
+├── task.toml                 ← settings: name, timeouts, grader environment variables, network
+├── environment/
+│   └── Dockerfile            ← how to build the sandbox (and usually: copy the agent code in)
+└── tests/
+    └── test.sh               ← the grader (fixed entry point)
+```
 
-- **Infrastructure error** (for example the sandbox build failed): not graded. It is not the
-  agent's fault.
+- **One task = one scenario**, not one grader. One task can have several graders inside `tests/`
+  (for example 3 code checks + 1 judge). They are combined into **one reward** for each run.
+- **The model is not in the task.** You choose it on the command line with `-m`.
+- **Every task has its own Dockerfile, so its own image.** Different tasks can need different
+  worlds (for example a Python project and a Node project).
+- **Images are built in layers, and Docker reuses layers that did not change.** If many tasks
+  share the same Dockerfile lines, the slow layers (installing dependencies) are built once and
+  reused. Only the small, different layers are built per task.
+- **One image, many containers:** with `--n-attempts 5`, one image gives 5 fresh containers.
+
+## 5. The agent side: agent code and agent adapter
+
+**Agent code** = your agent program (for example an OpenAI Agents SDK or Claude Agent SDK app).
+It runs **inside** the container.
+
+**Agent adapter** = a small **Python** class on your Mac (a subclass of Harbor's `BaseAgent`, with
+`setup()` and `run()`). You choose it with `-a module:Class`. It does **not** live in the task
+folder.
+
+The adapter only sends **commands** into the container (for example
+`python my_agent.py --model gpt-4o-mini`). It can also copy files in or out. So the agent code
+must **already be in the container**. There are two usual ways to get it there:
+
+| Way | How | Example |
+|---|---|---|
+| In the Dockerfile | `COPY` the agent code when the image is built | Cartwheel (its `setup()` does nothing) |
+| In the adapter's `setup()` | Harbor calls `setup()` before `run()`; it installs the agent | Usually the preset adapters (Claude Code, Codex) |
+
+- **Preset adapters** exist for popular agents. For your own agent, you write a **custom adapter**.
+- **Any language:** Harbor and the adapter are Python, but the command can start any program, for
+  example `node my_agent.js` for a TypeScript agent.
+- **Not single-turn only:** Harbor does not call the LLM. It waits until the agent program ends.
+  Inside, the agent can make many LLM calls and tool calls. For a conversation with several user
+  turns, the task holds the user's messages as a script, and the agent program sends them in order.
+
+## 6. The grader side
+
+- **Fixed entry and output.** The task format requires the grader to be `tests/test.sh`, and the
+  result to be written to `/logs/verifier/reward.txt`. That is why Harbor can start every grader
+  the same way, with no adapter.
+- **Free middle.** Inside `test.sh` you can run anything: a shell check, unit tests, database
+  queries, an LLM judge, even an agent as the judge. Harbor's **Reward Kit** helps here: you
+  declare criteria in TOML and it writes the reward.
+- **Harbor does not pass the trace to the grader.** The grader runs later in the **same
+  container** and reads what the agent **left behind in files**. So the two sides need a
+  **contract** on file paths:
+  - the agent side writes its evidence (for example `/app/result.json`, with the transcript and
+    tool calls), and the database it changed stays in the container;
+  - the grader reads exactly those paths.
+  If one side changes a path, the grader finds nothing.
+
+**Why the grader needs no adapter but the agent does:**
+
+| | Grader | Agent |
+|---|---|---|
+| Belongs to | **One task** (it defines the test) | **What you test** (shared by all tasks) |
+| Written | Once per task, inside the task folder | Once per agent, outside the tasks |
+| Swapped? | No | Yes: compare agents or models on the same tasks |
+
+If the agent's start-up code were inside every task, changing the agent would mean editing every
+task. With the adapter outside, the same tasks work with any agent.
+
+## 7. One trial, step by step
+
+Mini example (not Cartwheel): a small support agent with one tool, `get_order`, on a SQLite
+database. Scenario: "Customer 7 asks: where is my order 55?" Expected: the agent calls
+`get_order` and says the order is "shipped".
+
+| Step | What happens | Who |
+|---|---|---|
+| 1 | Build the image (once) and start a **new container** | Harbor |
+| 2 | Call `MyAgent.setup()`, then `MyAgent.run(instruction, …)` | Harbor → adapter |
+| 3 | Run `python seed.py` → a fresh `/app/shop.db` (order 55 = shipped, owned by customer 7) | Adapter → container |
+| 4 | Run `python my_agent.py …` → LLM → `get_order(55)` → LLM → reply. Write the transcript to `/app/result.json` | Agent code |
+| 5 | Run `tests/test.sh`: read `/app/result.json`. Was `get_order` called? Does the reply say "shipped"? Write `1` or `0` | Harbor → grader |
+| 6 | Read the reward, save the logs, **remove the container** | Harbor |
+
+Then the next trial starts again at step 1 with a **new** container. This is why runs cannot
+affect each other: if run 1 changes the database, run 2 never sees that change.
+
+## 8. A job: many tasks × many attempts
+
+```
+harbor run -p tasks/ -a my_adapter:MyAgent -m gpt-4o-mini --n-attempts 5
+   │
+   for each task (scenario) × each attempt  ← one trial each, in parallel
+       new container → adapter runs the agent → grader → reward → remove container
+   │
+   job folder with every trial's result and logs
+```
+
+Example: 15 tasks × 5 attempts = **75 trials**, 75 containers.
+
+**Running different agents on different scenarios:** the agent is still not part of a scenario.
+You choose it per job. For example, run one job with `--include-task-name "refund-*"` and a
+Claude adapter, and another job with `--include-task-name "policy-*"` and an OpenAI adapter.
+(The docs also say one job can combine several agents and models.) The most common use is the
+opposite: the **same tasks** with **different agents or models**, to compare them.
+
+## 9. Environment variables and secrets
+
+The agent and the grader get their environment variables **separately**:
+
+| | Agent | Grader |
+|---|---|---|
+| Started by | The adapter | Harbor itself |
+| Variables from | The adapter (from your host: `--env-file .env`, or GitHub secrets in CI) | `task.toml`, section `[verifier.env]` |
+| HW6 example | Only the model's key (`OPENAI_API_KEY`) + `CARTWHEEL_MODEL` | Only the judge's key (`ANTHROPIC_API_KEY`) |
+
+- **The task folder holds no secrets.** `[verifier.env]` contains a **reference**, not the key:
+  `ANTHROPIC_API_KEY = "${ANTHROPIC_API_KEY}"` means "take the value of this variable from where
+  Harbor runs". On your Mac it comes from `.env`; in GitHub Actions it comes from the repository
+  secrets. So the same task works in both places, and it is safe to share.
+- **Variables belong to each process, not to the whole container.** The agent's command runs with
+  only its variables. After it ends, Harbor runs the grader with only the grader's variables.
+  The **files** are shared on purpose (that is how the grader reads the output); the **secrets**
+  are not.
+- **Why separate (least privilege):** the agent is the thing under test. An agent with tool or
+  shell access can read its environment. If the judge's key were there, a buggy or tricked agent
+  could leak it, or even call the judge itself.
+
+## 10. When something goes wrong
+
+Harbor classifies each error with three flags: retry or not, grade or not, and whether the
+reward is valid.
+
+- **Infrastructure error** (for example the image failed to build): not graded. Not the agent's fault.
 - **Agent error** (for example the agent timed out): graded as the agent's result.
-- **Invalid rewards** are left out of the mean. Retries are off by default.
-- **Handout rule:** do not classify a case if a trial has an infrastructure error or no reward.
-  Fix the problem and rerun only that baseline job.
+- **Invalid rewards** are left out of the average. Retries are off by default.
 
-## 6. Reward Kit and judges
+A simple script often counts an infrastructure error as an agent failure by mistake.
 
-- Reward Kit is Harbor's verifier tool. Criteria are declared in TOML files, not written as long
-  custom scripts.
-- It supports LLM judges (binary, Likert, numeric, rubric), with options such as several samples.
-- **In HW6** the adapter does not use Reward Kit's own judge settings. It copies the **frozen
-  HW5 judge** (prompt, model, input format, Pass/Fail parser) into `tests/judge_<mode>.py`, so the
-  judge is exactly the one that was validated.
+## 11. What Harbor computes, and what it does not
 
-## 7. Why Harbor instead of our own script
+- Harbor **runs the attempts** (`--n-attempts`) and **saves every reward**. That gives you, for
+  each task, **n** (runs observed) and **c** (passes).
+- Harbor does **not** compute pass@k or pass^k for you in HW6. You implement them in HW6 Part B
+  (`tests/eval/passk.py`). The course scripts then read Harbor's results and call your functions:
+
+```
+Harbor            → 5 trials per case, reward 1/0 each
+summary script    → counts n = 5, c = 3 per case
+your passk.py     → pass@k, pass^k, CI decision
+```
+
+## 12. Why Harbor instead of our own script
 
 | Problem | Own simple script | Harbor |
 |---|---|---|
-| State leaks: the agent writes refunds/cancels to the database | Must reset the database by hand each run | Fresh container + freshly seeded world per trial |
-| Infrastructure error vs agent failure | Often counted as a fail by mistake | Classified separately |
-| Same environment locally and in CI | "Works on my Mac" problems | Same Docker image in both |
-| Grading code | Mixed into the run script | Separate, declared verifier, the same for every task |
-| Records | Design your own logging | Standard job folder; Part E reads trial order from `result.json` |
-| Many attempts, in parallel | Write it yourself | `--n-attempts`, parallel trials built in |
+| State leaks (the agent writes to a database) | Reset the database by hand each run | New container + fresh world per trial |
+| Infrastructure error vs agent failure | Often counted as a fail | Classified separately |
+| Same environment on the Mac and in CI | "Works on my Mac" problems | Same Docker image in both |
+| Grading code | Mixed into the run script | Separate grader with a fixed entry point |
+| Records | Design your own logging | Standard job folder |
+| Many attempts, in parallel | Write it yourself | Built in |
 
-## 8. A standard format: why it scales
-
-- A Harbor task is a **self-contained, versioned folder**. It does not depend on one project's
-  scripts.
-- So the **same tasks** can run with a **different agent or model** (change `-a` / `-m`), or in
-  a **different sandbox** (local Docker, cloud), without changing the tasks.
-- The same format is used for public benchmarks, so the skills and tools carry over to other
-  projects.
-- It is the agent-eval version of a test runner (like pytest for normal code): a standard way to
-  write tests, run them and read results.
-
-## 9. Honest view
-
-- For a small, read-only agent, a simple script is enough. The repo already has check code in
-  `replay/rollout.py`.
-- Harbor pays off when the agent **changes state**, when **CI must be trusted** (false blocks
-  and false passes cost time), and when the number of cases, agents or models grows.
-- In HW6, Harbor is **required** by the handout.
+- **A standard format scales.** A task is a self-contained, versioned folder. The same tasks run
+  with another agent or model (`-a` / `-m`) or in another sandbox (local Docker, cloud sandboxes
+  such as Daytona or Modal, or Harbor Hub) without changes. The skills carry over to other projects.
+- **Honest view:** for a small, read-only agent, a script is enough. Harbor pays off when the
+  agent **changes state**, when **CI must be trusted**, and when the number of cases, agents or
+  models grows.
 - One line: a script answers "can I run it 5 times?"; Harbor answers "are the 5 runs independent,
   repeatable and recorded the same way on my Mac and in CI?"
 
-## 10. Commands used in HW6 (from the handout)
+## 13. Harbor vs DocETL (why HW5 and HW7 do not use Harbor)
+
+| | HW5 and HW7 | HW6 |
+|---|---|---|
+| What runs | **Only a judge**, on traces that are **already saved** | **The agent**, again and again, plus the graders |
+| State changes | None (reading text) | Yes (refunds, cancels in a database) |
+| Tool | **DocETL**: one LLM prompt over many records, in a batch | **Harbor**: agents in isolated containers |
+
+Rule of thumb: grading **existing** traces → a batch tool (DocETL). **Running the agent** to make
+new traces in a clean, repeatable world → Harbor.
+
+They also work together: in HW6 a judge-graded case runs the frozen HW5 judge through the **same
+DocETL prompt wrapper and Pass/Fail parser** inside the Harbor grader.
+
+## 14. Harbor in HW6: what the course wrote, and what I write
+
+The course already wrote every piece of Harbor code. **I write only the case JSON** in
+`eval_cases/cases.jsonl`.
+
+| Piece | Mini example | Cartwheel HW6 (already written) |
+|---|---|---|
+| Task generator | (by hand) | `scripts/export_harbor_tasks.py` → `harbor_adapter/export.py`: one task folder per case |
+| Agent adapter (host) | `my_adapter.py` | `harbor_adapter/agent.py` (`CartwheelAgent`) |
+| Seed + run the agent (container) | `seed.py`, `my_agent.py` | `harbor_adapter/runtime.py` → `replay/rollout.py` (`fresh_world` seeds a fresh world; `run_case` sends the message and follow-ups) |
+| Evidence files | `/app/result.json` | `/app/cartwheel-result.json` (transcript + retrieved policy docs) and `/app/data/cartwheel.db` |
+| Grader | `test.sh` | `test.sh` → Reward Kit → `checks.py` (the 11 check types) + `judge_<mode>.py` |
+| Reward rule | (one check) | `reward.toml`: **`all-pass`**: every check and judge must pass |
+| Count + classify | — | `scripts/summarize_harbor_job.py` (uses my `passk.py`) |
+
+Files the generator makes for each case (in `.harbor/tasks/<case-id>/`, never edited or committed):
+`task.toml`, `instruction.md`, `environment/Dockerfile`, `environment/cartwheel/case.json`,
+`tests/checks.py`, `tests/judge_<mode>.py` (one per judge), `tests/reward.toml`, `tests/test.sh`.
+
+- All 15 Dockerfiles are the same, except for the case file copied in near the end. So the slow
+  dependency layer is built once and reused.
+- The Cartwheel adapter reads the scenario from `/app/case.json`; `instruction.md` holds the
+  same text for a person to read.
+- Judges in HW6 are the **frozen** HW5 judges, copied exactly (prompt, model, input, parser).
+  Their verdicts are used as they are; there is no TPR/TNR correction in HW6.
+
+Commands (from the handout):
 
 ```bash
 uv tool install 'harbor==0.23.0'
@@ -133,3 +276,13 @@ PYTHONPATH="$PWD" harbor run --env-file .env -p .harbor/tasks \
 uv run python scripts/summarize_harbor_job.py .harbor/jobs/hw6-baseline-e-001 \
   --expected-attempts 5 --classify
 ```
+
+## Sources and limits
+
+- Harbor docs (docs.harborframework.com): home, core concepts, tasks overview, error
+  classification, run a job, Reward Kit (judge criteria, motivation and design).
+- HW6 handout (`homework/module-3/hw6.md`) and the repo code (`harbor_adapter/agent.py`,
+  `export.py`, `runtime.py`, `replay/rollout.py`).
+- Not read: the docs pages on sandboxes, the verifier, configs and the results layout. The
+  details about one new container per trial come from the handout and the repo code. That preset
+  adapters install their agent in `setup()` is the usual pattern, not checked in the docs.
