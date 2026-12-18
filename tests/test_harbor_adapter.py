@@ -326,3 +326,48 @@ def test_capability_analysis_uses_5_10_and_15_observed_runs(
         "10",
         "15",
     }
+
+
+def test_summary_reads_per_trial_results_from_harbor_0_23(tmp_path: Path) -> None:
+    """Harbor 0.23.0 writes job totals in result.json and each trial's record
+    in <trial>/result.json; the summary and Part E analysis read those."""
+    from harbor_adapter.summary import load_trial_results
+
+    cases_path = tmp_path / "cases.jsonl"
+    case = {
+        "id": "e-401",
+        "mode": "response_quality",
+        "input": {"role": "shopper", "user_id": 1, "message": "hello"},
+        "initial_state": {"world": "reseed", "fixture": None},
+        "expected": {"checks": [{"check": "reply_asks_question"}]},
+    }
+    _write_cases(cases_path, [case])
+
+    job = tmp_path / "job"
+    job.mkdir()
+    (job / "result.json").write_text(json.dumps({"n_total_trials": 5, "stats": {}}))
+    rewards = [0, 1, 0, 0, 0]
+    for i, reward in enumerate(rewards):
+        trial_dir = job / f"e-401__t{4 - i}"  # folder names do not follow run order
+        trial_dir.mkdir()
+        (trial_dir / "result.json").write_text(
+            json.dumps(
+                {
+                    "task_name": "cartwheel/evals__e-401",
+                    "trial_name": f"e-401__t{4 - i}",
+                    "started_at": f"2026-12-18T08:2{i}:00Z",
+                    "verifier_result": {"rewards": {"reward": reward}},
+                    "exception_info": None,
+                    "agent_info": {"model_info": {"name": "gpt-4o-mini"}},
+                }
+            )
+        )
+
+    ordered = load_trial_results(job)
+    assert [t["verifier_result"]["rewards"]["reward"] for t in ordered] == rewards
+
+    markdown, _ = summarize_job(
+        job, cases_path=cases_path, expected_attempts=5, classify=True
+    )
+    assert "no baseline trials matched" not in markdown
+    assert "| `e-401` | 1 | 5 |" in markdown

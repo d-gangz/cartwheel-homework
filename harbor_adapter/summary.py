@@ -12,6 +12,27 @@ from harbor_adapter.export import load_export_cases
 from replay.rollout import load_cases
 
 
+def load_trial_results(job_dir: Path) -> list[dict[str, Any]]:
+    """Return the trial records of one Harbor job, in start order.
+
+    Older Harbor versions list every trial under ``trial_results`` in the
+    job's ``result.json``. Harbor 0.23.0 writes only job totals there and
+    keeps each trial's record in ``<trial>/result.json``; read those instead,
+    sorted by ``started_at`` so Part E sees the order the trials ran in.
+    """
+    result_path = job_dir / "result.json"
+    if not result_path.exists():
+        raise FileNotFoundError(f"Harbor result not found: {result_path}")
+    result = json.loads(result_path.read_text())
+    if "trial_results" in result:
+        return list(result["trial_results"])
+    trials = [
+        json.loads(path.read_text())
+        for path in sorted(job_dir.glob("*/result.json"))
+    ]
+    return sorted(trials, key=lambda trial: str(trial.get("started_at", "")))
+
+
 def _case_id(task_name: str, known_ids: set[str]) -> str | None:
     matches = [case_id for case_id in known_ids if task_name.endswith(case_id)]
     return max(matches, key=len) if matches else None
@@ -43,13 +64,9 @@ def summarize_job(
     else:
         cases = load_cases(cases_path)
     by_id = {case["id"]: case for case in cases}
-    result_path = job_dir / "result.json"
-    if not result_path.exists():
-        raise FileNotFoundError(f"Harbor result not found: {result_path}")
-    result = json.loads(result_path.read_text())
     trials: dict[str, list[dict[str, Any]]] = defaultdict(list)
     unknown: list[str] = []
-    for trial in result.get("trial_results", []):
+    for trial in load_trial_results(job_dir):
         case_id = _case_id(str(trial.get("task_name", "")), set(by_id))
         if case_id is None:
             unknown.append(str(trial.get("task_name", "")))

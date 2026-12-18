@@ -108,6 +108,17 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   - Correction: Harbor's own run table **does** show pass@k (here pass@2 0.4, pass@4 0.8,
     pass@5 1.0). The course scripts still use my `passk.py` for the HW6 report and CI decision.
 
+- **Script fix (2026-12-18, Q183, repository maintenance):** `harbor_adapter/summary.py` has a new
+  `load_trial_results(job_dir)`: use `trial_results` if present (old layout), else read each
+  `<trial>/result.json`, sorted by `started_at` (Part E order). `analysis.py` uses it too, and
+  reports which order source it used. New test in `tests/test_harbor_adapter.py` (9 passed).
+  - e-001 summary now reports: 1/5, `kind: "capability"`, `baseline_pass_rate: 0.2`.
+  - Full suite: 154 passed, 2 failed, the same 2 as without the fix. Known:
+    `test_m2_failure_report_matches_artifact_l_schema`; new to note:
+    `test_m2_run_judge_persists_store_predictions_for_prevalence` fails only in the full run
+    (385 = the live Langfuse trace count instead of 500 store traces; it passes alone), so an
+    earlier test's environment leaks into it. Not caused by HW6 work.
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
