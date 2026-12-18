@@ -74,6 +74,13 @@ You need both.
 - Example: e-011 at 4/5 where the one Fail's critique is wrong → a judge false fail; the agent
   was 5/5.
 
+## Open question
+
+I asked this question on the course Discord (2026-12-18): how HW6 can use raw judge verdicts
+when HW5 taught us to correct them.
+- Link: https://discord.com/channels/1368666390185246770/1552575493503717437/1583406884319273061
+- Answer: pending. When an answer comes, record it here and compare it with sections 5 and 6.
+
 ## Sources and limits
 
 - Course notes: Lecture 5 (topics 6, 8, 14) and Lecture 6 (topic 9), read locally.
