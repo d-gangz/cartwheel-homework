@@ -141,6 +141,19 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
     2 known failures. **Not yet seen in a live run** (the next judge run will show it).
   - e-011's 5 runs were made before this change, so they have no critique.
 
+- **e-011 full rerun (2026-12-18, live, student choice Q184 option 2): 1/5 passed**, 0 exceptions.
+  Job `.harbor/jobs/hw6-baseline-e-011-run2`. **Critique printing works live** (one
+  `CARTWHEEL_JUDGE` line per trial in `verifier/test-stdout.txt`).
+  - 0 of 10 e-011 runs (both jobs) called `search_help_center`.
+  - The 4 Fails: the judge says "cannot cancel a shipped order" is a policy claim with no policy
+    document in the trace. 2 of them made no tool call at all.
+  - The 1 Pass (run 4, `Tmwe6rd`): the judge calls the same claim "supported by system behavior"
+    (status shipped, `refund_eligible: false`) and the return offer "hedged". Run 5 made a similar
+    claim and failed, and its critique calls the issue "borderline". So the judge is not
+    consistent on this borderline claim.
+  - Combined: first job 3/5, rerun 1/5, all 10 runs 4/10. **Which number counts is the student's
+    decision** (not recorded).
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
