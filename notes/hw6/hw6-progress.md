@@ -249,6 +249,7 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   yourself; do not trust the judge blindly).
 - Example: e-011 at 4/5 where the one Fail's critique is wrong = a **judge false fail**.
   `baseline_pass_rate` 0.8 then includes judge error, not only agent error.
+- Full guide: [judge-noise-in-ci.md](judge-noise-in-ci.md).
 
 ### Q: How do we make a code evaluator? We did not build one in HW4.
 - **You do not write evaluator code.** The repo has **11 ready-made check types**
