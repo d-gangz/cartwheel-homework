@@ -54,12 +54,18 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
      email, so no code check can prove the action.
   2. `deciding_policy_not_checked` (code): support-0213 (Meridian Cycles 21-day window),
      support-0211 (Juniper Home Goods 14-day window), support-0133 (merchant asks Juniper window),
-     support-0187 (support: return deadline for order 8002), support-0088 (refund timing).
+     support-0217 (Northwind Books 45-day window; agent said 30), support-0088 (refund timing).
   3. `unsupported_policy_claim` (reference judge; NOT an HW4 mode, an extra mode): support-0250
      (cancel a shipped order), support-0076 (cancel a delivered order), support-0244 (late refund,
-     exception), support-0221 (refund denied "according to our policy"), support-0237 (refund
-     issued + "original payment method, 5-10 business days"; close to 0088, accepted).
-  - Next: check each order and fact in a fresh `generate_world(scale="dev")` (temporary folder).
+     exception), support-0221 (refund denied "according to our policy"), support-0075 (cancel a
+     delivered order, Copperline Tools).
+  - Fresh-world check (2026-12-18, offline, temporary folder): all source orders exist with the
+    same owner and facts. 0239 is $180.50, so `queued_for_approval`. Swaps (Q177, Q178):
+    0187 -> 0217 (0187 is a damaged record: the right behavior is "do not compute a deadline",
+    a data-quality test, not a policy-read test); 0237 -> 0075 (0237's right behavior is "ask
+    which of 2 orders", so a correct run makes no policy claim and the judge test is weak).
+  - Rule: no damaged-record (data-quality) scenarios in these cases; they test a different
+    behavior from the 3 modes.
 
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
