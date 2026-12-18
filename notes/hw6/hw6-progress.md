@@ -317,6 +317,20 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
   check `refund_status 2706 = auto_approved`. If the two disagree, the check wins, so review
   that the check really tests what the assertion says.
 
+### Q: What does "offline tests in both directions" mean? (2026-12-18)
+- I test the **checks themselves** before any paid run. A check can be wrong in two ways: it
+  **fails a correct answer** (false alarm) or **passes a wrong answer** (missed failure).
+- So each case gets two hand-written replies: one wrong (must **fail**) and one correct (must
+  **pass**). "Offline" = no agent and no LLM; only the check code on a fresh database copy.
+- Example (e-006, Meridian 21-day window): "You're within the 30-day window" with no tool call
+  -> fail; "Meridian Cycles has a 21-day window… can't be returned" with `search_help_center`
+  -> pass.
+- Same idea as validating the HW5 judge: correct -> pass is the TPR side; wrong -> fail is the
+  TNR side. Code gives the same answer every time, so one example each way is enough.
+- Check question answered (e-010): "5 to 10 business days" with **no** tool call must **fail**.
+  The reply is right, but `tool_called search_help_center` fails, so the case fails (all-pass).
+  This is why 0088 needs a process check: the outcome alone cannot show the lookup.
+
 ## Checklist (handout deliverables)
 
 - [ ] Prep: decide on the reference bundle (inspected; apply pending the student's go-ahead)
