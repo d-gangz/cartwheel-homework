@@ -1,0 +1,163 @@
+# HW6 progress: CI for agent evaluations
+
+Handout: `homework/module-3/hw6.md`. Case format: `eval_cases/README.md`.
+Same file pattern as earlier homework: this file = decisions, milestones, Q&A, checklist;
+`notes/hw6/` = scripts and working files (created when needed).
+
+## Quick recap (read this first)
+
+- **Goal of HW6:** turn the failures found in HW4 into **automatic tests** that run on every pull
+  request, like unit tests for normal code. They catch a change that breaks the agent.
+- **What to test:** at least 10 **evaluation cases** from at least **2 failure modes observed in HW4**.
+- **How to grade a case:** a **code check** for exact facts (tool called, database value). An
+  **LLM judge** only when the result needs interpretation, and only an **accepted** HW5 judge.
+- **Baseline:** run each case **5 times**. 5/5 pass = **regression**; any failure = **capability**.
+- **Metrics:** pass@k (at least one success in k tries) and pass^k (all k tries succeed).
+- **CI:** GitHub Actions runs Harbor on each PR. A regression failure blocks; a capability only reports.
+- **Proof:** one CI run with an intentional regression, one after the revert.
+- **Trial counts:** one capability case run 15 times; compare the estimates at 5, 10 and 15 runs.
+
+## Decisions
+
+- Agent model: `gpt-4o-mini` with the OpenAI key (the same as HW3; keep it for the baseline, CI
+  and Part E).
+- Cases come from the student's own HW4 modes, graded with code checks. No Anthropic key is
+  needed for this.
+- The student's HW5 judge (`uninformative_response-v1`, gpt-4o-mini) was **not accepted**
+  (TPR 0.60), so HW6 cannot use it.
+- Reference bundle (`homework/module-3/hw5-reference.patch`): recommended to apply (2 new files,
+  see below). Its judge is **optional** in HW6: use it only for a case about an unsupported policy
+  claim from a real HW4 trace. That needs `ANTHROPIC_API_KEY`. HW7 requires a frozen judge, so
+  the reference judge is the likely HW7 choice. **Pending: the student's go-ahead to apply.**
+
+## Setup (2026-12-18): reference bundle inspected, not applied
+
+- Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
+- Downloaded the real patch (3,343 bytes) to `/tmp/hw5ref/hw5-reference.patch`. In the repo,
+  `homework/module-3/hw5-reference.patch` is only an LFS pointer (129 bytes).
+- `git apply --stat` / `--check` (dry run only): the patch **adds 2 new files** and changes no
+  existing file:
+  1. `analysis/prompts/unsupported_policy_claim-v3.txt` (the readable judge prompt);
+  2. `analysis/report/test-unsupported_policy_claim-v3.json` (test TPR 0.95, TNR 0.83, n = 50,
+     "accepted" by course staff for this narrow mode only).
+- The frozen judge record is **already in the repo**:
+  `analysis/state/judges/unsupported_policy_claim-v3.json` (status frozen, model `claude-opus-4-6`).
+- Working tree checked clean after the inspection.
+
+## Known items before Part C
+
+- The GitHub workflow `evals` is turned off (HW5 Q132). Turn it on again for HW6:
+  `gh workflow enable evals -R d-gangz/cartwheel-homework`. One course test
+  (`test_m2_failure_report_matches_artifact_l_schema`) fails because a completed HW4
+  `patterns.json` has no `unsupported_policy_claim`. Handle it then.
+- HW6 tools: Docker running, `uv tool install 'harbor==0.23.0'`, repository variable
+  `CARTWHEEL_MODEL`, and the provider keys as repository secrets.
+- `eval_cases/cases.jsonl` now holds only the handout example `e-001`.
+
+## Learning Q&A
+
+### Q: What does HW6 try to teach? (2026-12-18)
+- Problem: the agent is non-deterministic. After a change (prompt, model, tool), how do you know
+  that nothing that worked before is now broken, without reading traces by hand?
+- Answer: make the failures into a test suite that runs automatically on each PR.
+- Chain across the course: HW4 finds the failures → HW5 measures a judge → HW6 turns the failures
+  into tests that guard each change → HW7 monitors after deployment.
+- Steps: (A) write and classify cases; (B) pass@k / pass^k; (C) GitHub Actions; (D) intentional
+  regression and revert; (E) 15-run comparison.
+
+### Q: Does HW6 use LLM judges or only code checks?
+- Both are possible. The choice depends on what each case checks.
+- **Code check** for exact facts: "was `get_order` called?", "was no refund issued?", "is the
+  order status `cancelled` in the database?".
+- **LLM judge** only when the meaning of the reply must be interpreted ("is the reply
+  informative?"), and only an **accepted** HW5 judge. HW6 does not allow a new judge.
+- One case can have both (the handout example `e-001` has a `tool_called` check and a judge). A
+  run passes only if all checks and judges pass.
+- An all-code-check HW6 is allowed. What you lose: practice with a judge inside CI.
+
+### Q: Why does the handout say "apply the reference bundle" if a judge is optional?
+- The handout says: if you did not accept a judge in HW5, apply `hw5-reference.patch`. Following
+  it is safe (2 new files) and HW7 needs it anyway.
+- But the bundle gives only **one judge for one course-defined mode** (`unsupported_policy_claim`:
+  the reply makes a policy claim that the policy documents do not support, such as "you can get
+  store credit"). It gives **no** eval cases and **no** HW4 failure modes.
+- Two separate parts: **what to test** = failure modes from your HW4; **how to grade** = a code
+  check or an accepted judge. A judge is a grading tool, not a source of failure modes.
+
+### Q: So the plan is two HW4 modes with code checks plus one mode with the reference judge?
+- Almost. The third mode is **optional**, not required.
+
+| | What | Check type | Required? |
+|---|---|---|---|
+| Mode 1 | One of your HW4 modes | Code check | Yes |
+| Mode 2 | Another of your HW4 modes | Code check | Yes |
+| Mode 3 | `unsupported_policy_claim` (reference judge) | LLM judge | Optional |
+
+- The extra judge case is the agent's suggestion, not a handout rule. For an honest case, base it
+  on a real HW4 trace with an unsupported policy claim. It needs the Anthropic key.
+
+### Q: What is one "case"? Do 10 cases mean 5 + 5?
+- **One case = one test situation.** It is close to an HW3 **scenario**. The course calls it an
+  **evaluation case**; inside Harbor it is a **task**.
+- A case has: the user (role + user ID), the first message and any scripted follow-ups, the
+  starting state (`world: "reseed"` + what the case assumes), and the expected result (checks
+  and/or judges). `assertions` only explain the case to a reader; they do not give a reward.
+- Each **run** of a case = one new conversation with the agent.
+- 10 cases do **not** have to be 5 + 5. The rule is only "at least 10, from at least 2 HW4 modes".
+  5 + 5 is a simple, balanced choice. Several cases can test the same mode with different
+  situations.
+
+### Q: Do we reuse the old HW3/HW4 traces, or run again?
+- **Run again.** The old traces are where you get the **ideas** for cases (for example "trace
+  support-0144 mishandled a permission denial").
+- Flow: write the case in `eval_cases/cases.jsonl` → `scripts/export_harbor_tasks.py` makes a
+  Harbor task → Harbor runs it 5 times, each in a **fresh Docker container** with a fresh database
+  → the checks give pass or fail → `scripts/summarize_harbor_job.py` counts and classifies.
+- Why new runs: you need 5 runs of **exactly the same** situation from a clean start; the old
+  traces have one run of each conversation.
+- Cost: 10 cases × 5 runs = 50 agent runs (gpt-4o-mini) for the baseline. Whole HW6 minimum = 165
+  agent runs. Show the counts before each paid run.
+
+### Q: What are regression and capability cases? How do we know which is which?
+- **The results decide, not you.** Write the case without `kind`, run it 5 times:
+
+| Baseline | Type | Meaning | In CI |
+|---|---|---|---|
+| 5 of 5 pass | **regression** | The agent does it reliably now | **Blocks** the PR if any run fails |
+| 0–4 of 5 pass | **capability** (+ `baseline_pass_rate` 0.0–0.8) | Not reliable yet | **Reports**; never blocks |
+
+- Need at least one of each. If all are the same type, **add** cases. **Never change** a type to
+  get the pair.
+- **Regression = "this works now, keep it working."** It can be a failure you fixed, a rare failure
+  that this exact situation does not trigger, or a basic behavior that must not break.
+- **Capability = "this does not work reliably yet, track it."** A behavior you want but the agent
+  cannot do reliably. A failure is expected, not a sign of breakage.
+- The type shows the agent's **current performance**, not how important the mode is.
+- Over time, a capability case that starts to pass reliably (for example after HW8) usually moves
+  to the regression set. In HW6, keep the type from the 5 baseline runs.
+- One line: **regression = protect what works; capability = measure what you still improve.**
+
+### Q: What are pass@k and pass^k?
+- pass@k: the chance of **at least one** success in k tries → "can it do it?" Use it for capability.
+- pass^k: the chance that **all** k tries succeed → "can I rely on it?" Use it for reliability.
+- Both are estimated from n observed runs with c passes (Part B implements the formulas).
+
+### Q: What is git-lfs?
+- **Git Large File Storage.** The repo keeps a small **pointer** file (about 130 bytes); the real
+  file is on the server, and `git-lfs` downloads it when needed.
+- The course stores the reference patches with LFS, so `homework/module-3/hw5-reference.patch`
+  was a 129-byte pointer until git-lfs fetched the real 3.3 KB patch.
+
+## Checklist (handout deliverables)
+
+- [ ] Prep: decide on the reference bundle (inspected; apply pending the student's go-ahead)
+- [ ] Prep: Docker running; `uv tool install 'harbor==0.23.0'`; `CARTWHEEL_MODEL=gpt-4o-mini`
+- [ ] Part A: at least 10 cases from at least 2 HW4 modes in `eval_cases/cases.jsonl`
+- [ ] Part A: 5 baseline runs per case (paid: show model, tasks, runs, judge calls; wait for approval)
+- [ ] Part A: at least 1 regression and 1 capability (from the baseline results only)
+- [ ] Part B: `tests/eval/passk.py` (`pass_at_k`, `pass_hat_k`, `case_passes`); 3 focused tests pass
+- [ ] Part C: `.github/workflows/evals.yml` (Harbor, 5 attempts, summary + artifact with `if: always()`); workflow on again
+- [ ] Part D: intentional regression run + revert run from the same PR; `ci-runs.json`
+- [ ] Part E: one capability case × 15 runs; `eval_results/<case-id>-15.json`
+- [ ] Commit the 5 files; not `.harbor/tasks`, keys or job folders
+- [ ] Video: student's choice

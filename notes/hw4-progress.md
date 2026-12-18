@@ -593,6 +593,27 @@ several new modes appear in batch 4 do you review another batch.
 - Reference bundle (homework/module-2/hw4-reference.patch): the handout says to apply it only if
   HW4 was not completed; with our own HW4 done, keep our work and do not apply the patch.
 
+**Q: Which trace sampling methods does the course teach, and where are they written? (2026-12-18)**
+Lecture 3 (Shreya, about 01:05:37) gives four strategies. Main point: do not depend on one; use several.
+
+| Strategy | How | Advantage | Disadvantage | My HW4 batch |
+|---|---|---|---|---|
+| Uniform random | Pick traces at random | Simple, unbiased baseline | Most traces pass; later rounds find few failures | batch 1 (15), batch 4 |
+| Feature clustering | k-means on structural features (turns, tool counts, words) | Structural variety | Clusters may not match failure modes | batch 1 (15 cluster reps) |
+| Dimension-based | Sample across a chosen dimension | Targets designed variety | Only as good as the dimensions | batch 2 (user role) |
+| Depth search | Start from a confirmed failure (seed trace), find similar ones | Expands known modes fast | Finds only modes you already know | batch 3, search J |
+
+- Study group 29 Oct (TA): random sampling for distribution; **stratified** sampling for risky
+  workflows (the same idea as the HW7 risk groups).
+- Office hours 1 Nov (Hamel): for a very large surface, cluster interactions by theme and sample
+  from your hypotheses.
+- "Clustering" has a second meaning in lecture 3: grouping **notes** into failure modes (axial
+  coding), not picking traces.
+- In the repo: `homework/module-2/hw4.md` Part B (the four batches) and line 156 (sample fractions,
+  not prevalence); `analysis/skill/review-loop.md` ("breadth and depth"); `homework/module-3/hw7.md`
+  Part B (random sample vs risk groups; only random estimates the rate);
+  `analysis/report/review_summary.md` section 1 (my batch table with seeds).
+
 ## Checklist
 - [x] Part A: review app under analysis/review_app/ (built and tested 2026-12-15)
 - [x] Part A: analysis/report/interface_comparison.md reviewed by the student

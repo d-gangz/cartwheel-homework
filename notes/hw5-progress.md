@@ -582,6 +582,32 @@ handout do not discuss it.
   Whether to restart is the student's decision.
 - Details: section 3.6 of [hw5/judge-statistics-explained.md](hw5/judge-statistics-explained.md).
 
+### Q: Which class is "positive" for TPR/TNR? Do all course sources agree? (2026-12-18)
+
+- **Definition:** the **human label** gives the class. Human Pass = positive, human Fail = negative.
+  - TPR = TP / (TP + FN) = of the traces the human labeled **Pass**, the share the judge also calls Pass.
+  - TNR = TN / (TN + FP) = of the traces the human labeled **Fail**, the share the judge also calls Fail.
+- **Error names (positive = Pass):**
+  - FN = human Pass, judge Fail = **false fail** = **false alarm** → low TPR.
+  - FP = human Fail, judge Pass = **false pass** = **missed failure** → low TNR.
+  - Tip: "false positive" here = a false **Pass**.
+- **Sources that use positive = Pass (all agree):**
+  - Lecture 4 (Shreya): "positive is pass, negative is fail"; memory aid "P goes with P".
+  - Lecture 5 (Shreya, Hamel): TPR denominator = all human passes; TNR denominator = all human
+    fails. Low TPR → false fails; low TNR → false passes. Rule: near-100% TPR first, then maximize TNR.
+  - Course reader, chapter 2, eq. 2.1 (and appendix A.3). The reader explains why it uses TPR/TNR
+    and not precision/recall: they measure the two ways a judge biases the pass rate.
+  - Repo: `judge_alignment` in `analysis/helpers/tools.py` ("Pass as the positive class");
+    judges store `label_convention: "pass_positive"`.
+- **The exception:** the TA study groups (Antaripa, 4 and 6 Nov) use **positive = Fail**: there
+  "TPR" = failures caught. Swap TPR ↔ TNR when you read those notes. Her "TPR first" (4 Nov) =
+  the reader's TNR. Checked from the notes only, not the recordings.
+- **Common data-science convention:** the class you want to detect (disease, fraud, failure) is
+  positive. So outside sources usually match the study groups, not the reader. Neither is wrong;
+  always check which class is positive first.
+- **HW7** switches to 1 = failure: "failure sensitivity" = HW5 TNR; "pass specificity" = HW5 TPR.
+- My v1 test result: TPR 0.60 (8 of 20 good replies flagged), TNR 0.85 (3 of 20 failures missed).
+
 ## Checklist (handout deliverables; paths are under analysis/state_hw5/ for state files)
 
 - [x] Walkthrough of the HW5 materials (read only; the student's answers to the 4 check questions are pending)
