@@ -391,6 +391,10 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
   hundreds of traces without loop code.
 - Example: a new script that asks for "PASS/FAIL" with no critique is a different judge, so
   TPR 0.947 would not strictly apply to it.
+- **The method does not need DocETL.** Any wrapper works (plain LiteLLM, an SDK, DocETL) if
+  you **measure TPR/TNR with the same wrapper you later use** in CI and monitoring. Choose it at
+  the start → no extra work. Change it after measuring → run the new wrapper on the same human
+  labels again (the labels are reused; only the judge calls are new) and use the new TPR/TNR.
 
 ## Checklist (handout deliverables)
 
