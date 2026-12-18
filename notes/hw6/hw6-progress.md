@@ -96,6 +96,18 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   - These cases test claims, not actions ("Sorry, I can't cancel" passes).
   - Offline: export OK (15 tasks, judge file with the frozen model, key only as `${...}`).
 
+- **Pilot baseline e-001 (2026-12-18, live, gpt-4o-mini, approved): 1/5 passed**, 0 exceptions,
+  every trial has a reward, 1m 32s, 11,308 input + 721 output tokens in total.
+  - The 4 failures are exactly mode 1: the agent finds the order, says "eligible", then asks for
+    the reason (and once the amount) and stops. The 1 pass called `issue_refund`.
+  - Expected classification: capability, `baseline_pass_rate` 0.2 (not recorded yet).
+  - Problem found: `scripts/summarize_harbor_job.py` reports "no baseline trials matched".
+    It reads `trial_results` from the job's `result.json`, but Harbor 0.23.0 writes only
+    `stats` there; each trial's result is in `<trial>/result.json`. No upstream fix yet.
+    `harbor_adapter/analysis.py` (Part E) reads the same missing list.
+  - Correction: Harbor's own run table **does** show pass@k (here pass@2 0.4, pass@4 0.8,
+    pass@5 1.0). The course scripts still use my `passk.py` for the HW6 report and CI decision.
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
@@ -276,7 +288,7 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
   container after the agent; it reads the files the agent left behind (no trace is passed).
 - The agent and the grader get separate environment variables; the task folder holds only
   references like `${ANTHROPIC_API_KEY}`, never the key.
-- Harbor gives n and c per case; **I** implement pass@k / pass^k in Part B.
+- Harbor gives n and c per case, and its run table also shows pass@k; **I** implement pass@k / pass^k in Part B, and the course scripts use mine for the report and CI decision.
 - HW5/HW7 use DocETL (judge over saved traces); HW6 uses Harbor (run the agent again).
 - In HW6 the course wrote all Harbor code; I write only the case JSON.
 

@@ -228,8 +228,10 @@ A simple script often counts an infrastructure error as an agent failure by mist
 
 - Harbor **runs the attempts** (`--n-attempts`) and **saves every reward**. That gives you, for
   each task, **n** (runs observed) and **c** (passes).
-- Harbor does **not** compute pass@k or pass^k for you in HW6. You implement them in HW6 Part B
-  (`tests/eval/passk.py`). The course scripts then read Harbor's results and call your functions:
+- Harbor's own run table **also shows pass@k** (seen in the first pilot: pass@2, pass@4, pass@5).
+  It does **not** show pass^k or the CI decision. In HW6 you implement pass@k and pass^k in
+  Part B (`tests/eval/passk.py`), and the course scripts read Harbor's results and call your
+  functions for the report and the CI decision:
 
 ```
 Harbor            → 5 trials per case, reward 1/0 each
