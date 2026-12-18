@@ -307,6 +307,16 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
 - Judges are validated for **one narrow boundary** only. Code checks are exact but can still be
   the wrong check (for example `reply_contains "45"` also matches "$45.00"), so review each one.
 
+### Q: Why are `assertions` free text? (2026-12-18)
+- `assertions` are for **people**: they explain what correct behavior is and why
+  (`eval_cases/README.md`: they "explain the intended behavior to a reader").
+- They **do not produce a reward**. Only `checks` (code) and `judges` (LLM) decide pass or fail.
+- The exporter also copies them into the Harbor task's `task.toml` description, so a reader of
+  a failed CI run sees why the case exists.
+- Example (e-001): assertion "eligible and $93.25 <= $100, so issue_refund, auto_approved";
+  check `refund_status 2706 = auto_approved`. If the two disagree, the check wins, so review
+  that the check really tests what the assertion says.
+
 ## Checklist (handout deliverables)
 
 - [ ] Prep: decide on the reference bundle (inspected; apply pending the student's go-ahead)
