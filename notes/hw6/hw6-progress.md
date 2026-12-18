@@ -242,6 +242,13 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   0.95^5 ≈ 0.77 of the time, so about a 23% chance of a false block; (3) read the critique and
   trace of each failing run. Do not rerun until it passes.
 - So for blocking **regression** cases, prefer **code checks** (no judge error).
+- **Not "assume the judge is 100%".** CI *uses* each verdict as it is, but you still *know* the
+  noise (from HW5 TPR/TNR) and you *check* every Fail by eye. Course: Lecture 5 topic 6
+  (near-100% TPR, else a rubric fails tasks wrongly), topic 8 (accept and quantify the noise),
+  topic 14 (high TPR before a judge goes into tests); Lecture 6 topic 9 (look at flagged traces
+  yourself; do not trust the judge blindly).
+- Example: e-011 at 4/5 where the one Fail's critique is wrong = a **judge false fail**.
+  `baseline_pass_rate` 0.8 then includes judge error, not only agent error.
 
 ### Q: How do we make a code evaluator? We did not build one in HW4.
 - **You do not write evaluator code.** The repo has **11 ready-made check types**
