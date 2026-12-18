@@ -379,6 +379,19 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
   The reply is right, but `tool_called search_help_center` fails, so the case fails (all-pass).
   This is why 0088 needs a process check: the outcome alone cannot show the lookup.
 
+### Q: Why does the judge run through DocETL if LiteLLM can already return structured output? (2026-12-18)
+- **Correct:** a plain LiteLLM call with a JSON schema could return `{critique, result}`.
+  DocETL is a large document-pipeline system; we use only its `map` operator. With one trace,
+  `map` reduces to "fill the prompt template, call the model via LiteLLM, get the declared fields".
+- `result` is a **string** ("Pass"/"Fail"). Course code parses it (anything else → Fail) and
+  turns it into 1/0. TPR/TNR are computed by course code (`analysis/helpers/reporting.py`),
+  not by DocETL. The agent, not DocETL, makes the traces.
+- Why keep DocETL: (1) HW5 measured TPR/TNR **through this exact wrapper** (prompt ending,
+  output schema, parser), and the handout says to preserve it; (2) in HW5 one `map` ran over
+  hundreds of traces without loop code.
+- Example: a new script that asks for "PASS/FAIL" with no critique is a different judge, so
+  TPR 0.947 would not strictly apply to it.
+
 ## Checklist (handout deliverables)
 
 - [ ] Prep: decide on the reference bundle (inspected; apply pending the student's go-ahead)
