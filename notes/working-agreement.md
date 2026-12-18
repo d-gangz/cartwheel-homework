@@ -1,69 +1,55 @@
 # Working agreement (all homework)
 
-How the student and the coding agent work together on every Cartwheel homework. Read this at the
-start of each new homework or session. It combines the agreements in the HW1, HW3 and HW4 notes
-with what worked in HW5 and HW6.
+Read at the start of every homework or session. Repository rules (keys, paid runs, data safety)
+live in `AGENTS.md`; this file covers only how we work together.
 
-## Learning goal (student's words, summarized)
+## Goal
 
-Writing code is becoming a commodity, because agents can write it. The skill to build is
-**understanding the logic, the business rules and how the system fits together**, and being able
-to **review** what an agent writes. A change can pass the tests and still have a logic error.
+Agents write code; the student builds **judgment**: the logic, the business rules, how the
+system fits together, and the ability to **review** agent work at the logic level.
 
-## Who does what
+## Roles
 
-| Student (the learning part) | Agent |
-|---|---|
-| Designs: what to build or test, and why | Writes the code and the drafts (scripts, case JSON, prompts, workflows) |
-| Thinks of edge cases | Runs the tests and commands |
-| **Predicts** results before a run | Explains each decision in plain words |
-| Reviews code and drafts at the logic level | Shows the real repo file that does each thing |
-| Reads traces, writes notes, labels, classifies | Organizes, selects samples, computes metrics |
-| Makes **all** judgments and final decisions | Keeps the notes up to date |
+- **Student:** designs, edge cases, **predictions** before each run, logic review, every label,
+  classification and final decision.
+- **Agent:** code, drafts, commands, tests, metrics, notes. The agent explains each decision in
+  plain words and names the repo file that does it.
 
-The student runs a command when doing it teaches something; the agent gives the command and the reason.
+## Teaching
 
-## How the agent explains
+1. **Shared understanding first.** Before any work, explain what the homework teaches and write a
+   setup plan in `notes/hwN/`. Start work on the student's **green light**.
+2. **Layers.** Start with a small, concrete example, preferably from the student's own traces and
+   failure modes, then add one layer at a time up to the real repo code.
+3. **Contrast.** For each tool or design, show the problem it solves against the simple
+   alternative (own script vs Harbor, DocETL vs Harbor).
+4. **Check question** at the end of each layer. When the student restates an idea, confirm the
+   right part and correct the wrong part explicitly.
+5. **One topic per answer.** Answer the question asked; keep other items for later.
+6. **One recommendation** for each choice. Real decisions use `/grilling`; yes/no uses a normal
+   question.
+7. **Ask a pending question once**, and again only when the work returns to it.
 
-- **Concept first, then the step.** Start with "what is this homework trying to teach?" before any work.
-- **Build in layers:** a simple, relevant example first, then one layer at a time, up to the real
-  repo code. Do not jump to the full detail.
-- **End each explanation with a check question**, so the student confirms the idea before the
-  next layer or step.
-- **Correct misunderstandings directly** and say exactly which part was right and which was not.
-- Plain words and short answers. Talk in ASD-STE100 Simplified Technical English.
-- Give one clear recommendation when there is a choice; do not list options without a pick.
-- When a source matters (handout, course reader, lectures, docs), check it and say where the
-  answer comes from. Say clearly what was not checked.
+## Accuracy
 
-## Pace and decisions
-
-- Go **one step at a time**. Explain the step, show the change, and **wait for the green light**
-  before the next step.
-- Real decisions: use the `/grilling` format (numbered questions in one running sequence, options
-  as a list, a recommendation). A quick yes/no: ask a normal question.
-- Never decide for the student: labels, classifications, keep/revert, accept/reject, and final
-  write-ups are the student's.
-- If the student says "do not update anything", answer in chat only.
-
-## Safety and cost
-
-- **Before every paid run:** show the model, the number of runs and calls (agent and judge), and
-  wait for approval.
-- Keys stay in `.env`. Never ask for a key in chat, print it, or commit it. Name keys by their
-  variable name only.
-- Before a change that could overwrite or regenerate the student's work, check it and confirm
-  first. Prefer adding new files to changing existing ones.
-- Report which checks ran offline and which used a live model. Record only what was observed.
-- Homework-specific rules (for example "no test predictions before the judge is frozen" in HW5)
-  go in that homework's progress note.
+- **Handout first.** When a recommendation differs from the handout, quote the handout line and
+  label the rest "my recommendation".
+- **Source rank** for course concepts: handout and repo for requirements; instructor lectures and
+  the course reader for concepts; TA study groups below them. Flag every conflict.
+- **Verify** each value used in an example (statuses, thresholds, IDs) in the repo first; mark
+  placeholders as placeholders.
+- Say which sources were checked and which were not.
 
 ## Notes
 
-- One folder per homework: `notes/hwN/`. See [README.md](README.md).
-- `hwN-progress.md` = decisions, milestones, Learning Q&A, checklist. Milestones go before
-  "## Learning Q&A"; Q&As go before "## Checklist".
-- Concept guides get their own file in the homework folder (for example
-  `notes/hw6/harbor-explained.md`), structured as a concept explanation, not in Q&A order.
-- When the student asks to save something, write it so that a later re-read gives a quick recap.
+- **Chat first, doc second.** Iterate an explanation in chat; save it after the student confirms
+  understanding.
+- Concept guides (for example `notes/hw6/harbor-explained.md`) follow the concept order, built
+  from the student's questions.
+- `notes/hwN/hwN-progress.md` holds decisions, milestones, Learning Q&A and checklist.
 - Commit and push to `origin main` at milestones.
+
+## Dictation
+
+The student often dictates. Read near-words as the likely term ("Harvard" = Harbor, "humble
+explain" = Harbor explained, "enteripa" = Antaripa); ask only when the meaning stays unclear.
