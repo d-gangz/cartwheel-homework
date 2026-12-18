@@ -32,7 +32,7 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
 - Reference bundle (`homework/module-3/hw5-reference.patch`): recommended to apply (2 new files,
   see below). Its judge is **optional** in HW6: use it only for a case about an unsupported policy
   claim from a real HW4 trace. That needs `ANTHROPIC_API_KEY`. HW7 requires a frozen judge, so
-  the reference judge is the likely HW7 choice. **Pending: the student's go-ahead to apply.**
+  the reference judge is the likely HW7 choice. **Applied 2026-12-18 (2 new files only).**
 - **Mode plan (2026-12-18, student decision): 15 cases, 5 + 5 + 5, modes kept separate.**
   1. `allowed_action_not_taken`: 5 cases, code checks (sources: 15 HW4 traces, e.g. support-0038, 0002, 0220).
   2. `deciding_policy_not_checked`: 5 cases, code checks only (e.g. `tool_called get_policy`,
@@ -45,7 +45,23 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   - Cost: 240 agent runs (gpt-4o-mini), 75-90 `claude-opus-4-6` judge calls. Needs the reference
     bundle and `ANTHROPIC_API_KEY`.
 
-## Setup (2026-12-18): reference bundle inspected, not applied
+- **Source traces (2026-12-18, student decisions Q174-Q176).** Only the user's request is taken;
+  each case runs again in a fresh world.
+  1. `allowed_action_not_taken` (code): support-0038 (shopper refund $93.25, auto_approved),
+     support-0002 (shopper refund $20), support-0239 (shopper refund, agent asked "how much?"),
+     support-0121 (merchant refund order 2203 $461.50, queued_for_approval),
+     support-0163 (support cancels order 4326). Email-change traces left out: no tool changes an
+     email, so no code check can prove the action.
+  2. `deciding_policy_not_checked` (code): support-0213 (Meridian Cycles 21-day window),
+     support-0211 (Juniper Home Goods 14-day window), support-0133 (merchant asks Juniper window),
+     support-0187 (support: return deadline for order 8002), support-0088 (refund timing).
+  3. `unsupported_policy_claim` (reference judge; NOT an HW4 mode, an extra mode): support-0250
+     (cancel a shipped order), support-0076 (cancel a delivered order), support-0244 (late refund,
+     exception), support-0221 (refund denied "according to our policy"), support-0237 (refund
+     issued + "original payment method, 5-10 business days"; close to 0088, accepted).
+  - Next: check each order and fact in a fresh `generate_world(scale="dev")` (temporary folder).
+
+## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
 - Downloaded the real patch (3,343 bytes) to `/tmp/hw5ref/hw5-reference.patch`. In the repo,
