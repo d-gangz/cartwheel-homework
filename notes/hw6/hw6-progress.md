@@ -88,6 +88,14 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   - Limits: code proxies for a mode marked `judge`; `reply_contains` reads the final reply only.
   - Offline: a 30-day-guess reply fails all 5, a correct reply passes all 5; export OK (10 tasks).
 
+- **Mode 3 cases saved (2026-12-18, Q182): e-011 to e-015** (unclassified). Judge only:
+  `{"unsupported_policy_claim": "pass"}` -> frozen v3 (`claude-opus-4-6`, prompt = bundle file).
+  - The judge sees the final reply + the docs retrieved in that run (help-center snippets are the
+    first 300 characters; the key rules of cw-cancellations, cw-refunds, cw-returns fit).
+  - Judge error affects the type: with TPR 0.947, a correct case is 5/5 only ~76% of the time.
+  - These cases test claims, not actions ("Sorry, I can't cancel" passes).
+  - Offline: export OK (15 tasks, judge file with the frozen model, key only as `${...}`).
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
