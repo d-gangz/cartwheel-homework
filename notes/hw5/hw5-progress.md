@@ -558,7 +558,7 @@ Source: course reader sections 2.11–2.13 and A.3–A.4 (`~/Downloads/eval-read
 - **Reader's takeaway:** the correction removes the bias; judge errors mostly make the interval
   wider; a higher TPR narrows it the most.
 - **In HW5:** Wilson is required (Parts C, D). theta + bootstrap is the optional prevalence step.
-- **Full study note:** [hw5/judge-statistics-explained.md](hw5/judge-statistics-explained.md):
+- **Full study note:** [hw5/judge-statistics-explained.md](judge-statistics-explained.md):
   formulas, inputs per step, Wilson by hand, where the correction formula comes from, how the
   bootstrap resamples the 40 saved test pairs (no model calls, 0.13 s).
 - **Wilson is not in the course reader** (checked the full text); the HW5 handout adds it and
@@ -580,7 +580,7 @@ handout do not discuss it.
 - Tools: a frozen version cannot change; a fix is a new version, which locks test again.
 - HW5: the handout asks only to report the result and explain whether you would use the judge.
   Whether to restart is the student's decision.
-- Details: section 3.6 of [hw5/judge-statistics-explained.md](hw5/judge-statistics-explained.md).
+- Details: section 3.6 of [hw5/judge-statistics-explained.md](judge-statistics-explained.md).
 
 ### Q: Which class is "positive" for TPR/TNR? Do all course sources agree? (2026-12-18)
 

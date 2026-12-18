@@ -2,7 +2,7 @@
 
 Traces: the 250 final HW3 support conversations in Langfuse (350 turn traces; one conversation =
 one `cartwheel.session_id`). Agent model: `gpt-4o-mini`. Review app: `analysis/review_app/`.
-Working notes, decisions and scripts: `notes/hw4-progress.md` and `notes/hw4/`.
+Working notes, decisions and scripts: `notes/hw4/hw4-progress.md` and the other files in `notes/hw4/`.
 
 ## 1. Reviewed sample: size and composition
 

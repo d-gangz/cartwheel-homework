@@ -1,7 +1,7 @@
 # HW3 progress note
 
 Handout: homework/module-1/hw3.md. Method: scenarios/skill/SKILL.md.
-Dimension plan and pilot decisions: notes/hw3-dimension-plan.md.
+Dimension plan and pilot decisions: notes/hw3/hw3-dimension-plan.md.
 Agent model: gpt-4o-mini. Message writer and reviewer: Sonnet through `claude -p`.
 
 Working agreement: the student designs and decides; the agent writes the code and
@@ -133,7 +133,7 @@ uv run python -m scenarios.validate scenarios/pilot_scenarios.jsonl
   code check 0 problems, reviewer revised 4 (#6, #7, #20, #27).
 
 ## Deliverables checklist
-- [x] Part A: dimension plan approved (notes/hw3-dimension-plan.md), fixed vocabulary
+- [x] Part A: dimension plan approved (notes/hw3/hw3-dimension-plan.md), fixed vocabulary
 - [x] Part B: scenarios/pilot_scenarios.jsonl (30), validated
 - [x] Part B: student accepts the conversation sample (SKILL Step 6 gate)
 - [x] Part B: scenarios/pilot-results.jsonl (reset DB, run on gpt-4o-mini, 30/30 completed)

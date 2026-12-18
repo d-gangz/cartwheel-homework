@@ -3,7 +3,7 @@
 Mode: `uninformative_response` (course reference bundle). Source of this draft: the student's
 reasons on 25 of the 50 reading-set conversations (`notes/hw5/reading_notes.jsonl`, batch 1),
 the earlier readings (full-019, full-028), and data checks over all 100 course labels.
-Decisions are the student's; open questions are Q133-Q136 in `notes/hw5-progress.md`.
+Decisions are the student's; open questions are Q133-Q136 in `notes/hw5/hw5-progress.md`.
 
 ## Question
 

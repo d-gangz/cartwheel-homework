@@ -2,7 +2,7 @@
 
 **Failure mode:** `uninformative_response` (from the course HW4 reference bundle; see Decisions Q130, Q131).
 **Status:** draft for the student's review. The rules come from the student's reasons on 31 conversations
-and decisions Q133–Q146 (`notes/hw5-progress.md`).
+and decisions Q133–Q146 (`notes/hw5/hw5-progress.md`).
 
 ## Question
 

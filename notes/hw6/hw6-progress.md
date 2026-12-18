@@ -4,7 +4,7 @@ Handout: `homework/module-3/hw6.md`. Case format: `eval_cases/README.md`.
 Same file pattern as earlier homework: this file = decisions, milestones, Q&A, checklist;
 `notes/hw6/` = scripts and working files (created when needed).
 
-**Setup plan (shared understanding):** [hw6/setup-plan.md](hw6/setup-plan.md)
+**Setup plan (shared understanding):** [setup-plan.md](setup-plan.md)
 
 ## Quick recap (read this first)
 

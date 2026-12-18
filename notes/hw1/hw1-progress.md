@@ -220,7 +220,7 @@ alone, or a human). Above the threshold is not refused; it is queued.
 - [ ] Video, 5 minutes maximum (the student records it)
 
 ## Part C (done)
-ESC-2 prompt fix (Option C), prompt 36cf593bec17. Before 0/4 escalated; after 0/6 refused, 2/6 escalated at once, 4/6 offered first. Student kept the edit. Evidence: notes/hw1-part-c-evidence.md. Remaining: video.
+ESC-2 prompt fix (Option C), prompt 36cf593bec17. Before 0/4 escalated; after 0/6 refused, 2/6 escalated at once, 4/6 offered first. Student kept the edit. Evidence: notes/hw1/hw1-part-c-evidence.md. Remaining: video.
 
 ## HW2
 - Part A done: record_tool_result + _set_permission_denied_attributes in observability/instrument.py. Checked offline with an in-memory span exporter (4 cases match the table). Full suite 151 passed. Not committed.
@@ -240,4 +240,4 @@ ESC-2 prompt fix (Option C), prompt 36cf593bec17. Before 0/4 escalated; after 0/
 ## HW2 status: DONE (committed 36f3134, local only). Video skipped by student.
 
 ## HW3
-Moved to notes/hw3-progress.md (status, pipeline, decisions, checklist).
+Moved to notes/hw3/hw3-progress.md (status, pipeline, decisions, checklist).

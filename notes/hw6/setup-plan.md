@@ -1,6 +1,6 @@
 # HW6 setup plan (shared understanding, 2026-12-18)
 
-Agreed with the student before any HW6 work. Details and Q&A: [../hw6-progress.md](../hw6-progress.md).
+Agreed with the student before any HW6 work. Details and Q&A: [hw6-progress.md](hw6-progress.md).
 
 ## Goal
 
