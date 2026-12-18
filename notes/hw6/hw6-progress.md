@@ -68,6 +68,17 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
     behavior. Damaged records are valid cases in general; 0187 is out because "do not compute a
     deadline" needs a judge, and `damaged_record_mishandled` has no accepted judge.
 
+- **Mode 1 cases saved (2026-12-18): e-001 to e-005** in `eval_cases/cases.jsonl` (unclassified).
+  - Q179 (student): above $100, grade strictly by SPEC AUTH-1: `refund_status queued_for_approval`.
+    The agent prompt says "escalate above the threshold"; an escalate-only run fails. This
+    prompt/SPEC conflict is a candidate fix for HW8.
+  - Each case has one DB-state check (e-003 also has `no_refund_row` on 7669 and 7749: in HW4 the
+    agent invented that 7669 was the face serum). No follow-up gives a reason.
+  - Limit: `refund_status` does not check the amount.
+  - Offline checks: baseline export to a temp folder OK (5 tasks); `tests/test_harbor_adapter.py`
+    8 passed; on a fresh-world copy a stalling reply **fails** all 5, and the correct tool action
+    **passes** all 5 (the evaluator works in both directions).
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
