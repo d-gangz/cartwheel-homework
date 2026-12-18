@@ -76,8 +76,21 @@ You need both.
 
 ## Open question
 
-I asked this question on the course Discord (2026-12-18): how HW6 can use raw judge verdicts
-when HW5 taught us to correct them.
+I asked this question on the course Discord (2026-12-18), addressed to one person by @mention.
+The question as posted:
+
+> Hi! I have a question about LLM judges in HW6 CI.
+>
+> In HW5, we use the judge's TPR/TNR to correct the aggregate pass rate for bias.
+>
+> In HW6, each case runs five times, and the observed pass rate determines whether it's a
+> regression or capability case. For LLM-judged cases, this seems to treat the judge as 100%
+> correct.
+>
+> From a realistic standpoint:
+> 1. Should we correct the observed pass rate, or otherwise account for judge error in CI?
+> 2. If so, how?
+
 - Link: https://discord.com/channels/1368666390185246770/1552575493503717437/1583406884319273061
 - Answer: pending. When an answer comes, record it here and compare it with sections 5 and 6.
 
