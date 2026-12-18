@@ -173,6 +173,15 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   capability with the table rates; **e-011 = 0.4 from all 10 runs** (first job 3/5, rerun 1/5).
   Part A done: 15 cases, 3 failure modes, 1 regression + 14 capability.
 
+- **Part B done (2026-12-18, offline):** `pass_at_k`, `pass_hat_k`, `case_passes` written in
+  `tests/eval/passk.py` (with `math.comb`; shared input check raises `ValueError`).
+  - Focused tests: `uv run pytest --runxfail tests/test_hw_holes.py -k "hw6_pass or hw6_case"`
+    → 3 passed. `tests/test_harbor_adapter.py` → 9 passed.
+  - Student's layer-1 checks with e-007 (n=5, c=3): pass@2 = 0.9, pass^2 = 0.3; e-006 at 4/5
+    → block. The code gives the same numbers.
+  - Offline CI summary on the `hw6-baseline-rest` job: every capability case "pass", e-006
+    "pass"; gate False only because e-001/e-011 ran in other jobs ("incomplete").
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
@@ -450,6 +459,19 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
 - Example: e-001 to e-015 all capability + new e-016 at 5/5 → 16 cases, 15 capability +
   1 regression. Complete.
 
+### Q: How do pass@k and pass^k work, and what is `case_passes`? (2026-12-18)
+- Picture a bag with the n runs: c passes, n − c fails. Pick k different runs at random.
+  - pass@k = chance that **at least one** pick passes = 1 − (chance all k picks fail).
+  - pass^k = chance that **all** k picks pass.
+- Pick one run at a time (a picked run does not go back): e-007, n=5, c=3, k=2:
+  - pass^2 = 3/5 × 2/4 = **0.3**; pass@2 = 1 − 2/5 × 1/4 = **0.9**.
+  - Same as the binomial form: C(3,2)/C(5,2) = 3/10; 1 − C(2,2)/C(5,2) = 1 − 1/10.
+- To use the code you need only **n** (runs), **c** (passes) and **k** (question size).
+  Remember the idea: pass@k goes up with k (lenient); pass^k goes down (strict).
+- `case_passes` is **not** a pass metric. It is the CI rule for one case: regression → block if
+  any run failed; capability → never blocks, only reports. CI is red if any case says block.
+  The case `kind` comes from `cases.jsonl` (set in Part A).
+
 ## Checklist (handout deliverables)
 
 - [ ] Prep: decide on the reference bundle (inspected; apply pending the student's go-ahead)
@@ -457,7 +479,7 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
 - [ ] Part A: at least 10 cases from at least 2 HW4 modes in `eval_cases/cases.jsonl`
 - [ ] Part A: 5 baseline runs per case (paid: show model, tasks, runs, judge calls; wait for approval)
 - [ ] Part A: at least 1 regression and 1 capability (from the baseline results only)
-- [ ] Part B: `tests/eval/passk.py` (`pass_at_k`, `pass_hat_k`, `case_passes`); 3 focused tests pass
+- [x] Part B: `tests/eval/passk.py` (`pass_at_k`, `pass_hat_k`, `case_passes`); 3 focused tests pass
 - [ ] Part C: `.github/workflows/evals.yml` (Harbor, 5 attempts, summary + artifact with `if: always()`); workflow on again
 - [ ] Part D: intentional regression run + revert run from the same PR; `ci-runs.json`
 - [ ] Part E: one capability case × 15 runs; `eval_results/<case-id>-15.json`
