@@ -4,6 +4,8 @@ Handout: `homework/module-3/hw6.md`. Case format: `eval_cases/README.md`.
 Same file pattern as earlier homework: this file = decisions, milestones, Q&A, checklist;
 `notes/hw6/` = scripts and working files (created when needed).
 
+**Setup plan (shared understanding):** [hw6/setup-plan.md](hw6/setup-plan.md)
+
 ## Quick recap (read this first)
 
 - **Goal of HW6:** turn the failures found in HW4 into **automatic tests** that run on every pull
