@@ -154,6 +154,21 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   - Combined: first job 3/5, rerun 1/5, all 10 runs 4/10. **Which number counts is the student's
     decision** (not recorded).
 
+- **Baseline of the other 13 cases (2026-12-18, live, gpt-4o-mini + claude-opus-4-6, student
+  request):** job `.harbor/jobs/hw6-baseline-rest`, 65 trials, 0 exceptions. Summary script:
+  - e-002 0/5, e-003 0/5, e-004 0/5, e-005 1/5, **e-006 5/5 (regression)**, e-007 3/5,
+    e-008 0/5, e-009 0/5, e-010 2/5, e-012 3/5, e-013 3/5, e-014 2/5, e-015 1/5.
+  - The 0/5 cases were checked by reading replies; the checks are correct, the agent fails:
+    e-002/e-003/e-004 find the order, say "eligible", then ask for the amount (mode 1);
+    e-008/e-009 say "30 days" (true windows 14 and 45; e-008 even called `search_help_center`).
+  - Judge cases e-012 to e-015: no run called `search_help_center`. Most Fail critiques name a
+    cancel/return claim with no policy document. The judge is again not consistent on the
+    "shipped/delivered cannot be cancelled" claim. **Possible judge false fail: e-014
+    `pLXENgk`** (critique says the claim is system data and "does not make any uns[upported]..."
+    but the verdict is Fail). Student to review.
+  - **Classifications not recorded; student decision.** With e-006 the set has the required
+    regression + capability pair.
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
