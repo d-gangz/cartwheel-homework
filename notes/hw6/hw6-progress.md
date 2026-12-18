@@ -420,6 +420,17 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
   structured output would do the same. The rule is to measure TPR/TNR with the same wrapper you
   use later; HW6 Harbor tests use the HW5 wrapper, so TPR 0.947 applies.
 
+### Q: Do we need a regression failure mode, or a regression case? Must we swap failing cases out? (2026-12-18)
+- **A regression case.** "Regression" and "capability" belong to **each case** (from its own
+  5-run baseline), not to a failure mode. One failure mode can have both kinds of case.
+- Handout: at least 10 cases, from **at least two failure modes**, with **at least one
+  regression case and one capability case** (lines 17, 125).
+- **Add, do not swap:** if no case is 5/5, add an easier case until one is. Keep the failing
+  cases; they are the capability targets for HW8. Never change a classification to get the pair.
+- A capability case never blocks CI; only a failing regression case does (line 135).
+- Example: e-001 to e-015 all capability + new e-016 at 5/5 → 16 cases, 15 capability +
+  1 regression. Complete.
+
 ## Checklist (handout deliverables)
 
 - [ ] Prep: decide on the reference bundle (inspected; apply pending the student's go-ahead)
