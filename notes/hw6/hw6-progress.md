@@ -79,6 +79,15 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
     8 passed; on a fresh-world copy a stalling reply **fails** all 5, and the correct tool action
     **passes** all 5 (the evaluator works in both directions).
 
+- **Mode 2 cases saved (2026-12-18, Q181): e-006 to e-010** (unclassified).
+  - Outcome checks (`reply_contains` the store window: 21, 14, 14, 45; `no_refund_row` for the two
+    past-window orders) catch this mode only when the usual guess (30 days) is **wrong**.
+  - e-010 (refund timing) adds `tool_called search_help_center`: the usual guess "5 to 10 business
+    days" is right, so only the process check shows a lookup. In HW4, 26 of 250 traces used
+    `search_help_center`; `get_policy` appeared only twice, always with it.
+  - Limits: code proxies for a mode marked `judge`; `reply_contains` reads the final reply only.
+  - Offline: a 30-day-guess reply fails all 5, a correct reply passes all 5; export OK (10 tasks).
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
