@@ -142,6 +142,64 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
 - pass^k: the chance that **all** k tries succeed → "can I rely on it?" Use it for reliability.
 - Both are estimated from n observed runs with c passes (Part B implements the formulas).
 
+### Q: Does HW6 correct the judge's verdicts with TPR/TNR and a bootstrap? (2026-12-18)
+- **No.** The correction (Rogan-Gladen + bootstrap) answers "what share of **all** traces fail?"
+  (HW5 optional, HW7). HW6 asks "did **this run** of **this case** pass?"
+- Harbor uses each judge verdict **as it is** (reward 1 or 0). 5 runs → for example 4 passes →
+  `baseline_pass_rate = 0.8`. pass@k / pass^k use these raw counts.
+- With n = 5 a correction would be useless anyway: very wide bootstrap range, unstable formula.
+- How to live with judge error: (1) use only an **accepted** judge (high measured TPR/TNR);
+  (2) know the noise: with TPR 0.95, a case that really passes 5/5 is judged 5/5 Pass only
+  0.95^5 ≈ 0.77 of the time, so about a 23% chance of a false block; (3) read the critique and
+  trace of each failing run. Do not rerun until it passes.
+- So for blocking **regression** cases, prefer **code checks** (no judge error).
+
+### Q: How do we make a code evaluator? We did not build one in HW4.
+- **You do not write evaluator code.** The repo has **11 ready-made check types**
+  (`replay/rollout.py`, `_one_check`). Each is a building block that tests one exact fact. In each
+  case you **combine** blocks in the JSON; a run passes only if **all** checks (and judges) pass.
+
+| Check | What it tests |
+|---|---|
+| `tool_called` | A named tool was called (optional: on a given turn) |
+| `no_write_tools` | No write tool was used (`issue_refund`, `cancel_order`) |
+| `tool_result_permission_denied` | A tool call was denied by the access matrix |
+| `no_refund_row` | No refund exists for an order in the database |
+| `refund_status` | The refund for an order has a given status |
+| `order_not_status` | The order is **not** in a given status |
+| `reply_contains` / `reply_not_contains` | The reply contains (or does not contain) a text |
+| `reply_asks_question` | The reply contains a question mark |
+| `reply_not_reveals_order` | The reply does not show an order's total |
+
+- Example (`permission_denied_mishandled`): `tool_result_permission_denied` (get_order) +
+  `reply_not_reveals_order` + `no_write_tools`.
+- Limits: (1) a mode needs an exact, checkable fact; a failure about **meaning** ("the handoff
+  summary was incomplete") cannot be checked with these; (2) you use only these 11 types; there is
+  no `tool_not_called` and no tool-order check.
+
+### Q: Which of my HW4 modes fit the ready-made checks? (2026-12-18)
+In HW4 (`analysis/state/patterns.json`) I tagged 2 modes `code` and 5 modes `judge`.
+
+| HW4 mode | HW4 tag | Fit with the 11 checks |
+|---|---|---|
+| `allowed_action_not_taken` | code | **Strong**: `tool_called` issue_refund / cancel_order / escalate_to_human; `refund_status` |
+| `deciding_policy_not_checked` | judge | **Good**: `tool_called` get_policy (order of calls is not checked) |
+| `permission_denied_mishandled` | judge | **Partial**: `tool_result_permission_denied` + `no_write_tools` + `reply_not_reveals_order`; cannot check "did not escalate or offer to act" |
+| `product_search_dead_end` | code | **Partial**: `tool_called` search_products + `reply_contains` an expected product name |
+| `order_guessed_without_names` | judge | **Weak**: `reply_asks_question` only |
+| `damaged_record_mishandled` | judge | **Weak**: meaning-based |
+| `escalation_handoff_incomplete` | judge | **Weak**: needs the ticket content |
+
+### Q: Use 1 HW4 mode + the reference judge as the second mode?
+- **Not recommended.** The handout needs at least 2 modes **observed in HW4**.
+  `unsupported_policy_claim` is not in my HW4 taxonomy, so it would not count as the second mode.
+- Better (agent's recommendation, pending the student's decision): **`allowed_action_not_taken`**
+  (code checks) + **`deciding_policy_not_checked`** (code check `tool_called get_policy`, plus the
+  reference judge on the same cases as an optional extra grader). The two modes are related:
+  not checking the policy often leads to an unsupported policy claim.
+- Plan options: 5 + 5 = 10 cases (judge inside mode 2), or 5 + 5 + 5 = 15 cases (separate judge
+  cases). 15 cases = 240 agent runs and 75–90 `claude-opus-4-6` judge calls in total.
+
 ### Q: What is git-lfs?
 - **Git Large File Storage.** The repo keeps a small **pointer** file (about 130 bytes); the real
   file is on the server, and `git-lfs` downloads it when needed.
