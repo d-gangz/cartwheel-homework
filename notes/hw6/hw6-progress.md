@@ -100,7 +100,7 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   every trial has a reward, 1m 32s, 11,308 input + 721 output tokens in total.
   - The 4 failures are exactly mode 1: the agent finds the order, says "eligible", then asks for
     the reason (and once the amount) and stops. The 1 pass called `issue_refund`.
-  - Expected classification: capability, `baseline_pass_rate` 0.2 (not recorded yet).
+  - **Recorded (student decision): e-001 `kind: capability`, `baseline_pass_rate: 0.2`.**
   - Problem found: `scripts/summarize_harbor_job.py` reports "no baseline trials matched".
     It reads `trial_results` from the job's `result.json`, but Harbor 0.23.0 writes only
     `stats` there; each trial's result is in `<trial>/result.json`. No upstream fix yet.
