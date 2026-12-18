@@ -5,6 +5,7 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
 `notes/hw6/` = scripts and working files (created when needed).
 
 **Setup plan (shared understanding):** [setup-plan.md](setup-plan.md)
+**Harbor explained:** [harbor-explained.md](harbor-explained.md)
 
 ## Quick recap (read this first)
 
@@ -214,6 +215,7 @@ In HW4 (`analysis/state/patterns.json`) I tagged 2 modes `code` and 5 modes `jud
   cases). 15 cases = 240 agent runs and 75–90 `claude-opus-4-6` judge calls in total.
 
 ### Q: What is Harbor, and why use it instead of our own script? (2026-12-18)
+Full doc: [harbor-explained.md](harbor-explained.md).
 Sources: Harbor docs (docs.harborframework.com: home, core concepts, tasks, error classification,
 run a job, Reward Kit), the HW6 handout, and the repo adapter `harbor_adapter/export.py`.
 
