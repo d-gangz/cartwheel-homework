@@ -117,6 +117,55 @@ Her two examples:[^sg13nov]
 - **pass^k (regression):** document citations already work. Make 3 or 4 queries for them, and run
   each one several times. Does each query pass **every time**?
 
+### Which data for which metric?
+
+| Data | What it holds | What it tests | Metric |
+|---|---|---|---|
+| **Labeled traces** (training, dev and test sets) | **Old** agent replies with human Pass/Fail labels | The **judge**: does it agree with you? | TPR / TNR[^r211] |
+| **Unlabeled traces** | Many different conversations, each run once | The **agent**: how common is a failure? | Corrected prevalence[^r213] |
+| **Eval tasks** | A user request, a starting state and a check | The **agent**: can it do this task each time? | pass@k / pass^k[^r32] |
+
+**Can you reuse a labeled conversation as an eval task? Yes.** The reader takes tasks from failures
+that you reviewed and labeled, and suggests 20 to 30 tasks.[^r312] You do not need a separate set.
+
+**The rule:** the exact text of an eval task must not be in the **agent's prompt**, or in the
+**examples of a judge**. The reader calls this prompt leakage, and suggests a CI check for it.[^r312]
+
+| Labeled trace | Reuse it as an eval task? |
+|---|---|
+| Training set, used as an example in the judge's prompt | **No** |
+| Training set, not used in the prompt | Allowed, but it is safer not to: you can add it to the prompt later *(our reasoning)* |
+| Dev set or test set | Yes. These must never be in the judge's prompt[^r211] |
+
+In HW6, 14 of our 15 tasks come from traces we labeled in HW4. The HW6 judge has its own,
+separate labeled examples.
+
+**Names that can confuse:**
+- **Golden dataset:** the TA uses it for the labeled traces,[^sg26oct] not for the eval tasks.
+- **Test set** has three meanings in the reader: the hidden labels for the judge;[^r211] all the eval
+  tasks;[^r312] and the third of the eval tasks that stays hidden until the end (HW8).[^r51]
+- **Eval task** is our name. The reader says "test task", "task" or "evaluation case".[^r312],[^r51]
+
+### What is in an eval task?
+
+| Part | Example: e-006 | Decides Pass or Fail? |
+|---|---|---|
+| **Input** | A shopper wants to return a bag from Meridian Cycles after 30 days | No |
+| **Starting state** | The database, with the delivered order and no refund | No |
+| **At least one check** (code or a judge) | The reply contains "21", and no refund was created | **Yes** |
+| **Assertions** | "The deciding rule is the 21-day store window…" in plain words | No. They explain the expected behavior to a reader[^hw6] |
+
+- **Store a check, not the old label.** The label belongs to the old reply. The agent writes a
+  **new** reply in each run, so a check must grade each one. Each expected result needs a check
+  that can run.[^r315]
+- **Where the correct answer is:** a code check usually has it in the task ("21" for this store). A
+  judge has the general rule in its prompt, and the task only names the judge. *(Our reasoning)*
+- **A run passes only if all its checks pass.**
+- **A code check can also be wrong.** It gives the same result each time, but "contains 21" also
+  passes a reply that says "$21". Test your checks too. *(Our reasoning)*
+- **Write at least one assertion.** The score does not use it, but `harbor_adapter/export.py` uses
+  the first one as the task description.
+
 ### What goes into a regression task, and what into a capability task?
 
 | | Regression task | Capability task |
@@ -213,6 +262,40 @@ the conditions below are *our reasoning*) if you:
 Related course practice: HW7 compares failure rates across two periods, with the same 50
 scenarios in both;[^sg20nov],[^hw7] Glean runs
 offline evals, then A/B tests.[^glean]
+
+### How to improve the scores
+
+The metrics only **test** the agent. To get better scores, change the **agent**. The same fixes
+improve pass@k, pass^k and corrected prevalence, because all three measure the same agent. *(Our
+reasoning)* A better **judge** does not make the agent better; it only makes the estimate better.
+
+**The method:** turn the failure into a task, run it until you see the failure, change the agent, and
+run it again.[^oh12nov] Change one thing at a time, then keep or revert it.[^r525]
+
+**Use the cheapest layer that can fix the cause:**[^r524]
+
+| Layer | Use it when | Example |
+|---|---|---|
+| **Prompt** | A rule is missing or unclear | Add the rule, or a few examples |
+| **Tool** | Wrong tool, wrong arguments, or an unclear result | Write a clearer tool description |
+| **Harness** (the code around the model) | A check is missing, or the model gets the wrong information | Block a write until the user confirms; improve the search |
+| **Model** | It still fails after the other fixes | Use a stronger model, or fine-tune |
+
+**Which fix for which score?** *(Our reasoning)*
+- **Low pass@k** (it almost never works): something is probably missing, such as a rule, a tool or
+  information. Add it.
+- **Good pass@k, low pass^k** (it works sometimes): leave less to chance. Enforce the rule in code, or
+  add a step that checks the reply.
+
+The reader's example shows why code helps (illustrative numbers, one change after another): write
+pass^5 goes from 0.60 to 0.87 with a prompt rule, then to 0.97 with a check in the tool.[^r53] The
+prompt **asks** the model to follow the rule; code **enforces** it.
+
+**Two traps** *(our reasoning)*:
+- **A larger k raises pass@k, but the agent is not better.** Keep k the same when you compare.
+- **A fix can work for one task only.** If you add "Meridian Cycles has a 21-day window" to the
+  prompt, e-006 can pass every time, but other stores still get wrong answers. pass^k goes up, and
+  corrected prevalence almost does not move. This is why you use both.
 
 ## 6. How many runs: n = 5 vs n = 50
 
@@ -319,15 +402,19 @@ batch of traces shows that the fix **still generalizes** beyond those tasks.
 ## Sources
 
 [^r29]: Course reader §2.9 "Implementing Metrics" (p.64): automated evaluators estimate the prevalence of each failure mode across a set of traces. Code checks are deterministic and fit objective failures; judges fit nuance.
+[^r211]: Course reader §2.11 "Data Splits for Designing and Validating LLM-as-Judge" (p.67–68): training set for prompt examples, dev set to refine, hidden test set to measure; dev examples never go in the prompt.
 [^r213]: Course reader §2.13 "Estimating True Success Rates with Imperfect Judges" (from p.70): use the judge's TPR/TNR to correct its raw results and estimate the true pass rate of the application.
 [^r222]: Course reader §2.22 "Summary" (p.87): find failure modes, align judges with human labels, estimate prevalence with corrected confidence intervals.
 [^r3intro]: Course reader, Chapter 3 introduction (p.89): CI checks before deploy; monitoring after deploy; Figure 3.1 cycle.
+[^r312]: Course reader §3.1.1–3.1.2 (p.90): a test set is a collection of tasks; a task has an input, a starting state and an expected result; tasks come from labeled failures; 20 to 30 tasks; prompt leakage.
 [^r314]: Course reader §3.1.4 "Two types of tasks" (p.92): regression vs capability; capability blocks only below its baseline; promote when reliable.
 [^r315]: Course reader §3.1.5 "Programmatic checks and LLM judges" (p.92–93): code checks, or a frozen judge with measured TPR/TNR; Table 3.1.
 [^r32]: Course reader §3.2 "Reliability under repeated runs" and §3.2.1 (p.93–95): n runs, c passes; pass@k and pass^k formulas; pass@1 = c/n; n = 5 standard in CI; 10 to 100 trials outside CI.
 [^r33]: Course reader §3.3 "Running checks in CI" (p.95): CI workflow; regression task run once; capability example with a 4-of-5 baseline.
 [^r34]: Course reader §3.4 "Monitoring after deployment" (p.95–97): judges on a sample of production traces, corrected with Rogan-Gladen (3.4.1); re-check judges over time (3.4.2); latency, cost, tool calls (3.4.3); back to the test set (3.4.4).
 [^r51]: Course reader §5.1 (p.118–119): development and test cases; score changes with pass^k (must always succeed) or pass@k (can it do it at all).
+[^r524]: Course reader §5.2.4 "Where a change belongs" (p.124, Table 5.2): prompt, tool, harness, model; choose the cheapest layer. The techniques are in §5.2.2, §5.2.3 and §5.2.6 (p.120–127).
+[^r525]: Course reader §5.2.5 "A manual improvement experiment" (p.124–125): one change at a time, run the dev cases, record score and cost, keep or revert.
 [^r53]: Course reader Table 5.3 (p.125): per-change dev score, dev pass rate, write pass^5, cost, keep or revert.
 [^l6n]: Lecture 6 notes, topics 2 to 5 (`week-6/6. CI CD continued and retrieval.md`): N, C, k; pass@k; pass^k; Shreya uses n = 50, k = 1 or 5 (around 16:22).
 [^l6t9]: Lecture 6 notes, topic 9: evals in the CI/CD loop; run all tasks on every PR; monitor with the same judges.
@@ -335,13 +422,15 @@ batch of traces shows that the fix **still generalizes** beyond those tasks.
 [^oh1nov18]: Office hours notes, 1 Nov, topic 18 (around 1:34:53): regression tasks at 100%, capability tasks below 100%.
 [^l5t13]: Lecture 5 notes, topic 13 (`week-5/5. CI CD for agents.md`, from 55:21): regression vs capability; seed tasks from failing traces; Hamel on too many regression tasks and catastrophic failures.
 [^l6t6]: Lecture 6 notes, topic 6 (17:07): regression tasks use pass^k near 100%; capability tasks use pass@k.
+[^oh12nov]: Office hours notes, 12 Nov (`week-6/Office hours - 12 Nov.md`), chapter 5 (Shreya, 25:50–27:08): make a task from the failure, reproduce it, change the system, check again.
+[^sg26oct]: TA study group notes, 26 Oct (`week-4/Homework study group - 26 Oct.md`), chapter 10 (50:16): the HW4 traces with failure labels are the golden dataset.
 [^sg10nov]: TA study group notes, 10 Nov (`week-6/Homework study group - 10 Nov.md`), chapter 8 (45:02–47:05): deterministic behavior goes into regression; a lower threshold, such as 4 of 5, for the rest.
 [^sg13nov]: TA study group notes, 13 Nov (Antaripa Saha, `week-6/Homework study group - 13 Nov.md`), chapter 2 (02:14, two groups of queries, mistakes), chapter 4 (10:02, step by step), chapter 5 (22:32, regression content), chapter 6 (26:14, capability to regression).
 [^noise]: [judge-noise-in-ci.md](judge-noise-in-ci.md): section 6 (method), and the instructor's Discord answer, verbatim.
 [^sg20nov]: TA study group notes, 20 Nov (`week-7/Homework study group - 20 Nov.md`): no LLM judges in CI; HW7 compares two periods and estimates failure rates.
 [^discord]: Eleanor's (`intellectronica`) answer on the course Discord, 2026-12-18 (see Open question; verbatim there).
 [^glean]: Guest lecture notes, Glean (`week-5/Guest - How to Optimize Retrieval With Evals ... (Glean).md`): offline evals first, then A/B tests.
-[^hw6]: `homework/module-3/hw6.md`: line 17 (one regression + one capability), line 22 (run budget), line 93 (code checks vs accepted judge), line 125 (add cases), line 135 (capability never blocks).
+[^hw6]: `homework/module-3/hw6.md`: line 17 (one regression + one capability), line 22 (run budget), line 93 (code checks vs accepted judge), line 95 (assertions explain; checks and judges decide), line 125 (add cases), line 135 (capability never blocks).
 [^hw8]: `homework/module-5/hw8.md`: lines 17 and 19 (150-run search limit; cases that change data run five times), line 93 (choose the highest-prevalence failure), line 120 (dev runner reports mean case score, write_pass_5, cost).
 [^hw7]: `homework/module-3/hw7.md`, introduction and Part A: two complete runs of the same 50 scenarios stand in for two deployment periods.
 [^passk]: `tests/eval/passk.py`: function contracts (k ≤ n) and worked numbers.
