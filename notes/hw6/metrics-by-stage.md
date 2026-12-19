@@ -70,10 +70,11 @@ error analysis.[^l6t9],[^r3intro]
 |---|---|---|
 | Choose what to fix | **Prevalence**: the highest-prevalence failure from the HW5 report that a dev case scores | [^hw8] |
 | Decide whether a change helped | **Dev-case pass metrics** (mean case score, `write_pass_5`, cost) | [^hw8],[^r51],[^r53] |
-| | **or** corrected prevalence on the same fixed inputs | *(Our reasoning; asked on Discord)* |
+| | **and** corrected prevalence on a wider batch of traces, to check that the fix generalizes | [^discord] |
 | Confirm after deploy | **Prevalence** through monitoring | [^r34] |
 
-**Corrected prevalence before/after a change is valid** *(our reasoning)* if you:
+**Corrected prevalence before/after a change is valid** (use confirmed by Eleanor;[^discord]
+the conditions below are *our reasoning*) if you:
 1. rerun the agent on **the same inputs** (for example the HW3 scenarios), not on new traffic;
 2. check that the judge's TPR/TNR still hold on the new agent's replies;[^r34]
 3. compare the **confidence intervals**, not only the point estimates;
@@ -115,22 +116,61 @@ Example: e-011 gave 3/5 and then 1/5 in two n = 5 jobs. That spread is normal fo
 
 ## Open question
 
-I asked this on the course Discord (2026-12-18):
+I asked this on the course Discord (2026-12-18). **Status: answered (2026-12-18).**
 - Link: https://discord.com/channels/1368666390185246770/1383192025435869236/1583472872024965264
-- The three questions:
-  1. Is "pass@k for specific tasks, corrected prevalence for general performance across many
-     inputs" the right way to think about the difference?
-  2. Is corrected prevalence only for the measure phase, and pass@k / pass^k only for CI? Or can
-     each be used in other phases (improve, monitoring), and why?
-  3. Are there cases where we should use both for the same decision (for example, whether a
-     prompt change helped)?
-- Answer: pending. When it comes, record it here and compare it with sections 4 and 5.
+- Thread: https://discord.com/channels/1368666390185246770/1583472872024965264
+
+The question as posted (addressed to Hamel by @mention; verbatim):
+
+> Hi! A conceptual question about two metrics and where each fits in the eval cycle.
+>
+> So far in the homework I've seen:
+>
+> 1. Corrected prevalence (judge + TPR/TNR + Rogan-Gladen): used in HW5 to estimate how often a failure mode happens across many unlabeled traces.
+> 2. pass@k / pass^k: used in HW6 on fixed eval cases run n times, mainly for the CI gate.
+>
+> My current understanding:
+>
+> 1. pass@k / pass^k: when there are specific tasks we care about and want to know how reliably the agent handles them.
+> 2. Corrected prevalence: when we want to know how the agent performs in general across many different inputs, especially unlabeled traces.
+>
+> Questions:
+>
+> 1. Is this the right way to think about the difference?
+> 2. Is corrected prevalence only for the measure phase, and pass@k / pass^k only for the CI phase? Or can each one also be used in other phases (e.g. improve, monitoring)? If so, which phases, and why?
+> 3. Are there cases where we should use both for the same decision (e.g. deciding whether a prompt change actually helped)?
+
+### The answer (Eleanor, `intellectronica`, 2026-12-18; verbatim)
+
+> That's a good way to think about it. They just deal with two different kinds of problems:
+>
+> * Corrected prevalence addresses judge mistakes. Because an LLM judge isn't 100% accurate, this calculation adjusts its score to give you the true failure rate across a batch of traces.
+> * pass@k vs pass^k is for measuring  the agent's non-deterministic behaviour. Running the same test multiple times tells you if the agent can get it right at least once (pass@k) or every single time (pass^k), and which matters more for controlling the quality of your agent is context dependent and something you need to make a judgement call on.
+>
+> Using both together makes sense when deciding if a prompt change actually worked, but for these different reasons. Use pass@k / pass^k on your repeatable tests to confirm the fix is reliable, and check the adjusted judge numbers on a wider batch of traces to make sure it still generalizes.
+>
+> In practice, I tend to look at agent reliability much more often that I would at the judge accuracy - observing with every change and blocking on agent reliability with every change, looking at the judge when I have a significant update to the data.
+
+**In short:** to decide if a change worked, **pass@k / pass^k** on the repeatable tests show
+that the fix is **reliable** on the tasks you chose, and **corrected prevalence** on a wider
+batch of traces shows that the fix **still generalizes** beyond those tasks.
+
+### How it compares with this doc
+
+- **Q1 (the difference): confirmed** (sections 1 and 2).
+- **Q3 (both for one decision): confirmed**, with a different job for each. pass metrics on
+  repeatable tests show the fix is **reliable**; corrected prevalence on a wider batch shows it
+  **generalizes** (pass metrics cover only the chosen tasks). Section 5 now says "and", not "or".
+- **Q2 (which phases): not answered directly.** Her practice: agent reliability on **every**
+  change (observe and block); the judge when the **data** changes a lot. The reader already puts
+  corrected prevalence in monitoring (section 4, stage 6).
+- **New point:** which of pass@k or pass^k matters is a **judgement call** for each context.
 
 ## Limits
 
-- *(Our reasoning)* marks points the course does not state. The main one is "use corrected
-  prevalence on a fixed input set to decide keep or revert"; the course's HW8 method is dev
-  cases. The Discord question asks about it.
+- *(Our reasoning)* marks points the course does not state. Using corrected prevalence to judge a
+  change is now confirmed by Eleanor;[^discord] the four conditions in section 5 are still
+  our reasoning. The course's HW8 method is dev cases.
 - The course reader (`eval-read.pdf`) is local, not in the repo. Section numbers are stable;
   page numbers are PDF pages. It is summarized here, not quoted.
 - Lecture points come from the student's notes, not from the videos.
@@ -152,6 +192,7 @@ I asked this on the course Discord (2026-12-18):
 [^l6t9]: Lecture 6 notes, topic 9: evals in the CI/CD loop; run all tasks on every PR; monitor with the same judges.
 [^oh1nov]: Office hours notes, 1 Nov (`week-4/Office hours - 1 Nov.md`): judge metrics (TPR/TNR) vs agent metrics (pass@k).
 [^sg20nov]: TA study group notes, 20 Nov (`week-7/Homework study group - 20 Nov.md`): no LLM judges in CI; HW7 compares two periods and estimates failure rates.
+[^discord]: Eleanor's (`intellectronica`) answer on the course Discord, 2026-12-18 (see Open question; verbatim there).
 [^glean]: Guest lecture notes, Glean (`week-5/Guest - How to Optimize Retrieval With Evals ... (Glean).md`): offline evals first, then A/B tests.
 [^hw6]: `homework/module-3/hw6.md`: line 17 (one regression + one capability), line 22 (run budget), line 93 (code checks vs accepted judge), line 125 (add cases), line 135 (capability never blocks).
 [^hw8]: `homework/module-5/hw8.md`: line 93 (choose the highest-prevalence failure), line 120 (dev runner reports mean case score, write_pass_5, cost).

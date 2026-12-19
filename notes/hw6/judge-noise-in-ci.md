@@ -95,20 +95,13 @@ The question as posted:
 - Link: https://discord.com/channels/1368666390185246770/1552575493503717437/1583406884319273061
 - Thread: https://discord.com/channels/1368666390185246770/1583406884319273061
 
-### The answer (instructor, 2026-12-19; summarized)
+### The answer (instructor, 2026-12-19; verbatim)
 
-1. **Yes, account for judge error in CI**, but **do not apply the HW5 correction** to a case's
-   5-run rate:
-   - HW5 estimates one rate across many traces. With 5 runs, one wrong verdict moves the rate by
-     20 points, so the correction is unstable.
-   - The judge's overall TPR/TNR may not hold for one specific edge case.
-2. **The cost is real:** a perfect agent with a judge TPR of 0.95 passes 5/5 only about 77% of
-   the time (0.95^5), so CI fails about 23% of the time from judge error alone (if the errors
-   are independent).
-3. **What to do instead:**
-   - use deterministic (code) checks where possible;
-   - use **stricter acceptance thresholds** for a judge in a **blocking** test;
-   - keep cases with an unreliable judge **non-blocking** until you trust the judge more.
+> Good question! I think we should definitely account for judge error in CI, but I wouldn’t directly apply the HW5 correction here. In HW5, we’re estimating an aggregate pass rate across a larger population of traces. With just five runs in HW6, a single misjudgment changes the pass rate by 20 percentage points, making the correction quite unstable. Also, the judge’s overall TPR/TNR might not generalize to a particular edge case.
+>
+> For example, even if the agent is always correct and the judge correctly recognizes a pass 95% of the time, the probability of all five runs passing is (0.95)^5 ~ approx. 77%. So there’s still a ~23% chance of CI failing purely due to judge error (assuming independent errors).
+>
+> In practice, I’d prefer deterministic checks wherever possible, set stricter acceptance thresholds for judges used in blocking tests, and keep cases with unreliable judges non-blocking until we have more confidence in the evaluator.
 
 ### How it compares with this doc
 
