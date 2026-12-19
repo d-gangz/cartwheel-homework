@@ -14,9 +14,21 @@ a point the course does not state.
 | **pass^k** | **One task** | What is the chance that **all** k tries pass? | Can I **rely on** it for this task? |
 | **Corrected prevalence** | **Many different requests** | **How often** does this failure happen, after adjusting for the judge's errors? | **How common** is this failure? |
 
-**The key difference:** pass metrics are **task-specific**. You repeat the same task, so they go
-**deep** on one task and say nothing about other requests. Corrected prevalence goes **wide**. It
-covers many different requests, but does not tell you if one task would pass every time.
+**They deal with two different problems:**[^discord]
+
+| | pass@k / pass^k | Corrected prevalence |
+|---|---|---|
+| Problem | **The agent is not consistent.** The same task can pass once and fail the next time. | **The judge makes mistakes.** Its raw failure count is a little wrong. |
+| What it does | Repeats the same task to see how **reliable** the agent is | Adjusts the judge's count to estimate the **true failure rate** |
+| Coverage | **Deep:** one task. Says nothing about other requests. | **Wide:** a batch of different traces. Does not tell you if one task passes every time. |
+
+- **pass@k or pass^k?** It depends on the product, and it is your judgement call.[^discord] If one
+  success is enough, use pass@k. If every try must work, use pass^k.
+- **Did a prompt change work? Use both:** pass metrics on the repeatable tests show that the fix
+  is **reliable**; corrected prevalence on a wider batch of traces shows that it **still
+  generalizes**.[^discord]
+- **How often?** Eleanor checks agent reliability on **every change**, and blocks on it. She looks
+  at the judge when the data changes a lot.[^discord]
 
 **Example (pass metrics):** one task runs n = 5 times and c = 3 runs pass. For k = 3 tries:
 - **pass@3 = 1.0:** only 2 runs failed, so 3 tries cannot all fail.
