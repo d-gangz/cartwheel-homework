@@ -76,7 +76,8 @@ You need both.
 
 ## Open question
 
-I asked this question on the course Discord (2026-12-18), addressed to one person by @mention.
+I asked this question on the course Discord (2026-12-18), addressed to the instructor by @mention.
+**Status: answered (2026-12-19).**
 The question as posted:
 
 > Hi! I have a question about LLM judges in HW6 CI.
@@ -92,7 +93,31 @@ The question as posted:
 > 2. If so, how?
 
 - Link: https://discord.com/channels/1368666390185246770/1552575493503717437/1583406884319273061
-- Answer: pending. When an answer comes, record it here and compare it with sections 5 and 6.
+- Thread: https://discord.com/channels/1368666390185246770/1583406884319273061
+
+### The answer (instructor, 2026-12-19; summarized)
+
+1. **Yes, account for judge error in CI**, but **do not apply the HW5 correction** to a case's
+   5-run rate:
+   - HW5 estimates one rate across many traces. With 5 runs, one wrong verdict moves the rate by
+     20 points, so the correction is unstable.
+   - The judge's overall TPR/TNR may not hold for one specific edge case.
+2. **The cost is real:** a perfect agent with a judge TPR of 0.95 passes 5/5 only about 77% of
+   the time (0.95^5), so CI fails about 23% of the time from judge error alone (if the errors
+   are independent).
+3. **What to do instead:**
+   - use deterministic (code) checks where possible;
+   - use **stricter acceptance thresholds** for a judge in a **blocking** test;
+   - keep cases with an unreliable judge **non-blocking** until you trust the judge more.
+
+### How it compares with this doc
+
+- **Agrees with section 6:** count verdicts as they are (no correction in CI); prefer code checks
+  for blocking cases (6.4); our 0.947^5 ≈ 0.76 matches the instructor's ≈ 0.77 (section 4).
+- **Agrees with section 7:** our judge cases e-011 to e-015 are capability, so they never block.
+- **New points:** (a) the reason not to correct is small n plus edge cases, not only "CI must
+  decide"; (b) a judge in a blocking test needs a **stricter** bar than a measurement judge.
+  This doc did not say (b).
 
 ## Sources and limits
 
