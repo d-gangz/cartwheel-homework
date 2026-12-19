@@ -14,12 +14,13 @@ a point the course does not state.
 | **pass^k** | **One task** | What is the chance that **all** k tries pass? | Can I **rely on** it for this task? |
 | **Corrected prevalence** | **Many different requests** | **How often** does this failure happen, after adjusting for the judge's errors? | **How common** is this failure? |
 
-**They deal with two different problems:**[^discord]
+**Both describe the agent, but they deal with two different problems:**[^discord]
 
 | | pass@k / pass^k | Corrected prevalence |
 |---|---|---|
-| Problem | **The agent is not consistent.** The same task can pass once and fail the next time. | **The judge makes mistakes.** Its raw failure count is a little wrong. |
-| What it does | Repeats the same task to see how **reliable** the agent is | Adjusts the judge's count to estimate the **true failure rate** |
+| What it tells you about the agent | How **reliable** the agent is on one task | How **often** the agent has this failure across many unlabeled traces |
+| Problem it handles | **The agent is not consistent.** The same task can pass once and fail the next time. | **The judge makes mistakes**, so its raw failure count is a little wrong. |
+| How | Repeats the same task n times | Adjusts the judge's count with TPR/TNR to estimate the agent's **true failure rate** |
 | Coverage | **Deep:** one task. Says nothing about other requests. | **Wide:** a batch of different traces. Does not tell you if one task passes every time. |
 
 - **pass@k or pass^k?** It depends on the product, and it is your judgement call.[^discord] If one
@@ -30,9 +31,9 @@ a point the course does not state.
 - **How often does Eleanor check each one?**[^discord]
   - **pass@k / pass^k** (she calls it "agent reliability"): on **every change**. A bad result
     blocks the change.
-  - **The judge's accuracy, TPR/TNR** (she calls it "judge accuracy"): only when the data changes
-    a lot. Corrected prevalence uses these numbers. She does not say if she also measures
-    corrected prevalence again at that time.
+  - **The judge side:** only when the data changes a lot. Her words are "judge accuracy" and
+    "looking at the judge", which can mean two things: measure the **corrected prevalence** of
+    the agent again, or check the judge's **TPR/TNR** again. *(Not confirmed)*
 
 **Example (pass metrics):** one task runs n = 5 times and c = 3 runs pass. For k = 3 tries:
 - **pass@3 = 1.0:** only 2 runs failed, so 3 tries cannot all fail.
