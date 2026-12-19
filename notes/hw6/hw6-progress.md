@@ -194,6 +194,14 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
     `ANTHROPIC_API_KEY` (judge, claude-opus-4-6) as repository settings; turn the `evals`
     workflow on again (now `disabled_manually`); first PR run (paid).
 
+- **Part C/D run plan (2026-12-19, Q186, student decision: option 1):** three paid CI runs in one
+  PR (branch `hw6-ci-runs`): (1) check run with no agent change (Part C); (2) a temporary prompt
+  line that should fail e-006 (Part D); (3) `git revert` of that line (Part D). Each run:
+  75 agent runs (`gpt-4o-mini`) + 25 judge calls (`claude-opus-4-6`).
+  - Repository secrets `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` and variable
+    `CARTWHEEL_MODEL=gpt-4o-mini` set by the student; names checked with `gh`.
+  - `evals` workflow turned on again (was `disabled_manually`).
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
