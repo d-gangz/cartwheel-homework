@@ -117,6 +117,33 @@ Her two examples:[^sg13nov]
 - **pass^k (regression):** document citations already work. Make 3 or 4 queries for them, and run
   each one several times. Does each query pass **every time**?
 
+### Zoom in: how to fix one failure
+
+The 8 steps above show the whole process. Shreya's method zooms in on one failure, from step 4 to
+step 8:[^oh12nov]
+
+| Step | What you do | Example: e-006 |
+|---|---|---|
+| 1. **Find** | Use error analysis to find the failure mode | The agent does not check the store's own return policy |
+| 2. **Make a task** | Take the user's request from the failed trace | "I have to send back the bag I got from Meridian Cycles…" |
+| 3. **Reproduce** | Run the agent again. Check that it fails, **and** that the evaluator catches it | In CI, 3 of 5 runs failed, and the code check caught them |
+| 4. **Change** | Change the agent | For example, improve the policy search (not done yet) |
+| 5. **Measure** | Run the same task again, several times | Compare with the result before the change |
+
+- **Do not skip step 3.** If you never see the failure **before** the fix, a pass **after** the fix
+  proves nothing. *(Our reasoning)*
+- **Which metric in step 5?** Start with pass@k. Use pass^k when the agent must **always** be
+  correct, because it penalizes every failed run.[^oh12nov] Shreya says that you never **have to**
+  use pass^k. This is not a conflict with regression tasks: those must never fail, so they are the
+  case where pass^k fits (HW6 needs 5 of 5).[^hw6]
+- **What score is good enough? You decide.** Shreya checks that pass@k is above a threshold. Her 70%
+  is only an example, which she calls a fake number.[^oh12nov] Choose yours from how bad a failure
+  is for your product.
+- **Always write k with the threshold.** An agent that passes only 30% of its runs has a pass@3 of
+  about 66%, but a pass@5 of about 83%. *(Our calculation: 1 − 0.7^k)*
+- **In HW6,** this threshold is a **target** to work toward, not a gate: capability tasks never
+  block.[^hw6]
+
 ### Which data for which metric?
 
 | Data | What it holds | What it tests | Metric |
@@ -269,8 +296,8 @@ The metrics only **test** the agent. To get better scores, change the **agent**.
 improve pass@k, pass^k and corrected prevalence, because all three measure the same agent. *(Our
 reasoning)* A better **judge** does not make the agent better; it only makes the estimate better.
 
-**The method:** turn the failure into a task, run it until you see the failure, change the agent, and
-run it again.[^oh12nov] Change one thing at a time, then keep or revert it.[^r525]
+**The method:** follow the 5 steps in section 3, "Zoom in: how to fix one failure". Change one thing
+at a time, then keep or revert it.[^r525]
 
 **Use the cheapest layer that can fix the cause:**[^r524]
 
@@ -422,7 +449,7 @@ batch of traces shows that the fix **still generalizes** beyond those tasks.
 [^oh1nov18]: Office hours notes, 1 Nov, topic 18 (around 1:34:53): regression tasks at 100%, capability tasks below 100%.
 [^l5t13]: Lecture 5 notes, topic 13 (`week-5/5. CI CD for agents.md`, from 55:21): regression vs capability; seed tasks from failing traces; Hamel on too many regression tasks and catastrophic failures.
 [^l6t6]: Lecture 6 notes, topic 6 (17:07): regression tasks use pass^k near 100%; capability tasks use pass@k.
-[^oh12nov]: Office hours notes, 12 Nov (`week-6/Office hours - 12 Nov.md`), chapter 5 (Shreya, 25:50–27:08): make a task from the failure, reproduce it, change the system, check again.
+[^oh12nov]: Office hours notes, 12 Nov (`week-6/Office hours - 12 Nov.md`), chapter 5 (Shreya, 25:50–27:08): make a task from the failure, reproduce it, change the system, check again; start with pass@k, and use pass^k only if the agent must always be correct; the 70% threshold is an example.
 [^sg26oct]: TA study group notes, 26 Oct (`week-4/Homework study group - 26 Oct.md`), chapter 10 (50:16): the HW4 traces with failure labels are the golden dataset.
 [^sg10nov]: TA study group notes, 10 Nov (`week-6/Homework study group - 10 Nov.md`), chapter 8 (45:02–47:05): deterministic behavior goes into regression; a lower threshold, such as 4 of 5, for the rest.
 [^sg13nov]: TA study group notes, 13 Nov (Antaripa Saha, `week-6/Homework study group - 13 Nov.md`), chapter 2 (02:14, two groups of queries, mistakes), chapter 4 (10:02, step by step), chapter 5 (22:32, regression content), chapter 6 (26:14, capability to regression).
