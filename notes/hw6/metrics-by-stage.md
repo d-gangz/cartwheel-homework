@@ -53,8 +53,12 @@ You choose the metric by **the question you ask**:
   prevalence**.[^r29],[^r222]
 - "How reliably does the agent handle **this specific task**?" → **pass@k / pass^k**.[^r32]
 
-They measure different things, so neither one replaces the other. Shreya calls them two levels:
-judge metrics (TPR/TNR) and agent metrics (pass@k).[^oh1nov]
+Both measure **the agent**, but different aspects of it: how common a failure is, and how reliable
+the agent is on one task. So neither one replaces the other.
+
+Corrected prevalence is the agent's **corrected failure rate**. The course reader calculates the
+same number as a corrected **pass rate** (failure rate = 1 − pass rate).[^r213] Only **TPR/TNR**
+measure the judge;[^oh1nov] they are an input to the correction.
 
 ## 2. The core difference: what one data point is
 
@@ -218,6 +222,7 @@ batch of traces shows that the fix **still generalizes** beyond those tasks.
 ## Sources
 
 [^r29]: Course reader §2.9 "Implementing Metrics" (p.64): automated evaluators estimate the prevalence of each failure mode across a set of traces.
+[^r213]: Course reader §2.13 "Estimating True Success Rates with Imperfect Judges" (from p.70): use the judge's TPR/TNR to correct its raw results and estimate the true pass rate of the application.
 [^r222]: Course reader §2.22 "Summary" (p.87): find failure modes, align judges with human labels, estimate prevalence with corrected confidence intervals.
 [^r3intro]: Course reader, Chapter 3 introduction (p.89): CI checks before deploy; monitoring after deploy; Figure 3.1 cycle.
 [^r314]: Course reader §3.1.4 "Two types of tasks" (p.92): regression vs capability; capability blocks only below its baseline; promote when reliable.
