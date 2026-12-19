@@ -27,8 +27,12 @@ a point the course does not state.
 - **Did a prompt change work? Use both:** pass metrics on the repeatable tests show that the fix
   is **reliable**; corrected prevalence on a wider batch of traces shows that it **still
   generalizes**.[^discord]
-- **How often?** Eleanor checks agent reliability on **every change**, and blocks on it. She looks
-  at the judge when the data changes a lot.[^discord]
+- **How often does Eleanor check each one?**[^discord]
+  - **pass@k / pass^k** (she calls it "agent reliability"): on **every change**. A bad result
+    blocks the change.
+  - **The judge's accuracy, TPR/TNR** (she calls it "judge accuracy"): only when the data changes
+    a lot. Corrected prevalence uses these numbers. She does not say if she also measures
+    corrected prevalence again at that time.
 
 **Example (pass metrics):** one task runs n = 5 times and c = 3 runs pass. For k = 3 tries:
 - **pass@3 = 1.0:** only 2 runs failed, so 3 tries cannot all fail.
