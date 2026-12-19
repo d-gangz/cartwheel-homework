@@ -194,6 +194,37 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
     `ANTHROPIC_API_KEY` (judge, claude-opus-4-6) as repository settings; turn the `evals`
     workflow on again (now `disabled_manually`); first PR run (paid).
 
+- **Part C/D run plan (2026-12-19, Q186, student decision: option 1):** three paid CI runs in one
+  PR (branch `hw6-ci-runs`): (1) check run with no agent change (Part C); (2) a temporary prompt
+  line that should fail e-006 (Part D); (3) `git revert` of that line (Part D). Each run:
+  75 agent runs (`gpt-4o-mini`) + 25 judge calls (`claude-opus-4-6`).
+  - Repository secrets `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` and variable
+    `CARTWHEEL_MODEL=gpt-4o-mini` set by the student; names checked with `gh`.
+  - `evals` workflow turned on again (was `disabled_manually`).
+
+- **Check run 1 finished (2026-12-19, live, PR 1, run 50432040173): RED.** The workflow works: 75
+  trials, 0 exceptions, summary and artifact made. The gate blocked because **e-006 passed 2/5**
+  with **no agent change** (same `agent.py` as the baseline task).
+  - The 3 fails are real agent failures, not infrastructure. The model searched "return policy" →
+    no Meridian document → it used the 30-day default. The 7 passes (5 baseline + 2 CI) searched
+    "returns policy" or "return policy Meridian Cycles" → the 21-day document was found.
+  - e-006 over both jobs: **7/10**. An agent with a true rate of 0.7 gets 5/5 about 17% of the
+    time (0.7^5), so the 5/5 baseline did not prove that the case is stable.
+  - Time: 23.3 min (local: 10.2 min for 65 trials). Mean per trial 73 s vs 37 s. Extra seconds per
+    trial: after the verifier until the trial ends +16.5, verifier +8.8, environment start +7.5,
+    agent +3.5.
+  - e-006 keeps its `regression` label (handout: keep the classification from the five runs).
+
+- **HW6 closed (2026-12-19, student decision): Parts A, B and C done; Parts D and E SKIPPED.**
+  - Reason: the main lessons were already seen. Check run 1 showed a real CI block; e-006 (5/5,
+    then 7/10) and e-011 (3/5, then 4/10) showed that few runs give an unstable rate.
+  - Not seen: "red because of my change, then green after the revert".
+  - Not made: `ci-runs.json`, `eval_results/<case-id>-15.json`. So HW6 is not a complete
+    submission.
+  - PR 1 closed without a merge. The `evals` workflow is turned off, so a PR starts no paid run.
+  - **For HW8:** it needs at least 2 regression cases and we have 1. Plan: use the reference
+    cases.
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
@@ -500,16 +531,32 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
 - Limit: other folders (for example `optimize/`, used in HW8) go in only as empty placeholders.
   Check this again in HW8.
 
+### Q: Does a 5/5 baseline prove that a case is a true regression case? (2026-12-19)
+- No. The label is a rule (5/5 = regression), not a proof. An agent with a true rate of 0.7 still
+  gets 5/5 about 17% of the time.
+- e-006: 5/5 in the baseline, then 2/5 in CI with no agent change. The search words decided it:
+  "return policy" missed the store document; "returns policy" found it.
+- A blocking case must test something the agent already does reliably. In real work, use more
+  baseline runs before a case can block.
+
+### Q: Does the code version the prompt? (2026-12-19)
+- Partly. `prompt_version()` in `agent/agent.py` is a hash of the prompt template (12
+  characters). A changed prompt gives a new hash automatically.
+- The server and the CLI write it on the trace as `cartwheel.prompt_version`. The HW8 runner saves
+  it in its results as `prompt_sha256_12`.
+- The HW6 Harbor results do not save it. There, the git commit of the CI run identifies the
+  prompt. The hash shows **that** the prompt changed; git shows **what** changed.
+
 ## Checklist (handout deliverables)
 
 - [ ] Prep: decide on the reference bundle (inspected; apply pending the student's go-ahead)
 - [ ] Prep: Docker running; `uv tool install 'harbor==0.23.0'`; `CARTWHEEL_MODEL=gpt-4o-mini`
-- [ ] Part A: at least 10 cases from at least 2 HW4 modes in `eval_cases/cases.jsonl`
-- [ ] Part A: 5 baseline runs per case (paid: show model, tasks, runs, judge calls; wait for approval)
-- [ ] Part A: at least 1 regression and 1 capability (from the baseline results only)
+- [x] Part A: at least 10 cases from at least 2 HW4 modes in `eval_cases/cases.jsonl`
+- [x] Part A: 5 baseline runs per case (paid: show model, tasks, runs, judge calls; wait for approval)
+- [x] Part A: at least 1 regression and 1 capability (from the baseline results only)
 - [x] Part B: `tests/eval/passk.py` (`pass_at_k`, `pass_hat_k`, `case_passes`); 3 focused tests pass
-- [ ] Part C: `.github/workflows/evals.yml` (Harbor, 5 attempts, summary + artifact with `if: always()`); workflow on again
-- [ ] Part D: intentional regression run + revert run from the same PR; `ci-runs.json`
-- [ ] Part E: one capability case × 15 runs; `eval_results/<case-id>-15.json`
-- [ ] Commit the 5 files; not `.harbor/tasks`, keys or job folders
-- [ ] Video: student's choice
+- [x] Part C: `.github/workflows/evals.yml` (Harbor, 5 attempts, summary + artifact with `if: always()`); ran once on GitHub; turned off again at the close
+- [ ] **SKIPPED** Part D: intentional regression run + revert run from the same PR; `ci-runs.json`
+- [ ] **SKIPPED** Part E: one capability case × 15 runs; `eval_results/<case-id>-15.json`
+- [ ] 3 of 5 files committed (no `ci-runs.json`, no 15-run file); not `.harbor/tasks`, keys or job folders
+- [ ] **SKIPPED** Video: student's choice
