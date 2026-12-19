@@ -18,11 +18,13 @@ a point the course does not state.
 
 | | pass@k / pass^k | Corrected prevalence |
 |---|---|---|
-| What it tells you about the agent | How **reliable** the agent is on one task | How **often** the agent has this failure across many unlabeled traces |
-| Problem it handles | **The agent is not consistent.** The same task can pass once and fail the next time. | **The judge makes mistakes**, so its raw failure count is a little wrong. |
+| What it tells you about the agent | How **reliable** the agent is on one task, over repeated runs | How **often** the agent has this failure across many unlabeled traces |
+| Problem it handles | **The agent is not consistent.** The same task can pass once and fail the next time. | **The judge makes mistakes**, so its raw failure count can be too high or too low. |
 | How | Repeats the same task n times | Adjusts the judge's count with TPR/TNR to estimate the agent's **true failure rate** |
 | Coverage | **Deep:** one task. Says nothing about other requests. | **Wide:** a batch of different traces. Does not tell you if one task passes every time. |
 
+- **"Reliability"** here means the results over repeated runs of one task. Both pass metrics
+  measure it:[^r32] pass@k is the lenient view (at least one), pass^k is the strict view (all).
 - **pass@k or pass^k?** It depends on the product, and it is your judgement call.[^discord] If one
   success is enough, use pass@k. If every try must work, use pass^k.
 - **Did a prompt change work? Use both:** pass metrics on the repeatable tests show that the fix
@@ -33,7 +35,9 @@ a point the course does not state.
     blocks the change.
   - **The judge side:** only when the data changes a lot. Her words are "judge accuracy" and
     "looking at the judge", which can mean two things: measure the **corrected prevalence** of
-    the agent again, or check the judge's **TPR/TNR** again. *(Not confirmed)*
+    the agent again, or check the judge's **TPR/TNR** again. *(Not confirmed; follow-up
+    question asked on 2026-12-19.)* The reader recommends the second one when production requests
+    change, before you trust the corrected rate.[^r34]
 
 **Example (pass metrics):** one task runs n = 5 times and c = 3 runs pass. For k = 3 tries:
 - **pass@3 = 1.0:** only 2 runs failed, so 3 tries cannot all fail.
@@ -56,19 +60,20 @@ You choose the metric by **the question you ask**:
 Both measure **the agent**, but different aspects of it: how common a failure is, and how reliable
 the agent is on one task. So neither one replaces the other.
 
-Corrected prevalence is the agent's **corrected failure rate**. The course reader calculates the
-same number as a corrected **pass rate** (failure rate = 1 − pass rate).[^r213] Only **TPR/TNR**
+Corrected prevalence is the agent's **corrected failure rate**. The course reader shows the
+same result from the other side, as a corrected **pass rate** (failure rate = 1 − pass rate).[^r213] Only **TPR/TNR**
 measure the judge;[^oh1nov] they are an input to the correction.
 
 ## 2. The core difference: what one data point is
 
 | | Corrected prevalence | pass@k / pass^k |
 |---|---|---|
-| One data point | **Many different inputs, each run once** | **One fixed input, run n times** |
+| One data point | One run of **one input** | One run of **the same task** |
+| You collect | **Many different inputs, each run once** | **One fixed input, run n times** |
 | Question | How often does a failure mode happen? | How reliably does this agent version succeed on this task? |
 | Grouped by | Failure mode | Task (eval case) |
 | Judge error | Corrected with TPR/TNR (Rogan-Gladen + bootstrap) | Not corrected; code checks or a frozen judge with measured TPR/TNR |
-| Example | "About 12% of replies have an unsupported policy claim" | "e-001 passed 1 of 5 runs: pass@1 0.2, pass^5 0" |
+| Example | "About 12% of conversations have an unsupported policy claim" (made-up number) | "e-001 passed 1 of 5 baseline runs: pass@1 0.2, pass^5 0" |
 
 Sources for the table: prevalence column[^r29],[^r222],[^r34]; pass column[^r32],[^r315],[^l6n],[^hw6].
 
@@ -76,8 +81,8 @@ Sources for the table: prevalence column[^r29],[^r222],[^r34]; pass column[^r32]
   k do not exist for it. *(Our reasoning)*
 - **Prevalence needs variety.** It describes a population of inputs, not one task. *(Our
   reasoning)*
-- **A link:** pass@1 = c/n.[^r32] Prevalence is like a one-run success rate across many
-  different tasks. *(Our reasoning)*
+- **A link:** pass@1 = c/n.[^r32] Prevalence is the opposite side: like a one-run
+  **failure** rate (1 − pass@1), but across many different inputs. *(Our reasoning)*
 
 ## 3. The two pass metrics
 
@@ -85,8 +90,8 @@ With n runs and c passes:[^r32],[^passk]
 
 | Metric | Question | Formula | Use for |
 |---|---|---|---|
-| pass@k | Does at least one of k runs pass? | 1 − C(n−c, k) / C(n, k) | Capability: can the agent do it at all? |
-| pass^k | Do all k runs pass? | C(c, k) / C(n, k) | Reliability: must work every time (refunds, permissions) |
+| pass@k | What is the chance that at least one of k runs passes? | 1 − C(n−c, k) / C(n, k) | Capability: can the agent do it at all? |
+| pass^k | What is the chance that all k runs pass? | C(c, k) / C(n, k) | Reliability: must work every time (refunds, permissions) |
 
 - pass@k goes **up** as k grows; pass^k goes **down**.[^l6n]
 - **n** = runs you observe (a budget choice). **k** = the question size (a product choice;
@@ -125,11 +130,12 @@ the conditions below are *our reasoning*) if you:
 
 | | Prevalence on a fixed input set | Dev cases with pass metrics |
 |---|---|---|
-| Inputs | Many (hundreds), each run once | Few (about 10), each run n times |
-| Shows | The effect across a failure mode | The effect on specific tasks, including reliability |
-| Cost per change | High | Low (HW8 budget: 150 runs) |
+| Inputs | Many (hundreds), each run once | Few (about 10 to 20). In HW8, cases that change data run 5 times and the others run once |
+| Shows | The effect across a failure mode | The effect on specific tasks; reliability only for the cases that run 5 times |
+| Cost per change | High | Low (HW8 allows 150 runs in total for the whole automated search) |
 
-Related course practice: HW7 compares failure rates across two periods;[^sg20nov] Glean runs
+Related course practice: HW7 compares failure rates across two periods, with the same 50
+scenarios in both;[^sg20nov],[^hw7] Glean runs
 offline evals, then A/B tests.[^glean]
 
 ## 6. How many runs: n = 5 vs n = 50
@@ -138,7 +144,7 @@ offline evals, then A/B tests.[^glean]
 |---|---|---|
 | Job | **Decide**: the CI gate on every PR | **Measure**: a precise rate for one task |
 | Why | Enough to separate 5/5 from unreliable, and cheap | A tight rate; too expensive for every PR |
-| In HW6 | Baselines and CI runs | Part E's 15 runs is a small version |
+| In HW6 | Baselines and CI runs | Part E's 15 runs is a small version (we skipped Part E) |
 
 Sources: n = 5 is the reader's standard for CI, and 10 to 100 trials run outside CI;[^r32]
 Shreya uses n = 50 with k = 1 or 5;[^l6n] HW6 budget.[^hw6]
@@ -159,7 +165,8 @@ Example: e-011 gave 3/5 and then 1/5 in two n = 5 jobs. That spread is normal fo
 
 ## Open question
 
-I asked this on the course Discord (2026-12-18). **Status: answered (2026-12-18).**
+I asked this on the course Discord (2026-12-18). **Status: answered (2026-12-18);
+one follow-up is open** (what "looking at the judge" means, asked 2026-12-19).
 - Link: https://discord.com/channels/1368666390185246770/1383192025435869236/1583472872024965264
 - Thread: https://discord.com/channels/1368666390185246770/1583472872024965264
 
@@ -203,9 +210,9 @@ batch of traces shows that the fix **still generalizes** beyond those tasks.
 - **Q1 (the difference): confirmed** (sections 1 and 2).
 - **Q3 (both for one decision): confirmed**, with a different job for each. pass metrics on
   repeatable tests show the fix is **reliable**; corrected prevalence on a wider batch shows it
-  **generalizes** (pass metrics cover only the chosen tasks). Section 5 now says "and", not "or".
-- **Q2 (which phases): not answered directly.** Her practice: agent reliability on **every**
-  change (observe and block); the judge when the **data** changes a lot. The reader already puts
+  **generalizes** (pass metrics cover only the chosen tasks).
+- **Q2 (which phases): not answered directly.** Her practice: pass metrics ("agent
+  reliability") on **every** change (observe and block); the judge when the **data** changes a lot. The reader already puts
   corrected prevalence in monitoring (section 4, stage 6).
 - **New point:** which of pass@k or pass^k matters is a **judgement call** for each context.
 
@@ -239,5 +246,6 @@ batch of traces shows that the fix **still generalizes** beyond those tasks.
 [^discord]: Eleanor's (`intellectronica`) answer on the course Discord, 2026-12-18 (see Open question; verbatim there).
 [^glean]: Guest lecture notes, Glean (`week-5/Guest - How to Optimize Retrieval With Evals ... (Glean).md`): offline evals first, then A/B tests.
 [^hw6]: `homework/module-3/hw6.md`: line 17 (one regression + one capability), line 22 (run budget), line 93 (code checks vs accepted judge), line 125 (add cases), line 135 (capability never blocks).
-[^hw8]: `homework/module-5/hw8.md`: line 93 (choose the highest-prevalence failure), line 120 (dev runner reports mean case score, write_pass_5, cost).
+[^hw8]: `homework/module-5/hw8.md`: lines 17 and 19 (150-run search limit; cases that change data run five times), line 93 (choose the highest-prevalence failure), line 120 (dev runner reports mean case score, write_pass_5, cost).
+[^hw7]: `homework/module-3/hw7.md`, introduction and Part A: two complete runs of the same 50 scenarios stand in for two deployment periods.
 [^passk]: `tests/eval/passk.py`: function contracts (k ≤ n) and worked numbers.
