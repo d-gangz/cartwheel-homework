@@ -17,7 +17,14 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
       - name: Run checks that do not call a model
-        run: uv run pytest tests/eval tests/test_cli.py tests/test_db.py tests/test_hw_holes.py tests/test_harbor_adapter.py tests/test_replay_harness.py -q
+        # Two HW5 tests are deselected (student decision, HW6 Q185):
+        # - artifact_l_schema expects the course demo report; our HW5 state replaced it.
+        # - persists_store passes alone but fails in the full run (shared-state leak).
+        run: >-
+          uv run pytest tests/eval tests/test_cli.py tests/test_db.py tests/test_hw_holes.py
+          tests/test_harbor_adapter.py tests/test_replay_harness.py -q
+          --deselect tests/test_hw_holes.py::test_m2_failure_report_matches_artifact_l_schema
+          --deselect tests/test_hw_holes.py::test_m2_run_judge_persists_store_predictions_for_prevalence
 
   complete-evaluations:
     name: Harbor evaluations
@@ -38,9 +45,36 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
 
-      # Homework 6: install Harbor 0.23.0.
-      # Generate the classified tasks in eval_cases/cases.jsonl.
-      # Run five attempts per task in fresh Docker containers.
-      # Pass the agent and judge provider keys to Harbor.
-      # Summarize the job and upload the job files with `if: always()` so a
-      # failed regression keeps its evidence.
+      - name: Install Harbor
+        run: uv tool install 'harbor==0.23.0'
+
+      - name: Generate the classified Harbor tasks
+        # Rejects any case in eval_cases/cases.jsonl that has no kind yet.
+        run: uv run python scripts/export_harbor_tasks.py
+
+      - name: Run every task five times in fresh Docker containers
+        # The agent key and the judge key come from the job env above
+        # (repository secrets); the workflow holds no secret values.
+        run: |
+          harbor run \
+            -p .harbor/tasks \
+            -a harbor_adapter.agent:CartwheelAgent \
+            -m "$CARTWHEEL_MODEL" \
+            -e docker \
+            --n-attempts 5 \
+            --job-name hw6-evals \
+            --jobs-dir .harbor/jobs \
+            --yes
+
+      - name: Summarize the job and apply the CI rule
+        # Fails the job if a regression case fails any of its five runs.
+        if: always()
+        run: uv run python scripts/summarize_harbor_job.py .harbor/jobs/hw6-evals --expected-attempts 5
+
+      - name: Upload the Harbor job files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw6-evals
+          path: .harbor/jobs/hw6-evals
+          if-no-files-found: warn

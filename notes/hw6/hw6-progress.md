@@ -182,6 +182,18 @@ Same file pattern as earlier homework: this file = decisions, milestones, Q&A, c
   - Offline CI summary on the `hw6-baseline-rest` job: every capability case "pass", e-006
     "pass"; gate False only because e-001/e-011 ran in other jobs ("incomplete").
 
+- **Part C workflow written (2026-12-19, offline checks only):** `.github/workflows/evals.yml`
+  PR job: install Harbor 0.23.0 → export classified tasks → `harbor run` 5 attempts
+  (`hw6-evals`) → summary with `--expected-attempts 5` and `if: always()` → upload the job folder
+  with `if: always()`. Keys come from repository secrets through the job `env` block.
+  - **Q185 (student decision): deselect 2 HW5 tests in the offline job only**, with the reason in
+    the workflow. `artifact_l_schema` expects the course demo report (our HW5 state replaced it);
+    `persists_store` passes alone but fails in the full run (shared-state leak). Not all HW5
+    tests: the others still run. Local run of the offline command: 84 passed, 2 deselected.
+  - Still to do: student sets `CARTWHEEL_MODEL` (variable), `OPENAI_API_KEY` (agent) and
+    `ANTHROPIC_API_KEY` (judge, claude-opus-4-6) as repository settings; turn the `evals`
+    workflow on again (now `disabled_manually`); first PR run (paid).
+
 ## Setup (2026-12-18): reference bundle inspected, then applied; Harbor 0.23.0 installed
 
 - Installed `git-lfs` with Homebrew (a tool on the Mac; no repo change).
@@ -471,6 +483,22 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
 - `case_passes` is **not** a pass metric. It is the CI rule for one case: regression → block if
   any run failed; capability → never blocks, only reports. CI is red if any case says block.
   The case `kind` comes from `cases.jsonl` (set in Part A).
+
+### Q: When does the CI workflow run, and does a red result stop the PR? (2026-12-19)
+- Open a PR or push a commit to it → offline checks **and** the Harbor evaluations run.
+- Merge the PR (a push to `main`) → **only** the offline checks run. The Harbor job has
+  `if: github.event_name == 'pull_request'`; the PR already ran the same agent code.
+- The PR is **always created**. CI puts ✅ or ❌ on it. Red stops the merge only if `main` has a
+  branch protection rule that requires the check. Our `main` has none, so red only warns.
+- Offline checks = code tests with no model call (free, seconds). They catch broken code; the
+  Harbor job catches broken agent behavior.
+
+### Q: Does CI use my new prompt when I change it? (2026-12-19)
+- Yes. CI checks out the PR's code; the system prompt is `SYSTEM_PROMPT_TEMPLATE` in
+  `agent/agent.py`; the export copies `agent/` (and `observability`, `seed`, `replay`,
+  `harbor_adapter`, `facts.yaml`) into each task's Docker image, fresh in every CI run.
+- Limit: other folders (for example `optimize/`, used in HW8) go in only as empty placeholders.
+  Check this again in HW8.
 
 ## Checklist (handout deliverables)
 
