@@ -97,6 +97,82 @@ With n runs and c passes:[^r32],[^passk]
 - **n** = runs you observe (a budget choice). **k** = the question size (a product choice;
   default k = 1).[^l6n] k ≤ n.[^passk]
 
+### Where the pass metrics fit in the full process
+
+Antaripa's walkthrough, in short:[^sg13nov]
+
+1. Build the agent, and try some queries end to end.
+2. Make synthetic test queries (the course made 250 scenarios).
+3. Run the agent and collect the traces.
+4. Do error analysis to find the failure modes.
+5. Choose an evaluator for each failure mode: a code check or an LLM judge.
+6. Improve each judge with TPR/TNR until you trust it.
+7. Improve the agent (the prompt, the tools).
+8. **Test the change: pass@k and pass^k come in here.**
+
+Her two examples:[^sg13nov]
+- **pass@k (capability):** human escalation failed before, and you changed the agent. Make about 4
+  different queries for it, and run each one 5 times in a separate environment. Does each query
+  pass **at least once**?
+- **pass^k (regression):** document citations already work. Make 3 or 4 queries for them, and run
+  each one several times. Does each query pass **every time**?
+
+### What goes into a regression task, and what into a capability task?
+
+| | Regression task | Capability task |
+|---|---|---|
+| In one line | It **works now** and must not break again | The agent **cannot do it reliably yet**, or it is new |
+| Put a task here when | It passes reliably, you can clearly say what a failure is, and a repeat would hurt[^l5t13],[^sg13nov] | It still fails on some or all runs, or you do not know if the agent can do it[^r314],[^sg13nov] |
+| Examples | The agent uses the correct store's return window (after the fix); it never shows another shopper's order; a reply stays under a token limit[^sg10nov] | Escalation that failed before; a new tool or skill[^sg13nov] |
+| Leave out | Subjective qualities such as "helpful", with no clear failure definition[^sg13nov] | Tasks that did not come from a real failure or a real new feature[^l5t13] |
+| Metric and target | pass^k, close to 100%[^l6t6] | pass@k, below 100%, going up over time[^l6t6] |
+| When to run | After **every** change: model, prompt, tools[^sg13nov] | When you improve that ability, or a new model comes out[^sg13nov],[^l5t13] |
+| In HW6 | 5 of 5 baseline runs; any failed run blocks[^hw6] | Fewer than 5 of 5; never blocks[^hw6] |
+
+- **A task moves from capability to regression** when it becomes reliable.[^r314],[^sg13nov]
+- **Common mistakes:** no capability tasks at all;[^sg13nov] too many regression tasks;[^l5t13]
+  many changes at the same time, so you cannot see which one broke the agent.[^sg13nov]
+
+### "Deterministic": the agent, the failure definition, or the check?
+
+The TA says to put **deterministic** behavior into regression tasks.[^sg10nov],[^sg13nov] The word
+can describe three different things:
+
+| What | Deterministic? | What it means for a regression task |
+|---|---|---|
+| **The agent** | Never fully. That is why we run n times.[^r32] | It does not need to be. It must be **reliable** |
+| **The failure definition** | It should be **clear**: "more than 500 tokens" is clear, "not helpful" is not[^sg10nov],[^sg13nov] | This is the TA's main point |
+| **The check** | Code check: yes. LLM judge: no, it can be wrong | Prefer code checks for tasks that block[^noise] |
+
+A code check does not make the agent deterministic. Our e-006 uses only code checks: it passed 5/5
+in the baseline, then 2/5 in CI, with the same agent.
+
+**The type of task does not decide the type of check.** What you must check decides it: code for
+exact facts, a judge for the meaning of the reply.[^r29],[^r315],[^hw6] Both task types can use both.
+But a wrong verdict costs more in a regression task, because it **blocks** a change.
+
+**What if a regression task needs a judge?** In this order:
+1. **Try a code check first**, even for a part of the failure.[^noise]
+2. **Use only a judge with a measured, very high TPR.** The Discord instructor wants a stricter bar
+   for judges that block, and keeps cases with unreliable judges non-blocking.[^noise]
+3. **Or lower the pass threshold**, for example 4 of 5 instead of 5 of 5.[^sg10nov]
+4. **Read the trace after a Fail**, to see if the agent or the judge was wrong.[^noise]
+
+Do not mix up points 2 and 3. Point 2 makes the bar for the **judge** higher. Point 3 makes the bar
+for the **agent's runs** lower. Point 3 has a cost *(our calculation; independent runs)*:
+
+| Chance of a pass verdict | 5 of 5 needed | 4 of 5 needed |
+|---|---|---|
+| A perfect agent, our judge (TPR 0.947) | 76% (24% false blocks) | 97% (3% false blocks) |
+| An agent that is right only 70% of the time, perfect check | 17% | **53%** |
+
+So 4 of 5 removes most false blocks, but it also lets more real problems through. In HW6 the rule
+is fixed: a regression case needs 5 of 5.[^hw6]
+
+**The reader does not cover this problem.** It allows frozen judges in the test set and blocks on
+any regression failure,[^r314],[^r315] but it gives no adjustment for judge error in CI. Its only
+"4 of 5" example is the baseline of a **capability** task.[^r33]
+
 ## 4. The stage map
 
 The cycle: error analysis → measure → fix → PR → run all tasks → deploy → monitor → back to
@@ -162,6 +238,20 @@ Example: e-011 gave 3/5 and then 1/5 in two n = 5 jobs. That spread is normal fo
    frozen judges with measured TPR/TNR are allowed.[^r315],[^hw6] Higher rank: reader and
    handout. Both support preferring code checks for blocking.
 4. **n = 5 vs n = 50.** Not a conflict: n = 5 decides, n = 50 measures (section 6).
+5. **Is 1 pass of 5 good enough for a capability?** TA: yes, the capability works
+   now.[^sg13nov] Reader: pass@k can mislead when the product must be reliable, for example a refund
+   agent.[^r32] We read 1 of 5 as "it **can** do it", not "it is **ready**".
+6. **When does a task become regression?** TA: after about 2 to 3 weeks of patterns in
+   production.[^sg13nov] Reader: when it is reliable, with no time given.[^r314] HW6: 5 of 5
+   baseline runs.[^hw6] Homework uses the HW6 rule; the TA's advice is for real products.
+7. **n and k.** The TA runs a query 5 times and calls it pass@5.[^sg13nov] That is the simple case
+   n = k. The reader keeps n and k separate,[^r32] and so do we.
+8. **Must a regression task pass every run?** Lecturer: 100%; if one fails, you broke
+   something.[^oh1nov18] HW6: yes, 5 of 5.[^hw6] TA: 4 of 5 is acceptable for non-deterministic
+   behavior.[^sg10nov]
+9. **What decides that a task is regression?** Hamel: how bad a repeat would be.[^l5t13] TA: how
+   deterministic the behavior is, not only its importance.[^sg10nov] HW6: only the baseline
+   result.[^hw6] Our table uses all three.
 
 ## Open question
 
@@ -228,7 +318,7 @@ batch of traces shows that the fix **still generalizes** beyond those tasks.
 
 ## Sources
 
-[^r29]: Course reader §2.9 "Implementing Metrics" (p.64): automated evaluators estimate the prevalence of each failure mode across a set of traces.
+[^r29]: Course reader §2.9 "Implementing Metrics" (p.64): automated evaluators estimate the prevalence of each failure mode across a set of traces. Code checks are deterministic and fit objective failures; judges fit nuance.
 [^r213]: Course reader §2.13 "Estimating True Success Rates with Imperfect Judges" (from p.70): use the judge's TPR/TNR to correct its raw results and estimate the true pass rate of the application.
 [^r222]: Course reader §2.22 "Summary" (p.87): find failure modes, align judges with human labels, estimate prevalence with corrected confidence intervals.
 [^r3intro]: Course reader, Chapter 3 introduction (p.89): CI checks before deploy; monitoring after deploy; Figure 3.1 cycle.
@@ -242,6 +332,12 @@ batch of traces shows that the fix **still generalizes** beyond those tasks.
 [^l6n]: Lecture 6 notes, topics 2 to 5 (`week-6/6. CI CD continued and retrieval.md`): N, C, k; pass@k; pass^k; Shreya uses n = 50, k = 1 or 5 (around 16:22).
 [^l6t9]: Lecture 6 notes, topic 9: evals in the CI/CD loop; run all tasks on every PR; monitor with the same judges.
 [^oh1nov]: Office hours notes, 1 Nov (`week-4/Office hours - 1 Nov.md`): judge metrics (TPR/TNR) vs agent metrics (pass@k).
+[^oh1nov18]: Office hours notes, 1 Nov, topic 18 (around 1:34:53): regression tasks at 100%, capability tasks below 100%.
+[^l5t13]: Lecture 5 notes, topic 13 (`week-5/5. CI CD for agents.md`, from 55:21): regression vs capability; seed tasks from failing traces; Hamel on too many regression tasks and catastrophic failures.
+[^l6t6]: Lecture 6 notes, topic 6 (17:07): regression tasks use pass^k near 100%; capability tasks use pass@k.
+[^sg10nov]: TA study group notes, 10 Nov (`week-6/Homework study group - 10 Nov.md`), chapter 8 (45:02–47:05): deterministic behavior goes into regression; a lower threshold, such as 4 of 5, for the rest.
+[^sg13nov]: TA study group notes, 13 Nov (Antaripa Saha, `week-6/Homework study group - 13 Nov.md`), chapter 2 (02:14, two groups of queries, mistakes), chapter 4 (10:02, step by step), chapter 5 (22:32, regression content), chapter 6 (26:14, capability to regression).
+[^noise]: [judge-noise-in-ci.md](judge-noise-in-ci.md): section 6 (method), and the instructor's Discord answer, verbatim.
 [^sg20nov]: TA study group notes, 20 Nov (`week-7/Homework study group - 20 Nov.md`): no LLM judges in CI; HW7 compares two periods and estimates failure rates.
 [^discord]: Eleanor's (`intellectronica`) answer on the course Discord, 2026-12-18 (see Open question; verbatim there).
 [^glean]: Guest lecture notes, Glean (`week-5/Guest - How to Optimize Retrieval With Evals ... (Glean).md`): offline evals first, then A/B tests.
