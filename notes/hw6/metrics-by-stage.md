@@ -6,6 +6,28 @@ measure, and at which stage of the evaluation cycle do you use it?
 Sources are numbered footnotes (for example [^r32]), listed at the end. *(Our reasoning)* marks
 a point the course does not state.
 
+## Start here: the three metrics
+
+| Metric | About | Question it answers | In short |
+|---|---|---|---|
+| **pass@k** | **One task** | What is the chance that **at least one** of k tries passes? | **Can** it do this task? |
+| **pass^k** | **One task** | What is the chance that **all** k tries pass? | Can I **rely on** it for this task? |
+| **Corrected prevalence** | **Many different requests** | **How often** does this failure happen, after adjusting for the judge's errors? | **How common** is this failure? |
+
+**The key difference:** pass metrics are **task-specific**. You repeat the same task, so they go
+**deep** on one task and say nothing about other requests. Corrected prevalence goes **wide**. It
+covers many different requests, but does not tell you if one task would pass every time.
+
+**Example (pass metrics):** one task runs n = 5 times and c = 3 runs pass. For k = 3 tries:
+- **pass@3 = 1.0:** only 2 runs failed, so 3 tries cannot all fail.
+- **pass^3 = 0.1:** 3/5 × 2/4 × 1/3. All 3 tries pass only about 10% of the time.
+
+**Example (corrected prevalence):** a judge checks 500 different conversations for one failure.
+After the correction, the rate is 12%: about 12 in 100 conversations have this failure.
+
+n and c are the data you collect; k is the question you ask. The results are estimates, so more
+runs or more conversations give a better answer.
+
 ## 1. The short answer
 
 You choose the metric by **the question you ask**:
