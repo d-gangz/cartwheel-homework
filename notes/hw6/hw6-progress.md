@@ -547,6 +547,16 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
 - The HW6 Harbor results do not save it. There, the git commit of the CI run identifies the
   prompt. The hash shows **that** the prompt changed; git shows **what** changed.
 
+### Q: In one line each, what do pass@k, pass^k and corrected prevalence ask? (2026-12-19)
+- **pass@k** (one task): what is the chance that **at least one** of k tries passes? Can it do it?
+- **pass^k** (one task): what is the chance that **all** k tries pass? Can I rely on it?
+- **Corrected prevalence** (many different requests): **how often** does this failure happen?
+  "Corrected" means adjusted for the judge's errors.
+- n (runs) and c (passes) are the data for the estimate; k is the question. Example, n=5, c=3,
+  k=3: pass@3 = 1.0 (only 2 fails, so 3 tries cannot all fail); pass^3 = 3/5 × 2/4 × 1/3 = 0.1.
+- Pass metrics go deep on one task; prevalence goes wide across many. More:
+  [metrics-by-stage.md](metrics-by-stage.md).
+
 ## Checklist (handout deliverables)
 
 - [ ] Prep: decide on the reference bundle (inspected; apply pending the student's go-ahead)
