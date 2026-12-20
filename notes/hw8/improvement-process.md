@@ -156,7 +156,7 @@ good customers.[^r433]
 | How many in total? | Start with **20 to 30**.[^r312] Shreya has at least 30 for her own apps[^l6b] |
 | How many for each failure? | About **5**, so that you do not fit the fix to one conversation[^l5] |
 | What mix? | Shreya: about half regression, and 30% or more capability.[^oh1] Choose regression cases with care |
-| Where do they come from? | **Real failed conversations.** Do not let an AI invent them. Invented cases often pass 100% and show nothing[^l5] |
+| Where do they come from? | **Real conversations, mainly failed ones.** For regression, use failures that you already fixed. Do not let an AI invent cases. Invented cases often pass 100% and show nothing[^l5] |
 
 - **Check that a target case really fails** on the current agent. If it passes before the fix, it cannot prove the
   fix.[^oh12b]
@@ -185,7 +185,12 @@ conversation?" A case does not have to test every failure.[^l5b]
 
 ### 4e. Which cases need more runs?
 
-An agent gives different answers on different runs, so one good run proves little. Run the important cases more times.
+An agent gives different answers on different runs, so one good run proves little. Run the important cases more times:
+
+| Cases | Runs, before and after the change *(our choice)* |
+|---|---|
+| **Target** and **critical** | 5 for each case |
+| **All others** | At least 1. Run the case again if its result changes |
 
 HW8 does this for **write cases**. A write case is a case where the **correct result changes data**, such as a refund or a
 cancellation. Look at the correct result, not at the request: if the correct answer to a refund request is "no refund", it
@@ -249,7 +254,8 @@ result is **1 of 2**, which shows the problem.
 | Can the agent do it **at all**? | **pass@k**: at least one of k runs passes |
 | How common is the failure in all conversations? | **Corrected prevalence**, from a random sample |
 
-For a capability, pass@k is usually enough. Use pass^k for tasks that must never fail.[^oh12b] More detail:
+Shreya usually uses pass@k, and pass^k only for tasks that must never fail.[^oh12b] But to compare **before and after**, use
+the number of runs that passed, because pass@k can hide a drop (see step 4b). More detail:
 [metrics-by-stage.md](../hw6/metrics-by-stage.md).
 
 ## Step 7. Change one thing, measure, keep or revert
@@ -414,6 +420,7 @@ Cost and accuracy belong together. Each version of the agent (prompt + tools + h
 - [ ] The target cases really fail now.
 - [ ] Each case has graders that fit it. The judge is validated and frozen.
 - [ ] The cases are split, and dev and test both have target cases.
+- [ ] Target and critical cases run 5 times each.
 - [ ] I have a "before" result for **each group**.
 
 **For each change**
@@ -445,7 +452,7 @@ Use one row for each change. Keep the rows of failed changes too.
 | Test only the target failure | Add regression and critical cases |
 | Build an eval for a fix that you already know | Fix it now |
 | Change many things at once | One change for each measurement |
-| Invent cases | Use real failed conversations |
+| Invent cases | Use real conversations, mainly failed ones |
 | Put the target judge on every case | Only where that failure can occur |
 | Use an average for critical cases | Count only the cases that passed all runs |
 | Put one store's answer in the prompt | Fix the cause, for example the search |
