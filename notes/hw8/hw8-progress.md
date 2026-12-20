@@ -11,7 +11,7 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
 
 ## Next step (student)
 
-- [ ] **Reread [improvement-process.md](improvement-process.md) and confirm that it is good.**
+- [x] **Reread [improvement-process.md](improvement-process.md) and confirm that it is good.** Confirmed on 20 Dec 2026.
 
 ## Quick recap (read this first)
 
