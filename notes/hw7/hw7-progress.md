@@ -27,12 +27,14 @@ Next: agree on the setup plan (`setup-plan.md`, not written yet), then the stude
 - **Judge (2026-12-20, student decision):** the reference judge `unsupported_policy_claim-v3`. Our own
   HW5 judge was rejected (TPR 0.60), and fixing it would repeat HW5 and teach nothing new about
   monitoring.
+- **Risk groups (2026-12-20, student decision Q189):** `policy_lookup` + `multi_turn`. Estimate: about 30
+  judge calls per period. Reason: `policy_lookup` finds "read the policy, but said it wrong";
+  `multi_turn` helps to find "read nothing, but stated a policy".
 
 **Waiting for the student:**
 1. **Parts:** do A, B, C and E first and decide on D later? (Agent's recommendation. D is required for
    a complete submission.)
-2. **Risk groups:** at least one of `policy_lookup`, `write_action`, `multi_turn`.
-3. **Threshold:** the handout's example is 0.15.
+2. **Threshold:** the handout's example is 0.15.
 
 ## Prep status (checked 2026-12-20, offline and free)
 
@@ -117,6 +119,22 @@ Next: agree on the setup plan (`setup-plan.md`, not written yet), then the stude
 - It must not use human labels or the scenario's own description: real conversations do not have them.
 - In a real product, you can also filter by customer data, such as region or store. The group is your
   **guess** about where failures happen.
+
+### Q: Is `policy_lookup` a judge or a risk group? (2026-12-20)
+- A **risk group**: a tag that a simple code rule puts on a conversation. It **chooses** what to check.
+- The **judge** then **grades** every chosen conversation in the same way: is every policy that the
+  agent stated supported by a document it read? If the agent states no policy, the result is Pass.
+- Some conversations have no tag. They can still be checked if the random sample picks them.
+
+### Q: Why two risk groups, and what would be a better tag? (2026-12-20)
+- One is enough for the handout. We use two because the agent can make up a policy in two situations:
+  it read a policy and said it wrong, or it read **nothing** and stated one anyway.
+- `multi_turn` is only a **substitute** for the second situation. In the HW3 run, 43 conversations
+  had no policy lookup: 18 with more than one message, and 25 with one message that no tag picks.
+- **Better tag (student's idea):** "the reply states a policy, but the agent called no policy tool".
+  The tool part is easy to check in code. "States a policy" needs a word search, such as "days" or
+  "policy", so it is not perfect. It would replace `multi_turn`, and work **next to** `policy_lookup`.
+- A tag is a guess about where to look, not proof of a failure.
 
 ## Checklist (handout deliverables)
 
