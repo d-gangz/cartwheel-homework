@@ -6,7 +6,8 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
 **Working agreement (all homework):** [../working-agreement.md](../working-agreement.md)
 **Metrics background:** [../hw6/metrics-by-stage.md](../hw6/metrics-by-stage.md)
 
-**Status (2026-12-20): Part A done.** Next: Part B (pick the conversations), no paid runs.
+**Status (2026-12-20): Part A done; Part B code written and tested.** Next: the student reviews the
+Part B logic, then Part C. No judge has run yet.
 
 ## Quick recap (read this first)
 
@@ -57,10 +58,9 @@ must separate this noise from a real change.
   flagged give about 19% (above). So 2 of 10 starts an investigation.
 - **Parts (2026-12-20, student decision):** A, B, C and E first. Decide on D after E.
 
-**Open for Part B (Q190):** do both periods use the same 10 random scenarios?
-1. **The same 10:** a fairer comparison; a change is not caused by different questions. (Agent's
-   recommendation. In code: put the 50 in the same order, because the random pick has a fixed seed.)
-2. **A different 10:** closer to real life, where each period has different customers, but noisier.
+- **Random sample (2026-12-20, student decision Q190):** a **separate** random 10 for each period. Reason:
+  real monitoring samples new conversations each time. The agent first recommended the same 10 (a
+  cleaner comparison). The same questions before and after are for **testing a fix** (HW6, HW8).
 
 ## Part A result (2026-12-20, live, gpt-4o-mini, approved by the student)
 
@@ -79,6 +79,25 @@ must separate this noise from a real change.
   agent answers, although nothing in the agent changed.
 - **Student's prediction:** not sure, maybe lower, because the sample is random. Corrected idea: the
   real rate should be about the same, and chance can move the measured rate **up or down**.
+
+## Part B result (2026-12-20, free, no judge calls)
+
+| | Before | After |
+|---|---|---|
+| Random 10 | 10 | 10 |
+| `policy_lookup` / `multi_turn` | 7 / 18 | 6 / 18 |
+| In the random 10 **and** a risk group | 5 | 6 |
+| Conversations to judge (each one once) | **30** | **27** |
+
+- One scenario, `support-0087`, is in the random 10 of both periods, by chance.
+- Code: `select_traces` in `monitoring/sample.py`; `monitoring/run.py` (`--dry-run` selects and never calls
+  the judge); tests in `tests/test_monitoring_run.py`.
+- The separate samples come from the order: the 50 records are sorted by trace ID, and those IDs are
+  random in each run. The fixed seed makes the same period always give the same 10.
+- The judge reads the same text format as in HW6: user message, tool calls with results, reply, for
+  every turn. Limit: its prompt describes one reply plus policy documents, but here it reads the full
+  conversation. The HW5 bundle has no test texts, so we cannot check if this changes its accuracy.
+- Not written yet: `--last-hours`, scores, history and chart (Part C).
 
 ## Prep status (checked 2026-12-20, offline and free)
 
@@ -196,14 +215,26 @@ must separate this noise from a real change.
 - The agent answers differently each time; the two random samples can hold different conversations; the
   judge is not perfect. With 10 conversations, this noise is large.
 
+### Q: The same mark or a different mark: agent or judge? (2026-12-20)
+- The same questions do not mean the same answers. If the mark changes, the **agent** may have answered
+  differently, or the **judge** may have marked differently. Read both answers to see which.
+- To test the judge: give it the **same answers** twice (consistent?), and compare it with human labels
+  (correct? this is TPR/TNR).
+
+### Q: The rate suddenly goes up. What do I check? (2026-12-20)
+1. Is it only chance? Look at the interval; judge more conversations if it is wide.
+2. Did the mix of conversations change?
+3. Did the agent change (prompt, model, tools, settings)?
+Then read the failed conversations.
+
 ## Checklist (handout deliverables)
 
 - [x] Prep: choose the frozen judge; check that its model can be called
 - [x] Part A: first period found in Langfuse (50 scenario IDs, one run)
 - [x] Part A: second period run (paid); `scenarios/hw7-after-results.jsonl`
 - [x] Part A: `monitoring/config.json`, with the threshold chosen before any judge result
-- [ ] Part B: `select_traces` in `monitoring/sample.py`; sampling test passes
-- [ ] Part B: `monitoring/run.py`
+- [x] Part B: `select_traces` in `monitoring/sample.py`; sampling test passes
+- [x] Part B: `monitoring/run.py`
 - [ ] Part C: `corrected_mode_prevalence` and `build_score_records`; focused tests pass
 - [ ] Part C: both periods run (paid); `monitoring/history.jsonl`, `monitoring/prevalence.svg`
 - [ ] Part C: `after` run a second time; no duplicate scores in Langfuse
