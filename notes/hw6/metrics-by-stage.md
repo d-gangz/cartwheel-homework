@@ -33,11 +33,12 @@ a point the course does not state.
 - **How often does Eleanor check each one?**[^discord]
   - **pass@k / pass^k** (she calls it "agent reliability"): on **every change**. A bad result
     blocks the change.
-  - **The judge side:** only when the data changes a lot. Her words are "judge accuracy" and
-    "looking at the judge", which can mean two things: measure the **corrected prevalence** of
-    the agent again, or check the judge's **TPR/TNR** again. *(Not confirmed; follow-up
-    question asked on 2026-12-19.)* The reader recommends the second one when production requests
-    change, before you trust the corrected rate.[^r34]
+  - **The judge's accuracy (TPR/TNR):** only when new traces look **meaningfully different** from
+    the ones you validated the judge on.[^discord2] You do not re-align the judge for every prompt
+    change.
+- **The frozen judge still runs in between.** It keeps checking the agent; you only do not measure
+  the **judge** again each time. But if its TPR/TNR are out of date, every corrected prevalence
+  you calculate is wrong too.[^discord2] See section 4, "When to check the judge again".
 
 **Example (pass metrics):** one task runs n = 5 times and c = 3 runs pass. For k = 3 tries:
 - **pass@3 = 1.0:** only 2 runs failed, so 3 tries cannot all fail.
@@ -264,7 +265,25 @@ error analysis.[^l6t9],[^r3intro]
 | 6. Monitor | HW7 | A sample of production traces | Judges → **corrected failure rate over time**, plus latency, cost, tool calls | See **drift** and new failures | [^r34],[^sg20nov] |
 | 7. Back to 1 | | A flagged trace, checked by a human | | It becomes a new case | [^r34],[^l6t9] |
 
-## 5. The Improve stage uses both
+### When to check the judge again
+
+"Check again" means: label fresh traces by hand, and measure the judge's TPR/TNR on them.
+
+| Check the judge's TPR/TNR again when | Example | Source |
+|---|---|---|
+| **The traffic changes** | New kinds of users, or new patterns of behavior | [^discord2] |
+| **The product changes a lot** | New tools; changes to the backing data or the retrieval | [^discord2] |
+| **People review traces again** | New human labels that you can compare with the judge | [^discord2] |
+| **Some weeks have passed in production** | Label a fresh sample every few weeks | [^r34] |
+| **The judge itself changes** | A new judge prompt or judge model | [judge-statistics-explained.md](../hw5/judge-statistics-explained.md) |
+
+**You do not need it** for a normal prompt or agent change.[^discord2] If the numbers have moved,
+fix the judge before you trust the corrected rate.[^r34]
+
+**Example:** you add one sentence to the agent's prompt → keep the same judge and its TPR/TNR. You
+give the agent a new returns tool, and its replies look different → label fresh traces and measure
+the judge again. *(Our example)*
+
 
 | Step in Improve | Metric | Sources |
 |---|---|---|
@@ -274,9 +293,10 @@ error analysis.[^l6t9],[^r3intro]
 | Confirm after deploy | **Prevalence** through monitoring | [^r34] |
 
 **Corrected prevalence before/after a change is valid** (use confirmed by Eleanor;[^discord]
-the conditions below are *our reasoning*) if you:
+the conditions are *our reasoning*, except number 2) if you:
 1. rerun the agent on **the same inputs** (for example the HW3 scenarios), not on new traffic;
-2. check that the judge's TPR/TNR still hold on the new agent's replies;[^r34]
+2. use the same frozen judge for both. Check its TPR/TNR again only if the new replies look
+   meaningfully different from the traces you validated it on (section 4);[^discord2]
 3. compare the **confidence intervals**, not only the point estimates;
 4. accept the cost: for example, 500 inputs = 500 agent runs + 500 judge calls per change.
 
@@ -363,10 +383,14 @@ Example: e-011 gave 3/5 and then 1/5 in two n = 5 jobs. That spread is normal fo
    deterministic the behavior is, not only its importance.[^sg10nov] HW6: only the baseline
    result.[^hw6] Our table uses all three.
 
+10. **When do you check the judge again?** Reader: every few weeks in production.[^r34] Eleanor: when
+   you have a reason to think that it drifted.[^discord2] They fit together: use her signs as the
+   trigger, and the reader's schedule to find a change that you did not notice. *(Our reasoning)*
+
 ## Open question
 
 I asked this on the course Discord (2026-12-18). **Status: answered (2026-12-18);
-one follow-up is open** (what "looking at the judge" means, asked 2026-12-19).
+the follow-up is also answered (2026-12-19).**
 - Link: https://discord.com/channels/1368666390185246770/1383192025435869236/1583472872024965264
 - Thread: https://discord.com/channels/1368666390185246770/1583472872024965264
 
@@ -412,15 +436,41 @@ batch of traces shows that the fix **still generalizes** beyond those tasks.
   repeatable tests show the fix is **reliable**; corrected prevalence on a wider batch shows it
   **generalizes** (pass metrics cover only the chosen tasks).
 - **Q2 (which phases): not answered directly.** Her practice: pass metrics ("agent
-  reliability") on **every** change (observe and block); the judge when the **data** changes a lot. The reader already puts
-  corrected prevalence in monitoring (section 4, stage 6).
+  reliability") on **every** change (observe and block); the judge's TPR/TNR when the **data**
+  changes a lot (see the follow-up below). The reader already puts corrected prevalence in
+  monitoring (section 4, stage 6).
 - **New point:** which of pass@k or pass^k matters is a **judgement call** for each context.
+
+### The follow-up question (2026-12-19, 9:53 AM; verbatim)
+
+> @intellectronica Thanks, this is really helpful! Hmmm two quick clarifications on your last paragraph ("looking at the judge when I have a significant update to the data"):
+>
+> 1️⃣ Does "looking at the judge" mean:
+> (a) re-validating the judge's TPR/TNR on new human labels (checks the judge)
+>       OR
+> (b) re-running the corrected prevalence on the data to check the true pass rate (checks the agent)?
+>
+> 2️⃣ And what counts as a "significant update to the data" from your experience? For example, a shift in production traffic, a new labeled dataset, or something else?
+
+### The follow-up answer (Eleanor, `intellectronica`, 2026-12-19, 3:42 PM; verbatim)
+
+> 1. a. It means re-validating the judge's TPR/TNR against fresh human labels (checking the judge itself). So you're still running the frozen judge on your data to check the agent, you just don't need to re-align the judge on every prompt or agent tweak. You re-check the judge's accuracy when you have reason to believe it has drifted, because if those numbers are off, any corrected prevalence estimate you calculate for the agent will be off too.
+>
+> 2. By significant update to the data I mean anything that makes new traces look meaningfully different from the dataset you originally validated the judge on. Some common causes are a shift in your production traffic like new kinds of users and patters of behaviour, a significant product change, like new tools or changes to backing data and retrieval, new human reviews of the traces.
+
+**In short:** keep the judge frozen and use it to check the agent; measure the **judge** again only
+when new traces look different from the ones you validated it on.
+
+**What changed in this doc:** "Start here" (the two meanings are now one), section 4 (when to check
+the judge again), section 5 (condition 2), and section 7 (item 10).
+
+**Still not stated:** how often she runs corrected prevalence on the agent.
 
 ## Limits
 
 - *(Our reasoning)* marks points the course does not state. Using corrected prevalence to judge a
-  change is now confirmed by Eleanor;[^discord] the four conditions in section 5 are still
-  our reasoning. The course's HW8 method is dev cases.
+  change is now confirmed by Eleanor;[^discord] in section 5, condition 2 comes from
+  Eleanor's second answer,[^discord2] and the other three are still our reasoning. The course's HW8 method is dev cases.
 - The course reader (`eval-read.pdf`) is local, not in the repo. Section numbers are stable;
   page numbers are PDF pages. It is summarized here, not quoted.
 - Lecture points come from the student's notes, not from the videos.
@@ -456,6 +506,7 @@ batch of traces shows that the fix **still generalizes** beyond those tasks.
 [^noise]: [judge-noise-in-ci.md](judge-noise-in-ci.md): section 6 (method), and the instructor's Discord answer, verbatim.
 [^sg20nov]: TA study group notes, 20 Nov (`week-7/Homework study group - 20 Nov.md`): no LLM judges in CI; HW7 compares two periods and estimates failure rates.
 [^discord]: Eleanor's (`intellectronica`) answer on the course Discord, 2026-12-18 (see Open question; verbatim there).
+[^discord2]: Eleanor's (`intellectronica`) second answer, to the follow-up question, on the course Discord, 2026-12-19 (see Open question; verbatim there).
 [^glean]: Guest lecture notes, Glean (`week-5/Guest - How to Optimize Retrieval With Evals ... (Glean).md`): offline evals first, then A/B tests.
 [^hw6]: `homework/module-3/hw6.md`: line 17 (one regression + one capability), line 22 (run budget), line 93 (code checks vs accepted judge), line 95 (assertions explain; checks and judges decide), line 125 (add cases), line 135 (capability never blocks).
 [^hw8]: `homework/module-5/hw8.md`: lines 17 and 19 (150-run search limit; cases that change data run five times), line 93 (choose the highest-prevalence failure), line 120 (dev runner reports mean case score, write_pass_5, cost).

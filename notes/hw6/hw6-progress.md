@@ -557,6 +557,13 @@ Full concept guide: [harbor-explained.md](harbor-explained.md). Short version:
 - Pass metrics go deep on one task; prevalence goes wide across many. More:
   [metrics-by-stage.md](metrics-by-stage.md).
 
+### Q: When do I check the judge's TPR/TNR again? (2026-12-20, from Eleanor's follow-up answer)
+- **Not** for every prompt or agent change. Keep the judge frozen, and keep using it to check the agent.
+- **Yes**, when new traces look meaningfully different from the ones you validated the judge on: new
+  kinds of users, new tools or retrieval data, or new human reviews.
+- Why: if TPR/TNR are out of date, every corrected prevalence you calculate is wrong too.
+- More: [metrics-by-stage.md](metrics-by-stage.md), section 4.
+
 ## Checklist (handout deliverables)
 
 - [ ] Prep: decide on the reference bundle (inspected; apply pending the student's go-ahead)
