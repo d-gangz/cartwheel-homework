@@ -9,6 +9,10 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
 
 **Status (2026-12-20): setup phase.** The overview is given. No decision is made, and no paid run is done.
 
+## Next step (student)
+
+- [ ] **Reread [improvement-process.md](improvement-process.md) and confirm that it is good.**
+
 ## Quick recap (read this first)
 
 - **Goal of HW8:** fix one recurring failure, then compare agent configurations by accuracy **and** cost.
