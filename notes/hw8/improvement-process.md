@@ -10,7 +10,9 @@ The examples come from Cartwheel (a support agent). The full HW8 example is in [
 
 > **A true improvement fixes the target failure and does not break other things.**
 
-One overall score cannot show both. Give each group of cases its own result.
+**Do not decide with the overall score alone.** The goal is to answer, "Did this failure improve, and did anything else
+break?" The overall score mixes all cases and all graders into one number, so it cannot answer either question. Give each
+group of cases its own result.
 
 *Example (made up, 9 cases, each in one group):*
 
@@ -20,6 +22,11 @@ One overall score cannot show both. Give each group of cases its own result.
 | **Regression**: things that worked before | 4 of 4 | 3 of 4 | Something broke |
 | **Critical**: must work every time (5 runs each) | 2 of 2 | 1 of 2 (the other: 4 of 5 runs) | Not reliable now |
 | **Overall score** | 67% | **87%** | Looks good, but hides two problems |
+
+| Use the **groups** to | Use the **overall score** to |
+|---|---|
+| Decide: keep, revert or release | Get a quick alarm: if it drops, look at the groups |
+| Say if the target failure improved | Compare many versions, for example score against cost |
 
 The course supports this idea in four places:
 - **Reader:** a change that fixes one failure can easily make other cases worse.[^r51]
@@ -434,7 +441,7 @@ Use one row for each change. Keep the rows of failed changes too.
 
 | Mistake | Do this |
 |---|---|
-| Look only at the overall score | Look at each group |
+| Decide with the overall score, because it is one simple number | Decide with the groups. The score is only a summary |
 | Test only the target failure | Add regression and critical cases |
 | Build an eval for a fix that you already know | Fix it now |
 | Change many things at once | One change for each measurement |
@@ -485,6 +492,8 @@ Use one row for each change. Keep the rows of failed changes too.
 - **Split:** by regression or capability (a label on the case) and by write case or not (the script finds it from the
   checks). It does not balance the target failure. On my own 15 cases, it puts all 5 `unsupported_policy_claim` cases in
   dev and none in test.
+- **The weak point of HW8:** it does not print a result for the target failure. It tells you to choose the version that
+  best fixes the target failure, but you must find that result yourself: read the policy judge on its 4 dev cases.
 - **Numbers that HW8 prints:** the overall score, `write_pass_5`, cost and response time. For the other groups, read
   `passes` of each case in the results file (under `cases`), and match the IDs to your groups yourself.
 
