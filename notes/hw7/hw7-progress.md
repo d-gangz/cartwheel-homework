@@ -7,7 +7,7 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
 **Metrics background:** [../hw6/metrics-by-stage.md](../hw6/metrics-by-stage.md)
 
 **Status (2026-12-20): setup phase.** We build shared understanding first. No code, no paid runs.
-Next: agree on the setup plan (`setup-plan.md`, not written yet), then the student gives the green light.
+Next: the student checks [setup-plan.md](setup-plan.md) and gives the green light.
 
 ## Quick recap (read this first)
 
@@ -33,10 +33,9 @@ Next: agree on the setup plan (`setup-plan.md`, not written yet), then the stude
 - **Threshold (2026-12-20, student decision):** 0.15, the handout's example, chosen before any judge
   result. With 10 random conversations, 1 flagged gives a corrected rate of about 6% (below), and 2
   flagged give about 19% (above). So 2 of 10 starts an investigation.
+- **Parts (2026-12-20, student decision):** A, B, C and E first. Decide on D after E.
 
-**Waiting for the student:**
-1. **Parts:** do A, B, C and E first and decide on D later? (Agent's recommendation. D is required for
-   a complete submission.)
+**Waiting for the student:** the green light for the setup plan.
 
 ## Prep status (checked 2026-12-20, offline and free)
 
