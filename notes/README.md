@@ -13,6 +13,7 @@ decisions, milestones, Learning Q&A and checklist. The other files are working n
 | HW4 error discovery | [hw4/hw4-progress.md](hw4/hw4-progress.md) | [hw4/taxonomy-draft.md](hw4/taxonomy-draft.md), `hw4/select_*.py` |
 | HW5 LLM judge | [hw5/hw5-progress.md](hw5/hw5-progress.md) | [hw5/judge-statistics-explained.md](hw5/judge-statistics-explained.md), [hw5/part-d-would-i-use-the-judge.md](hw5/part-d-would-i-use-the-judge.md) |
 | HW6 CI for evaluations | [hw6/hw6-progress.md](hw6/hw6-progress.md) | [hw6/setup-plan.md](hw6/setup-plan.md), [hw6/harbor-explained.md](hw6/harbor-explained.md), [hw6/judge-noise-in-ci.md](hw6/judge-noise-in-ci.md), [hw6/metrics-by-stage.md](hw6/metrics-by-stage.md) |
+| HW7 monitoring (in progress) | [hw7/hw7-progress.md](hw7/hw7-progress.md) | |
 
 Deliverables that the handouts name (for example `analysis/report/`, `eval_cases/`) stay in
 their required places, not here.

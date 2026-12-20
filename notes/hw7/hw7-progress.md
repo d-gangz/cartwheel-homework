@@ -1,0 +1,101 @@
+# HW7 progress: monitor the agent after deployment
+
+Handout: `homework/module-3/hw7.md`. Starter code: `monitoring/`.
+Same file pattern as earlier homework: this file = decisions, milestones, Learning Q&A, checklist.
+
+**Working agreement (all homework):** [../working-agreement.md](../working-agreement.md)
+**Metrics background:** [../hw6/metrics-by-stage.md](../hw6/metrics-by-stage.md)
+
+**Status (2026-12-20): setup phase.** We build shared understanding first. No code, no paid runs.
+Next: agree on the setup plan (`setup-plan.md`, not written yet), then the student gives the green light.
+
+## Quick recap (read this first)
+
+- **Goal of HW7:** measure how common **one** failure mode is after deployment, and see if it goes
+  up or down over time.
+- **No real customers:** two complete runs of the same 50 scenarios stand in for two periods. The
+  first is the original HW3 run; the second is one new run.
+- **What we check:** a **random sample** of 20% (10 of 50 conversations) to estimate the rate, plus
+  **risk groups** to find failures. Only the random sample gives the rate.
+- **How we grade:** one **frozen** HW5 judge, then the TPR/TNR correction with an interval.
+- **Threshold:** the corrected failure rate that starts a new error analysis. Choose it **before**
+  you see any judge result.
+- **Automation:** a daily GitHub Actions job, and a Langfuse dashboard.
+
+## Decisions
+
+None yet.
+
+**Waiting for the student:**
+1. **Parts:** do A, B, C and E first and decide on D later? (Agent's recommendation. D is required for
+   a complete submission.)
+2. **Judge:** our own HW5 judge was not accepted (TPR 0.60), so the reference judge
+   `unsupported_policy_claim` (`claude-opus-4-6`, needs `ANTHROPIC_API_KEY`) is the likely choice.
+3. **Risk groups:** at least one of `policy_lookup`, `write_action`, `multi_turn`.
+4. **Threshold:** the handout's example is 0.15.
+
+## Known items before we start
+
+- **Paid runs:** Part A needs 50 new agent scenarios; Parts B and C need judge calls. Show the model,
+  the runs and the judge calls, and wait for approval.
+- **First period:** find one complete HW3 time range in Langfuse with all 50 scenario IDs. Do not
+  combine separate retries.
+- **The sample is small:** 10 random conversations per period give a very wide interval. A difference
+  between the periods can be only chance.
+- **Part D:** our Langfuse runs on the student's computer, so a GitHub-hosted runner cannot reach it.
+  The handout suggests a self-hosted runner for this.
+
+## Learning Q&A
+
+### Q: How is HW7 different from the earlier homework? (2026-12-20)
+- **HW4:** what goes wrong? **HW5:** can I trust the judge, and how common is the failure?
+  **HW6:** did my change break a known task? **HW7:** is the failure more common **now** than before?
+- HW6 runs **before** you release a change. HW7 runs **after** it.
+- HW7 is mostly HW5's calculation, repeated over time with the same frozen judge.
+
+### Q: Why corrected prevalence for each period, and not pass@k? (2026-12-20)
+- Each real conversation happens **once**. pass@k needs the same task run several times.
+- The question is "how many customers get this failure?", not "can the agent do this task?"
+- HW7 uses the same 50 scenarios in both periods only to make the comparison fairer. It still
+  calculates one rate across the conversations, not one score per task.
+
+### Q: How does monitoring help me decide what to fix? (2026-12-20)
+- It shows which failure is common **now**, in real use. Example (made-up numbers): before release,
+  mode 1 was 20% and mode 3 was 5%. In production, mode 1 is 6% and mode 3 is 18%. So look at mode 3.
+- You need one evaluator **for each mode** to compare them. HW7 monitors only one mode.
+- Judges find only failures that you already know. Read some production traces yourself to find new ones.
+- How common is not the only factor: a rare but serious failure, such as a wrong refund, can come first.
+- **The loop:** monitor → limit crossed or new failure → error analysis (HW4) → fix (HW8) → add eval
+  tasks (HW6) → release → monitor.
+
+### Q: Why is it called monitoring, and how often does it run? (2026-12-20)
+- You run the judges on a sample of production traces again and again, and watch the failure rate.
+  Sampling is one step: it chooses which traces to check.
+- No single rule. **HW7:** every day, on the last 24 hours, 20% at random. **Shreya** (office hours,
+  8 Nov): usually every few days or each week. **Reader** (§3.4.1, p.96): the judge runs as each
+  sampled trace arrives; start with 1 to 5%.
+- More traffic or more risk → more often. Little traffic → less often, so that the sample is big
+  enough. *(Our reasoning)*
+- Code checks are cheap, so run them on every trace (reader, p.96).
+
+### Q: Is checking the judge the same schedule as checking the agent? (2026-12-20)
+- No. Checking the **agent** is automatic, every day or week. Checking the **judge** (TPR/TNR) needs
+  fresh human labels, so you do it less often, or when the traces look different.
+- Reader: every few weeks (§3.4.2, p.96), or regularly, for example weekly (p.86).
+- The monitor only **measures**. A person must still read the traces and find the cause.
+
+## Checklist (handout deliverables)
+
+- [ ] Prep: choose the frozen judge; check that its model can be called
+- [ ] Part A: first period found in Langfuse (50 scenario IDs, one run)
+- [ ] Part A: second period run (paid); `scenarios/hw7-after-results.jsonl`
+- [ ] Part A: `monitoring/config.json`, with the threshold chosen before any judge result
+- [ ] Part B: `select_traces` in `monitoring/sample.py`; sampling test passes
+- [ ] Part B: `monitoring/run.py`
+- [ ] Part C: `corrected_mode_prevalence` and `build_score_records`; focused tests pass
+- [ ] Part C: both periods run (paid); `monitoring/history.jsonl`, `monitoring/prevalence.svg`
+- [ ] Part C: `after` run a second time; no duplicate scores in Langfuse
+- [ ] Part D: `.github/workflows/monitor.yml`, one successful manual run
+- [ ] Part D: Langfuse dashboard
+- [ ] Part E: `monitoring/README.md` with four answers (the student's own interpretation)
+- [ ] Video, no more than 5 minutes (student)
