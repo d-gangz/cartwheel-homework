@@ -97,6 +97,27 @@ Next: agree on the setup plan (`setup-plan.md`, not written yet), then the stude
 - Reader: every few weeks (§3.4.2, p.96), or regularly, for example weekly (p.86).
 - The monitor only **measures**. A person must still read the traces and find the cause.
 
+### Q: Why does HW7 pick conversations in two ways, at random and by risk group? (2026-12-20)
+- They are **two separate picks** from the same 50 conversations, both made **before** the judge runs.
+- **Random sample** (10 of 50): gives the **failure rate**. **Risk group**: gives **more failures to
+  read**, because the random 10 may contain only one or two.
+- The steps: pick both → join them → the judge checks each conversation once → split the results
+  again. A conversation can be in both picks; it then counts in both lists.
+- Example: 10 random + 7 that looked up a policy, with 1 in both = 16 judge checks. The rate uses
+  only the 10.
+- **Do not add the risk group to the rate.** We chose those conversations because they are more
+  likely to fail, so the rate would usually come out too high. Like asking only the customers who
+  waited a long time if they are unhappy.
+- **A failure that is only in the risk group** does not change the rate, but we still read it.
+
+### Q: How does the code choose a risk group? (2026-12-20)
+- With a **fixed rule in code**, not a judge. It looks at what happened in the conversation: which
+  tools the agent called (`policy_lookup`, `write_action`), or how many messages the user sent
+  (`multi_turn`).
+- It must not use human labels or the scenario's own description: real conversations do not have them.
+- In a real product, you can also filter by customer data, such as region or store. The group is your
+  **guess** about where failures happen.
+
 ## Checklist (handout deliverables)
 
 - [ ] Prep: choose the frozen judge; check that its model can be called
