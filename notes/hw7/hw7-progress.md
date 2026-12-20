@@ -6,8 +6,8 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
 **Working agreement (all homework):** [../working-agreement.md](../working-agreement.md)
 **Metrics background:** [../hw6/metrics-by-stage.md](../hw6/metrics-by-stage.md)
 
-**Status (2026-12-20): all three runs are judged. Part C is complete.** Next: Part E, the student's
-interpretation in `monitoring/README.md`.
+**Status (2026-12-20): HW7 is closed.** Parts A, B, C and E are done. The student decided to skip Part D and
+the video.
 
 ## Quick recap (read this first)
 
@@ -326,6 +326,15 @@ Then read the failed conversations.
 - The fix must target what the judge measures. A refund-tool fix would not move a policy-claim rate.
 - Failure sensitivity and pass specificity describe the **judge**, not the agent.
 
+### Q: Where do the numbers for the corrected rate come from? (2026-12-20)
+
+- **From the monitoring run:** the judge's verdicts on the random 10 only. They give the raw rate.
+- **From the HW5 reference bundle:** the judge's test results on 50 conversations, as pairs (human label, judge
+  verdict). They give how often the judge is right: 10 of 12 failures caught, 36 of 38 passes left alone.
+- Run 3: (0.10 + 0.9474 - 1) / (0.8333 + 0.9474 - 1) = **0.061**.
+- The pairs, not only the two percentages, are necessary for the interval: the bootstrap draws from them again.
+- The test pairs belong to one frozen judge. A changed judge needs a new test.
+
 ## Checklist (handout deliverables)
 
 - [x] Prep: choose the frozen judge; check that its model can be called
@@ -338,7 +347,7 @@ Then read the failed conversations.
 - [x] Part C: both periods run (paid); `monitoring/history.jsonl`, `monitoring/prevalence.svg`
 - [x] Part C: third run `improved` judged (paid), in the history and the chart
 - [x] Part C: `after` posted a second time (from saved verdicts); no duplicate scores in Langfuse
-- [ ] Part D: `.github/workflows/monitor.yml`, one successful manual run
-- [ ] Part D: Langfuse dashboard
-- [ ] Part E: `monitoring/README.md` with four answers (the student's own interpretation)
-- [ ] Video, no more than 5 minutes (student)
+- [ ] Part D: `.github/workflows/monitor.yml`, one successful manual run (SKIPPED, student decision 2026-12-20)
+- [ ] Part D: Langfuse dashboard (SKIPPED, student decision 2026-12-20)
+- [x] Part E: `monitoring/README.md` with four answers (the student's own interpretation)
+- [ ] Video, no more than 5 minutes (SKIPPED, student decision 2026-12-20)
