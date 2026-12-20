@@ -30,9 +30,26 @@ Handout: `homework/module-3/hw7.md`. Decisions and reasons: [hw7-progress.md](hw
 | **B** | Writes `select_traces` and `monitoring/run.py`; runs the sampling test | Reviews the logic | No |
 | **C, code** | Writes the correction and the score records; runs the tests | Reviews the logic | No |
 | **C, run** | Runs the monitor for both periods, then `after` a second time; makes the chart | Approves the run; predicts both rates | **Yes:** about 30 judge calls per run, about 90 in total |
+| **C, fix** | Shows the failures of runs 1 and 2; makes the chosen change | Reads the failures; chooses **one** fix for policy claims; predicts its effect | No |
+| **C, run 3** | Runs the 50 scenarios with the improved agent; judges a new random 10 + risk groups; compares the 3 runs | Approves each paid step | **Yes:** 50 conversations + about 30 to 50 judge calls |
 | **E** | Formats the README | Writes the four answers | No |
 
 The numbers are estimates. Before each paid step, the agent shows the exact numbers and waits.
+
+## Why a third run (added 2026-12-20, student idea)
+
+The 17 November study group (Antaripa) says to **improve the agent between the two runs**; the handout
+does not say it. Our run 2 used an unchanged agent, so we keep it and add run 3:
+
+| Run | Agent | What it shows |
+|---|---|---|
+| 1 `before` | HW3 agent | The starting point |
+| 2 `after` | Same agent | How much the rate moves by chance |
+| 3 `improved` | One fix for policy claims | Does the rate move more than by chance? |
+
+- The fix must target **policy claims**, because that is all the judge measures.
+- Compare only the **random 10** rates. A risk group can grow after the fix, so do not compare its
+  number of failures.
 
 ## Part D: decide after E
 

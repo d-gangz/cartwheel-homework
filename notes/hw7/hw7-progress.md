@@ -6,8 +6,8 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
 **Working agreement (all homework):** [../working-agreement.md](../working-agreement.md)
 **Metrics background:** [../hw6/metrics-by-stage.md](../hw6/metrics-by-stage.md)
 
-**Status (2026-12-20): Part A done; Part B code written and tested.** Next: the student reviews the
-Part B logic, then Part C. No judge has run yet.
+**Status (2026-12-20): Parts A and B done; Part C code written and tested.** Next: the student approves
+the paid judge run for runs 1 and 2 (57 calls). No judge has run yet.
 
 ## Quick recap (read this first)
 
@@ -58,6 +58,10 @@ must separate this noise from a real change.
   flagged give about 19% (above). So 2 of 10 starts an investigation.
 - **Parts (2026-12-20, student decision):** A, B, C and E first. Decide on D after E.
 
+- **Third run with an improved agent (2026-12-20, student idea from the 17 November study group):**
+  Antaripa says to improve the agent between the two runs; the handout does not say it. We keep run 2
+  (unchanged agent) to see movement by chance, and add run 3 after **one** fix for policy claims. The
+  student chooses the fix after reading the failures of runs 1 and 2. See [setup-plan.md](setup-plan.md).
 - **Random sample (2026-12-20, student decision Q190):** a **separate** random 10 for each period. Reason:
   real monitoring samples new conversations each time. The agent first recommended the same 10 (a
   cleaner comparison). The same questions before and after are for **testing a fix** (HW6, HW8).
@@ -97,7 +101,26 @@ must separate this noise from a real change.
 - The judge reads the same text format as in HW6: user message, tool calls with results, reply, for
   every turn. Limit: its prompt describes one reply plus policy documents, but here it reads the full
   conversation. The HW5 bundle has no test texts, so we cannot check if this changes its accuracy.
-- Not written yet: `--last-hours`, scores, history and chart (Part C).
+
+## Part C code (2026-12-20, free, tested with a fake judge)
+
+What the correction gives for each possible result of the random 10 (our judge, 95% interval):
+
+| Marked Fail | Corrected rate | Interval |
+|---|---|---|
+| 0 of 10 | 0% | 0% to 0% (**misleading**, see below) |
+| 1 of 10 | 6% | 0% to 37% |
+| 2 of 10 | 19% | 0% to 58% |
+| 3 of 10 | 32% | 0% to 76% |
+| 4 of 10 | 44% | 6% to 93% |
+
+- The intervals are very wide, so 10 conversations can show only a very big change.
+- **0 of 10 does not prove a 0% rate.** The bootstrap draws again from the same 10 results, so it never
+  sees a failure. Do not read this interval as certainty.
+- `monitoring/run.py` now also writes the scores, `history.jsonl` and the chart. Extra options:
+  `--reuse-verdicts` (free repeat from the saved verdicts) and `--last-hours 24` (groups by session, stays
+  out of the history, stops without the judge if there are no conversations).
+- Verdicts and conversation texts stay in `monitoring/output/`, which git ignores.
 
 ## Prep status (checked 2026-12-20, offline and free)
 
@@ -227,6 +250,13 @@ must separate this noise from a real change.
 3. Did the agent change (prompt, model, tools, settings)?
 Then read the failed conversations.
 
+### Q: How do we compare the three runs? (2026-12-20)
+- Each run: 50 conversations, a new random 10 plus the risk groups, and only these are judged.
+- Compare only the random 10 rates. A risk group can grow after a fix (for example, more policy
+  lookups), so its number of failures is not comparable.
+- The fix must target what the judge measures. A refund-tool fix would not move a policy-claim rate.
+- Failure sensitivity and pass specificity describe the **judge**, not the agent.
+
 ## Checklist (handout deliverables)
 
 - [x] Prep: choose the frozen judge; check that its model can be called
@@ -235,7 +265,7 @@ Then read the failed conversations.
 - [x] Part A: `monitoring/config.json`, with the threshold chosen before any judge result
 - [x] Part B: `select_traces` in `monitoring/sample.py`; sampling test passes
 - [x] Part B: `monitoring/run.py`
-- [ ] Part C: `corrected_mode_prevalence` and `build_score_records`; focused tests pass
+- [x] Part C: `corrected_mode_prevalence` and `build_score_records`; focused tests pass
 - [ ] Part C: both periods run (paid); `monitoring/history.jsonl`, `monitoring/prevalence.svg`
 - [ ] Part C: `after` run a second time; no duplicate scores in Langfuse
 - [ ] Part D: `.github/workflows/monitor.yml`, one successful manual run
