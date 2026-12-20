@@ -6,8 +6,8 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
 **Working agreement (all homework):** [../working-agreement.md](../working-agreement.md)
 **Metrics background:** [../hw6/metrics-by-stage.md](../hw6/metrics-by-stage.md)
 
-**Status (2026-12-20): runs 1 and 2 are judged; run 3 (`improved`) is made, not judged.** Next: the
-student approves 30 judge calls for run 3.
+**Status (2026-12-20): all three runs are judged. Part C is complete.** Next: Part E, the student's
+interpretation in `monitoring/README.md`.
 
 ## Quick recap (read this first)
 
@@ -160,8 +160,36 @@ The same rate comes from **different** conversations. All judged failures (4 in 
   Not every conversation needs a policy, so 50 is not the target.
 - The four scenarios that failed before: the vase and the tote bag now have a lookup; order 4326 and the
   keyboard still have none.
-- Selection: random 10, `policy_lookup` 12, `multi_turn` 18, **30** conversations to judge. **Not judged yet.**
+- Selection: random 10, `policy_lookup` 12, `multi_turn` 18, **30** conversations to judge. Judged below.
 - The HW6 cases were not run again with the new prompt.
+
+## Part C result, run 3 (2026-12-20, live, claude-opus-4-6, approved, 30 calls, $0.45)
+
+| | Run 1 `before` | Run 2 `after` | Run 3 `improved` |
+|---|---|---|---|
+| Random 10 marked Fail | 2 | 2 | **1** |
+| Corrected rate | 18.9% | 18.9% | **6.1%** |
+| 95% interval | 0% to 58% | 0% to 58% | 0% to 37% |
+| Above the 15% threshold? | Yes | Yes | **No** |
+
+- **This does not prove that the fix works.** The difference is one conversation of 10, and the intervals
+  overlap. Each run also has a different random 10.
+- Failures in run 3:
+
+| Scenario | Pick | What the agent said | Facts |
+|---|---|---|---|
+| support-0163 | random | A "placed" order can be cancelled | True, but not looked up |
+| support-0249 | multi_turn | A shipped order cannot be cancelled | True, but not looked up (no tool call at all) |
+| support-0060 | policy_lookup, multi_turn | Power bank can be returned; refund above $100 waits for a person | Agrees with the tool results (`refund_eligible: true`, refund note). Cause of the Fail unknown: no saved reason |
+
+- **The judge marked a wrong answer as Pass (support-0212, the vase).** The agent looked up the general policy
+  and said 30 days, last day July 3. Juniper Home Goods allows **14** days. The agent searched "return policy",
+  so the store page was not in the results. A free test shows that the query "Juniper Home
+  Goods return policy" puts the store page first. Idea for HW8: tell the agent to search with the store name. The judge compares the reply only with the documents that the
+  agent retrieved, so it could not see the 14 days. Run 2 had the same wrong 30 days for the vase, also Pass.
+- So this judge measures "is the claim supported by what the agent read?", not "is the claim true?".
+  The rate can go down while some answers stay wrong.
+- Langfuse: 37 new scores, 107 for HW7 in total, all IDs different.
 
 ## Prep status (checked 2026-12-20, offline and free)
 
@@ -308,6 +336,7 @@ Then read the failed conversations.
 - [x] Part B: `monitoring/run.py`
 - [x] Part C: `corrected_mode_prevalence` and `build_score_records`; focused tests pass
 - [x] Part C: both periods run (paid); `monitoring/history.jsonl`, `monitoring/prevalence.svg`
+- [x] Part C: third run `improved` judged (paid), in the history and the chart
 - [x] Part C: `after` posted a second time (from saved verdicts); no duplicate scores in Langfuse
 - [ ] Part D: `.github/workflows/monitor.yml`, one successful manual run
 - [ ] Part D: Langfuse dashboard
