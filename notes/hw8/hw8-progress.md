@@ -5,6 +5,7 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
 
 **Working agreement (all homework):** [../working-agreement.md](../working-agreement.md)
 **Setup plan (draft):** [setup-plan.md](setup-plan.md)
+**How to improve an agent (reference):** [improvement-process.md](improvement-process.md)
 
 **Status (2026-12-20): setup phase.** The overview is given. No decision is made, and no paid run is done.
 
@@ -31,6 +32,22 @@ None yet. The open decisions are in [setup-plan.md](setup-plan.md).
 - Show the model, case runs and judge calls before each paid run, and wait for approval.
 
 ## Learning Q&A
+
+### Q: How does the improvement phase work? (2026-12-20)
+
+Full reference: **[improvement-process.md](improvement-process.md)**. The main points:
+
+- **Main lesson (student):** a true improvement fixes the target failure and does not break other things. So give each
+  group (target, regression, critical) its own result, besides the overall score.
+- Change one thing, run the same dev cases, keep or revert. Freeze, then run the test cases once.
+- Read the target group first, then critical, then regression, then the score. The score alone can hide a problem.
+- The score is a plain average. It has no TPR/TNR correction.
+- **HW8 is only a taster (student):** it accepts 6 cases. A real project needs about 20 to 30 or more.
+
+### Q: Must every case have the grader of the target failure? (2026-12-20)
+
+No. Each case has its own graders, and the target grader goes only on cases where that failure can occur. In the 10
+reference cases, 7 have the judge and 3 do not. Those 3 show if a change broke something else.
 
 ## Checklist (handout deliverables)
 
