@@ -24,15 +24,15 @@ Next: agree on the setup plan (`setup-plan.md`, not written yet), then the stude
 
 ## Decisions
 
-None yet.
+- **Judge (2026-12-20, student decision):** the reference judge `unsupported_policy_claim-v3`. Our own
+  HW5 judge was rejected (TPR 0.60), and fixing it would repeat HW5 and teach nothing new about
+  monitoring.
 
 **Waiting for the student:**
 1. **Parts:** do A, B, C and E first and decide on D later? (Agent's recommendation. D is required for
    a complete submission.)
-2. **Judge:** our own HW5 judge was not accepted (TPR 0.60), so the reference judge
-   `unsupported_policy_claim` (`claude-opus-4-6`, needs `ANTHROPIC_API_KEY`) is the likely choice.
-3. **Risk groups:** at least one of `policy_lookup`, `write_action`, `multi_turn`.
-4. **Threshold:** the handout's example is 0.15.
+2. **Risk groups:** at least one of `policy_lookup`, `write_action`, `multi_turn`.
+3. **Threshold:** the handout's example is 0.15.
 
 ## Prep status (checked 2026-12-20, offline and free)
 
