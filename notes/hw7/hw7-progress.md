@@ -30,11 +30,13 @@ Next: agree on the setup plan (`setup-plan.md`, not written yet), then the stude
 - **Risk groups (2026-12-20, student decision Q189):** `policy_lookup` + `multi_turn`. Estimate: about 30
   judge calls per period. Reason: `policy_lookup` finds "read the policy, but said it wrong";
   `multi_turn` helps to find "read nothing, but stated a policy".
+- **Threshold (2026-12-20, student decision):** 0.15, the handout's example, chosen before any judge
+  result. With 10 random conversations, 1 flagged gives a corrected rate of about 6% (below), and 2
+  flagged give about 19% (above). So 2 of 10 starts an investigation.
 
 **Waiting for the student:**
 1. **Parts:** do A, B, C and E first and decide on D later? (Agent's recommendation. D is required for
    a complete submission.)
-2. **Threshold:** the handout's example is 0.15.
 
 ## Prep status (checked 2026-12-20, offline and free)
 
