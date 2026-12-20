@@ -21,6 +21,29 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
   you see any judge result.
 - **Automation:** a daily GitHub Actions job, and a Langfuse dashboard.
 
+## The flow of HW7, as an exam (read this to understand the parts)
+
+One student (the agent) takes the same exam (50 questions from customers) twice.
+
+| Part | What happens | In the exam picture | Result |
+|---|---|---|---|
+| **A** | Run the same 50 scenarios in two periods | The student takes the exam twice | 2 sets of 50 conversations, not marked yet |
+| **B** | Write the code that picks conversations and calls the judge | Decide which answer sheets to mark | Working code, no cost |
+| **C** | Run it on both sets | The teacher (the judge) marks the picked sheets | Results for each period |
+| **E** | Explain the results | What do the marks tell us? | Four short answers |
+
+**Inside Parts B and C, for each period:**
+1. Pick 10 conversations at random, and all conversations in the risk groups.
+2. Join the two picks, and judge each conversation once.
+3. Split the results again:
+   - **Random 10** → the corrected failure rate → the chart and the 15% threshold.
+   - **Risk groups** → Pass or Fail for each one → failures to read.
+4. Compare the two periods. If the rate is above the threshold, read the failures from both picks.
+
+**Why run it twice if nothing changed?** The questions are the same, but the answers are new: only 1 of
+the 50 conversations had exactly the same answers. So the rate can move by chance. Real monitoring
+must separate this noise from a real change.
+
 ## Decisions
 
 - **Judge (2026-12-20, student decision):** the reference judge `unsupported_policy_claim-v3`. Our own
@@ -34,8 +57,10 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
   flagged give about 19% (above). So 2 of 10 starts an investigation.
 - **Parts (2026-12-20, student decision):** A, B, C and E first. Decide on D after E.
 
-**Open for Part B:** in what order do we put the 50 conversations? The random pick uses a fixed seed, so
-the same order in both periods picks the **same** 10 scenarios.
+**Open for Part B (Q190):** do both periods use the same 10 random scenarios?
+1. **The same 10:** a fairer comparison; a change is not caused by different questions. (Agent's
+   recommendation. In code: put the 50 in the same order, because the random pick has a fixed seed.)
+2. **A different 10:** closer to real life, where each period has different customers, but noisier.
 
 ## Part A result (2026-12-20, live, gpt-4o-mini, approved by the student)
 
