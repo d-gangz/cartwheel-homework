@@ -6,8 +6,8 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
 **Working agreement (all homework):** [../working-agreement.md](../working-agreement.md)
 **Metrics background:** [../hw6/metrics-by-stage.md](../hw6/metrics-by-stage.md)
 
-**Status (2026-12-20): runs 1 and 2 are judged.** Next: the student reads the failures and chooses one
-fix for run 3.
+**Status (2026-12-20): runs 1 and 2 are judged; run 3 (`improved`) is made, not judged.** Next: the
+student approves 30 judge calls for run 3.
 
 ## Quick recap (read this first)
 
@@ -62,6 +62,9 @@ must separate this noise from a real change.
   Antaripa says to improve the agent between the two runs; the handout does not say it. We keep run 2
   (unchanged agent) to see movement by chance, and add run 3 after **one** fix for policy claims. The
   student chooses the fix after reading the failures of runs 1 and 2. See [setup-plan.md](setup-plan.md).
+- **Fix for run 3 (2026-12-20, student decision Q191):** one stricter prompt rule: search the help center
+  before you state any policy, and never state a policy that was not looked up. Reason: the cheapest change
+  first. Next option if it fails: put the policy in the tool result.
 - **Random sample (2026-12-20, student decision Q190):** a **separate** random 10 for each period. Reason:
   real monitoring samples new conversations each time. The agent first recommended the same 10 (a
   cleaner comparison). The same questions before and after are for **testing a fix** (HW6, HW8).
@@ -148,6 +151,17 @@ The same rate comes from **different** conversations. All judged failures (4 in 
   `post_scores` attaches it to the session `monitor-<period>`. The supplied code printed "Wrote 36" anyway.
 - **No duplicates:** both periods were posted again from the saved verdicts (`--reuse-verdicts`, no new judge
   calls). Langfuse has 70 scores with 70 different IDs (36 + 34).
+
+## Run 3 `improved` (2026-12-20, live, gpt-4o-mini, approved by the student)
+
+- 50 of 50 completed, 71 traces, 2026-12-20, 03:43:54 to 03:50:05 UTC. Agent prompt `85642de3f915`
+  (before: `36cf593bec17`). Only the one rule in `agent/agent.py` changed. The database was reset.
+- **Conversations with a policy lookup: 7 and 6 before, 12 now.** More, but 38 of 50 still have none.
+  Not every conversation needs a policy, so 50 is not the target.
+- The four scenarios that failed before: the vase and the tote bag now have a lookup; order 4326 and the
+  keyboard still have none.
+- Selection: random 10, `policy_lookup` 12, `multi_turn` 18, **30** conversations to judge. **Not judged yet.**
+- The HW6 cases were not run again with the new prompt.
 
 ## Prep status (checked 2026-12-20, offline and free)
 

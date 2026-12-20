@@ -3,7 +3,10 @@
   "judge_mode": "unsupported_policy_claim",
   "model": "gpt-4o-mini",
   "random_rate": 0.2,
-  "risk_groups": ["policy_lookup", "multi_turn"],
+  "risk_groups": [
+    "policy_lookup",
+    "multi_turn"
+  ],
   "threshold": 0.15,
   "periods": [
     {
@@ -15,6 +18,11 @@
       "label": "after",
       "from": "2026-12-20T02:56:28Z",
       "to": "2026-12-20T03:02:50Z"
+    },
+    {
+      "label": "improved",
+      "from": "2026-12-20T03:43:54Z",
+      "to": "2026-12-20T03:50:05Z"
     }
   ]
 }
