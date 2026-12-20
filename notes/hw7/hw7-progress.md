@@ -34,12 +34,25 @@ None yet.
 3. **Risk groups:** at least one of `policy_lookup`, `write_action`, `multi_turn`.
 4. **Threshold:** the handout's example is 0.15.
 
+## Prep status (checked 2026-12-20, offline and free)
+
+**Principle (student):** the agent does the preparation, so the student's time goes to the concepts.
+
+- **No new patch is needed.** The HW5 reference bundle is applied, our own HW6 replaces the HW6 one,
+  and the repo has no HW7 reference patch.
+- **Reference judge** `unsupported_policy_claim-v3`: frozen, and its saved test results load: 10 of 12
+  failures caught (TNR 0.83), 36 of 38 good replies left alone (TPR 0.95). The same judge ran in HW6.
+- **Langfuse:** running. The HW3 run is complete there: 50 scenarios, 50 sessions, 71 traces, one
+  model (`gpt-4o-mini`). Time range: 2026-12-14, 12:54:57 to 13:22:04 UTC.
+- **Same agent prompt** then and now (`36cf593bec17`), so do not expect a real change between the
+  two periods.
+- **Risk group sizes in the HW3 run:** `policy_lookup` 7, `write_action` 7, `multi_turn` 18.
+- **HW7 tests:** 3 placeholders, all unfinished as expected.
+
 ## Known items before we start
 
 - **Paid runs:** Part A needs 50 new agent scenarios; Parts B and C need judge calls. Show the model,
   the runs and the judge calls, and wait for approval.
-- **First period:** find one complete HW3 time range in Langfuse with all 50 scenario IDs. Do not
-  combine separate retries.
 - **The sample is small:** 10 random conversations per period give a very wide interval. A difference
   between the periods can be only chance.
 - **Part D:** our Langfuse runs on the student's computer, so a GitHub-hosted runner cannot reach it.
