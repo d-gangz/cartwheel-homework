@@ -4,8 +4,29 @@
     {
       "name": "hw4-review",
       "runtimeExecutable": "uv",
-      "runtimeArgs": ["run", "--env-file", ".env", "python", "-m", "analysis.review_app.server"],
+      "runtimeArgs": [
+        "run",
+        "--env-file",
+        ".env",
+        "python",
+        "-m",
+        "analysis.review_app.server"
+      ],
       "port": 8030
+    },
+    {
+      "name": "cartwheel-server",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "run",
+        "--env-file",
+        ".env",
+        "uvicorn",
+        "server.app:app",
+        "--port",
+        "8010"
+      ],
+      "port": 8010
     }
   ]
 }

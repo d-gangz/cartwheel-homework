@@ -6,8 +6,7 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
 **Working agreement (all homework):** [../working-agreement.md](../working-agreement.md)
 **Metrics background:** [../hw6/metrics-by-stage.md](../hw6/metrics-by-stage.md)
 
-**Status (2026-12-20): setup phase.** We build shared understanding first. No code, no paid runs.
-Next: the student checks [setup-plan.md](setup-plan.md) and gives the green light.
+**Status (2026-12-20): Part A done.** Next: Part B (pick the conversations), no paid runs.
 
 ## Quick recap (read this first)
 
@@ -35,7 +34,26 @@ Next: the student checks [setup-plan.md](setup-plan.md) and gives the green ligh
   flagged give about 19% (above). So 2 of 10 starts an investigation.
 - **Parts (2026-12-20, student decision):** A, B, C and E first. Decide on D after E.
 
-**Waiting for the student:** the green light for the setup plan.
+**Open for Part B:** in what order do we put the 50 conversations? The random pick uses a fixed seed, so
+the same order in both periods picks the **same** 10 scenarios.
+
+## Part A result (2026-12-20, live, gpt-4o-mini, approved by the student)
+
+| | Before (HW3 run) | After (new run) |
+|---|---|---|
+| Time (UTC) | 2026-12-14, 12:54:57 to 13:22:04 | 2026-12-20, 02:56:28 to 03:02:50 |
+| Scenarios / sessions / traces | 50 / 50 / 71 | 50 / 50 / 71 |
+| Agent prompt | `36cf593bec17` | `36cf593bec17` |
+| `policy_lookup` | 7 | 6 |
+| `multi_turn` | 18 | 18 |
+| In both groups | 0 | 1 |
+| Different conversations in the two groups | 25 | 23 |
+
+- All 50 new scenarios completed. The demo database was reset before the run.
+- The questions are the same in both periods. Only 1 of the 50 conversations has exactly the same
+  agent answers, although nothing in the agent changed.
+- **Student's prediction:** not sure, maybe lower, because the sample is random. Corrected idea: the
+  real rate should be about the same, and chance can move the measured rate **up or down**.
 
 ## Prep status (checked 2026-12-20, offline and free)
 
@@ -137,12 +155,28 @@ Next: the student checks [setup-plan.md](setup-plan.md) and gives the green ligh
   "policy", so it is not perfect. It would replace `multi_turn`, and work **next to** `policy_lookup`.
 - A tag is a guess about where to look, not proof of a failure.
 
+### Q: What does Part A do, and are the two sets the same? (2026-12-20)
+- Part A only **creates** two sets of 50 conversations. Like one student who takes the same exam twice:
+  the **questions** are the same, and the **answers** are new. Nobody has marked them yet.
+- Part B: write the code that picks the conversations and calls the judge. Part C: run it on both sets.
+- Nothing in the agent changed, so the two runs cannot show a real change. We practise how to measure
+  and compare. In real life, monitoring looks for a change, for example after a new prompt.
+
+### Q: What results does each period give? (2026-12-20)
+- **Random 10:** one corrected failure rate with an interval. It goes on the chart and is compared with
+  the 15% threshold.
+- **Risk groups:** a Pass or Fail for each conversation, to count and read. Not the overall rate.
+
+### Q: Why can the two rates differ if nothing changed? (2026-12-20)
+- The agent answers differently each time; the two random samples can hold different conversations; the
+  judge is not perfect. With 10 conversations, this noise is large.
+
 ## Checklist (handout deliverables)
 
-- [ ] Prep: choose the frozen judge; check that its model can be called
-- [ ] Part A: first period found in Langfuse (50 scenario IDs, one run)
-- [ ] Part A: second period run (paid); `scenarios/hw7-after-results.jsonl`
-- [ ] Part A: `monitoring/config.json`, with the threshold chosen before any judge result
+- [x] Prep: choose the frozen judge; check that its model can be called
+- [x] Part A: first period found in Langfuse (50 scenario IDs, one run)
+- [x] Part A: second period run (paid); `scenarios/hw7-after-results.jsonl`
+- [x] Part A: `monitoring/config.json`, with the threshold chosen before any judge result
 - [ ] Part B: `select_traces` in `monitoring/sample.py`; sampling test passes
 - [ ] Part B: `monitoring/run.py`
 - [ ] Part C: `corrected_mode_prevalence` and `build_score_records`; focused tests pass

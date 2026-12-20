@@ -1,6 +1,6 @@
 # HW7 setup plan
 
-Status: **waiting for the student's green light** (2026-12-20).
+Status: **green light given by the student** (2026-12-20).
 Handout: `homework/module-3/hw7.md`. Decisions and reasons: [hw7-progress.md](hw7-progress.md).
 
 ## What we want to learn
