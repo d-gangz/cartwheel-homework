@@ -218,7 +218,7 @@ def report(config: dict[str, Any], result: dict[str, Any], in_history: bool) -> 
     scores = build_score_records(
         mode, result["random_verdicts"], result["risk_verdicts"], estimate, result["period"]
     )
-    print(f"Wrote {post_scores(scores)} scores to Langfuse")
+    print(f"Wrote {post_scores(scores, result['period'])} scores to Langfuse")
 
 
 def main() -> None:

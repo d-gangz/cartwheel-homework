@@ -104,11 +104,14 @@ def build_score_records(
 # ---------------------------------------------------------------------------
 
 
-def post_scores(records: list[dict[str, Any]]) -> int:
+def post_scores(records: list[dict[str, Any]], batch_label: str) -> int:
     """Write score records to Langfuse. Returns the number written.
 
     Uses the SDK's ``create_score`` with the ``score_id`` idempotency
     parameter, so writing a record again updates the existing score.
+
+    Langfuse rejects a score that belongs to nothing. The period prevalence has
+    no trace, so it is attached to the session ``monitor-<batch_label>``.
     """
     from analysis.helpers import langfuse_io
 
@@ -129,6 +132,8 @@ def post_scores(records: list[dict[str, Any]]) -> int:
         }
         if record.get("trace_id") is not None:
             kwargs["trace_id"] = record["trace_id"]
+        else:
+            kwargs["session_id"] = f"monitor-{batch_label}"
         if record.get("comment"):
             kwargs["comment"] = record["comment"]
         client.create_score(**kwargs)

@@ -6,8 +6,8 @@ Same file pattern as earlier homework: this file = decisions, milestones, Learni
 **Working agreement (all homework):** [../working-agreement.md](../working-agreement.md)
 **Metrics background:** [../hw6/metrics-by-stage.md](../hw6/metrics-by-stage.md)
 
-**Status (2026-12-20): Parts A and B done; Part C code written and tested.** Next: the student approves
-the paid judge run for runs 1 and 2 (57 calls). No judge has run yet.
+**Status (2026-12-20): runs 1 and 2 are judged.** Next: the student reads the failures and chooses one
+fix for run 3.
 
 ## Quick recap (read this first)
 
@@ -121,6 +121,33 @@ What the correction gives for each possible result of the random 10 (our judge, 
   `--reuse-verdicts` (free repeat from the saved verdicts) and `--last-hours 24` (groups by session, stays
   out of the history, stops without the judge if there are no conversations).
 - Verdicts and conversation texts stay in `monitoring/output/`, which git ignores.
+
+## Part C result, runs 1 and 2 (2026-12-20, live, claude-opus-4-6, approved, 57 calls, $0.81)
+
+| | Run 1 `before` | Run 2 `after` (same agent) |
+|---|---|---|
+| Random 10 marked Fail | 2 | 2 |
+| Raw / corrected rate | 20% / **18.9%** | 20% / **18.9%** |
+| 95% interval | 0% to 58% | 0% to 58% |
+| Above the 15% threshold? | Yes | Yes |
+| `policy_lookup` marked Fail | 0 of 7 | 0 of 6 |
+| `multi_turn` marked Fail | 3 of 18 | 2 of 18 |
+
+The same rate comes from **different** conversations. All judged failures (4 in run 1, 2 in run 2):
+
+| Scenario | Run (pick) | What the agent said | Facts (checked in the database and policies) |
+|---|---|---|---|
+| support-0212 | 1 (random, multi_turn) | Vase: "30 days", delivered May 25 | Store window is **14** days; May 25 is the order date, delivery was June 3 |
+| support-0163 | 1 (random) | A "placed" order can be cancelled | True in `cw-cancellations`, but not looked up |
+| support-0052 | 1 (multi_turn), 2 (random, multi_turn) | Bag is outside the refund window | Delivered May 11, so outside 30 days; not looked up |
+| support-0249 | 1 (multi_turn), 2 (random, multi_turn) | A shipped order cannot be cancelled | True in `cw-cancellations`, but not looked up |
+
+- **In all 6 failures the agent made no policy lookup.** No conversation with a lookup was marked Fail.
+- The judge does not save its reasons (`judge_sample` deletes them), so the causes above come from reading.
+- **Langfuse rejected the rate score** ("Bad request"), because it belonged to no trace. Fixed:
+  `post_scores` attaches it to the session `monitor-<period>`. The supplied code printed "Wrote 36" anyway.
+- **No duplicates:** both periods were posted again from the saved verdicts (`--reuse-verdicts`, no new judge
+  calls). Langfuse has 70 scores with 70 different IDs (36 + 34).
 
 ## Prep status (checked 2026-12-20, offline and free)
 
@@ -266,8 +293,8 @@ Then read the failed conversations.
 - [x] Part B: `select_traces` in `monitoring/sample.py`; sampling test passes
 - [x] Part B: `monitoring/run.py`
 - [x] Part C: `corrected_mode_prevalence` and `build_score_records`; focused tests pass
-- [ ] Part C: both periods run (paid); `monitoring/history.jsonl`, `monitoring/prevalence.svg`
-- [ ] Part C: `after` run a second time; no duplicate scores in Langfuse
+- [x] Part C: both periods run (paid); `monitoring/history.jsonl`, `monitoring/prevalence.svg`
+- [x] Part C: `after` posted a second time (from saved verdicts); no duplicate scores in Langfuse
 - [ ] Part D: `.github/workflows/monitor.yml`, one successful manual run
 - [ ] Part D: Langfuse dashboard
 - [ ] Part E: `monitoring/README.md` with four answers (the student's own interpretation)

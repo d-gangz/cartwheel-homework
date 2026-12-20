@@ -92,7 +92,7 @@ def offline(tmp_path, monkeypatch):
     monkeypatch.setattr(run, "load_dotenv", lambda path: None)
     monkeypatch.setattr(run, "fetch_traces", lambda start, end, keep: state["traces"])
     monkeypatch.setattr(run, "judge_sample", judge)
-    monkeypatch.setattr(run, "post_scores", lambda r: state["scores"].append(r) or len(r))
+    monkeypatch.setattr(run, "post_scores", lambda r, label: state["scores"].append(r) or len(r))
 
     def command(*args):
         monkeypatch.setattr(sys, "argv", ["run", *args])
