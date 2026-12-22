@@ -390,7 +390,7 @@ Example: e-011 gave 3/5 and then 1/5 in two n = 5 jobs. That spread is normal fo
 ## Open question
 
 I asked this on the course Discord (2026-12-18). **Status: answered (2026-12-18);
-the follow-up is also answered (2026-12-19).**
+the follow-up is also answered (2026-12-19), and my summary is confirmed (2026-12-20).**
 - Link: https://discord.com/channels/1368666390185246770/1383192025435869236/1583472872024965264
 - Thread: https://discord.com/channels/1368666390185246770/1583472872024965264
 
@@ -460,6 +460,18 @@ batch of traces shows that the fix **still generalizes** beyond those tasks.
 
 **In short:** keep the judge frozen and use it to check the agent; measure the **judge** again only
 when new traces look different from the ones you validated it on.
+
+### The confirmation (2026-12-20)
+
+My summary (9:19 AM; verbatim):
+
+> @intellectronica Thanks, that clears it up!
+>
+> So: keep the judge frozen and keep using it to check the agent, and only re-validate its TPR/TNR when new traces look different from the ones it was validated on.
+
+Eleanor (3:08 PM; verbatim):
+
+> Yes, that's roughly the pattern I follow.
 
 **What changed in this doc:** "Start here" (the two meanings are now one), section 4 (when to check
 the judge again), section 5 (condition 2), and section 7 (item 10).

@@ -456,7 +456,8 @@ held in production.[^r523] If you have enough users, do an A/B test, as Glean do
 | Do this | Why |
 |---|---|
 | Read some conversations regularly | Judges find only the failures that you **know**. Reading finds new ones[^r343] |
-| Label a new sample every few weeks | The judge can become less accurate when the requests change[^r342] |
+| Label a new sample every few weeks, and measure the TPR and TNR of the judge again | The judge can become less accurate when the requests change[^r342] |
+| Also do this when new conversations look different: new kinds of users, new tools, or changed data or search. A normal prompt change does not need it | If the TPR and TNR are out of date, the corrected prevalence is wrong too[^discord2] |
 | Watch response time, cost and tool calls | Quality can stay the same while the agent becomes slow or expensive[^r343] |
 | Look at segments (store, user type) | An average can hide one broken segment[^glean] |
 
@@ -651,6 +652,8 @@ The course reader is a private draft, so this file only paraphrases it. Lecture 
 [^r33]: Course reader, section 3.3.
 [^r341]: Course reader, section 3.4.1.
 [^r342]: Course reader, section 3.4.2.
+[^discord2]: Eleanor (`intellectronica`) on the course Discord, 19 and 20 Dec 2026. Full text in
+    [metrics-by-stage.md](../hw6/metrics-by-stage.md), "Open question".
 [^r343]: Course reader, section 3.4.3.
 [^r344]: Course reader, section 3.4.4.
 [^r433]: Course reader, section 4.3.3.
